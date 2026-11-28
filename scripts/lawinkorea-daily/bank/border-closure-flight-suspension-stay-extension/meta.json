@@ -1,0 +1,27 @@
+{
+ "order": 51,
+ "batch": "BANK-1129 (맥4, 맥7 지시 BLOG-LAW-BANK-1129)",
+ "pexels_id": 1716825,
+ "pexels_author": "Josh Sorenson",
+ "cover_alt": {
+  "ko": "공항 통로 벽에 걸린 출발·도착 항공편 안내 전광판",
+  "en": "Departure and arrival flight boards on an airport concourse wall",
+  "zh": "机场通道墙上的出发与到达航班信息屏",
+  "ja": "空港の通路の壁に並ぶ出発・到着便の案内表示板",
+  "vi": "Bảng thông tin chuyến bay đi và đến trên tường hành lang sân bay"
+ },
+ "og_category": {
+  "ko": "입국·출국",
+  "en": "Entry",
+  "zh": "入境·出境",
+  "ja": "入国・出国",
+  "vi": "Nhập cảnh·Xuất cảnh"
+ },
+ "imageTitle": {
+  "ko": "국경 폐쇄 시 체류기간 연장",
+  "en": "Stay extension when borders close",
+  "zh": "国境关闭时的居留延期",
+  "ja": "国境閉鎖時の在留期間延長",
+  "vi": "Gia hạn lưu trú khi biên giới đóng"
+ }
+}

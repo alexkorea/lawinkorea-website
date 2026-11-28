@@ -1,0 +1,27 @@
+{
+ "order": 50,
+ "batch": "BANK-1129 (맥4, 맥7 지시 BLOG-LAW-BANK-1129)",
+ "pexels_id": 7279060,
+ "pexels_author": "MART  PRODUCTION",
+ "cover_alt": {
+  "ko": "커튼 사이 밝은 창가에 서서 밖을 바라보는 여성의 뒷모습",
+  "en": "Back view of a woman standing at a bright window between dark curtains",
+  "zh": "站在深色窗帘之间明亮窗边向外望的女性背影",
+  "ja": "暗いカーテンの間の明るい窓辺に立ち外を見る女性の後ろ姿",
+  "vi": "Bóng lưng người phụ nữ đứng bên khung cửa sổ sáng giữa hai tấm rèm tối"
+ },
+ "og_category": {
+  "ko": "체류자격",
+  "en": "Residence Status",
+  "zh": "居留资格",
+  "ja": "在留資格",
+  "vi": "Tư cách lưu trú"
+ },
+ "imageTitle": {
+  "ko": "범죄 피해자 체류연장 특칙",
+  "en": "Stay extension for crime victims",
+  "zh": "犯罪受害人居留延期特例",
+  "ja": "犯罪被害者の在留延長特則",
+  "vi": "Gia hạn lưu trú cho nạn nhân tội phạm"
+ }
+}

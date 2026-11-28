@@ -1,0 +1,27 @@
+{
+ "order": 49,
+ "batch": "BANK-1129 (맥4, 맥7 지시 BLOG-LAW-BANK-1129)",
+ "pexels_id": 16131778,
+ "pexels_author": "Maia Fotografia",
+ "cover_alt": {
+  "ko": "철창문이 열려 있는 텅 빈 교정시설 복도",
+  "en": "Empty corridor in a correctional facility with an open barred gate",
+  "zh": "铁栅门敞开的空荡荡的监所走廊",
+  "ja": "鉄格子の扉が開いた無人の刑務所の廊下",
+  "vi": "Hành lang trống trong trại giam với cánh cửa song sắt đang mở"
+ },
+ "og_category": {
+  "ko": "강제퇴거",
+  "en": "Removal",
+  "zh": "强制驱逐",
+  "ja": "強制退去",
+  "vi": "Buộc xuất cảnh"
+ },
+ "imageTitle": {
+  "ko": "출소와 출입국 인도",
+  "en": "Prison release and immigration handover",
+  "zh": "出狱与移交出入境",
+  "ja": "出所と出入国への引渡し",
+  "vi": "Ra tù và bàn giao cho xuất nhập cảnh"
+ }
+}

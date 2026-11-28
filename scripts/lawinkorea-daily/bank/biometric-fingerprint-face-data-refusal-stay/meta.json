@@ -1,0 +1,27 @@
+{
+ "order": 47,
+ "batch": "BANK-1129 (맥4, 맥7 지시 BLOG-LAW-BANK-1129)",
+ "pexels_id": 17155842,
+ "pexels_author": "panumas nikhomkhai",
+ "cover_alt": {
+  "ko": "벽에 설치된 지문 인식기에 손가락을 대는 모습",
+  "en": "A finger placed on a wall-mounted fingerprint scanner",
+  "zh": "手指按在墙上的指纹识别器上",
+  "ja": "壁に設置された指紋認証機に指を当てる様子",
+  "vi": "Ngón tay đặt lên máy quét vân tay gắn trên tường"
+ },
+ "og_category": {
+  "ko": "체류자격",
+  "en": "Residence Status",
+  "zh": "居留资格",
+  "ja": "在留資格",
+  "vi": "Tư cách lưu trú"
+ },
+ "imageTitle": {
+  "ko": "지문·얼굴 정보 제공",
+  "en": "Fingerprint and face data",
+  "zh": "指纹与面部信息的提供",
+  "ja": "指紋・顔情報の提供",
+  "vi": "Cung cấp vân tay và khuôn mặt"
+ }
+}

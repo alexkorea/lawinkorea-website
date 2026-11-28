@@ -1,0 +1,27 @@
+{
+ "order": 48,
+ "batch": "BANK-1129 (맥4, 맥7 지시 BLOG-LAW-BANK-1129)",
+ "pexels_id": 1682334,
+ "pexels_author": "Juan Pablo Serrano",
+ "cover_alt": {
+  "ko": "현관문으로 이어지는 아파트 안쪽 복도",
+  "en": "Apartment hallway leading to a closed front door",
+  "zh": "通向紧闭大门的公寓走廊",
+  "ja": "閉じた玄関ドアへ続くマンションの廊下",
+  "vi": "Hành lang căn hộ dẫn tới cửa ra vào đang đóng"
+ },
+ "og_category": {
+  "ko": "체류자격",
+  "en": "Residence Status",
+  "zh": "居留资格",
+  "ja": "在留資格",
+  "vi": "Tư cách lưu trú"
+ },
+ "imageTitle": {
+  "ko": "체류허가 신청 후 사실조사",
+  "en": "Fact-finding checks on stay applications",
+  "zh": "居留许可申请后的事实调查",
+  "ja": "在留許可申請後の事実調査",
+  "vi": "Điều tra thực tế sau khi nộp đơn lưu trú"
+ }
+}
