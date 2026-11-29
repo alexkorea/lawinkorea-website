@@ -571,6 +571,19 @@
       ],
       "at": "2026-11-28T10:09:20.372Z",
       "batch": "BANK-REFILL-1029"
+    },
+    {
+      "slug": "cruise-shore-leave-permit-violation-penalty",
+      "date": "2026-11-29",
+      "locales": [
+        "ko",
+        "en",
+        "zh",
+        "ja",
+        "vi"
+      ],
+      "at": "2026-11-29T10:06:28.696Z",
+      "batch": "20261125"
     }
   ],
   "rejected": []
