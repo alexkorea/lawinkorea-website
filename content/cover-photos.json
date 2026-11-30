@@ -121,5 +121,7 @@
   "g1-wage-arrears-industrial-accident-stay": { "pexels_id": 10395785, "author": "Elif",
     "alt": { "ko": "작업장에서 팔에 붕대를 감고 응급처치를 받는 근로자", "en": "Injured worker receiving first aid with a bandaged arm at a worksite", "zh": "在工作场地手臂缠着绷带接受急救的工人", "ja": "作業現場で腕に包帯を巻いて応急手当を受ける作業員", "vi": "Công nhân bị thương được sơ cứu, băng tay tại nơi làm việc" } },
   "cruise-shore-leave-permit-violation-penalty": { "pexels_id": 21832848, "author": "Miguel Cuenca",
-    "alt": { "ko": "항구에 정박한 대형 크루즈선", "en": "Large cruise ship docked in port", "zh": "停靠在港口的大型邮轮", "ja": "港に停泊する大型クルーズ船", "vi": "Tàu du lịch lớn neo đậu tại cảng" } }
+    "alt": { "ko": "항구에 정박한 대형 크루즈선", "en": "Large cruise ship docked in port", "zh": "停靠在港口的大型邮轮", "ja": "港に停泊する大型クルーズ船", "vi": "Tàu du lịch lớn neo đậu tại cảng" } },
+  "police-case-referral-immigration-offense": { "pexels_id": 7715198, "author": "Kindel Media",
+    "alt": { "ko": "수첩에 내용을 적는 경찰관", "en": "Police officer writing notes on a notepad", "zh": "在记事本上记录的警察", "ja": "メモ帳に書き込む警察官", "vi": "Cảnh sát viên ghi chép vào sổ tay" } }
 }
