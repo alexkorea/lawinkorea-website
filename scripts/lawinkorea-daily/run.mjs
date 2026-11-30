@@ -230,13 +230,17 @@ async function makeOg(e, docs) {
   const mf = path.join(os.tmpdir(), `og-lawinkorea-${e.slug}-${process.pid}.json`)
   fs.writeFileSync(mf, JSON.stringify({ site: 'lawinkorea', siteName: 'lawinkorea.com', map: null, items }, null, 1))
   const r = spawnSync(NODE, ['generate.mjs', '--manifest', mf, '--outdir', outdir, '--index', idxP, '--force', '1'], { cwd: OG_TOOL, encoding: 'utf8', timeout: 900000 })
+  // LAW-IMG-1130 — 목록 카드 1280w 판(모바일 선명도). 없으면 scripts/card1280-gate.mjs(prebuild)가 빌드를 막는다.
+  const r2 = r.status === 0 ? spawnSync(NODE, ['render-card-1280.mjs', '--manifest', mf, '--outdir', outdir, '--index', idxP, '--keys', items.map((it) => it.key).join(',')], { cwd: OG_TOOL, encoding: 'utf8', timeout: 900000 }) : null
   fs.rmSync(mf, { force: true })
   const idx = JSON.parse(fs.readFileSync(idxP, 'utf8')).items || {}
   const missing = items.filter((it) => !idx[it.key]?.hash || !fs.existsSync(path.join(outdir, `${it.key}.png`)) || !fs.existsSync(path.join(outdir, `${it.key}-card.png`)))
   if (r.status !== 0 || missing.length) throw new Error(`OG 생성 실패 rc=${r.status} 누락 ${missing.map((m) => m.key).join(',')} :: ${(r.stderr || r.stdout || '').slice(-200)}`)
+  const miss1280 = items.filter((it) => !idx[it.key]?.card1280 || !fs.existsSync(path.join(outdir, `${it.key}-card-1280.webp`)))
+  if (r2?.status !== 0 || miss1280.length) throw new Error(`카드 1280 생성 실패 rc=${r2?.status} 누락 ${miss1280.map((m) => m.key).join(',')} :: ${(r2?.stdout || r2?.stderr || '').slice(-300)}`)
   const sum = /\{[\s\S]*"truncated"[\s\S]*\}/.exec(r.stdout || '')
   if (sum && /"truncated":\s*[1-9]/.test(sum[0])) console.log(`  ⚠ OG 제목 잘림 — meta.json imageTitle 로 짧은 제목을 줄 것: ${sum[0].replace(/\s+/g, ' ').slice(0, 200)}`)
-  return items.flatMap((it) => [`public/og/${it.key}.png`, `public/og/${it.key}-card.png`])
+  return items.flatMap((it) => [`public/og/${it.key}.png`, `public/og/${it.key}-card.png`, `public/og/${it.key}-card-1280.webp`])
 }
 
 function writeCoverAlt(e) {

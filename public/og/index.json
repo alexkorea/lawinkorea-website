@@ -4867,7 +4867,8 @@
    "title": "유학생 휴학·제적과 체류",
    "site_name": "lawinkorea.com",
    "generated_at": "2026-11-25T10:07:30.693Z",
-   "version": "1.4"
+   "version": "1.4",
+   "card1280": "904d101a"
   },
   "en/student-leave-of-absence-school-report-stay": {
    "hash": "ba2c1b155abfebd84895e5572182049a8194f4afa982a7b9e139f9c028107825",
@@ -4885,7 +4886,8 @@
    "title": "Student leave and stay",
    "site_name": "lawinkorea.com",
    "generated_at": "2026-11-25T10:07:31.605Z",
-   "version": "1.4"
+   "version": "1.4",
+   "card1280": "1e561de0"
   },
   "zh/student-leave-of-absence-school-report-stay": {
    "hash": "3217a8acf74050d5da7f4e57d18620a6751fafbba84a2999dc4ea568c9659aef",
@@ -4903,7 +4905,8 @@
    "title": "留学生休学与居留",
    "site_name": "lawinkorea.com",
    "generated_at": "2026-11-25T10:07:32.589Z",
-   "version": "1.4"
+   "version": "1.4",
+   "card1280": "b387f93e"
   },
   "ja/student-leave-of-absence-school-report-stay": {
    "hash": "7d0d11e0c31f3d49f47724218c5b9551a6fe8b829cf2d14424d59f1987b6b944",
@@ -4921,7 +4924,8 @@
    "title": "留学生の休学と在留",
    "site_name": "lawinkorea.com",
    "generated_at": "2026-11-25T10:07:33.546Z",
-   "version": "1.4"
+   "version": "1.4",
+   "card1280": "0d6961c3"
   },
   "vi/student-leave-of-absence-school-report-stay": {
    "hash": "a2d3e61048b1532a500551ce8808294828a2924f1648ef23785f082fc128c9c3",
@@ -4939,7 +4943,8 @@
    "title": "Du học sinh bảo lưu và lưu trú",
    "site_name": "lawinkorea.com",
    "generated_at": "2026-11-25T10:07:34.466Z",
-   "version": "1.4"
+   "version": "1.4",
+   "card1280": "c3e3a6de"
   },
   "ko/foreigner-id-card-lending-misuse-penalty": {
    "hash": "40caedfeca8d6cf6ceb10a308656396dc215dd481c9817d22e22e73711f26744",
@@ -4957,7 +4962,8 @@
    "title": "등록증 대여와 처벌",
    "site_name": "lawinkorea.com",
    "generated_at": "2026-11-26T10:09:04.177Z",
-   "version": "1.4"
+   "version": "1.4",
+   "card1280": "a79a11f2"
   },
   "en/foreigner-id-card-lending-misuse-penalty": {
    "hash": "262413bc90160a5b12809a6754b8c1ddbb5fde3362f34acc82f52d4ea209815e",
@@ -4975,7 +4981,8 @@
    "title": "ID card lending penalty",
    "site_name": "lawinkorea.com",
    "generated_at": "2026-11-26T10:09:04.702Z",
-   "version": "1.4"
+   "version": "1.4",
+   "card1280": "5e6114da"
   },
   "zh/foreigner-id-card-lending-misuse-penalty": {
    "hash": "263f7d10b33e7eeb50cf0085ec050165654b15c1ed4f1ac2af08a777291ea877",
@@ -4993,7 +5000,8 @@
    "title": "外国人登记证出借处罚",
    "site_name": "lawinkorea.com",
    "generated_at": "2026-11-26T10:09:05.293Z",
-   "version": "1.4"
+   "version": "1.4",
+   "card1280": "40fa6e01"
   },
   "ja/foreigner-id-card-lending-misuse-penalty": {
    "hash": "140ee29fba7e75406e16bf6a71264348a8bc38733c0f9c95ac40f83a8f6a08e7",
@@ -5011,7 +5019,8 @@
    "title": "登録証の貸与と処罰",
    "site_name": "lawinkorea.com",
    "generated_at": "2026-11-26T10:09:05.853Z",
-   "version": "1.4"
+   "version": "1.4",
+   "card1280": "32c32883"
   },
   "vi/foreigner-id-card-lending-misuse-penalty": {
    "hash": "15c184fb7f6bd9feba4c5d876fe86d3fcf9c6ed15cd7244dac239f58372d1eb5",
@@ -5029,97 +5038,103 @@
    "title": "Cho mượn thẻ đăng ký và xử phạt",
    "site_name": "lawinkorea.com",
    "generated_at": "2026-11-26T10:09:06.374Z",
-   "version": "1.4"
+   "version": "1.4",
+   "card1280": "8709a227"
   },
   "ko/foreigner-id-card-return-departure-naturalization": {
-   "hash": "4e61757db1d78362c3863ef3a73c2eec994787835f841bc02b40fa083ab06ef7",
+   "hash": "0aa41b7e96a53380bccad5ca1c9a4432fe3a4b610a2e4b24dd1e719d0fc70b2c",
    "source": "pexels",
    "seed": 88956700,
    "theme": "default",
    "prompt_subject": "seoul city skyline",
    "map_version": null,
-   "pexels_id": 6726195,
-   "pexels_author": "Magic K",
+   "pexels_id": 1201995,
+   "pexels_author": "JESHOOTS.com",
    "category": "벌칙·벌금",
    "visa": null,
    "lang": "ko",
    "slug": "foreigner-id-card-return-departure-naturalization",
    "title": "등록증 반납 의무",
    "site_name": "lawinkorea.com",
-   "generated_at": "2026-11-27T10:09:06.533Z",
-   "version": "1.4"
+   "generated_at": "2026-11-30T02:23:31.995Z",
+   "version": "1.4",
+   "card1280": "6cba385f"
   },
   "en/foreigner-id-card-return-departure-naturalization": {
-   "hash": "27875bfcdb4e9a9408ba357e072f50c95cd752e7901619cff1940444cc929423",
+   "hash": "6f0776ac81fd2147892e4727f61a291d22a676218f5a9aba6538c765ee16717e",
    "source": "pexels",
    "seed": 88956700,
    "theme": "default",
    "prompt_subject": "seoul city skyline",
    "map_version": null,
-   "pexels_id": 6726195,
-   "pexels_author": "Magic K",
+   "pexels_id": 1201995,
+   "pexels_author": "JESHOOTS.com",
    "category": "Penalties",
    "visa": null,
    "lang": "en",
    "slug": "foreigner-id-card-return-departure-naturalization",
    "title": "Returning your ID card",
    "site_name": "lawinkorea.com",
-   "generated_at": "2026-11-27T10:09:07.039Z",
-   "version": "1.4"
+   "generated_at": "2026-11-30T02:23:32.696Z",
+   "version": "1.4",
+   "card1280": "e0acbf3a"
   },
   "zh/foreigner-id-card-return-departure-naturalization": {
-   "hash": "8ef5d8ffc290fe786c54e8229cb3342b2277c055687d0be8495a98036cc5df15",
+   "hash": "01dec9a3ecf5468464ac604fc57849b07f25bd6cc9b9d55ee1b1ad9fad6330ea",
    "source": "pexels",
    "seed": 88956700,
    "theme": "default",
    "prompt_subject": "seoul city skyline",
    "map_version": null,
-   "pexels_id": 6726195,
-   "pexels_author": "Magic K",
+   "pexels_id": 1201995,
+   "pexels_author": "JESHOOTS.com",
    "category": "处罚·罚款",
    "visa": null,
    "lang": "zh",
    "slug": "foreigner-id-card-return-departure-naturalization",
    "title": "外国人登记证的交还义务",
    "site_name": "lawinkorea.com",
-   "generated_at": "2026-11-27T10:09:07.622Z",
-   "version": "1.4"
+   "generated_at": "2026-11-30T02:23:33.496Z",
+   "version": "1.4",
+   "card1280": "454607be"
   },
   "ja/foreigner-id-card-return-departure-naturalization": {
-   "hash": "e4e464d33aec45f5bf700e9fac04ed0867f8b4c3d0369e6577bc4e08081a79d7",
+   "hash": "d15750234d03bf336268fd5ff6e5df7f076123b0d176b353bdffb127f7bc5bbc",
    "source": "pexels",
    "seed": 88956700,
    "theme": "default",
    "prompt_subject": "seoul city skyline",
    "map_version": null,
-   "pexels_id": 6726195,
-   "pexels_author": "Magic K",
+   "pexels_id": 1201995,
+   "pexels_author": "JESHOOTS.com",
    "category": "罰則・罰金",
    "visa": null,
    "lang": "ja",
    "slug": "foreigner-id-card-return-departure-naturalization",
    "title": "登録証の返納義務",
    "site_name": "lawinkorea.com",
-   "generated_at": "2026-11-27T10:09:08.163Z",
-   "version": "1.4"
+   "generated_at": "2026-11-30T02:23:34.241Z",
+   "version": "1.4",
+   "card1280": "8996f4f8"
   },
   "vi/foreigner-id-card-return-departure-naturalization": {
-   "hash": "cefbcce2f847ca71b4a5dd6e9a0251f5c31b091527bbd48a3ad350afb4c3e9b2",
+   "hash": "1e443d520fc56836c34a69dc286b0fad60d554598d91d9cf7c6f052fcede31e0",
    "source": "pexels",
    "seed": 88956700,
    "theme": "default",
    "prompt_subject": "seoul city skyline",
    "map_version": null,
-   "pexels_id": 6726195,
-   "pexels_author": "Magic K",
+   "pexels_id": 1201995,
+   "pexels_author": "JESHOOTS.com",
    "category": "Hình phạt",
    "visa": null,
    "lang": "vi",
    "slug": "foreigner-id-card-return-departure-naturalization",
    "title": "Nghĩa vụ nộp lại thẻ đăng ký",
    "site_name": "lawinkorea.com",
-   "generated_at": "2026-11-27T10:09:08.662Z",
-   "version": "1.4"
+   "generated_at": "2026-11-30T02:23:34.948Z",
+   "version": "1.4",
+   "card1280": "924b62ff"
   },
   "ko/g1-wage-arrears-industrial-accident-stay": {
    "hash": "48b81b8a4255fbb59663bd4b55826cba390e450308ecff64fe7c2608b6ef090c",
@@ -5137,7 +5152,8 @@
    "title": "임금체불·산재 중 체류(G-1)",
    "site_name": "lawinkorea.com",
    "generated_at": "2026-11-28T10:09:15.642Z",
-   "version": "1.4"
+   "version": "1.4",
+   "card1280": "c1021b62"
   },
   "en/g1-wage-arrears-industrial-accident-stay": {
    "hash": "862c3ce2a017b7729105c9693c6b5d16b36eaefd871fdac3cb0c801cf35804fb",
@@ -5155,7 +5171,8 @@
    "title": "Staying during wage arrears or injury claims",
    "site_name": "lawinkorea.com",
    "generated_at": "2026-11-28T10:09:16.562Z",
-   "version": "1.4"
+   "version": "1.4",
+   "card1280": "1f6e9fef"
   },
   "zh/g1-wage-arrears-industrial-accident-stay": {
    "hash": "a6f775be251f68b7dd079aabe31bf316fea5dbfc8f2239ed0f4b2f81b823960d",
@@ -5173,7 +5190,8 @@
    "title": "欠薪·工伤期间居留(G-1)",
    "site_name": "lawinkorea.com",
    "generated_at": "2026-11-28T10:09:17.549Z",
-   "version": "1.4"
+   "version": "1.4",
+   "card1280": "a9a90ce4"
   },
   "ja/g1-wage-arrears-industrial-accident-stay": {
    "hash": "b3228f42c164f76b56899e36777e2197b3e1876534689f8a4d42e1fb9aac61c9",
@@ -5191,7 +5209,8 @@
    "title": "賃金未払い・労災中の在留(G-1)",
    "site_name": "lawinkorea.com",
    "generated_at": "2026-11-28T10:09:18.514Z",
-   "version": "1.4"
+   "version": "1.4",
+   "card1280": "21525690"
   },
   "vi/g1-wage-arrears-industrial-accident-stay": {
    "hash": "82c0a8c85b3fa420c468b81ca2506ef45e6f5046d307547573566f8c27c90603",
@@ -5209,7 +5228,8 @@
    "title": "Lưu trú khi nợ lương, tai nạn lao động (G-1)",
    "site_name": "lawinkorea.com",
    "generated_at": "2026-11-28T10:09:19.437Z",
-   "version": "1.4"
+   "version": "1.4",
+   "card1280": "14726230"
   },
   "ko/cruise-shore-leave-permit-violation-penalty": {
    "hash": "072229088e606a437b6de070e2ab952ea94fdf78465824986182173c603746e0",
