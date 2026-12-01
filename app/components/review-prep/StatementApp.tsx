@@ -1,14 +1,17 @@
 "use client";
 import "./rp.css";
 import { useEffect, useMemo, useState } from "react";
-import { emptyPrep, selectedCases, optLabel, type PrepState } from "../../lib/review-prep/rules";
+import { emptyPrep, selectedCases, optLabel, isPending, isFinalOutcome, noticeButPending, type PrepState } from "../../lib/review-prep/rules";
 import { loadPrep, loadStmt, saveStmt, clearApp, appSavedAt, pauseSaving, KEEP_DAYS } from "../../lib/review-prep/store";
 import { useResume } from "./Resume";
 import { composeStatement, statementFromPrep, needsFactMode, autoMeasures, hasJMeta, type StatementInput, type IdExtra, type JMeta } from "../../lib/review-prep/compose";
 import { JudgmentImport, IdImport } from "./Imports";
 import { maskSensitive, maskTail } from "../../lib/review-prep/upload/mask";
 import { useAiPolish, type AiState } from "./AiPolish";
-import { STAGE_LABEL } from "../../lib/review-prep/compose";
+import { STAGE_LABEL, PENDING_NOTE, NOTICE_PENDING_NOTE, WM_UNPAID, WM_PENDING } from "../../lib/review-prep/compose";
+import { setPolishAuth } from "../../lib/review-prep/ai-hook";
+import { payApi, payHeader } from "../../lib/review-prep/pay";
+import { usePay, PayPanel, REFUND_CONFIRM } from "./PayPanel";
 import type { Block, Doc } from "../../lib/review-prep/doc-model";
 import { isForeign } from "../../lib/review-prep/doc-model";
 import { UrgentPanel, DocView, Downloads } from "./ui";
@@ -34,6 +37,11 @@ export default function StatementApp() {
   const [maskDoc, setMaskDoc] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
   const resume = useResume("app", appSavedAt, clearApp);
+  // LAW-PAY-1201 선결제: 반성문 이용권이 있어야 AI 작성본·완성본(초안 표시 없음) 내려받기
+  const pay = usePay();
+  const paid = pay.summary.stmt;
+  const pending = isPending(p);
+  useEffect(() => { setPolishAuth(paid ? { "x-rp-pay": payHeader(paid) } : {}); }, [paid]);
   useEffect(() => { if (location.hash === "#import") { setImportOpen(true); setTimeout(() => document.getElementById("rp-import")?.scrollIntoView(), 50); } }, []);
 
   useEffect(() => {
@@ -60,22 +68,25 @@ export default function StatementApp() {
     const cs = selectedCases(p).map((c) => c.label);
     if (cs.length) ctx.push(`사건 유형(공식 죄명이 아닐 수 있음): ${cs.join(", ")}`);
     const stg = STAGE_LABEL[String(p.answers.stage || "")];
-    if (stg) ctx.push(`현재 형사절차: ${stg} 중`);
-    if (p.answers.stage === "final") ctx.push("형사절차: 끝남(판결·처분 내용은 문서의 고정 문단에 따로 적혀 있음)");
+    if (stg) ctx.push(`현재 형사절차: ${stg} 중(사범심사 전 미리 준비하는 초안)`);
+    if (isFinalOutcome(p)) ctx.push(`형사절차: 끝남 — 결과 ${optLabel("stage", p.answers.stage)}(판결·처분 내용은 문서의 고정 문단에 따로 적혀 있음)`);
     if (p.answers.dispute && p.answers.dispute !== "none") ctx.push("본인이 사실관계 일부 또는 전부를 다투고 있음");
     // 판결문에서 불러와 사용자가 확인한 요지만(가림 처리) — 사건번호·원문 전체는 보내지 않는다
     const j = st?.input.jMeta;
     if (j && (j.charge || j.order)) ctx.push(maskSensitive(`판결 확인 내용(신청인이 확인함): ${[j.charge && `죄명 ${j.charge}`, j.order && `주문 ${j.order.split(/\n/)[0]}`, j.final && j.final.replace(/\(.*\)/, "")].filter(Boolean).join(" / ")}`).text.slice(0, 290));
-    return { kind: "statement" as const, mode: st?.input.mode || "normal", context: ctx, names: { applicant: st?.input.name, aliases: idX.aliases, secrets: [idX.arcNo || "", idX.passportNo || ""] } };
-  }, [p, st?.input.mode, st?.input.name, st?.input.jMeta, idX]);
+    const locked = paid ? undefined : pending ? "AI 작성본은 형사절차가 끝난 뒤 반성문 이용권을 결제하면 만들어집니다. 지금은 기본 서식 미리 준비 초안만 볼 수 있습니다." : "AI 작성본은 반성문 이용권 결제 후 자동으로 만들어집니다. 지금은 기본 서식 초안만 볼 수 있습니다(위 ‘완성본 이용권’).";
+    return { kind: "statement" as const, mode: st?.input.mode || "normal", context: ctx, names: { applicant: st?.input.name, aliases: idX.aliases, secrets: [idX.arcNo || "", idX.passportNo || ""] }, locked };
+  }, [p, st?.input.mode, st?.input.name, st?.input.jMeta, idX, paid, pending]);
   const ai = useAiPolish(baseDoc, aiOpts, st?.ai, (a) => setSt((s) => (s ? { ...s, ai: a } : s)));
   // 직접 고친 문단을 반영(원래 문장이 바뀌면 그 수정은 버린다)
   const shownBase = ai.shown;
   const doc = useMemo(() => {
     if (!shownBase || !st) return null;
     const blocks: Block[] = shownBase.blocks.map((b, i) => (b.t === "p" && st.edits[`${i}:${b.text}`] !== undefined ? { ...b, text: st.edits[`${i}:${b.text}`], check: undefined } : b));
-    return { ...shownBase, blocks };
-  }, [shownBase, st]);
+    // 수사·재판 중이면 '미리 준비 초안'(최종본 불가), 결제 전이면 '초안 — 결제 후 완성본'
+    const watermark = pending ? WM_PENDING : paid ? undefined : WM_UNPAID;
+    return { ...shownBase, blocks, watermark, draft: shownBase.draft || !!watermark };
+  }, [shownBase, st, pending, paid]);
 
   if (resume.gate) return <div className="rp" id="rp-top"><h1>본인 반성문 쓰기</h1>{resume.note}{resume.gate}</div>;
   if (!st) return <div className="rp"><p>불러오는 중…</p></div>;
@@ -126,12 +137,15 @@ export default function StatementApp() {
         <p className="rp-banner warn" data-rp="gated">처분서 기한 확인을 먼저 해 주세요. 확인하면 반성문 작성 화면이 열립니다.</p>
       ) : (
         <>
+          {pending && <p className="rp-banner warn" data-rp="pending-note">{PENDING_NOTE} 문서는 ‘미리 준비 초안’으로만 만들 수 있습니다.</p>}
+          {noticeButPending(p) && <div className="rp-banner urgent" data-rp="notice-pending"><p style={{ margin: 0 }}><b>{NOTICE_PENDING_NOTE}</b></p><div className="rp-btns" style={{ margin: "8px 0 0" }}><a className="rp-btn" href="/ko/urgent-consultation">긴급 상담 안내</a></div></div>}
+          <PayPanel pay={pay} need="stmt" pending={pending} />
           <section className="rp-card" data-rp="imported">
             <h2>가져온 내용 확인</h2>
             {!hasPrep && <p className="rp-banner warn">필요서류 확인에서 입력한 내용이 없습니다. <a href="/ko/review-prep">필요서류 확인</a>을 먼저 하면 칸이 자동으로 채워집니다.</p>}
             <ul style={{ paddingLeft: 20, margin: 0 }}>
               {cases.length > 0 && <li>사건 유형: {cases.map((c) => c.label).join(", ")}</li>}
-              {!!p.answers.stage && <li>형사절차: {optLabel("stage", p.answers.stage)}</li>}
+              {!!p.answers.stage && <li>형사절차 결과: {optLabel("stage", p.answers.stage)}</li>}
               {!!p.answers.dispute && <li>사실관계: {optLabel("dispute", p.answers.dispute)}</li>}
               {[...m.recovery.done, ...m.prevention.done].map((t, i) => <li key={i}>확인된 조치: {t}</li>)}
               {[...m.prevention.planned, ...m.recovery.planned].map((t, i) => <li key={"p" + i}>예정: {t}</li>)}
@@ -146,15 +160,15 @@ export default function StatementApp() {
               <ul style={{ paddingLeft: 20, margin: 0 }}>
                 {([["docType", "문서 종류"], ["caseNo", "사건번호"], ["court", "법원·기관"], ["date", "선고(결정·처분)일"], ["charge", "죄명"], ["order", "주문"], ["final", "확정 여부"]] as const).map(([k, l]) => (I.jMeta?.[k] ? <li key={k}>{l}: {I.jMeta[k]}</li> : null))}
               </ul>
-              {p.answers.stage !== "final" && <p className="rp-banner warn" data-rp="jmeta-stage">필요서류 확인의 형사절차가 ‘끝남’이 아닙니다. 판결이 확정되었다면 <a href="/ko/review-prep?step=caseq">형사절차</a>를 고쳐 주세요. 판결 사실은 ‘판결에서 인정된 사실’로만 따로 적히고, 본인이 인정한 문장으로 바뀌지 않습니다.</p>}
+              {!isFinalOutcome(p) && <p className="rp-banner warn" data-rp="jmeta-stage">필요서류 확인의 형사절차 결과를 아직 고르지 않았거나 ‘진행 중’으로 골랐습니다. 판결·처분이 나왔다면 <a href="/ko/review-prep?step=basic">형사절차 결과</a>를 고쳐 주세요. 판결 사실은 ‘판결에서 인정된 사실’로만 따로 적히고, 본인이 인정한 문장으로 바뀌지 않습니다.</p>}
               <button type="button" className="rp-btn warn" onClick={() => setSt((s) => (s ? { ...s, input: { ...s.input, jMeta: undefined } } : s))} data-rp="jmeta-clear">판결 정보 빼기</button>
             </section>
           )}
 
           {factMode && (
             <section className="rp-card" data-rp="mode">
-              <h2>수사·재판 중이거나 다투는 사실이 있습니다</h2>
-              <p className="rp-help">이 경우 혐의를 인정하는 문장은 자동으로 넣지 않습니다. 작성 방식을 골라 주세요.</p>
+              <h2>형사절차가 아직 진행 중입니다 — 작성 방식 고르기</h2>
+              <p className="rp-help">수사·재판 중에는 혐의를 인정하는 문장을 자동으로 넣지 않고, 문서는 ‘미리 준비 초안’으로만 만듭니다. 작성 방식을 골라 주세요.</p>
               <div className="rp-opts">
                 <label className="rp-opt"><input type="radio" name="rp-mode" data-mode="facts_only" checked={I.mode === "facts_only"} onChange={() => set("mode", "facts_only")} /><span>본인이 확인한 사실만 작성</span></label>
                 <label className="rp-opt"><input type="radio" name="rp-mode" data-mode="review_later" checked={I.mode === "review_later"} onChange={() => set("mode", "review_later")} /><span>사실관계 정리 후 검토(초안만)</span></label>
@@ -195,7 +209,7 @@ export default function StatementApp() {
               </select>
               <p className="rp-help">제출 문서는 한국어로 만들어집니다. 기본 서식에서는 한국어가 아닌 문장이 〔번역 필요〕로 표시되고, 미리보기의 ‘AI 작성본’은 한국어 문장으로 옮겨 씁니다(뜻이 같은지 꼭 확인).</p>
             </div>
-            {(p.answers.stage === "final" || hasJ || !!I.jFacts) && I.mode !== "review_later" && (
+            {(isFinalOutcome(p) || hasJ || !!I.jFacts) && I.mode !== "review_later" && (
               <div className="rp-q"><label htmlFor="rp-s-jFacts">판결에서 인정된 사실(요약)</label><p className="rp-help">판결(처분)서가 인정한 사실입니다. 문서에는 ‘판결(처분)서에서 인정된 사실’로 따로 적히고, 아래 1)의 ‘내가 인정하거나 직접 확인한 사실’과 구분됩니다. AI 문장 다듬기에는 보내지 않습니다.</p><textarea id="rp-s-jFacts" value={I.jFacts} onChange={(e) => set("jFacts", e.target.value)} /></div>
             )}
             {Q6.map(([k, l, h, ph]) => (I.mode === "review_later" && (k === "s1" || k === "s2") ? null : (
@@ -219,11 +233,27 @@ export default function StatementApp() {
                 ) : b.t === "h" ? <h3 key={i}>{b.text}</h3> : null))}
               </div>
             ) : previewDoc && <DocView doc={previewDoc} />}
-            <label className="rp-opt" style={{ margin: "14px 0" }}>
-              <input type="checkbox" data-rp="final" disabled={I.mode === "review_later"} checked={I.final && I.mode !== "review_later"} onChange={(e) => set("final", e.target.checked)} />
-              <span>내용을 직접 읽고 사실과 같음을 확인했습니다(최종본으로 내려받기){I.mode === "review_later" ? " — '사실관계 정리 후 검토'는 초안만 가능합니다" : ""}</span>
-            </label>
-            {dlDoc && <Downloads doc={dlDoc} note="서명은 출력한 뒤 본인이 직접 합니다. 이 도구는 출입국에 자동으로 제출하지 않습니다." askClear={{ onClear: () => { clearApp(); pauseSaving(); }, note: "필요서류 확인·반성문·탄원 요청 기록이 함께 지워집니다." }} />}
+            {paid && !pending ? (
+              <>
+                <label className="rp-opt" style={{ margin: "14px 0" }}>
+                  <input type="checkbox" data-rp="final" disabled={I.mode === "review_later"} checked={I.final && I.mode !== "review_later"} onChange={(e) => set("final", e.target.checked)} />
+                  <span>내용을 직접 읽고 사실과 같음을 확인했습니다(최종본으로 내려받기){I.mode === "review_later" ? " — '사실관계 정리 후 검토'는 초안만 가능합니다" : ""}</span>
+                </label>
+                <p className="rp-banner warn" data-rp="refund-dl">완성본(Word·PDF)을 내려받으면 디지털 콘텐츠 특성상 반성문 이용권은 환불되지 않습니다.</p>
+                {dlDoc && <Downloads doc={dlDoc} note="서명은 출력한 뒤 본인이 직접 합니다. 이 도구는 출입국에 자동으로 제출하지 않습니다." askClear={{ onClear: () => { clearApp(); pauseSaving(); }, note: "필요서류 확인·반성문·탄원 요청 기록이 함께 지워집니다." }}
+                  beforeDl={async () => {
+                    if (!paid.stmtUsed && !confirm(REFUND_CONFIRM)) return false;
+                    try { await payApi("use_stmt", { orderId: paid.orderId, p4: paid.p4 }); if (!paid.stmtUsed) void pay.refresh(); return true; }
+                    catch { alert("이용권을 확인하지 못했습니다. 잠시 뒤 다시 눌러 주세요."); return false; }
+                  }} />}
+              </>
+            ) : (
+              <div className="rp-card" data-rp="dl-locked">
+                <b>{pending ? "형사절차가 끝난 뒤 완성본을 받을 수 있습니다" : "완성본(Word·PDF) 받기"}</b>
+                <p className="rp-help" style={{ margin: "6px 0" }}>{pending ? "지금은 위 미리보기(미리 준비 초안)만 볼 수 있습니다. 처분·판결이 나오면 필요서류 확인에서 형사절차 결과를 고친 뒤 이용권을 결제하세요." : "지금 보이는 것은 ‘초안 — 결제 후 완성본’ 미리보기입니다. 반성문 이용권을 결제하면 AI 작성본과 초안 표시 없는 완성본을 내려받을 수 있습니다."}</p>
+                {!pending && <a className="rp-btn" href="#rp-pay" data-rp="go-pay">완성본 받기 — 이용권 결제</a>}
+              </div>
+            )}
           </section>
           <p><a className="rp-btn sub" href="/ko/review-prep/petition">다음: 탄원서 요청</a></p>
         </>

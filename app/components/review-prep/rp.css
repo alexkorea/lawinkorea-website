@@ -112,3 +112,24 @@
 .rp-ai-fail p { margin: 6px 0 8px; font-size: 16px; }
 .rp-resume { border: 2px solid #1f4fa8; }
 .rp-askclear { border: 2px solid #b54708; background: #fffaeb; margin-top: 12px; }
+
+/* LAW-PAY-1201 워터마크·결제 */
+.rp-doc.wm { position: relative; overflow: hidden; }
+.rp-wm { position: absolute; inset: 0; pointer-events: none; display: flex; flex-direction: column; justify-content: space-around; align-items: center; z-index: 1; }
+.rp-wm span { transform: rotate(-28deg); font-size: clamp(18px, 4.6vw, 30px); font-weight: 700; color: rgba(176, 0, 32, .13); white-space: nowrap; user-select: none; }
+.rp-pay { border-color: #1f4fbf; }
+.rp-order dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 8px 0 0; }
+.rp-order dt { color: #555; }
+.rp-order dd { margin: 0; overflow-wrap: anywhere; }
+.rp-order-h { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.rp-chip.ok { background: #e6f4ea; color: #1e6b35; }
+.rp-stepper { display: flex; gap: 6px; align-items: center; }
+.rp-stepper input { width: 80px; text-align: center; }
+.rp-stepper .rp-btn { min-width: 44px; min-height: 44px; padding: 0; font-size: 20px; }
+.rp-total { font-size: 18px; margin: 12px 0; }
+.rp-admin table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.rp-admin th, .rp-admin td { border-bottom: 1px solid #e3e6ec; padding: 6px 4px; text-align: left; vertical-align: top; }
+.rp-admin .rp-btn { min-height: 36px; padding: 2px 10px; font-size: 14px; }
+.rp-admin-wrap { overflow-x: auto; }
+@media (max-width: 600px) { .rp-order dl { grid-template-columns: 1fr; } .rp-order dt { margin-top: 4px; } }
+.rp-order-h .rp-chip { min-height: 0; padding: 2px 8px; cursor: default; }

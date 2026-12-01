@@ -130,12 +130,23 @@ const iv = rules.immigration_violations || []
 if (iv.length < 5) bad.push(`출입국 위반 항목 ${iv.length}개(5개 이상)`)
 for (const o of iv) table.push({ no: '출입국', id: o.id, label: o.label, ...checkCase(o, '출입국 위반') })
 for (const r of pet.roles || []) if (!(r.questions || []).length) bad.push(`탄원인 ${r.id}: 추가 질문 0개`)
+// LAW-PAY-1201 추가 9: 탄원인 유형별 작성자 정보(생년월일 필수, 신분증 번호 칸 금지)
+if (!(pet.writer_common || []).some((q) => q.id === 'w_birth' && q.required)) bad.push('writer_common: 생년월일(w_birth, required) 없음')
+for (const r of pet.roles || []) {
+  const ws = [...(pet.writer_common || []), ...((pet.writer || {})[r.id] || [])]
+  if (!(pet.writer || {})[r.id]?.length) bad.push(`작성자 정보: 유형 ${r.id} 칸 없음`)
+  for (const q of ws) {
+    if (/등록번호|여권번호|주민번호|신분증\s*번호를\s*적어/.test(q.label)) bad.push(`작성자 정보 ${r.id}.${q.id}: 신분증 번호 칸 금지`)
+    if (q.when && !ws.some((x) => x.id === q.when.w)) bad.push(`작성자 정보 ${r.id}.${q.id}: 없는 칸 ${q.when.w} 조건`)
+    if (['single', 'multi'].includes(q.type) && !(q.options || []).length) bad.push(`작성자 정보 ${r.id}.${q.id}: options 없음`)
+  }
+}
 const roleIds = new Set((pet.roles || []).map((r) => r.id))
 for (const [rel, roles] of Object.entries(pet.victim_hide_roles || {})) {
   if (!(Q.victim_relation?.options || []).some((o) => o.v === rel)) bad.push(`victim_hide_roles: victim_relation 에 없는 값 ${rel}`)
   for (const r of roles) if (!roleIds.has(r)) bad.push(`victim_hide_roles.${rel}: 없는 탄원인 유형 ${r}`)
 }
-for (const [rel, want] of [['spouse', 'spouse'], ['coworker', 'coworker']]) if (!(pet.victim_hide_roles?.[rel] || []).includes(want)) bad.push(`victim_hide_roles: ${rel} 이 피해자면 ${want} 탄원 안내를 숨겨야 함`)
+for (const [rel, want] of [['spouse', 'spouse'], ['coworker', 'coworker'], ['acquaintance', 'friend']]) if (!(pet.victim_hide_roles?.[rel] || []).includes(want)) bad.push(`victim_hide_roles: ${rel} 이 피해자면 ${want} 탄원 안내를 숨겨야 함`)
 ;(pet.links || []).forEach((l, i) => { if (!roleIds.has(l.role)) bad.push(`links[${i}]: 없는 탄원인 유형 ${l.role}`); condRefs(l.when, `links[${i}]`) })
 
 const out = { rules: strip(rules), petition: strip(pet) }
@@ -152,6 +163,26 @@ function scanSolicit(v, where) {
   else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) scanSolicit(x, `${where}.${k}`)
 }
 scanSolicit(out, 'rules')
+
+// ── LAW-PAY-1201 추가 C (보스 8764·8768) ─────────────────────────────────────
+// 출입국사실증명은 출입국이 직접 확인 → 화면·서류·문서 어디에도 요구하지 않는다(0건).
+// 검찰청 → 공소청(2026-10-02 공소청법 시행): 화면 문구의 '검찰'은 '옛 검찰청' 표기 안에서만.
+const composeAll = fs.readFileSync(path.join(ROOT, 'app/lib/review-prep/compose.ts'), 'utf8')
+const screenSrc = [JSON.stringify(out), composeAll]
+const IMMIG_FACT = /출입국\s*(에\s*관한\s*)?사실\s*증명|immig_fact_cert/
+for (const t of screenSrc) if (IMMIG_FACT.test(t)) bad.push(`출입국사실증명이 남아 있음: …${t.match(IMMIG_FACT)[0]}…`)
+for (const t of screenSrc) {
+  const left = t.replace(/옛\s*검찰청/g, '')
+  const m = left.match(/.{0,20}검찰.{0,20}/)
+  if (m) bad.push(`'검찰' 표기는 '공소청(옛 검찰청)'으로: …${m[0]}…`)
+}
+// 수사·재판 중 서류(사건 진행 메모·공소장·재판 자료·출석요구서)는 '형사절차용 참고'(ref)로만
+const REF_DOCS = new Set(['case_status_note', 'trial_docs', 'case_progress_docs'])
+const allRules = [...(rules.common_docs || []), ...Object.values(DS).flat(), ...offs.flatMap((o) => o.extra_docs || []), ...iv.flatMap((o) => o.extra_docs || [])]
+for (const r of allRules) if (REF_DOCS.has(r.doc) && !r.ref && r.when && JSON.stringify(r.when).match(/investigating|on_trial/)) bad.push(`${r.doc}: 진행 중 서류는 ref: true(형사절차용 참고)여야 함`)
+for (const r of allRules) if (REF_DOCS.has(r.doc) && !r.ref) bad.push(`${r.doc}: 진행 중 서류가 사범심사 제출 목록에 있음 — ref: true 로`)
+const stageOpts = (Q.stage?.options || []).map((o) => o.v)
+for (const v of ['no_charge', 'suspended_prosecution', 'fine', 'sentence_suspended', 'probation', 'prison', 'police_closed', 'investigating', 'on_trial', 'unknown']) if (!stageOpts.includes(v)) bad.push(`stage(형사절차 결과) 선택지 ${v} 없음`)
 // 문서 조립 코드의 자동 문장(문자열 상수)도 같은 규칙으로 검사
 const composeSrc = fs.readFileSync(path.join(ROOT, 'app/lib/review-prep/compose.ts'), 'utf8')
 for (const m of composeSrc.matchAll(/(["'`])((?:(?!\1)[^\\\n]|\\.)*[가-힣](?:(?!\1)[^\\\n]|\\.)*)\1/g)) scanSolicit(m[2], 'compose.ts 문자열')

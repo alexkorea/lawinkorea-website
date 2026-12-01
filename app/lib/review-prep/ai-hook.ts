@@ -86,6 +86,10 @@ export function applyResult(doc: Doc, layout: Layout, res: Pick<PolishResult, "s
   return { ...doc, blocks };
 }
 
+// LAW-PAY-1201: AI 는 결제 후만 — 화면이 인증 헤더를 넣는다(반성문 x-rp-pay, 탄원인 x-rp-token)
+let authHeaders: Record<string, string> = {};
+export const setPolishAuth = (h: Record<string, string>) => { authHeaders = h; };
+
 export class PolishError extends Error { constructor(public code: string) { super(code); } }
 
 export async function requestPolish(req: PolishRequest, opts: { simulateFail?: boolean; only?: string; variant?: number; model?: string } = {}): Promise<PolishResult> {
@@ -95,7 +99,7 @@ export async function requestPolish(req: PolishRequest, opts: { simulateFail?: b
   const timer = setTimeout(() => ctl.abort(), 70_000);
   try {
     const r = await fetch("/api/review-prep/polish", {
-      method: "POST", headers: { "content-type": "application/json" }, cache: "no-store", referrerPolicy: "no-referrer", signal: ctl.signal,
+      method: "POST", headers: { "content-type": "application/json", ...authHeaders }, cache: "no-store", referrerPolicy: "no-referrer", signal: ctl.signal,
       body: JSON.stringify({ ...req, only: opts.only, variant: opts.variant, model: opts.model }),
     });
     const j = await r.json().catch(() => ({ error: "bad_response" }));
@@ -108,6 +112,7 @@ export async function requestPolish(req: PolishRequest, opts: { simulateFail?: b
 
 export const POLISH_ERR_KO: Record<string, string> = {
   quota: "오늘 AI 문장 작성 한도를 넘었습니다.",
+  pay_required: "AI 작성본은 이용권 결제 후 쓸 수 있습니다.",
   disabled: "지금은 AI 문장 작성을 쓸 수 없습니다.",
   simulated: "문장 정리를 하지 못했습니다(시험용 실패).",
 };

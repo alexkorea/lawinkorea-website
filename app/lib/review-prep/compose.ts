@@ -1,6 +1,6 @@
 // LAW-SABEOM-1201 — 반성문·탄원서·서류목록 조립(규칙 + 기본 서식). AI 문장 정리는 없다(ai-hook.ts 자리만).
 // 원칙: 입력하지 않은 날짜·가족관계·조치·처분 결과를 만들어 쓰지 않는다. 완료 문장은 조치 상태가 완료일 때만.
-import { RULES, PETITION, type PrepState, buildChecklist, selectedCases, TIER_LABEL, optLabel, isSet, eduCards, childList, childName, childOpt, contactRestricted, petitionLinks, hiddenRoles } from "./rules";
+import { RULES, PETITION, type PrepState, buildChecklist, selectedCases, TIER_LABEL, optLabel, isSet, eduCards, childList, childName, childOpt, contactRestricted, petitionLinks, hiddenRoles, isPending, noticeButPending, writerFields } from "./rules";
 import { type Block, type Doc, NEEDS_WRITER, NEEDS_TRANSLATION, isForeign, todayKo, dateKo } from "./doc-model";
 
 const lines = (t: unknown) => String(t || "").split(/\n+/).map((x) => x.trim()).filter(Boolean);
@@ -191,12 +191,16 @@ export type JMeta = { docType?: string; caseNo?: string; court?: string; date?: 
 export type IdExtra = { arcNo?: string; passportNo?: string; sex?: string; stayPeriod?: string };
 const J_ROWS: [keyof JMeta, string][] = [["docType", "문서 종류"], ["caseNo", "사건번호"], ["court", "법원·기관"], ["date", "선고(결정·처분)일"], ["charge", "죄명"], ["order", "주문(형량·처분)"], ["final", "확정 여부"]];
 export const hasJMeta = (j?: JMeta) => !!j && Object.values(j).some((v) => !!String(v || "").trim());
-export const STAGE_LABEL: Record<string, string> = { police: "경찰 조사", prosecution: "검찰 단계의 절차", trial: "재판", final: "", unknown: "" };
+export const STAGE_LABEL: Record<string, string> = { investigating: "수사", on_trial: "재판" };
+/** 수사·재판 중(보스 8764 3): 결과 화면 맨 위 안내 — 화면·목록 문서 공용 */
+export const PENDING_NOTE = "사범심사는 수사·재판 등 형사절차가 모두 끝난 뒤 진행됩니다. 지금은 처분이 나온 뒤 낼 자료를 미리 준비하는 단계입니다.";
+export const NOTICE_PENDING_NOTE = "출입국에서 출석요구·보완요청·처분을 받았는데 형사절차가 아직 진행 중이라고 답하셨습니다. 통지서 내용을 먼저 확인하세요 — 긴급 상담을 받는 것이 좋습니다.";
+export const WM_UNPAID = "초안 — 결제 후 완성본";
+export const WM_PENDING = "미리 준비 초안 — 형사절차가 끝난 뒤 완성본";
 
+/** 반성문 작성 방식 선택(확인한 사실만/정리 후 검토)은 수사·재판 중일 때만(보스 8764 3) */
 export function needsFactMode(p: PrepState) {
-  const st = String(p.answers.stage || "");
-  const d = String(p.answers.dispute || "");
-  return ["police", "prosecution", "trial"].includes(st) || ["partial", "all"].includes(d);
+  return isPending(p);
 }
 
 /** 필요서류 폼 입력을 반성문 칸으로 옮긴다(다시 묻지 않음 — 확인·수정만) */
@@ -298,7 +302,7 @@ export function composeStatement(p: PrepState, s: StatementInput, x: IdExtra = {
   const m = autoMeasures(p);
   const rec = [...m.recovery.done.map((t) => ({ t: "p" as const, text: t })), ...paras(s.s3, "s3")];
   if (rec.length) { B.push({ t: "h", text: "피해 회복·시정을 위해 한 일" }); B.push(...rec); }
-  const prev = [...m.prevention.done.map((t) => ({ t: "p" as const, text: t })), ...paras(s.s4, "s4")];
+  const prev = [...m.prevention.done.map((t) => ({ t: "p" as const, text: t })), ...paras(s.s4, "s4"), ...contribution(p)];
   B.push({ t: "h", text: "실제로 시행한 재발방지 조치" });
   B.push(...(prev.length ? prev : [{ t: "p" as const, text: NEEDS_WRITER }]));
   const plan = [...m.prevention.planned, ...m.recovery.planned].map((t) => ({ t: "p" as const, text: t }));
@@ -306,20 +310,141 @@ export function composeStatement(p: PrepState, s: StatementInput, x: IdExtra = {
   if (plan2.length) { B.push({ t: "h", text: "앞으로의 계획" }); B.push(...plan2); }
 
   B.push({ t: "h", text: "체류 유지 요청" });
+  B.push(...stayHistory(p));
   B.push(...paras(s.s6, "s6"));
   B.push({ t: "p", text: "위와 같은 사정을 살펴 주시기를 간곡히 부탁드립니다." });
   B.push({ t: "sign", lines: [`작성일: ${s.writtenDate.trim() || todayKo()}`, `작성자: ${s.name || "                "}   (서명)`] });
   return { kind: "statement", title: "반성문", draft, blocks: flagAdmit(flagContact(B, contactRestricted(p)), s.mode !== "normal" || isDisputed(p)), fileBase: "반성문" };
 }
 
+// ── 체류 경력·생활 근거지(추가 A, 보스 8756) — 입력이 있을 때만, 입력값 그대로 ──────
+const FAM_KO: Record<string, string> = { spouse: "배우자", children: "자녀", parents: "부모", siblings: "형제자매" };
+export function stayHistory(p: PrepState): Block[] {
+  const a = p.answers;
+  const out: string[] = [];
+  const y = String(a.first_entry_year || "").trim().replace(/년$/, "");
+  const n = String(a.stay_years || "").trim().replace(/년$/, "").replace(/^약\s*/, "");
+  if (/^\d{4}$/.test(y) && /^\d{1,2}$/.test(n)) out.push(`저는 ${y}년에 처음 한국에 와서 약 ${n}년 동안 한국에서 생활하였습니다.`);
+  else if (/^\d{4}$/.test(y)) out.push(`저는 ${y}년에 처음 한국에 왔습니다.`);
+  else if (/^\d{1,2}$/.test(n)) out.push(`저는 약 ${n}년 동안 한국에서 생활하였습니다.`);
+  if (a.abroad_history === "none") out.push("그동안 거의 출국하지 않고 한국에서 지냈습니다.");
+  if (a.abroad_history === "long" && isSet(a.abroad_detail)) out.push(`해외에 머문 기간은 다음과 같습니다: ${String(a.abroad_detail).trim()}.`);
+  const fam = (Array.isArray(a.family_in_korea) ? (a.family_in_korea as string[]) : []).filter((x) => FAM_KO[x]).map((x) => FAM_KO[x]);
+  if (fam.length) out.push(a.family_left_home === "none" ? `${fam.join("·")} 등 가족이 모두 한국에 있습니다.` : `한국에는 ${fam.join("·")}${josaGa(fam[fam.length - 1])} 함께 살고 있습니다.`);
+  if (a.home_base === "none") {
+    const fl = a.family_left_home === "none" && fam.length;
+    out.push(fl ? "본국에는 집이나 직장, 재산 같은 생활 근거지가 없어 본국에 돌아가도 생활할 근거지가 없습니다." : "본국에는 집이나 직장, 재산 같은 생활 근거지가 없습니다.");
+    if (isSet(a.home_base_detail)) out.push(...lines(a.home_base_detail));
+  }
+  return out.map((t, i) => ({ t: "p" as const, text: mark(t), id: `sh.${i}` }));
+}
+function josaGa(w: string) {
+  const c = w.charCodeAt(w.length - 1);
+  if (c < 0xac00 || c > 0xd7a3) return "이(가)";
+  return (c - 0xac00) % 28 === 0 ? "가" : "이";
+}
+// ── 사회 기여(추가 8, 보스 8775) — 실제 한 활동만, 과장 없이. 금액은 입력값 그대로(있을 때만) ──
+export function contribution(p: PrepState): Block[] {
+  const a = p.answers;
+  const out: string[] = [];
+  if (a.volunteer === "yes") {
+    const org = String(a.volunteer_org || "").trim();
+    const per = String(a.volunteer_period || "").trim();
+    const cnt = String(a.volunteer_count || "").trim();
+    const where = org ? `${org}에서 ` : "";
+    const extra = [per, cnt].filter(Boolean).join(", ");
+    const ex = extra ? `(${extra})` : "";
+    if (a.volunteer_when === "after_case") out.push(`사건 이후 ${where}자원봉사 활동을 시작하여 이어오고 있습니다${ex}.`);
+    else if (a.volunteer_when === "past") out.push(`${where}자원봉사 활동을 한 적이 있습니다${ex}.`);
+    else out.push(`${where}자원봉사 활동을 이어오고 있습니다${ex}.`);
+  }
+  if (a.donation === "yes") {
+    const org = String(a.donation_org || "").trim();
+    const per = String(a.donation_period || "").trim();
+    const amt = String(a.donation_amount || "").trim();
+    const ex = [per, amt].filter(Boolean).join(", ");
+    out.push(`${org ? `${org}에 ` : ""}기부하였습니다${ex ? `(${ex})` : ""}.`);
+  }
+  return out.map((t, i) => ({ t: "p" as const, text: mark(t), id: `sc.${i}` }));
+}
+
 // ── 탄원서 ───────────────────────────────────────────────────────────────────
 export type Fact = { text: string; source: "seen" | "record" | "heard" };
-export type PetDraft = { writerName: string; writerPhone: string; office: string; writtenDate: string; answers: Record<string, unknown> };
-const REL_KEYS = ["live_together", "life_together", "work_period", "duty", "contact_freq"];
+export type PetDraft = { writerName: string; writerPhone: string; office: string; writtenDate: string; answers: Record<string, unknown>; /** 탄원인이 고른 유형(링크 유형과 다르면) */ role?: string };
+const REL_KEYS = ["life_together"];
 const FACT_KEYS = ["support", "living_freq", "hospital_freq", "care_freq", "care_support", "childcare_share", "measure_dates", "company_records"];
 const IMPACT_KEYS = ["alt_guardian", "daily_change", "living_cost", "alt_family", "work_impact", "ongoing_support"];
 
-export function composePetition(role: string, sharedName: string, d: PetDraft, final: boolean): Doc {
+/** 유형별 작성자 정보 → 관계 이름(서명란·관계 절) */
+export function relationName(role: string, w: Record<string, unknown>): string {
+  const pick = (id: string) => { const f = writerFields(role).find((x) => x.id === id); const v = w[id]; return f?.options?.find((o) => o.v === v)?.label || ""; };
+  if (role === "parent") return pick("w_parent_kind") || "부모";
+  if (role === "spouse") return "배우자";
+  if (role === "family") return w.w_rel_exact === "other" ? String(w.w_rel_other || "").trim() || "가족" : pick("w_rel_exact") || "가족";
+  if (role === "coworker") return "직장동료";
+  if (role === "employer") { const p = pick("w_position"); return p && p !== "그 밖의 직책" ? `고용주 측(${p})` : "고용주 측"; }
+  if (role === "friend") return "친구·지인";
+  return "";
+}
+/** 관계 절 문장 — 입력한 것만 */
+function relationSentences(role: string, name: string, w: Record<string, unknown>): string[] {
+  const v = (id: string) => String(w[id] ?? "").trim();
+  const lab = (id: string) => { const f = writerFields(role).find((x) => x.id === id); const x = w[id]; if (Array.isArray(x)) return x.map((y) => f?.options?.find((o) => o.v === y)?.label || "").filter(Boolean); return f?.options?.find((o) => o.v === x)?.label || ""; };
+  const rel = relationName(role, w);
+  const out: string[] = [];
+  if (role === "parent") {
+    out.push(`저는 신청인 ${name}의 ${rel}입니다.`);
+    if (v("w_cohabit") === "yes") out.push("신청인과 함께 살고 있습니다.");
+    if (v("w_cohabit") === "no") out.push(v("w_region") ? `신청인과 따로 살고 있으며, 저는 ${v("w_region")}에 살고 있습니다.` : "신청인과 따로 살고 있습니다.");
+    if (v("w_in_korea") === "yes") out.push(v("w_visa") ? `저는 한국에 살고 있습니다(체류자격 ${v("w_visa")}).` : "저는 한국에 살고 있습니다.");
+    if (v("w_in_korea") === "no") out.push("저는 한국이 아닌 곳에 살고 있습니다.");
+    if (v("w_supported") === "yes") out.push("신청인이 저를 부양하고 있습니다.");
+    if (v("w_supported") === "partly") out.push("신청인이 저를 일부 부양하고 있습니다.");
+  } else if (role === "spouse") {
+    out.push(`저는 신청인 ${name}의 배우자입니다.`);
+    if (v("w_married")) out.push(`저희는 ${v("w_married")}에 혼인하였습니다.`);
+    if (v("w_cohabit") === "yes") out.push("신청인과 함께 살고 있습니다.");
+    if (v("w_cohabit") === "no") out.push("현재 신청인과 따로 살고 있습니다.");
+    if (/^\d{1,2}$/.test(v("w_children"))) out.push(v("w_children") === "0" ? "저희 사이에 자녀는 없습니다." : `저희 사이에 자녀가 ${v("w_children")}명 있습니다.`);
+    if (v("w_job")) out.push(`저는 ${v("w_job")} 일을 하고 있습니다.`);
+  } else if (role === "family") {
+    out.push(`저는 신청인 ${name}의 ${rel}입니다.`);
+    if (v("w_cohabit") === "yes") out.push("신청인과 함께 살고 있습니다.");
+    if (v("w_cohabit") === "no") out.push("신청인과 따로 살고 있습니다.");
+  } else if (role === "coworker") {
+    const at = [v("w_company"), v("w_dept")].filter(Boolean).join(" ");
+    out.push(at ? `저는 ${at}에서 신청인 ${name}과(와) 함께 일하는 동료입니다.` : `저는 신청인 ${name}과(와) 함께 일하는 동료입니다.`);
+    if (v("w_since")) out.push(`${v("w_since")}부터 함께 근무하고 있습니다.`);
+    const f = lab("w_work_form");
+    if (typeof f === "string" && f && v("w_work_form") !== "other") out.push(`신청인과 ${f}에서 일합니다.`);
+  } else if (role === "employer") {
+    const pos = lab("w_position");
+    out.push(v("w_company") ? `저는 신청인 ${name}이(가) 일하는 ${v("w_company")}의 ${typeof pos === "string" && pos && pos !== "그 밖의 직책" ? pos : "관계자"}입니다.` : `저는 신청인 ${name}이(가) 일하는 회사의 ${typeof pos === "string" && pos && pos !== "그 밖의 직책" ? pos : "관계자"}입니다.`);
+    const biz = lab("w_is_biz");
+    if (v("w_industry")) out.push(`회사의 업종은 ${v("w_industry")}입니다${typeof biz === "string" && biz ? `(${biz})` : ""}.`);
+    const hired = dateKo(w.w_hired) || v("w_hired");
+    const duty = v("w_duty");
+    if (hired && duty) out.push(`신청인은 ${hired}에 채용되어 ${duty} 업무를 맡고 있습니다.`);
+    else if (hired) out.push(`신청인은 ${hired}에 채용되었습니다.`);
+    else if (duty) out.push(`신청인은 ${duty} 업무를 맡고 있습니다.`);
+    const et = lab("w_emp_type");
+    if (typeof et === "string" && et) out.push(`고용 형태는 ${et}입니다.`);
+    if (v("w_records") === "yes") out.push("회사에는 이 내용을 확인할 수 있는 기록이 있습니다.");
+  } else if (role === "friend") {
+    const kinds = lab("w_friend_kind");
+    const list = [...(Array.isArray(kinds) ? kinds.filter((k) => k !== "직접 입력") : []), v("w_friend_other")].filter(Boolean);
+    out.push(list.length ? `저는 신청인 ${name}과(와) ${list.join("·")}(으)로 알게 된 사이입니다.` : `저는 신청인 ${name}의 친구(지인)입니다.`);
+  }
+  return out.map((t) => t.replace("이(가) 일하는", josaOf(name, "이", "가") + " 일하는").replace(`${name}과(와)`, `${name}${josaOf(name, "과", "와")}`));
+}
+function josaOf(w: string, a: string, b: string) {
+  const c = w.charCodeAt(w.length - 1);
+  if (c < 0xac00 || c > 0xd7a3) return `${a}(${b})`;
+  return (c - 0xac00) % 28 === 0 ? b : a;
+}
+
+export function composePetition(role0: string, sharedName: string, d: PetDraft, final: boolean): Doc {
+  const role = d.role || role0;
   const R = PETITION.roles.find((r) => r.id === role);
   const qs = [...PETITION.common, ...(R?.questions || [])];
   const label = (id: string) => { const q = qs.find((x) => x.id === id); return q?.doc || q?.label || id; };
@@ -329,17 +454,25 @@ export function composePetition(role: string, sharedName: string, d: PetDraft, f
     if (q?.options) return q.options.find((o) => o.v === v)?.label || "";
     return String(v ?? "").trim();
   };
+  const w = d.answers;
   const facts: Fact[] = ["changes", "seen_measures", "accompanied"].flatMap((k) => (Array.isArray(d.answers[k]) ? (d.answers[k] as Fact[]) : [])).filter((f) => f && f.text && f.text.trim());
+  const rel = relationName(role, w);
+  const birth = dateKo(w.w_birth) || String(w.w_birth || "").trim();
+  const nat = String(w.w_nationality || "").trim();
   const B: Block[] = [];
   B.push({ t: "title", text: "탄 원 서" });
   B.push({ t: "to", text: `${d.office.trim() || "관할 출입국·외국인관서장"} 귀하` });
+  B.push({ t: "h", text: "탄원인 정보" });
   B.push({ t: "kv", k: "탄원인", v: d.writerName || NEEDS_WRITER });
+  B.push({ t: "kv", k: "생년월일", v: birth || NEEDS_WRITER });
+  if (nat) B.push({ t: "kv", k: "국적", v: nat });
   if (d.writerPhone) B.push({ t: "kv", k: "연락처", v: d.writerPhone });
+  B.push({ t: "kv", k: "신청인과의 관계", v: rel || NEEDS_WRITER });
   B.push({ t: "kv", k: "신청인", v: sharedName });
 
   B.push({ t: "h", text: "1. 신청인과의 관계" });
-  const rel = val("relation");
-  B.push({ t: "p", text: rel ? mark(`저는 신청인 ${sharedName}의 ${rel}입니다.`) : NEEDS_WRITER });
+  const relS = relationSentences(role, sharedName, w);
+  B.push(...relS.map((t) => ({ t: "p" as const, text: mark(t) })));
   for (const k of ["known_period", "meet_freq", ...REL_KEYS]) { const v = val(k); if (v) B.push({ t: "p", text: mark(`${label(k)}: ${v}`) }); }
 
   B.push({ t: "h", text: "2. 제가 직접 확인한 사실" });
@@ -359,7 +492,7 @@ export function composePetition(role: string, sharedName: string, d: PetDraft, f
 
   B.push({ t: "h", text: "4. 출입국에 드리는 부탁" });
   B.push(...(val("request") ? paras(val("request")) : [{ t: "p" as const, text: "위 사정을 살펴 신청인에 대한 결정을 하실 때 참고해 주시기를 부탁드립니다." }]));
-  B.push({ t: "sign", lines: [`작성일: ${d.writtenDate.trim() || todayKo()}`, `탄원인: ${d.writerName || "                "}   (서명)`, rel ? `신청인과의 관계: ${rel}` : "신청인과의 관계:"] });
+  B.push({ t: "sign", lines: [`작성일: ${d.writtenDate.trim() || todayKo()}`, `탄원인: ${d.writerName || "                "}   (서명)`, `생년월일: ${birth || "                "}`, rel ? `신청인과의 관계: ${rel}` : "신청인과의 관계:"] });
   return { kind: "petition", title: "탄원서", draft: !final, blocks: B, fileBase: "탄원서" };
 }
 
@@ -369,6 +502,8 @@ export function composeChecklist(p: PrepState): Doc {
   B.push({ t: "note", text: "관할 출입국이 요청한 서류를 우선 확인하세요. 이 목록은 입력한 내용으로 만든 준비 안내이며 결과를 약속하지 않습니다." });
   const cases = selectedCases(p).map((c) => c.label);
   if (cases.length) B.push({ t: "kv", k: "선택한 사건 유형", v: cases.join(", ") + " (공식 죄명이 아닐 수 있음)" });
+  if (isPending(p)) B.push({ t: "note", text: PENDING_NOTE });
+  if (noticeButPending(p)) B.push({ t: "note", text: NOTICE_PENDING_NOTE });
   if (isDisputed(p)) B.push({ t: "note", text: "혐의(사실관계)를 다투는 중 — 서류와 문서에는 확인된 사실만 적고, 인정하는 표현은 넣지 않습니다." });
   const secs = buildChecklist(p);
   const cards = eduCards(p);
@@ -393,7 +528,8 @@ export function composeChecklist(p: PrepState): Doc {
       B.push({ t: "p", text: parts.join("\n") });
     }
   }
-  secs.filter((x) => x.id !== "notice").forEach(put);
+  secs.filter((x) => x.id !== "notice" && x.id !== "criminal_ref").forEach(put);
+  secs.filter((x) => x.id === "criminal_ref").forEach(put);
   const links = petitionLinks(p);
   if (links.length) {
     B.push({ t: "h", text: "같은 답을 문서에 연결" });

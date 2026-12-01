@@ -64,7 +64,8 @@ export async function buildPdf(doc: Doc): Promise<Blob> {
   type Group = { lines: Line[]; keepWithNext?: boolean; keepTogether?: boolean };
   const groups: Group[] = [];
   const L = (text: string, size: number, o: Partial<Line> = {}) => wrap(text, font, size, W - (o.indent || 0)).map((t, i) => ({ text: t, size, ...o, gapBefore: i ? 0 : o.gapBefore || 0 }));
-  if (doc.draft) groups.push({ lines: L("【초안】 제출 전 내용을 확인하고 최종본으로 다시 내려받으세요.", 9, { color: red, gapBefore: 0 }) });
+  if (doc.watermark) groups.push({ lines: L(`【${doc.watermark}】`, 9, { color: red, gapBefore: 0 }) });
+  else if (doc.draft) groups.push({ lines: L("【초안】 제출 전 내용을 확인하고 최종본으로 다시 내려받으세요.", 9, { color: red, gapBefore: 0 }) });
   for (const b of doc.blocks as Block[]) {
     switch (b.t) {
       case "title": groups.push({ lines: L(b.text, 20, { bold: true, align: "center", gapBefore: 6 }), keepWithNext: true }); groups.push({ lines: [{ text: "", size: 10 }] }); break;
@@ -101,6 +102,13 @@ export async function buildPdf(doc: Doc): Promise<Blob> {
     }
   }
   pages.forEach((p, i) => {
+    // LAW-PAY-1201 워터마크 — 모든 쪽에 비스듬히 3줄
+    if (doc.watermark) {
+      const wm = doc.watermark, sz = 30, light = rgb(0.85, 0.82, 0.84);
+      const ww = font.widthOfTextAtSize(wm, sz);
+      const deg = { type: "degrees", angle: 35 };
+      for (const yy of [170, 420, 670]) p.drawText(wm, { x: (A4[0] - ww * 0.82) / 2, y: yy - ww * 0.29, size: sz, font, color: light, rotate: deg, opacity: 0.55 });
+    }
     const t = `- ${i + 1} / ${pages.length} -`;
     p.drawText(t, { x: (A4[0] - font.widthOfTextAtSize(t, 9)) / 2, y: 36, size: 9, font, color: gray });
   });

@@ -6,12 +6,12 @@ export type Opt = { v: string; label: string; when?: Cond };
 export type Question = { label: string; type: "single" | "multi" | "text" | "longtext" | "date" | "status" | "yesno" | "facts"; help?: string; ph?: string; options?: Opt[]; when?: Cond };
 export type Cond = { q?: string; c?: string; need?: string; in?: string[]; set?: boolean; offense?: string; situation?: string[]; all?: Cond[]; any?: Cond[]; not?: Cond };
 export type DocDef = { name: string; proves: string; how: string; alt?: string };
-export type DocRule = { doc: string; tier: "core" | "support"; when?: Cond; status_q?: string; use?: string; pending?: string };
+export type DocRule = { doc: string; tier: "core" | "support"; when?: Cond; status_q?: string; use?: string; pending?: string; /** 형사절차용 참고(사범심사 제출 서류 아님) — 따로 모아 표시 */ ref?: boolean };
 export type CaseDef = { id: string; no?: number; category?: string; label: string; groups?: string[]; extra_q?: string[]; extra_docs?: DocRule[]; no_victim_contact?: boolean };
 export type StayNeed = { id: string; label: string; docs: DocRule[]; per_child?: boolean };
 export type EduProgram = { id: string; kind: string; offenses: string[]; name: string; target: string; where: string; evidence: string; cert: boolean };
 export type Child = Record<string, unknown>;
-export type PetQ = { id: string; label: string; doc?: string; type: string; help?: string; ph?: string; required?: boolean; options?: Opt[] };
+export type PetQ = { id: string; label: string; doc?: string; type: string; help?: string; ph?: string; required?: boolean; options?: Opt[]; /** 작성자 정보 칸 조건: 같은 화면의 다른 칸 값 */ when?: { w: string; in: string[] } };
 export type PetRole = { id: string; label: string; questions: PetQ[] };
 
 type Rules = {
@@ -32,7 +32,7 @@ type Rules = {
   edu: { kinds: string[]; kind_labels: Record<string, string>; programs: EduProgram[] };
 };
 export type PetLink = { role: string; when: Cond; ask: string; stmt: string };
-type Petition = { source_options: Opt[]; common: PetQ[]; roles: PetRole[]; victim_warning: string; victim_hide_roles: Record<string, string[]>; victim_hidden_note: string; links: PetLink[] };
+type Petition = { source_options: Opt[]; common: PetQ[]; writer_common: PetQ[]; writer: Record<string, PetQ[]>; roles: PetRole[]; victim_warning: string; victim_hide_roles: Record<string, string[]>; victim_hidden_note: string; links: PetLink[] };
 
 export const RULES = (DATA as unknown as { rules: Rules }).rules;
 export const PETITION = (DATA as unknown as { petition: Petition }).petition;
@@ -113,6 +113,33 @@ export function caseQuestionPlan(s: PrepState): { c: CaseDef; ids: string[]; sha
   });
 }
 
+// ── 형사절차 결과(LAW-PAY-1201 추가 C, 보스 8764) ─────────────────────────────
+/** 사범심사는 형사절차가 모두 끝난 뒤 — 수사·재판 중이면 '미리 준비 초안'만 */
+export const PENDING_STAGES = ["investigating", "on_trial"];
+export const COURT_OUTCOMES = ["fine", "sentence_suspended", "probation", "prison"];
+export const FINAL_OUTCOMES = ["no_charge", "suspended_prosecution", ...COURT_OUTCOMES, "police_closed"];
+export const isPending = (s: PrepState) => PENDING_STAGES.includes(String(s.answers.stage || ""));
+export const isFinalOutcome = (s: PrepState) => FINAL_OUTCOMES.includes(String(s.answers.stage || ""));
+/** 출입국에서 연락(출석요구·보완요청·처분)을 받았는데 '수사·재판 중'이라고 답한 모순 상태(보스 8764 4) */
+export const noticeButPending = (s: PrepState) => isPending(s) && ["summons", "supplement", "disposition"].includes(s.situation || "");
+/** 옛 저장분(진행 단계 stage + crim_result)을 형사절차 결과로 옮긴다 */
+export function migratePrep(s: PrepState): PrepState {
+  const a = { ...s.answers };
+  const st = String(a.stage || "");
+  const cr = String(a.crim_result || "");
+  const OLD: Record<string, string> = { no_charge: "no_charge", suspended_prosecution: "suspended_prosecution", fine: "fine", suspended_sentence: "probation", prison: "prison" };
+  if (["police", "prosecution"].includes(st)) a.stage = "investigating";
+  else if (st === "trial") a.stage = "on_trial";
+  else if (st === "final") a.stage = OLD[cr] || "unknown";
+  else if (!st && OLD[cr]) a.stage = OLD[cr];
+  delete a.crim_result; delete a.crim_final;
+  return st === String(a.stage || "") && !("crim_result" in s.answers) && !("crim_final" in s.answers) ? s : { ...s, answers: a };
+}
+
+/** 탄원인 유형별 작성자 정보 칸(보스 8777) — 공통 + 유형별 */
+export const writerFields = (role: string): PetQ[] => [...(PETITION.writer_common || []), ...((PETITION.writer || {})[role] || [])];
+export const writerVisible = (q: PetQ, w: Record<string, unknown>) => !q.when || q.when.in.includes(String(w[q.when.w] ?? ""));
+
 export const needsVictimWarning = (s: PrepState) => contactRestricted(s) || hiddenRoles(s).length > 0;
 
 export type Row = {
@@ -166,11 +193,12 @@ export function buildChecklist(s: PrepState): Section[] {
     });
 
   const common: Row[] = [];
+  const refRows: Row[] = [];
   const seen = new Set<string>();
   for (const r of RULES.common_docs) {
     if (!evalCond(r.when, s)) continue;
     const row = makeRow(r, s, "common");
-    if (row && !seen.has(r.doc)) { seen.add(r.doc); common.push(row); }
+    if (row && !seen.has(r.doc)) { seen.add(r.doc); (r.ref ? refRows : common).push(row); }
   }
   out.push({ id: "common", title: "공통 서류", rows: sortTier(common) });
 
@@ -212,16 +240,16 @@ export function buildChecklist(s: PrepState): Section[] {
     const k = new Set<string>();
     for (const r of rules) {
       if (!evalCond(r.when, s)) continue;
-      if (seen.has(r.doc) && r.doc === "immig_fact_cert") continue; // 공통에 이미 있는 것은 사건 칸에서 1번만
-      const id = `${r.doc}:${r.tier}`;
       if (k.has(r.doc)) continue;
       k.add(r.doc);
       const row = makeRow(r, s, c.id);
-      if (row) rows.push(row);
-      void id;
+      if (row && r.ref) { if (!refRows.some((x) => x.doc === r.doc)) refRows.push(row); }
+      else if (row) rows.push(row);
     }
     out.push({ id: c.id, title: c.no ? `사건별 — ${c.label}` : `출입국·체류 위반 — ${c.label}`, rows: sortTier(rows) });
   }
+  // 수사·재판 중 서류 — 사범심사 제출 목록과 따로(보스 8764 3)
+  if (refRows.length) out.push({ id: "criminal_ref", title: "형사절차용 참고 — 사범심사 제출 서류 아님", rows: refRows });
   if (s.offenses.includes("unknown_name"))
     out.push({ id: "unknown_name", title: "사건 이름을 모르는 경우", rows: [{ key: "unknown_name:case_status_note", doc: "case_status_note", name: "받은 서류(출석요구서·통지서·문자) 전부", proves: "어떤 사건으로 조사·재판을 받는지", how: "받은 그대로 모아 상담 때 함께 확인", alt: "", tier: "core", status: DEFAULT_STATUS }] });
   if (s.offenses.includes("other") && (s.otherText || "").trim())

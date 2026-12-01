@@ -7,67 +7,18 @@
 //  · 탄원인은 자기 초대 1건만 읽고 쓴다 — 반성문·다른 탄원인 답변은 어떤 경로로도 내주지 않는다.
 //  · 로그에 사건 내용·토큰을 남기지 않는다(console 출력 없음). 토큰은 URL 이 아니라 헤더로만 받는다.
 //  · SABEOM_ENABLED=1 과 KV·비밀키가 있는 환경(현재 Pages preview)에서만 동작, 그 밖에는 503.
-import { NextResponse } from "next/server";
-import { getCloudflareContext } from "@opennextjs/cloudflare";
+//  · LAW-PAY-1201(보스 8786 선결제): 탄원 링크는 결제 승인된 주문의 탄원서 부수만큼만 발급(x-rp-pay: <주문번호>.<전화 뒷4자리>).
+//    작성 전(issued) 링크를 폐기하면 그 부수는 돌아온다. 탄원인 화면은 결제와 무관(가격·결제 정보를 내주지 않음).
+import { rpEnv as env, J, clip, rid, sha256, sign, getJSON, putJSON, invitee, orderAuth, saveOrder, getOrder, type KV, type Env, type Invite } from "../../lib/review-prep/server";
 
 export const dynamic = "force-dynamic";
-
-type KV = {
-  get(k: string): Promise<string | null>;
-  put(k: string, v: string, o?: { expiration?: number }): Promise<void>;
-  delete(k: string): Promise<void>;
-};
-type Env = { SABEOM_KV?: KV; SABEOM_SECRET?: string; SABEOM_ENABLED?: string };
 
 const TTL_DAYS = 14;
 const MAX_BODY = 64 * 1024;
 const MAX_INVITES = 12;
 const ROLES = ["parent", "spouse", "family", "coworker", "employer", "friend"];
 
-// 로컬 개발(next dev) 전용 메모리 저장소 — RP_DEV_MEMORY=1 일 때만
-const mem = new Map<string, string>();
-const memKV: KV = { get: async (k) => mem.get(k) ?? null, put: async (k, v) => void mem.set(k, v), delete: async (k) => void mem.delete(k) };
-
-function env(): Env | null {
-  try {
-    const e = getCloudflareContext().env as unknown as Env;
-    if (e?.SABEOM_ENABLED === "1" && e.SABEOM_KV && e.SABEOM_SECRET) return e;
-  } catch { /* CF 런타임 밖 */ }
-  if (process.env.NODE_ENV !== "production" && process.env.RP_DEV_MEMORY === "1") return { SABEOM_KV: memKV, SABEOM_SECRET: "dev-only-secret", SABEOM_ENABLED: "1" };
-  return null;
-}
-
-const enc = new TextEncoder();
-const b64u = (b: Uint8Array) => btoa(String.fromCharCode(...b)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-const fromB64u = (s: string) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
-const rid = (n = 16) => b64u(crypto.getRandomValues(new Uint8Array(n)));
-async function sha256(s: string) { return b64u(new Uint8Array(await crypto.subtle.digest("SHA-256", enc.encode(s)))); }
-async function hmacKey(secret: string) { return crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]); }
-async function sign(secret: string, payload: object) {
-  const p = b64u(enc.encode(JSON.stringify(payload)));
-  const sig = new Uint8Array(await crypto.subtle.sign("HMAC", await hmacKey(secret), enc.encode(p)));
-  return `${p}.${b64u(sig)}`;
-}
-async function verify(secret: string, token: string): Promise<{ c: string; i: string; r: string; e: number } | null> {
-  const [p, s] = token.split(".");
-  if (!p || !s) return null;
-  try {
-    const ok = await crypto.subtle.verify("HMAC", await hmacKey(secret), fromB64u(s) as BufferSource, enc.encode(p));
-    if (!ok) return null;
-    const o = JSON.parse(new TextDecoder().decode(fromB64u(p)));
-    if (typeof o.e !== "number" || o.e < Date.now()) return null;
-    return o;
-  } catch { return null; }
-}
-
-const J = (body: unknown, status = 200) => NextResponse.json(body, { status, headers: { "cache-control": "no-store", "x-robots-tag": "noindex" } });
-const clip = (v: unknown, n: number) => String(v ?? "").slice(0, n);
-
 type CaseRec = { ok: string; exp: number; invites: string[] };
-type Invite = { c: string; role: string; label: string; sharedName: string; summary: string; status: "issued" | "draft" | "shared" | "revoked" | "withdrawn"; exp: number; draft?: unknown; draftAt?: string; shared?: unknown; sharedAt?: string; editingAfterShare?: boolean };
-
-async function getJSON<T>(kv: KV, k: string): Promise<T | null> { const s = await kv.get(k); return s ? (JSON.parse(s) as T) : null; }
-const putJSON = (kv: KV, k: string, v: unknown, exp: number) => kv.put(k, JSON.stringify(v), { expiration: Math.floor(exp / 1000) });
 
 async function owner(e: Env, req: Request): Promise<{ id: string; rec: CaseRec } | null> {
   const h = req.headers.get("x-rp-owner") || "";
@@ -77,15 +28,7 @@ async function owner(e: Env, req: Request): Promise<{ id: string; rec: CaseRec }
   if (!rec || rec.exp < Date.now() || rec.ok !== (await sha256(key))) return null;
   return { id, rec };
 }
-async function invitee(e: Env, req: Request): Promise<{ id: string; inv: Invite } | null> {
-  const t = await verify(e.SABEOM_SECRET!, req.headers.get("x-rp-token") || "");
-  if (!t) return null;
-  if (await e.SABEOM_KV!.get(`r:${t.i}`)) return null; // 폐기 목록
-  const inv = await getJSON<Invite>(e.SABEOM_KV!, `i:${t.i}`);
-  if (!inv || inv.c !== t.c || inv.status === "revoked" || inv.exp < Date.now()) return null;
-  return { id: t.i, inv };
-}
-const publicInvite = (id: string, v: Invite) => ({ id, role: v.role, label: v.label, status: v.status, exp: v.exp, sharedAt: v.sharedAt || null, editingAfterShare: !!v.editingAfterShare });
+const publicInvite = (id: string, v: Invite) => ({ id, role: v.wrole || v.role, label: v.label, status: v.status, exp: v.exp, sharedAt: v.sharedAt || null, editingAfterShare: !!v.editingAfterShare, orderId: v.o || null });
 
 export async function GET() {
   return J({ available: !!env() });
@@ -115,10 +58,13 @@ export async function POST(req: Request) {
     const me = await invitee(e, req);
     if (!me) return J({ error: "invalid_link" }, 403);
     const { id, inv } = me;
-    if (op === "p_get") return J({ role: inv.role, sharedName: inv.sharedName, summary: inv.summary, status: inv.status, exp: inv.exp, draft: inv.draft ?? null, shared: inv.shared ?? null });
+    if (op === "p_get") return J({ role: inv.role, wrole: inv.wrole || null, hide: inv.hide || [], sharedName: inv.sharedName, summary: inv.summary, status: inv.status, exp: inv.exp, draft: inv.draft ?? null, shared: inv.shared ?? null });
     if (op === "p_save" || op === "p_share") {
       const now = new Date().toISOString();
       inv.draft = body.draft ?? null;
+      // 탄원인이 유형을 바꿨으면(숨긴 유형 제외) 기록
+      const wr = String((body.draft as { role?: string } | null)?.role || "");
+      if (wr && ROLES.includes(wr) && !(inv.hide || []).includes(wr)) inv.wrole = wr === inv.role ? undefined : wr;
       inv.draftAt = now;
       if (op === "p_share") {
         if (!body.confirm) return J({ error: "confirm_required" }, 400);
@@ -133,7 +79,7 @@ export async function POST(req: Request) {
     }
     if (op === "p_delete") {
       // 탄원인이 자기 답변(임시 저장·공유본)을 서버에서 바로 지운다. 초대 자체(신청인이 만든 링크)는 남는다.
-      const clean: Invite = { c: inv.c, role: inv.role, label: inv.label, sharedName: inv.sharedName, summary: inv.summary, status: "withdrawn", exp: inv.exp };
+      const clean: Invite = { c: inv.c, role: inv.role, label: inv.label, sharedName: inv.sharedName, summary: inv.summary, status: "withdrawn", exp: inv.exp, o: inv.o, hide: inv.hide };
       await putJSON(kv, `i:${id}`, clean, inv.exp);
       return J({ ok: true, status: "withdrawn" });
     }
@@ -150,8 +96,16 @@ export async function POST(req: Request) {
     if (rec.invites.length >= MAX_INVITES) return J({ error: "too_many" }, 400);
     const sharedName = clip(body.sharedName, 40).trim();
     if (!sharedName) return J({ error: "name_required" }, 400);
+    // 선결제(보스 8786): 승인된 주문의 남은 탄원서 부수가 있어야 발급
+    const order = await orderAuth(e, req.headers.get("x-rp-pay") || "");
+    if (!order) return J({ error: "pay_required" }, 402);
+    if (order.status !== "paid") return J({ error: "not_paid", status: order.status }, 402);
+    if (order.petIssued >= order.pet) return J({ error: "no_credit", pet: order.pet, petIssued: order.petIssued }, 402);
+    order.petIssued += 1;
+    await saveOrder(e, order);
+    const hide = Array.isArray(body.hide) ? (body.hide as unknown[]).map(String).filter((x) => ROLES.includes(x)) : [];
     const iid = rid(12);
-    const inv: Invite = { c: caseId, role, label: clip(body.label, 30), sharedName, summary: clip(body.summary, 400), status: "issued", exp: rec.exp };
+    const inv: Invite = { c: caseId, role, label: clip(body.label, 30), sharedName, summary: clip(body.summary, 400), status: "issued", exp: rec.exp, o: order.id, hide };
     await putJSON(kv, `i:${iid}`, inv, rec.exp);
     rec.invites.push(iid);
     await putJSON(kv, `c:${caseId}`, rec, rec.exp);
@@ -174,6 +128,11 @@ export async function POST(req: Request) {
   if (!inv) return J({ error: "not_found" }, 404);
   if (op === "revoke" || op === "delete_invite") {
     // 폐기 = 서버 사본 삭제: 초대 기록(이름·요약·답변)을 통째로 지우고 목록에서 뺀다
+    // 작성 전(issued) 링크면 이용권 1부를 돌려준다(LAW-PAY-1201)
+    if (inv.status === "issued" && inv.o) {
+      const ord = await getOrder(e, inv.o);
+      if (ord && ord.petIssued > 0 && !ord.petDl.includes(iid)) { ord.petIssued -= 1; await saveOrder(e, ord); }
+    }
     await kv.delete(`i:${iid}`);
     await kv.delete(`r:${iid}`);
     rec.invites = rec.invites.filter((x) => x !== iid);

@@ -9,7 +9,7 @@ export function JudgmentImport({ selfName, onApply, defaultOpen }: { selfName?: 
     <ImportPanel
       id="rp-import"
       mode="judgment"
-      title="판결문·결정서·처분서 불러오기(선택)"
+      title="판결문·약식명령·사건처분결과증명서·불송치 결정 통지서 불러오기(선택)"
       defaultOpen={defaultOpen}
       intro={<>갖고 있는 판결문·약식명령·결정서·처분서(PDF 또는 사진)를 불러오면 사건번호·법원·선고일·죄명·주문·확정 표시와 <b>판결에서 인정된 사실</b>을 찾아 칸 채우기를 돕습니다. 꼭 필요한 것은 아니며, 없으면 직접 적으면 됩니다.</>}
       parse={(text) => {

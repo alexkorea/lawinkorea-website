@@ -89,8 +89,10 @@ export function UrgentPanel({ p }: { p: PrepState }) {
 
 export function DocView({ doc, foreignMark = true }: { doc: Doc; foreignMark?: boolean }) {
   return (
-    <div className="rp-doc" data-rp="doc" lang="ko">
-      {doc.draft && <div className="draft">【초안】 제출 전 내용을 확인하세요.</div>}
+    <div className={doc.watermark ? "rp-doc wm" : "rp-doc"} data-rp="doc" lang="ko" data-watermark={doc.watermark || undefined}>
+      {doc.watermark && <div className="rp-wm" aria-hidden="true">{Array.from({ length: 6 }, (_, i) => <span key={i}>{doc.watermark}</span>)}</div>}
+      {doc.watermark && <div className="draft" data-rp="wm-note">【{doc.watermark}】</div>}
+      {!doc.watermark && doc.draft && <div className="draft">【초안】 제출 전 내용을 확인하세요.</div>}
       {doc.blocks.map((b, i) => {
         switch (b.t) {
           case "title": return <div key={i} className="t">{b.text}</div>;
@@ -124,13 +126,15 @@ const stamp = () => { const d = new Date(); return `${d.getFullYear()}${String(d
 let askedAfterDl = false;
 export type AskClear = { onClear: () => void; note?: string };
 
-export function Downloads({ doc, disabled, note, onDone, askClear }: { doc: Doc; disabled?: boolean; note?: string; onDone?: (kind: "docx" | "pdf") => void; askClear?: AskClear }) {
+/** beforeDl: 내려받기 직전 확인(환불 불가 고지·이용권 사용 기록) — false 면 내려받지 않는다(LAW-PAY-1201) */
+export function Downloads({ doc, disabled, note, onDone, askClear, beforeDl }: { doc: Doc; disabled?: boolean; note?: string; onDone?: (kind: "docx" | "pdf") => void; askClear?: AskClear; beforeDl?: () => Promise<boolean> }) {
   const [busy, setBusy] = useState<string>("");
   const [msg, setMsg] = useState<string>("");
   const [ask, setAsk] = useState<"" | "ask" | "done">("");
   const afterDl = () => { if (askClear && !askedAfterDl) { askedAfterDl = true; setAsk("ask"); } };
-  const base = `${doc.fileBase}_${doc.draft ? "초안" : "최종본"}_${stamp()}`;
+  const base = `${doc.fileBase}_${doc.watermark ? "미리보기초안" : doc.draft ? "초안" : "최종본"}_${stamp()}`;
   async function word() {
+    if (beforeDl && !(await beforeDl())) return;
     setBusy("docx"); setMsg("");
     try {
       const { buildDocx, loadFont } = await import("../../lib/review-prep/docx");
@@ -142,6 +146,7 @@ export function Downloads({ doc, disabled, note, onDone, askClear }: { doc: Doc;
     setBusy("");
   }
   async function pdf() {
+    if (beforeDl && !(await beforeDl())) return;
     setBusy("pdf"); setMsg("");
     try {
       const { buildPdf } = await import("../../lib/review-prep/pdf");

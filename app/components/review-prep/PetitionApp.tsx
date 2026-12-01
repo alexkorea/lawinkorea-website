@@ -1,7 +1,10 @@
 "use client";
 import "./rp.css";
 import { useCallback, useEffect, useState } from "react";
-import { PETITION, emptyPrep, needsVictimWarning, hiddenRoles, petitionLinks, type PrepState } from "../../lib/review-prep/rules";
+import { PETITION, emptyPrep, needsVictimWarning, hiddenRoles, petitionLinks, isPending, noticeButPending, type PrepState } from "../../lib/review-prep/rules";
+import { PENDING_NOTE, NOTICE_PENDING_NOTE, WM_PENDING } from "../../lib/review-prep/compose";
+import { payApi, payHeader } from "../../lib/review-prep/pay";
+import { usePay, PayPanel, REFUND_CONFIRM } from "./PayPanel";
 import { loadPrep, loadOwner, saveOwner, loadStmt, clearApp, appSavedAt, pauseSaving, KEEP_DAYS, type OwnerRef } from "../../lib/review-prep/store";
 import { useResume } from "./Resume";
 import type { JMeta } from "../../lib/review-prep/compose";
@@ -11,7 +14,7 @@ import { rp, ROLE_LABEL, STATUS_KO } from "../../lib/review-prep/api";
 import type { Block, Doc } from "../../lib/review-prep/doc-model";
 import { UrgentPanel, DocView, Downloads } from "./ui";
 
-type Inv = { id: string; role: string; label: string; status: string; exp: number; sharedAt: string | null; editingAfterShare: boolean };
+type Inv = { id: string; role: string; label: string; status: string; exp: number; sharedAt: string | null; editingAfterShare: boolean; orderId?: string | null };
 type Owner = OwnerRef & { tokens?: Record<string, string> };
 
 export default function PetitionApp() {
@@ -39,7 +42,13 @@ export default function PetitionApp() {
   const [useAsk, setUseAsk] = useState(true);
   const hide = hiddenRoles(p);
   const roles = PETITION.roles.filter((r) => !hide.includes(r.id));
-  const ask = petitionLinks(p).find((l) => l.role === role);
+  // 같은 유형에 연결된 확인 부탁이 여러 개면 한 줄로 합친다
+  const asks = petitionLinks(p).filter((l) => l.role === role);
+  const ask = asks.length ? { ...asks[0], ask: asks.map((l) => l.ask).join(" / ") } : undefined;
+  // LAW-PAY-1201 선결제: 탄원 링크는 산 탄원서 부수만큼만
+  const pay = usePay();
+  const pending = isPending(p);
+  const credit = pay.summary.petLeft;
   useEffect(() => { if (hide.includes(role) && roles[0]) setRole(roles[0].id); }, [hide.join(","), role]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const resume = useResume("app", appSavedAt, clearApp);
@@ -71,12 +80,16 @@ export default function PetitionApp() {
         const c = await rp<{ caseId: string; ownerKey: string; exp: number }>("create_case");
         o = { caseId: c.caseId, ownerKey: c.ownerKey, exp: c.exp, tokens: {} };
       }
-      const r = await rp<{ invite: Inv; token: string }>("invite", { role, label, sharedName: name.trim(), summary: sentSummary }, { owner: `${o.caseId}.${o.ownerKey}` });
+      const po = pay.summary.petOrder;
+      if (!po) { setErr("탄원서 이용권이 없습니다. 위에서 탄원서 부수를 결제한 뒤 링크를 만들 수 있습니다."); setBusy(false); return; }
+      const r = await rp<{ invite: Inv; token: string }>("invite", { role, label, sharedName: name.trim(), summary: sentSummary, hide }, { owner: `${o.caseId}.${o.ownerKey}`, pay: payHeader(po) });
       o = { ...o, sharedName: name.trim(), summary, tokens: { ...(o.tokens || {}), [r.invite.id]: r.token } };
       saveOwner(o); setOwn(o); setList((l) => [...l, r.invite]); setLabel("");
+      void pay.refresh();
     } catch (e) {
       const c = (e as { code?: string }).code;
-      setErr(c === "too_many" ? "링크는 12개까지 만들 수 있습니다." : c === "unavailable" ? "지금은 탄원 링크 기능을 쓸 수 없습니다." : "링크를 만들지 못했습니다. 잠시 뒤 다시 시도해 주세요.");
+      setErr(c === "too_many" ? "링크는 12개까지 만들 수 있습니다." : c === "unavailable" ? "지금은 탄원 링크 기능을 쓸 수 없습니다." : c === "no_credit" || c === "pay_required" || c === "not_paid" ? "남은 탄원서 이용권이 없습니다. [탄원서 부수 추가 구매]로 부수를 늘려 주세요." : "링크를 만들지 못했습니다. 잠시 뒤 다시 시도해 주세요.");
+      if (c === "no_credit") void pay.refresh();
     }
     setBusy(false);
   }
@@ -86,7 +99,8 @@ export default function PetitionApp() {
       await rp("delete_invite", { inviteId: id }, { owner: auth });
       setList((l) => l.filter((v) => v.id !== id)); setOpen((o) => ({ ...o, [id]: null }));
       if (own?.tokens?.[id]) { const t = { ...own.tokens }; delete t[id]; const o2 = { ...own, tokens: t }; saveOwner(o2); setOwn(o2); }
-      setDone(after || "링크를 폐기하고 서버에 있던 작성 내용을 지웠습니다.");
+      setDone(after || "링크를 폐기하고 서버에 있던 작성 내용을 지웠습니다. 작성 전 링크였다면 탄원서 이용권 1부가 돌아왔습니다.");
+      void pay.refresh();
     } catch { setErr("지우지 못했습니다. 잠시 뒤 다시 눌러 주세요."); }
   }
   async function view(id: string) {
@@ -130,6 +144,9 @@ export default function PetitionApp() {
       <h1>가족·지인에게 탄원서 부탁하기</h1>
       <p className="rp-lead">탄원인 유형을 고르면 작성자별 링크가 만들어집니다. 링크를 복사해 직접 보내 주세요. 작성자가 직접 쓰고 확인한 탄원서만 여기서 내려받을 수 있습니다.</p>
       <UrgentPanel p={p} />
+      {pending && <p className="rp-banner warn" data-rp="pending-note">{PENDING_NOTE} 탄원서는 처분이 나온 뒤 이용권을 결제하고 요청할 수 있습니다.</p>}
+      {noticeButPending(p) && <div className="rp-banner urgent" data-rp="notice-pending"><p style={{ margin: 0 }}><b>{NOTICE_PENDING_NOTE}</b></p><div className="rp-btns" style={{ margin: "8px 0 0" }}><a className="rp-btn" href="/ko/urgent-consultation">긴급 상담 안내</a></div></div>}
+      <PayPanel pay={pay} need="pet" pending={pending} />
       {needsVictimWarning(p) && <p className="rp-banner urgent" data-rp="victim-warning">{PETITION.victim_warning}</p>}
       <p className="rp-banner info">탄원인에게는 아래에 적은 <b>이름과 짧은 요약만</b> 보입니다. 반성문이나 다른 탄원인의 답변은 보이지 않습니다. 링크와 작성 내용은 <b>14일</b> 뒤 자동으로 지워지며, 아래 <b>[지금 모두 삭제]</b>로 언제든 바로 지울 수 있습니다. 탄원서를 내려받았으면 서버 사본을 바로 지우세요.</p>
       {resume.note}
@@ -183,7 +200,9 @@ export default function PetitionApp() {
           </div>
         )}
         <div className="rp-q"><label htmlFor="rp-pl">구분 이름(선택, 신청인만 봄 — 예: 어머니, 김 반장)</label><input id="rp-pl" type="text" maxLength={30} value={label} onChange={(e) => setLabel(e.target.value)} /></div>
-        <button type="button" className="rp-btn" onClick={create} disabled={busy || avail === false} data-rp="create-link">{busy ? "만드는 중…" : "링크 만들기"}</button>
+        <p className={credit > 0 ? "rp-small" : "rp-banner warn"} data-rp="credit">{credit > 0 ? `남은 탄원서 이용권 ${credit}부 — 링크 1개에 1부를 씁니다. 작성 전 링크를 폐기하면 1부가 돌아옵니다.` : pending ? "형사절차가 끝난 뒤 탄원서 이용권을 결제하면 링크를 만들 수 있습니다." : "탄원서 이용권이 없습니다. 위 ‘완성본 이용권’에서 탄원서 부수를 결제하면 링크를 만들 수 있습니다."}</p>
+        <button type="button" className="rp-btn" onClick={create} disabled={busy || avail === false || credit < 1 || pending} data-rp="create-link">{busy ? "만드는 중…" : "링크 만들기"}</button>
+        {credit < 1 && !pending && pay.summary.petTotal > 0 && <a className="rp-btn sub" href="#rp-pay" data-rp="buy-more">탄원서 부수 추가 구매</a>}
         {err && <p className="rp-banner warn" role="alert">{err}</p>}
       </section>
 
@@ -203,8 +222,19 @@ export default function PetitionApp() {
               )}
               {open[v.id] && (
                 <div style={{ marginTop: 12 }}>
-                  <DocView doc={withApplicant(open[v.id]!, maskPreview)} />
-                  <Downloads doc={withApplicant(open[v.id]!, maskDoc)} note="문안은 작성자가 확인한 그대로입니다. 고쳐야 하면 작성자에게 다시 확인을 부탁하세요." onDone={() => setDlDone((d) => ({ ...d, [v.id]: true }))} askClear={{ onClear: () => { clearApp(); pauseSaving(); }, note: "필요서류 확인·반성문 입력과 이 기기의 탄원 링크 관리 기록이 지워집니다(서버의 탄원서 사본은 [서버 사본 바로 지우기]·[지금 모두 삭제]로 따로 지웁니다)." }} />
+                  <DocView doc={pending ? { ...withApplicant(open[v.id]!, maskPreview), watermark: WM_PENDING, draft: true } : withApplicant(open[v.id]!, maskPreview)} />
+                  {pending ? <p className="rp-banner warn" data-rp="dl-locked">형사절차가 끝난 뒤 완성본을 내려받을 수 있습니다(지금은 미리 준비 초안).</p> : (
+                  <>
+                  <p className="rp-banner warn" data-rp="refund-dl">완성본(Word·PDF)을 내려받으면 디지털 콘텐츠 특성상 이 탄원서 1부는 환불되지 않습니다.</p>
+                  <Downloads doc={withApplicant(open[v.id]!, maskDoc)} note="문안은 작성자가 확인한 그대로입니다. 고쳐야 하면 작성자에게 다시 확인을 부탁하세요." onDone={() => setDlDone((d) => ({ ...d, [v.id]: true }))} askClear={{ onClear: () => { clearApp(); pauseSaving(); }, note: "필요서류 확인·반성문 입력과 이 기기의 탄원 링크 관리 기록이 지워집니다(서버의 탄원서 사본은 [서버 사본 바로 지우기]·[지금 모두 삭제]로 따로 지웁니다)." }}
+                    beforeDl={async () => {
+                      const ord = pay.orders.find((o) => o.orderId === v.orderId);
+                      if (!dlDone[v.id] && !confirm(REFUND_CONFIRM)) return false;
+                      if (ord) { try { await payApi("use_pet", { orderId: ord.orderId, p4: ord.p4, inviteId: v.id }); } catch { /* 기록 실패해도 문서는 이미 결제된 링크 */ } }
+                      return true;
+                    }} />
+                  </>
+                  )}
                   {dlDone[v.id] && (
                     <p className="rp-banner ok" data-rp="dl-done">내려받기가 끝났습니다. 서버에 있는 사본은 더 필요 없으면 바로 지우세요.
                       <button type="button" className="rp-btn warn" style={{ marginLeft: 8 }} onClick={() => revoke(v.id, "서버 사본을 지웠습니다. 내려받은 파일은 이 기기에만 있습니다.")} data-rp="delete-server-copy">서버 사본 바로 지우기</button>

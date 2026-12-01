@@ -71,27 +71,27 @@ questions:
   disp_deadline: { label: "처분서에 적힌 기한(출국 기한 등)", type: date, when: { situation: [disposition] } }
   stay_status: { label: "지금 체류자격(예: E-9, F-6)", type: text }
   stay_expiry: { label: "체류기간 만료일", type: date }
+  # LAW-PAY-1201 추가 C(보스 8764·8766): 사범심사는 형사절차가 모두 끝난 뒤 — '진행 단계'가 아니라 '형사절차 결과'를 묻는다.
   stage:
-    label: "형사사건은 지금 어디에 있나요?"
+    label: "형사절차 결과는 어떻게 되었나요?"
     type: single
+    help: "사범심사는 수사·재판 등 형사절차가 모두 끝난 뒤 진행됩니다. 받은 처분·판결 서류에 적힌 결과를 고르세요. 항소·상고 중이면 '아직 재판 중'을 고르세요."
     options:
-      - { v: police, label: "경찰 조사 중" }
-      - { v: prosecution, label: "검찰 단계" }
-      - { v: trial, label: "재판 중" }
-      - { v: final, label: "결과가 확정됨" }
-      - { v: unknown, label: "모름" }
-  crim_result:
-    label: "형사처분 결과(받은 경우)"
-    type: single
-    options:
-      - { v: none_yet, label: "아직 결과 없음" }
-      - { v: no_charge, label: "불기소(혐의없음 등)" }
-      - { v: suspended_prosecution, label: "기소유예" }
+      - { v: no_charge, label: "무혐의·불기소(혐의없음·죄가안됨·공소권없음)" }
+      - { v: suspended_prosecution, label: "기소유예(교육이수조건부 포함)" }
       - { v: fine, label: "벌금(약식명령 포함)" }
-      - { v: suspended_sentence, label: "집행유예" }
+      - { v: sentence_suspended, label: "선고유예" }
+      - { v: probation, label: "집행유예" }
       - { v: prison, label: "실형" }
-      - { v: unknown, label: "모름" }
-  crim_final: { label: "그 결과는 확정되었나요?", type: single, options: [{ v: yes, label: "확정됨" }, { v: no, label: "아직 아님(항소 등)" }, { v: unknown, label: "모름" }] }
+      - { v: police_closed, label: "경찰 단계에서 끝남(불송치·즉결심판·훈방 등)" }
+      - { v: investigating, label: "아직 수사 중" }
+      - { v: on_trial, label: "아직 재판 중(항소·상고 포함)" }
+      - { v: unknown, label: "잘 모르겠음" }
+  no_charge_kind: { label: "불기소 이유(통지서에 적힌 대로)", type: single, when: { q: stage, in: [no_charge] }, options: [{ v: no_suspicion, label: "혐의없음" }, { v: no_crime, label: "죄가안됨" }, { v: no_right, label: "공소권없음" }, { v: unknown, label: "모름" }] }
+  pros_edu_cond: { label: "기소유예에 교육 이수 조건이 붙었나요?", type: single, when: { q: stage, in: [suspended_prosecution] }, options: [{ v: "yes", label: "교육이수조건부 기소유예" }, { v: "no", label: "조건 없음" }, { v: unknown, label: "모름" }] }
+  fine_route: { label: "벌금은 어떻게 정해졌나요?", type: single, when: { q: stage, in: [fine] }, options: [{ v: summary_order, label: "약식명령(법원에 가지 않고 서류로 받음)" }, { v: court, label: "정식재판 판결" }, { v: unknown, label: "모름" }] }
+  police_end: { label: "경찰 단계에서 어떻게 끝났나요?", type: single, when: { q: stage, in: [police_closed] }, options: [{ v: non_referral, label: "불송치 결정(통지서를 받음)" }, { v: summary_trial, label: "즉결심판" }, { v: other, label: "훈방·그 밖의 종결" }, { v: unknown, label: "모름" }] }
+  outcome_date: { label: "처분·판결이 나온 날(확정일을 알면 확정일)", type: date, when: { q: stage, in: [no_charge, suspended_prosecution, fine, sentence_suspended, probation, prison, police_closed] } }
   prior_same: { label: "예전에도 같은 종류의 사건이 있었나요?", type: single, options: [{ v: no, label: "없음" }, { v: yes, label: "있음" }, { v: unknown, label: "모름" }] }
   prior_immig: { label: "예전에 출입국 처분(범칙금·출국명령 등)을 받은 적이 있나요?", type: single, options: [{ v: no, label: "없음" }, { v: yes, label: "있음" }, { v: unknown, label: "모름" }] }
   prior_detail: { label: "예전 사건·처분을 간단히(언제, 무엇)", type: longtext, when: { any: [{ q: prior_same, in: [yes] }, { q: prior_immig, in: [yes] }] }, ph: "예: 2023년 음주운전 벌금" }
@@ -104,13 +104,35 @@ questions:
       - { v: all, label: "혐의 자체를 다퉈요" }
   facts_admitted: { label: "본인이 인정하거나 직접 확인한 사실", type: longtext, help: "언제·어디서·무엇을 — 직접 확인한 것만 적어 주세요.", ph: "예: 10-03 밤 회식 뒤 제 차 운전, 단속됨" }
   facts_disputed: { label: "다투는 사실(본인 기억과 다른 부분)", type: longtext, when: { q: dispute, in: [partial, all] }, ph: "예: 혈중알코올 수치가 기억과 다름" }
-  facts_judgment: { label: "판결·처분서에 적힌 사실이 본인 기억과 다르면 적어 주세요", type: longtext, when: { q: stage, in: [final] } }
+  facts_judgment: { label: "판결·처분서에 적힌 사실이 본인 기억과 다르면 적어 주세요", type: longtext, when: { q: stage, in: [no_charge, suspended_prosecution, fine, sentence_suspended, probation, prison, police_closed] } }
   victim_exists: { label: "피해를 입은 사람(또는 재산)이 있나요?", type: single, options: [{ v: person, label: "사람이 다쳤거나 피해를 입음" }, { v: property, label: "재산 피해만" }, { v: none, label: "피해자 없음" }, { v: unknown, label: "모름" }] }
   recovery_status: { label: "피해 회복(배상·사과·반환 등) 상태", type: status, when: { q: victim_exists, in: [person, property, unknown] } }
   recovery_detail: { label: "피해 회복을 위해 언제 무엇을 했나요", type: longtext, when: { q: victim_exists, in: [person, property, unknown] }, ph: "예: 11-20 피해 금액 반환" }
   correction_detail: { label: "잘못된 상태를 바로잡은 일(시정)", type: longtext, help: "예: 신고를 다시 했다, 일을 그만두었다", ph: "예: 11-05 체류지 변경 신고" }
   prevention_detail: { label: "다시 일어나지 않도록 실제로 바꾼 것", type: longtext, help: "이미 한 일만 적어 주세요. 계획은 다음 칸에.", ph: "예: 통근버스로 출퇴근" }
   plan_detail: { label: "앞으로 할 조치와 기한", type: longtext, ph: "예: 12월 교통안전교육 예정" }
+
+  # LAW-PAY-1201 추가 A (보스 8756·8764) 체류 경력·생활 근거지 — 모든 국적에 묻는다(증빙 서류로 출입국 기록을 요구하지 않음)
+  first_entry_year: { label: "처음 한국에 온 해", type: text, ph: "예: 2009", help: "숫자 4자리. 문서에는 입력한 그대로 적힙니다." }
+  stay_years: { label: "한국에서 지낸 기간(모두 합쳐 약 몇 년)", type: text, ph: "예: 15", help: "숫자만. 문서에는 '약 ○년'으로 입력한 그대로 적힙니다." }
+  abroad_history: { label: "그동안 출국하거나 해외에 오래 머문 적이 있나요?", type: single, options: [{ v: none, label: "거의 출국하지 않음" }, { v: short, label: "짧게 다녀온 적만 있음" }, { v: long, label: "해외에 오래 머문 적이 있음" }, { v: unknown, label: "모름" }] }
+  abroad_detail: { label: "오래 머문 기간과 사유", type: text, when: { q: abroad_history, in: [long] }, ph: "예: 2018년 6개월, 부친 병간호" }
+  family_in_korea: { label: "한국에 살고 있는 가족(해당 모두)", type: multi, options: [{ v: spouse, label: "배우자" }, { v: children, label: "자녀" }, { v: parents, label: "부모" }, { v: siblings, label: "형제자매" }, { v: none, label: "한국에 가족 없음" }] }
+  family_left_home: { label: "본국에 남아 있는 가족이 있나요?", type: single, options: [{ v: none, label: "없음 — 가족이 모두 한국에 있음" }, { v: some, label: "있음" }, { v: unknown, label: "모름" }] }
+  family_left_detail: { label: "본국에 남은 가족(관계만)", type: text, when: { q: family_left_home, in: [some] }, ph: "예: 큰아버지" }
+  home_base: { label: "본국에 집·직장·재산 같은 생활 근거지가 있나요?", type: single, help: "'없음'은 문서에 본인 진술로 적힙니다. 확인할 수 있는 자료가 있으면 함께 준비하세요.", options: [{ v: none, label: "없음" }, { v: some, label: "있음" }, { v: unknown, label: "모름" }] }
+  home_base_detail: { label: "생활 근거지가 없다는 사정(아는 것만)", type: longtext, when: { q: home_base, in: [none] }, ph: "예: 본국 집은 2015년에 팔았음" }
+
+  # LAW-PAY-1201 추가 8 (보스 8775) 사회 기여 — 모든 사건 공통 '해당 시 보강'(실제 한 활동만)
+  volunteer: { label: "공인된 기관에서 자원봉사한 경력이 있나요?", type: single, options: [{ v: "yes", label: "있음" }, { v: "no", label: "없음" }] }
+  volunteer_org: { label: "봉사한 기관(선택)", type: text, when: { q: volunteer, in: ["yes"] }, ph: "예: ○○구 자원봉사센터" }
+  volunteer_period: { label: "봉사 기간(선택)", type: text, when: { q: volunteer, in: ["yes"] }, ph: "예: 2025년 3월부터" }
+  volunteer_count: { label: "횟수·시간(선택)", type: text, when: { q: volunteer, in: ["yes"] }, ph: "예: 월 2회" }
+  volunteer_when: { label: "언제 시작했나요?", type: single, when: { q: volunteer, in: ["yes"] }, options: [{ v: before_ongoing, label: "사건 전부터 지금까지 하고 있음" }, { v: after_case, label: "사건 이후 시작해 하고 있음" }, { v: past, label: "예전에 했음(지금은 하지 않음)" }] }
+  donation: { label: "기부한 기록이 있나요?", type: single, options: [{ v: "yes", label: "있음" }, { v: "no", label: "없음" }] }
+  donation_org: { label: "기부처(선택)", type: text, when: { q: donation, in: ["yes"] }, ph: "예: 사회복지공동모금회" }
+  donation_period: { label: "기부 기간·횟수(선택)", type: text, when: { q: donation, in: ["yes"] }, ph: "예: 2024년부터 매달" }
+  donation_amount: { label: "기부 금액(선택 — 문서에만 그대로 적힘)", type: text, when: { q: donation, in: ["yes"] } }
 
   # 피해·배상 (교통사고·폭력·재산)
   injury_kind: { label: "피해 정도", type: single, options: [{ v: minor, label: "가벼운 부상" }, { v: serious, label: "중한 부상" }, { v: death, label: "사망" }, { v: property_only, label: "물건 피해만" }, { v: unknown, label: "모름" }] }
@@ -219,7 +241,7 @@ questions:
   edu_src:
     label: "먼저 받은 판결문·처분통지서·통지서에 교육·명령이 적혀 있는지 확인했나요?"
     type: single
-    help: "판결문의 '주문', 검찰 처분통지의 '조건', 면허 처분 통지서를 보면 알 수 있습니다."
+    help: "판결문의 '주문', 공소청(옛 검찰청) 처분통지의 '조건', 면허 처분 통지서를 보면 알 수 있습니다."
     options:
       - { v: has_order, label: "확인함 — 교육·명령이 적혀 있음" }
       - { v: no_order, label: "확인함 — 적혀 있지 않음" }
@@ -231,7 +253,7 @@ questions:
     when: { q: edu_src, set: true }
     options:
       - { v: court, label: "법원 명령(수강·이수·치료명령)" }
-      - { v: pros, label: "검찰 처분 조건(조건부 기소유예 등)" }
+      - { v: pros, label: "공소청(옛 검찰청) 처분 조건(조건부 기소유예 등)" }
       - { v: license, label: "면허 관련 교육 대상(특별교통안전교육)", when: { any: [{ offense: dui }, { offense: dui_refusal }, { offense: unlicensed }, { offense: injury_accident }, { offense: hit_and_run }] } }
       - { v: voluntary, label: "스스로 참여함(자발적)" }
       - { v: none, label: "해당 없음" }
@@ -240,10 +262,10 @@ questions:
   edu_court_org: { label: "[법원 명령] 교육·집행 기관", type: text, when: { q: edu_basis, in: [court] } }
   edu_court_date: { label: "[법원 명령] 날짜(예약일 또는 이수일)", type: date, when: { q: edu_basis, in: [court] } }
   edu_court_status: { label: "[법원 명령] 이행 상태", type: single, when: { q: edu_basis, in: [court] }, options: *edustat }
-  edu_pros_name: { label: "[검찰 처분 조건] 과정명(적힌 그대로)", type: text, when: { q: edu_basis, in: [pros] }, help: "모르면 비워 두세요. 실제 과정 이름만 적습니다." }
-  edu_pros_org: { label: "[검찰 처분 조건] 교육·집행 기관", type: text, when: { q: edu_basis, in: [pros] } }
-  edu_pros_date: { label: "[검찰 처분 조건] 날짜(예약일 또는 이수일)", type: date, when: { q: edu_basis, in: [pros] } }
-  edu_pros_status: { label: "[검찰 처분 조건] 이행 상태", type: single, when: { q: edu_basis, in: [pros] }, options: *edustat }
+  edu_pros_name: { label: "[공소청(옛 검찰청) 처분 조건] 과정명(적힌 그대로)", type: text, when: { q: edu_basis, in: [pros] }, help: "모르면 비워 두세요. 실제 과정 이름만 적습니다." }
+  edu_pros_org: { label: "[공소청(옛 검찰청) 처분 조건] 교육·집행 기관", type: text, when: { q: edu_basis, in: [pros] } }
+  edu_pros_date: { label: "[공소청(옛 검찰청) 처분 조건] 날짜(예약일 또는 이수일)", type: date, when: { q: edu_basis, in: [pros] } }
+  edu_pros_status: { label: "[공소청(옛 검찰청) 처분 조건] 이행 상태", type: single, when: { q: edu_basis, in: [pros] }, options: *edustat }
   edu_license_name: { label: "[면허 관련 교육] 과정명(적힌 그대로)", type: text, when: { q: edu_basis, in: [license] }, help: "모르면 비워 두세요. 실제 과정 이름만 적습니다." }
   edu_license_org: { label: "[면허 관련 교육] 교육·집행 기관", type: text, when: { q: edu_basis, in: [license] } }
   edu_license_date: { label: "[면허 관련 교육] 날짜(예약일 또는 이수일)", type: date, when: { q: edu_basis, in: [license] } }
@@ -267,12 +289,19 @@ docs:
   # 공통
   notice_copy: { name: "출입국 통지서·처분서", proves: "무엇을 언제까지 요청받았는지", how: "받은 서류를 그대로 보관(사본 준비)", alt: "문자·우편 봉투 사진", basis: "출입국관리법 시행규칙 서식", reviewed: "2026-12-01" }
   passport_arc: { name: "여권·외국인등록증", proves: "본인·체류자격 확인", how: "출석할 때 원본 지참", alt: "", basis: "출석 시 신원 확인 관행", note: "번호를 도구에 입력받지 않는다(지침 5절)", reviewed: "2026-12-01" }
-  case_status_note: { name: "사건 진행 상황 메모(사건 번호·담당 기관)", proves: "형사절차가 어디까지 왔는지", how: "받은 문자·출석요구서를 보고 본인이 정리", alt: "", basis: "", reviewed: "2026-12-01" }
-  case_result_cert: { name: "사건처분결과증명서", proves: "검찰 처분 결과", how: "검찰청 민원실 또는 형사사법포털 온라인 발급", alt: "불기소이유 통지서·처분 결과 통지 문자", basis: "검찰사건사무규칙, 형사사법포털 사건처분결과증명 발급", note: "온라인 발급 범위는 사건마다 다를 수 있음", reviewed: "2026-12-01" }
-  judgment: { name: "판결문 또는 약식명령", proves: "확정된 처분 내용", how: "선고한 법원 민원실에서 판결등본 신청(약식명령은 받은 서류 보관)", alt: "사건처분결과증명서", basis: "형사소송법 제45조(재판서 등본 청구)", note: "공개 화면에서 업로드를 요구하지 않는다", reviewed: "2026-12-01" }
-  fine_paid: { name: "벌금 납부 확인 자료", proves: "벌금을 냈다는 사실", how: "납부 영수증 보관 또는 검찰청 징수 담당 확인", alt: "계좌이체 내역", basis: "형의 집행 및 수용자의 처우, 검찰 징수사무규칙", reviewed: "2026-12-01" }
+  case_status_note: { name: "사건 진행 상황 메모(사건 번호·담당 기관)", proves: "형사절차가 어디까지 왔는지(형사절차용 — 사범심사 제출 서류 아님)", how: "받은 문자·출석요구서를 보고 본인이 정리", alt: "", basis: "", reviewed: "2026-12-01" }
+  # LAW-PAY-1201 추가 C-6·7 (보스 8766·8768) 형사절차 결과별 서류 — 명칭은 pay_basis_research.md 확인 결과 반영
+  judgment_copy: { name: "판결문(판결등본)", proves: "법원이 선고한 판결 내용", how: "선고한 법원 민원실에 판결등본 교부 신청(받은 판결문이 있으면 그 사본)", alt: "", basis: "형사소송법 제45조(재판서 등본 청구), scourt.go.kr FAQ '판결등본교부신청서'(2026-12-01 확인)", reviewed: "2026-12-01" }
+  judgment_final_cert: { name: "판결확정증명원", proves: "판결이 확정된 사실", how: "형사사법포털(kics.go.kr) 제증명 신청의 '형사재판 확정증명' 또는 판결한 법원 민원실에서 확인", alt: "형사재판 확정증명(형사사법포털)", basis: "보스 8766. 2026-12-01 확인: kics.go.kr 제증명(공소청) '형사재판 확정증명'. 법원 '판결확정증명' FAQ 는 민사 안내라 형사 발급 메뉴는 미확인", reviewed: "2026-12-01" }
+  summary_order_copy: { name: "약식명령등본(확정 여부 확인)", proves: "약식명령으로 정해진 벌금과 확정 여부", how: "받은 약식명령 원본 보관 또는 법원 민원실에 등본 신청 — 확정되었는지도 함께 확인", alt: "", basis: "보스 8766", reviewed: "2026-12-01" }
+  fine_paid: { name: "벌금 납부 영수증", proves: "벌금을 낸 사실", how: "납부 때 받은 영수증 보관(없으면 공소청(옛 검찰청) 징수 담당에 확인)", alt: "계좌이체 내역", basis: "보스 8766, 공소청법 2026-10-02 시행(보스 8768)", reviewed: "2026-12-01" }
+  summary_trial_doc: { name: "즉결심판 결과 서류", proves: "즉결심판으로 정해진 결과", how: "받은 즉결심판 서류 보관(없으면 즉결심판을 청구한 경찰서에 확인)", alt: "", basis: "보스 8766", reviewed: "2026-12-01" }
+  pros_result_doc: { name: "공소청(옛 검찰청)의 불기소·기소유예 처분결과 통지서 또는 처분결과 증명서", proves: "불기소·기소유예 처분 결과", how: "받은 처분결과 통지서 보관. 증명서는 형사사법포털(kics.go.kr) 제증명 신청의 '사건처분결과 증명'으로 신청해 가까운 공소청에서 받거나 공소청 민원실에서 발급", alt: "처분결과 통지서", basis: "보스 8766·8768. 2026-12-01 확인: kics.go.kr 민원 및 제증명 신청>제증명 신청(ppm00202) 공소청 항목명 '사건처분결과 증명', 공소청사건사무규칙 별지 제183호서식(2026-10-01 개정) 서식명 '사건결정결과 증명서' — 두 이름이 달라 넓은 표기 유지. spo.go.kr 민원 안내: 포털 온라인 신청 후 가까운 공소청 수령. 출범 전 서류 인정: 공소청법 부칙 제6조제4항(검찰청 처분은 공소청 처분으로 봄) — 증명서 직접 언급 문구는 미확인", reviewed: "2026-12-01" }
+  pros_edu_cert: { name: "교육 이수 확인서(교육이수조건부 기소유예)", proves: "기소유예 조건인 교육을 마친 사실", how: "교육을 실시한 기관에서 발급", alt: "교육 출석 기록", basis: "보스 8766", reviewed: "2026-12-01" }
+  police_nonreferral_doc: { name: "불송치 결정 통지서(수사결과 통지서 — 불송치)", proves: "경찰이 사건을 송치하지 않기로 결정한 사실", how: "받은 통지서 보관(없으면 담당 경찰서에 문의)", alt: "형사사법포털(kics.go.kr) 통지서 조회 화면", basis: "보스 8766. 2026-12-01 확인: 경찰수사규칙 별지 제102호서식 '수사결과 통지서(피의자ㆍ불송치)', kics '통지서 조회' 메뉴", reviewed: "2026-12-01" }
+  police_end_note: { name: "경찰 단계 종결 경위 메모(담당 경찰서·날짜)", proves: "경찰 단계에서 사건이 어떻게 끝났는지", how: "받은 문자·서류를 보고 본인이 정리", alt: "", basis: "", reviewed: "2026-12-01" }
+  outcome_unknown_note: { name: "받은 형사절차 서류(통지서·판결문·문자) 전부", proves: "형사절차가 어떤 결과로 끝났는지", how: "받은 서류를 모아 결과(불기소·기소유예·벌금·판결 등)를 확인 — 모르면 상담 때 함께 확인", alt: "", basis: "", reviewed: "2026-12-01" }
   trial_docs: { name: "공소장·재판 진행 자료", proves: "재판에서 다투는 내용과 진행 상황", how: "법원에서 받은 서류 보관", alt: "사건 진행 메모", basis: "형사소송법 제266조(공소장 부본 송달)", reviewed: "2026-12-01" }
-  immig_fact_cert: { name: "출입국에 관한 사실증명", proves: "입국·출국 기록과 국내 체류 기간", how: "정부24 온라인 또는 출입국·외국인관서에서 발급", alt: "여권 출입국 도장", basis: "출입국관리법 제88조, 체류민원 매뉴얼 수수료표 '출입국에 관한 사실증명'", note: "하이코리아 온라인 발급 범위는 별도 확인", reviewed: "2026-12-01" }
   statement_doc: { name: "본인 반성문(이 도구로 작성)", proves: "사건 경위·회복·재발방지·체류 사정", how: "이 도구 '반성문 쓰기'에서 작성 후 직접 서명", alt: "", basis: "", reviewed: "2026-12-01" }
   petition_doc: { name: "가족·지인 탄원서(이 도구로 요청)", proves: "주변 사람이 직접 본 변화와 출국 시 영향", how: "이 도구 '탄원서 요청'에서 링크를 보내 작성자가 직접 확인·서명", alt: "", basis: "", reviewed: "2026-12-01" }
 
@@ -324,6 +353,12 @@ docs:
   stop_work_proof: { name: "일을 그만둔 자료(퇴사 확인 등)", proves: "허가 없는 근무를 멈춘 날짜", how: "회사 퇴사 확인서, 마지막 급여 내역", alt: "", basis: "", reviewed: "2026-12-01" }
   invitation_docs: { name: "초청·제출 서류 사본과 경위 정리", proves: "어떤 서류가 어떻게 제출되었는지", how: "보관 사본 + 본인 경위서", alt: "", basis: "출입국관리법 제7조의2(허위초청 등의 금지)", reviewed: "2026-12-01" }
 
+  # LAW-PAY-1201 추가 A·8
+  family_stay_docs: { name: "가족들의 외국인등록사실증명 또는 체류 자료(가족관계 확인서류와 함께)", proves: "가족이 한국에 함께 살고 있는 사실", how: "외국 국적 가족은 외국인등록사실증명 등 체류 자료, 한국 국적 가족은 주민등록등본 — 가족관계는 가족관계증명서 또는 본국 발급 서류(번역)", alt: "", basis: "보스 8756", reviewed: "2026-12-01" }
+  home_base_statement: { name: "본국 생활 근거지에 관한 본인 진술과 확인 가능한 자료", proves: "본국에 집·직장·재산 같은 생활 근거지가 없다는 사정", how: "본인이 사정을 적어 서명(반성문 '체류 유지 요청'에 함께 적힘) + 확인할 수 있는 자료가 있으면 함께(예: 본국 집 매각 서류). 확인되지 않는 사실은 단정하지 않습니다", alt: "", basis: "보스 8756 '본인 진술 + 확인 가능한 자료' 수준", reviewed: "2026-12-01" }
+  volunteer_cert: { name: "자원봉사 활동 확인서", proves: "공인된 기관에서 실제로 봉사한 기간·횟수", how: "1365 자원봉사포털 '자원봉사 실적확인서 발급' 또는 사회복지자원봉사인증관리(VMS) '실적인증서 발급'에서 출력", alt: "봉사한 기관의 확인서", basis: "보스 8775. 2026-12-01 확인: 1365.go.kr 메뉴 '자원봉사 실적확인서 발급', vms.or.kr 메뉴 '실적인증서 발급'", reviewed: "2026-12-01" }
+  donation_receipt: { name: "기부금 영수증 또는 기부처가 발급한 기부 확인서", proves: "실제로 기부한 사실과 기간", how: "기부한 단체에 발급 요청", alt: "홈택스 연말정산 간소화 기부금 내역(기부단체가 전자기부금영수증을 발급했거나 자료를 낸 경우에만 조회됨)", basis: "보스 8775. 2026-12-01 확인: 국세상담센터 '기부단체에서 전자기부금영수증을 발급하거나 연말정산간소화를 통해 기부금 자료제출한 경우에만 조회 가능', 홈택스 '기부금영수증 출력'", reviewed: "2026-12-01" }
+
   # 체류 사정
   family_relation: { name: "가족관계 서류", proves: "한국에 있는 가족과의 관계", how: "한국 국적 가족은 가족관계증명서·혼인관계증명서(대법원 전자가족관계등록시스템·주민센터), 외국 국적 가족은 본국 발급 서류+번역", alt: "외국인등록 사실증명(가족)", basis: "가족관계의 등록 등에 관한 법률 제15조", reviewed: "2026-12-01" }
   care_record: { name: "병원 동행·돌봄·간병 기록", proves: "누가 얼마나 자주 돌보는지", how: "병원 동행 기록, 간병 일지", alt: "", basis: "", reviewed: "2026-12-01" }
@@ -334,8 +369,8 @@ docs:
 
   # ── LAW-DOCS-1201 (보스 8698·8699) 추가 서류 ───────────────────────────────
   # 교육·명령
-  order_judgment_part: { name: "판결문·명령서 중 수강·이수·치료명령 부분", proves: "법원이 부과한 교육·치료의 종류와 시간", how: "받은 판결문(약식명령)에서 해당 부분 표시", alt: "사건처분결과증명서", basis: "보스 8698 2절·3절", reviewed: "2026-12-01" }
-  pros_condition_doc: { name: "검찰 처분통지 또는 조건 안내 문서", proves: "기소유예에 붙은 교육 조건과 기한", how: "받은 처분통지서·안내문 보관(없으면 담당 검찰청에 문의)", alt: "사건처분결과증명서", basis: "보스 8698 3절 교육이수조건부 기소유예", reviewed: "2026-12-01" }
+  order_judgment_part: { name: "판결문·명령서 중 수강·이수·치료명령 부분", proves: "법원이 부과한 교육·치료의 종류와 시간", how: "받은 판결문(약식명령)에서 해당 부분 표시", alt: "약식명령등본·판결등본", basis: "보스 8698 2절·3절", reviewed: "2026-12-01" }
+  pros_condition_doc: { name: "공소청(옛 검찰청) 처분통지 또는 조건 안내 문서", proves: "기소유예에 붙은 교육 조건과 기한", how: "받은 처분통지서·안내문 보관(없으면 담당 공소청(옛 검찰청)에 문의)", alt: "처분결과 통지서", basis: "보스 8698 3절 교육이수조건부 기소유예", reviewed: "2026-12-01" }
   exec_agency_record: { name: "집행기관의 이행 확인자료(보호관찰소 등)", proves: "명령받은 교육·치료를 실제로 이행한 날짜와 시간", how: "관할 보호관찰소 또는 명령서에 적힌 집행기관에 이행 확인 요청", alt: "출석 안내 문자·일정표", basis: "법무부 범죄예방정책국(cppb.go.kr) 수강명령 집행 — 보호관찰소 업무", reviewed: "2026-12-01" }
   edu_cert: { name: "교육 이수증·참석 확인서", proves: "교육을 실제로 받은 사실과 날짜", how: "교육 기관에서 발급(발급 여부는 기관에 확인)", alt: "예약·출석 문자, 수강 영수증", basis: "보스 8699 6절 교육 카드", reviewed: "2026-12-01" }
   edu_reservation: { name: "교육 예약·신청 내역", proves: "교육을 신청했고 받을 날짜가 정해진 사실(아직 이수 전)", how: "예약 화면 캡처·신청 확인 문자", alt: "", basis: "보스 8698 2절 '아직 교육 전이면 예약 내역이나 참석 예정일'", reviewed: "2026-12-01" }
@@ -427,13 +462,26 @@ docs:
 common_docs:
   - { doc: notice_copy, tier: core, when: { situation: [summons, supplement, disposition] } }
   - { doc: passport_arc, tier: core }
-  - { doc: case_status_note, tier: core, when: { q: stage, in: [police, prosecution, unknown] } }
-  - { doc: case_result_cert, tier: core, when: { q: crim_result, in: [no_charge, suspended_prosecution] } }
-  - { doc: judgment, tier: core, when: { q: crim_result, in: [fine, suspended_sentence, prison] } }
-  - { doc: fine_paid, tier: support, when: { q: crim_result, in: [fine] } }
-  - { doc: trial_docs, tier: core, when: { q: stage, in: [trial] } }
-  - { doc: immig_fact_cert, tier: support }
+  # 형사절차 결과별(보스 8766) — 사범심사는 절차가 끝난 뒤이므로 '결과 서류'만 제출 목록에
+  - { doc: pros_result_doc, tier: core, when: { q: stage, in: [no_charge, suspended_prosecution] }, use: "2026년 10월 2일 공소청 출범 전에 옛 검찰청에서 받은 처분 서류도 같은 서류로 냅니다" }
+  - { doc: pros_edu_cert, tier: core, when: { all: [{ q: stage, in: [suspended_prosecution] }, { q: pros_edu_cond, in: ["yes"] }] } }
+  - { doc: judgment_copy, tier: core, when: { any: [{ q: stage, in: [sentence_suspended, probation, prison] }, { all: [{ q: stage, in: [fine] }, { q: fine_route, in: [court, unknown] }] }] } }
+  - { doc: judgment_final_cert, tier: core, when: { any: [{ q: stage, in: [sentence_suspended, probation, prison] }, { all: [{ q: stage, in: [fine] }, { q: fine_route, in: [court, unknown] }] }] } }
+  - { doc: summary_order_copy, tier: core, when: { all: [{ q: stage, in: [fine] }, { not: { q: fine_route, in: [court] } }] } }
+  - { doc: fine_paid, tier: core, when: { q: stage, in: [fine] } }
+  - { doc: summary_trial_doc, tier: core, when: { all: [{ q: stage, in: [police_closed] }, { q: police_end, in: [summary_trial] }] } }
+  - { doc: police_nonreferral_doc, tier: core, when: { all: [{ q: stage, in: [police_closed] }, { q: police_end, in: [non_referral] }] } }
+  - { doc: police_end_note, tier: core, when: { all: [{ q: stage, in: [police_closed] }, { not: { q: police_end, in: [summary_trial, non_referral] } }] } }
+  - { doc: outcome_unknown_note, tier: core, when: { any: [{ q: stage, in: [unknown] }, { not: { q: stage, set: true } }] } }
+  # 수사·재판 중 — '형사절차용 참고'로만 따로(사범심사 제출 서류 목록에서 뺌, 보스 8764 3)
+  - { doc: case_status_note, tier: core, ref: true, when: { q: stage, in: [investigating, on_trial] } }
+  - { doc: trial_docs, tier: core, ref: true, when: { q: stage, in: [on_trial] } }
   - { doc: statement_doc, tier: core }
+  # 체류 경력·생활 근거지(추가 A) · 사회 기여(추가 8) — 해당 시 보강
+  - { doc: family_stay_docs, tier: support, when: { q: family_in_korea, in: [spouse, children, parents, siblings] } }
+  - { doc: home_base_statement, tier: support, when: { q: home_base, in: [none] } }
+  - { doc: volunteer_cert, tier: support, when: { q: volunteer, in: ["yes"] }, use: "실제로 한 활동만 — 사건 이후 시작했다면 그 사실 그대로" }
+  - { doc: donation_receipt, tier: support, when: { q: donation, in: ["yes"] } }
   - { doc: petition_doc, tier: support }
   # 교육·명령 (근거별) — 상태는 교육 카드의 이행 상태와 같다
   - { doc: order_judgment_part, tier: core, when: { q: edu_basis, in: [court] } }
@@ -533,7 +581,7 @@ children:
 # ── 교육·명령 (보스 8699 6절) — 교육을 먼저 권하지 않고 통지서·판결문부터 확인 ──
 edu:
   kinds: [court, pros, license, voluntary]
-  kind_labels: { court: "법원 명령", pros: "검찰 처분 조건", license: "면허 관련 교육", voluntary: "자발적 참여" }
+  kind_labels: { court: "법원 명령", pros: "공소청(옛 검찰청) 처분 조건", license: "면허 관련 교육", voluntary: "자발적 참여" }
   # 교육 카드. kind 로 고른 근거와 offenses(비우면 모든 사건)로 맞춘다 — 앞에 있는 것이 우선.
   # cert: true = 이수증·확인서 발급이 확인된 과정. false 면 카드에 '참석·이행 확인서 발급 가능 여부를 기관에 문의' 표시.
   programs:
@@ -543,9 +591,9 @@ edu:
       name: "특별교통안전교육"
       target: "운전면허 정지·취소 처분을 받은 사람, 벌점이 있는 운전자"
       where: "한국도로교통공단 안전운전 통합민원(safedriving.or.kr) · 고객센터 1577-1120"
-      evidence: "교육이수증. 아직 교육 전이면 예약 내역·참석 예정일"
+      evidence: "교육 이수 확인서(공단 안전운전 통합민원에서 발급 방법 확인). 아직 교육 전이면 예약 내역·참석 예정일"
       cert: true
-      basis: "safedriving.or.kr 메인 '특별교통안전교육 — 운전면허정지 및 취소자, 벌점 보유 운전자', 고객센터 1577-1120 (2026-12-01 확인). 이수증 출력은 보스 8698 2절 기준(사이트 첫 화면에서 출력 메뉴는 못 봄)"
+      basis: "safedriving.or.kr 메인 '특별교통안전교육 — 운전면허정지 및 취소자, 벌점 보유 운전자', 고객센터 1577-1120 (2026-12-01 확인). 표현은 맥7 판정(LAW-PAY-1201 추가 B-2): 이수증 출력 단정 대신 '교육 이수 확인서(공단 안전운전 통합민원에서 발급 방법 확인)'"
     - id: tr_court
       kind: court
       offenses: [dui, dui_refusal, unlicensed, injury_accident, hit_and_run]
@@ -604,9 +652,9 @@ edu:
       kind: pros
       offenses: [drug_use, drug_trade]
       name: "교육이수조건부 기소유예 재활교육"
-      target: "검찰이 교육 이수를 조건으로 기소유예한 사람"
-      where: "처분통지에 적힌 실시기관(한국마약퇴치운동본부 함께한걸음센터 등) · 마약류 전화상담 1342(용기한걸음센터)"
-      evidence: "검찰 처분통지·조건 안내 문서, 지정 재활교육 이행 확인자료, 완료일과 교육기관"
+      target: "검사가 교육 이수를 조건으로 기소유예한 사람"
+      where: "처분통지에 적힌 실시기관 — 함께한걸음센터 등 · 전화상담 1342(용기한걸음센터)"
+      evidence: "공소청(옛 검찰청) 처분통지·조건 안내 문서, 지정 재활교육 이행 확인자료, 완료일과 교육기관"
       cert: false
       basis: "보스 8698 3절. 1342 = 식약처 mfds.go.kr '1342 용기한걸음센터(24시 마약류 전화상담)', 함께한걸음센터 = 한국마약퇴치운동본부 drugfree.or.kr 사회재활 (2026-12-01 확인). 재활교육 이수 확인서 발급은 공식 사이트에서 확인 못 함"
     - id: pros_prostitution
@@ -621,7 +669,7 @@ edu:
     - id: pros_generic
       kind: pros
       offenses: []
-      name: "검찰 처분에 붙은 교육 조건"
+      name: "공소청(옛 검찰청) 처분에 붙은 교육 조건"
       target: "처분통지에 교육 조건이 적힌 사람"
       where: "처분통지에 적힌 실시기관"
       evidence: "처분통지·조건 안내 문서 + 이행 확인자료"
@@ -632,7 +680,7 @@ edu:
       offenses: [drug_use, drug_trade]
       name: "마약류 초기상담·개별상담·재활 프로그램"
       target: "스스로 상담·재활을 시작한 사람과 가족"
-      where: "한국마약퇴치운동본부 함께한걸음센터 등 실제 이용 기관 · 마약류 전화상담 1342(용기한걸음센터, 24시간)"
+      where: "실제 이용 기관 — 함께한걸음센터 등 · 전화상담 1342(용기한걸음센터)"
       evidence: "초기상담·출석·프로그램 참여 확인자료, 치료·재활 계획, 후속 참여 기록"
       cert: false
       basis: "보스 8698 3절, mfds.go.kr 1342 용기한걸음센터 24시 전화상담 확인(2026-12-01)"
@@ -743,7 +791,7 @@ doc_sets:
     - { doc: message_records, tier: core, use: "지우지 말고 보존" }
     - { doc: role_case_docs, tier: core, when: { q: dispute, in: [partial, all] } }
   drug:
-    - { doc: case_progress_docs, tier: core, when: { any: [{ q: dispute, in: [partial, all] }, { q: stage, in: [police, prosecution] }] } }
+    - { doc: case_progress_docs, tier: core, ref: true, when: { q: stage, in: [investigating, on_trial] } }
     - { doc: issue_records, tier: support, when: { q: dispute, in: [partial, all] }, use: "다투는 부분과 관련된 자료만" }
     - { doc: order_judgment_part, tier: core, when: { q: orders, in: [course, treatment_order, probation] } }
     - { doc: order_compliance_proof, tier: core, status_q: orders_compliance, when: { q: orders, in: [course, probation, treatment_order, protection] } }
@@ -755,7 +803,7 @@ doc_sets:
     - { doc: maintenance_proof, tier: support, when: { all: [{ q: maintenance_record, in: [yes] }, { not: { q: dispute, in: [partial, all] } }] } }
   drugtrade:
     - { doc: role_case_docs, tier: core, use: "본인 역할과 판단이 확정됐는지" }
-    - { doc: case_progress_docs, tier: core, when: { q: stage, in: [police, prosecution, trial, unknown] } }
+    - { doc: case_progress_docs, tier: core, ref: true, when: { q: stage, in: [investigating, on_trial] } }
     - { doc: order_judgment_part, tier: core, when: { q: orders, in: [course, treatment_order, probation] } }
     - { doc: order_compliance_proof, tier: core, status_q: orders_compliance, when: { q: orders, in: [course, probation, treatment_order, protection] } }
     - { doc: treatment_cert, tier: core, status_q: treatment, when: { all: [{ q: drug_use_confirmed, in: [confirmed] }, { q: treatment, in: [done_ev, done_noev, partial, ongoing] }] }, use: "사용·의존이 확인된 경우에만" }
@@ -773,7 +821,6 @@ doc_sets:
     - { doc: compensation_proof, tier: support, status_q: returned, when: { q: returned, in: [done_ev, done_noev, partial] }, use: "확인된 피해의 회복" }
     - { doc: account_close_proof, tier: support, status_q: account_stopped, when: { q: account_stopped, in: [done_ev, done_noev, partial] } }
   immig:
-    - { doc: immig_fact_cert, tier: core }
     - { doc: work_records, tier: core, when: { q: viol_records, in: [contract, pay] } }
     - { doc: permit_records, tier: core }
     - { doc: prior_contact_records, tier: core, when: { q: prior_contact, in: [apply, reserve, inquiry] } }

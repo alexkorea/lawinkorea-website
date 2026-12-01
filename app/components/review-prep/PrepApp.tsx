@@ -1,13 +1,16 @@
 "use client";
 import "./rp.css";
 import { useEffect, useMemo, useState } from "react";
-import { RULES, evalCond, caseQuestionPlan, buildChecklist, needsVictimWarning, PETITION, TIER_LABEL, type PrepState, type Question, type Child, emptyPrep, EDU_Q, isCriminal, eduCards, childList, childName, childOpt, hiddenRoles, petitionLinks, selectedCases } from "../../lib/review-prep/rules";
+import { RULES, evalCond, caseQuestionPlan, buildChecklist, needsVictimWarning, PETITION, TIER_LABEL, type PrepState, type Question, type Child, emptyPrep, EDU_Q, isCriminal, eduCards, childList, childName, childOpt, hiddenRoles, petitionLinks, selectedCases, isPending, noticeButPending } from "../../lib/review-prep/rules";
 import { loadPrep, savePrep, clearAll, clearApp, appSavedAt, pauseSaving, KEEP_DAYS } from "../../lib/review-prep/store";
 import { useResume } from "./Resume";
-import { composeChecklist, isDisputed } from "../../lib/review-prep/compose";
+import { composeChecklist, isDisputed, PENDING_NOTE, NOTICE_PENDING_NOTE } from "../../lib/review-prep/compose";
 import { Field, UrgentPanel, Downloads, StatusSelect } from "./ui";
 
-const BASIC = ["notice_title", "notice_received", "notice_attend", "notice_supplement_due", "notice_requested", "stay_status", "stay_expiry", "stage", "crim_result", "crim_final", "prior_same", "prior_immig", "prior_detail"];
+const BASIC = ["notice_title", "notice_received", "notice_attend", "notice_supplement_due", "notice_requested", "stay_status", "stay_expiry", "stage", "no_charge_kind", "pros_edu_cond", "fine_route", "police_end", "outcome_date", "prior_same", "prior_immig", "prior_detail"];
+// LAW-PAY-1201 추가 A 체류 경력·생활 근거지(모든 국적) · 추가 8 사회 기여(모든 사건 공통, 해당 시 보강)
+const STAYH = ["first_entry_year", "stay_years", "abroad_history", "abroad_detail", "family_in_korea", "family_left_home", "family_left_detail", "home_base", "home_base_detail"];
+const CONTRIB = ["volunteer", "volunteer_org", "volunteer_period", "volunteer_count", "volunteer_when", "donation", "donation_org", "donation_period", "donation_amount"];
 const FACTS = ["dispute", "facts_admitted", "facts_disputed", "facts_judgment", "victim_exists", "recovery_status", "recovery_detail", "correction_detail", "prevention_detail", "plan_detail"];
 const DISP = ["disp_name", "disp_received", "disp_deadline", "notice_requested"];
 
@@ -79,8 +82,11 @@ export default function PrepApp() {
 
       {step === "basic" && (
         <section className="rp-card" data-step="basic">
-          <h2>통지·체류·형사절차</h2>
+          <h2>통지·체류·형사절차 결과</h2>
+          <p className="rp-help">사범심사는 경찰 조사·검사 처분·법원 판결 등 형사절차가 모두 끝난 뒤 진행됩니다. 형사절차 결과는 받은 처분·판결 서류를 보고 골라 주세요.</p>
           {qs(BASIC)}
+          {isPending(p) && <p className="rp-banner warn" data-rp="pending-note">{PENDING_NOTE}</p>}
+          {noticeButPending(p) && <NoticePending />}
         </section>
       )}
 
@@ -123,7 +129,7 @@ export default function PrepApp() {
               <h3>교육·명령 — 먼저 판결문·통지서를 확인하세요</h3>
               <p className="rp-help">교육을 먼저 고르지 마세요. 판결문·처분통지서·면허 처분 통지서에 교육이나 명령이 적혀 있는지부터 확인하고, 적힌 근거대로 고릅니다. 예약만 한 것과 이수한 것은 다른 상태로 고릅니다.</p>
               {qs(EDU_Q.slice(0, 1))}
-              {p.answers.edu_src === "not_checked" && <p className="rp-banner warn" data-rp="edu-check-first">판결문의 &apos;주문&apos;, 검찰 처분통지의 &apos;조건&apos;, 면허 처분 통지서를 먼저 확인한 뒤 아래를 고르는 것이 정확합니다. 모르면 &apos;모름&apos;을 고르세요.</p>}
+              {p.answers.edu_src === "not_checked" && <p className="rp-banner warn" data-rp="edu-check-first">판결문의 &apos;주문&apos;, 공소청(옛 검찰청) 처분통지의 &apos;조건&apos;, 면허 처분 통지서를 먼저 확인한 뒤 아래를 고르는 것이 정확합니다. 모르면 &apos;모름&apos;을 고르세요.</p>}
               {qs(EDU_Q.slice(1))}
             </div>
           )}
@@ -143,12 +149,23 @@ export default function PrepApp() {
           <h2>사실관계와 이미 한 조치</h2>
           <p className="rp-help">이미 한 일과 앞으로 할 일을 나눠 적어 주세요. 하지 않은 일을 한 것처럼 적으면 오히려 불리할 수 있습니다.</p>
           {qs(FACTS)}
+          <div className="rp-card" data-rp="contrib">
+            <h3 style={{ marginTop: 0 }}>사회 기여 자료 <span className="rp-tier support">해당 시 보강</span></h3>
+            <p className="rp-help">실제로 한 활동만 적어 주세요. 사건 이후 시작했다면 그 사실 그대로 적힙니다. 금액은 문서에만 입력한 그대로 들어갑니다.</p>
+            {victimCase(p) && <p className="rp-banner info" data-rp="contrib-victim">봉사·기부는 피해 회복을 대신하지 않습니다. 피해 회복(배상·합의 등)은 위 칸에 따로 적어 주세요.</p>}
+            {qs(CONTRIB)}
+          </div>
         </section>
       )}
 
       {step === "stay" && (
         <section className="rp-card" data-step="stay">
           <h2>한국에 계속 있어야 하는 구체적인 사정</h2>
+          <div className="rp-card" data-rp="stay-history">
+            <h3 style={{ marginTop: 0 }}>체류 경력과 생활 근거지</h3>
+            <p className="rp-help">한국에서 얼마나 오래 살았는지, 가족이 어디에 있는지, 본국에 돌아갈 생활 근거지가 있는지를 적습니다. 입력한 내용만 반성문 ‘체류 유지 요청’에 들어갑니다. 출입국 기록은 출입국에서 직접 확인하므로 따로 발급할 필요가 없습니다.</p>
+            {qs(STAYH)}
+          </div>
           <p className="rp-help">&apos;자녀가 있다&apos;에서 끝내지 말고, 누가 어떤 도움에 기대고 있는지, 출국하면 무엇이 바뀌는지 적어 주세요.</p>
           <div className="rp-opts">
             {RULES.stay_needs.map((n) => <label key={n.id} className="rp-opt"><input type="checkbox" data-need={n.id} checked={p.needs.includes(n.id)} onChange={(e) => toggle("needs", n.id, e.target.checked)} /><span>{n.label}</span></label>)}
@@ -183,6 +200,17 @@ export default function PrepApp() {
 }
 
 type SetP = (f: (s: PrepState) => PrepState) => void;
+/** 피해자가 있는 사건 — 봉사·기부가 피해 회복을 대신하지 않는다는 안내(보스 8775) */
+const victimCase = (p: PrepState) => ["person", "property"].includes(String(p.answers.victim_exists || "")) || selectedCases(p).some((c) => c.no_victim_contact || (c.groups || []).some((g) => ["harm", "protect", "accident", "money", "fraudx"].includes(g)));
+/** 출입국 연락을 받았는데 '수사·재판 중'(모순) — 통지서 먼저 확인·긴급 상담(보스 8764 4) */
+function NoticePending() {
+  return (
+    <div className="rp-banner urgent" data-rp="notice-pending">
+      <p style={{ margin: 0 }}><b>{NOTICE_PENDING_NOTE}</b></p>
+      <div className="rp-btns" style={{ margin: "8px 0 0" }}><a className="rp-btn" href="/ko/urgent-consultation">긴급 상담 안내</a></div>
+    </div>
+  );
+}
 const CHILD_ORDER = ["label", "age", "school", "school_event", "lives_with", "main_carer", "my_care", "special", "if_leave"];
 
 /** 자녀별 반복 입력 — 국내 재학 → 누구와 거주 → 본인이 맡는 돌봄 → 출국 시 변화 */
@@ -245,7 +273,8 @@ function Result({ p, setP }: { p: PrepState; setP: SetP }) {
   const hide = hiddenRoles(p);
   const roleNames = PETITION.roles.filter((r) => !hide.includes(r.id)).map((r) => r.label).join("·");
   const notice = secs.filter((s) => s.id === "notice");
-  const rest = secs.filter((s) => s.id !== "notice");
+  const rest = secs.filter((s) => s.id !== "notice" && s.id !== "criminal_ref");
+  const refSec = secs.filter((s) => s.id === "criminal_ref");
   const Sec = (s: (typeof secs)[number]) => s.rows.length > 0 && (
         <div key={s.id} className="rp-sec" data-sec={s.id}>
           <h3>{s.title}</h3>
@@ -266,6 +295,8 @@ function Result({ p, setP }: { p: PrepState; setP: SetP }) {
       );
   return (
     <section data-step="result">
+      {isPending(p) && <p className="rp-banner warn" data-rp="pending-note"><b>{PENDING_NOTE}</b> 아래 목록과 문서는 ‘미리 준비 초안’입니다.</p>}
+      {noticeButPending(p) && <NoticePending />}
       <h2>준비할 서류</h2>
       <p className="rp-banner info"><b>관할 출입국이 요청한 서류를 우선 확인하세요.</b> 아래 목록은 입력한 내용으로 정리한 준비 안내이며, 서류를 낸다고 결과가 정해지지는 않습니다.</p>
       {notice.map(Sec)}
@@ -290,6 +321,12 @@ function Result({ p, setP }: { p: PrepState; setP: SetP }) {
       )}
       <p className="rp-small">우선순위: <span className="rp-tier notice">{TIER_LABEL.notice}</span><span className="rp-tier core">{TIER_LABEL.core}</span><span className="rp-tier support">{TIER_LABEL.support}</span> · <span className="rp-chip">미확보</span> = 아직 증빙이 없는 자료</p>
       {rest.map(Sec)}
+      {refSec.length > 0 && refSec[0].rows.length > 0 && (
+        <div className="rp-ref" data-rp="criminal-ref">
+          <p className="rp-help" style={{ margin: "14px 0 0" }}>아래는 지금 진행 중인 수사·재판에서 쓰는 서류입니다. <b>사범심사 제출 서류 목록이 아닙니다.</b></p>
+          {refSec.map(Sec)}
+        </div>
+      )}
       {(links.length > 0 || hide.length > 0) && (
         <div className="rp-card" data-rp="links-panel">
           <h3 style={{ marginTop: 0 }}>같은 답을 문서에 연결</h3>
@@ -305,7 +342,7 @@ function Result({ p, setP }: { p: PrepState; setP: SetP }) {
       <h2>다음 단계</h2>
       <div className="rp-tools">
         <a className="rp-tool" href="/ko/review-prep/statement" data-rp="to-statement"><b>반성문 쓰기</b>지금 입력한 사실을 가져와 확인·수정합니다</a>
-        <a className="rp-tool" href="/ko/review-prep/statement#import" data-rp="to-statement-import"><b>판결문으로 이어 쓰기(선택)</b>판결문·결정서가 있으면 반성문 화면에서 불러와 칸 채우기를 도울 수 있습니다. 없어도 됩니다 — 파일은 서버로 보내지 않습니다</a>
+        <a className="rp-tool" href="/ko/review-prep/statement#import" data-rp="to-statement-import"><b>판결문으로 이어 쓰기(선택)</b>판결문·약식명령·처분결과 서류가 있으면 반성문 화면에서 불러와 칸 채우기를 도울 수 있습니다. 없어도 됩니다 — 파일은 서버로 보내지 않습니다</a>
         <a className="rp-tool" href="/ko/review-prep/petition" data-rp="to-petition"><b>탄원서 요청</b>{roleNames}에게 링크 보내기</a>
       </div>
     </section>

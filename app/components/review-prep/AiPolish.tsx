@@ -11,7 +11,7 @@ import type { PolishKind, PolishRequest, PolishResult } from "../../lib/review-p
 import { buildRequest, applyResult, reqSig, requestPolish, polishFailText, PolishError, type Names } from "../../lib/review-prep/ai-hook";
 
 export type AiState = { sig: string; sections: PolishResult["sections"]; model: string; useAi: boolean; rew: Record<string, number>; provider?: string; fallback?: PolishResult["fallback"] };
-type Opts = { kind: PolishKind; mode: PolishRequest["mode"]; role?: string; context: string[]; names: Names };
+type Opts = { kind: PolishKind; mode: PolishRequest["mode"]; role?: string; context: string[]; names: Names; /** LAW-PAY-1201: 결제 전이면 안내 문구(AI 호출 안 함) */ locked?: string };
 
 const IDLE_MS = 1500;
 const MIN_FACT_CHARS = 20;
@@ -25,7 +25,7 @@ export function useAiPolish(base: Doc | null, o: Opts, ai: AiState | null | unde
   const built = useMemo(() => (base ? buildRequest(base, o) : null), [base, o]);
   const sig = built ? reqSig(built.req) : "";
   const fresh = !!(ai && built && ai.sig === sig);
-  const shown = useMemo(() => (base && built && ai && fresh && ai.useAi ? applyResult(base, built.layout, ai, o.names) : base), [base, built, ai, fresh, o.names]);
+  const shown = useMemo(() => (!o.locked && base && built && ai && fresh && ai.useAi ? applyResult(base, built.layout, ai, o.names) : base), [base, built, ai, fresh, o.names, o.locked]);
   const flagged = shown ? shown.blocks.filter((b) => b.t === "p" && b.check).length : 0;
   const qs = () => new URLSearchParams(typeof location !== "undefined" ? location.search : "");
   const factChars = built ? built.req.sections.reduce((n, s) => n + s.facts.join("").length, 0) : 0;
@@ -59,10 +59,10 @@ export function useAiPolish(base: Doc | null, o: Opts, ai: AiState | null | unde
   // 자동 실행: 미리보기 보임 + 입력 멈춤 + 아직 이 입력으로 만든 AI 문장 없음 + 같은 입력으로 실패한 적 없음 + 사용자가 '기본 서식'을 고르지 않음
   const prefersBase = !!ai && ai.useAi === false;
   useEffect(() => {
-    if (!built || busy || fresh || prefersBase || !visible || idleSig !== sig || factChars < MIN_FACT_CHARS) return;
+    if (o.locked || !built || busy || fresh || prefersBase || !visible || idleSig !== sig || factChars < MIN_FACT_CHARS) return;
     if (fail && fail.sig === sig) return;
     void run();
-  }, [built, busy, fresh, prefersBase, visible, idleSig, sig, factChars, fail]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [built, busy, fresh, prefersBase, visible, idleSig, sig, factChars, fail, o.locked]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const showingAi = !!(fresh && ai?.useAi);
   const failNow = fail && fail.sig === sig ? fail : null;
@@ -70,6 +70,10 @@ export function useAiPolish(base: Doc | null, o: Opts, ai: AiState | null | unde
   const pickBase = () => { if (ai) setAi({ ...ai, useAi: false }); else setAi({ sig: "", sections: {}, model: "", useAi: false, rew: {} }); };
   const waiting = !fresh && !busy && !failNow && !prefersBase && factChars >= MIN_FACT_CHARS;
 
+  if (o.locked) {
+    const lockedTop = <div className="rp-ai" data-rp="ai-panel"><p className="rp-banner info" data-rp="ai-locked">{o.locked}</p></div>;
+    return { shown: base, top: lockedTop, panel: lockedTop, previewRef, flagged: 0, usingAi: false, busy: false };
+  }
   const top = (
     <div className="rp-ai" data-rp="ai-panel">
       <div className="rp-tabs" role="tablist" aria-label="문서 보기">

@@ -6,6 +6,7 @@
 import { NextResponse } from "next/server";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { buildPrompt, parseOutput, guardOutput, findRepeats, dropRepeats, copiedFromExamples, type PolishRequest, type PolishResult } from "../../../lib/review-prep/ai-core";
+import { invitee, orderAuth } from "../../../lib/review-prep/server";
 import { pickProvider, workersAi, neuronsFor, usdFor, WORKERS_MODELS, type ProviderEnv, type TextProvider, type GenOut } from "../../../lib/review-prep/ai-providers";
 
 export const dynamic = "force-dynamic";
@@ -67,6 +68,17 @@ export async function POST(req: Request) {
   try { body = JSON.parse(raw); } catch { return J({ error: "bad_request" }, 400); }
   const pr = validate(body);
   if (!pr) return J({ error: "bad_request" }, 400);
+  // LAW-PAY-1201(보스 8786): AI 호출은 결제 후만(API 비용 보호).
+  //  반성문 = 승인된 주문(반성문 1부 이상) x-rp-pay: <주문번호>.<전화 뒷4자리>, 탄원서 = 결제로 발급된 탄원 링크 x-rp-token.
+  {
+    const ke = e as unknown as Parameters<typeof orderAuth>[0];
+    let ok = false;
+    if (ke.SABEOM_KV && ke.SABEOM_SECRET) {
+      if (pr.kind === "statement") { const o = await orderAuth(ke, req.headers.get("x-rp-pay") || ""); ok = !!o && o.status === "paid" && o.stmt >= 1; }
+      else { const me = await invitee(ke, req); ok = !!me && !!me.inv.o; }
+    }
+    if (!ok) return J({ error: "pay_required" }, 402);
+  }
   const qa = (body as { qa?: boolean }).qa === true;
   // QA(전·후 비교) 전용: 무료 공급자로 강제. 유료 쪽으로 강제하는 값은 받지 않는다.
   const forceFree = qa && (body as { provider?: string }).provider === "workers-ai";

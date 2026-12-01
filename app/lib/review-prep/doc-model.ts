@@ -7,7 +7,7 @@ export type Block =
   | { t: "kv"; k: string; v: string }
   | { t: "note"; text: string }
   | { t: "sign"; lines: string[] };
-export type Doc = { kind: "checklist" | "statement" | "petition"; title: string; draft: boolean; blocks: Block[]; fileBase: string };
+export type Doc = { kind: "checklist" | "statement" | "petition"; title: string; draft: boolean; blocks: Block[]; fileBase: string; /** LAW-PAY-1201: 결제 전·수사 중 초안 — 미리보기·파일 모든 쪽에 표시 */ watermark?: string };
 
 export const NEEDS_WRITER = "〔작성자가 직접 적어 주세요〕";
 export const NEEDS_TRANSLATION = "〔번역 필요〕";

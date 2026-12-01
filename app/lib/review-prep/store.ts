@@ -3,7 +3,7 @@
 //  · 저장할 때마다 마지막 수정 시각을 rp.touch.v1 에 남긴다(신청인 몫 "app", 탄원인 몫 "pet:<초대id>").
 //  · 마지막 수정 뒤 7일이 지나면 다음 접속 때 그 저장분을 자동으로 지운다(purgeExpired).
 //  · 내려받은 직후 [지우기]를 고르면 지우고, 이 화면에서는 더 저장하지 않는다(pauseSaving).
-import { emptyPrep, type PrepState } from "./rules";
+import { emptyPrep, migratePrep, type PrepState } from "./rules";
 
 const K = { prep: "rp.prep.v1", stmt: "rp.statement.v1", owner: "rp.owner.v1", pet: "rp.pet.v1", touch: "rp.touch.v1" } as const;
 export const KEEP_DAYS = 7;
@@ -34,7 +34,7 @@ function write(k: string, v: unknown, scope: string) {
 }
 const petScope = (inviteId: string) => `pet:${inviteId.replace(/\.ai$/, "")}`;
 
-export const loadPrep = (): PrepState => ({ ...emptyPrep(), ...(read<PrepState>(K.prep) || {}) });
+export const loadPrep = (): PrepState => migratePrep({ ...emptyPrep(), ...(read<PrepState>(K.prep) || {}) });
 export function savePrep(p: PrepState) {
   const strip = (x: unknown) => { const { updatedAt: _u, ...r } = (x || {}) as Record<string, unknown>; void _u; return JSON.stringify(r); };
   const prev = read<PrepState & { updatedAt?: string }>(K.prep);

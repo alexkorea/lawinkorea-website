@@ -8,8 +8,48 @@ source_options:
   - { v: record, label: "기록으로 확인했어요" }
   - { v: heard, label: "전해 들었어요" }
 
+# LAW-PAY-1201 추가 9 (보스 8777) 작성자 정보 — 탄원서 '탄원인 정보'·관계 절·서명란에 자동 반영.
+#   이름·생년월일·연락처는 AI 에 보내지 않는다(문서 머리 표에만). 신분증 번호는 받지 않는다.
+#   when: { w: 칸id, in: [값] } = 같은 작성자 정보 화면의 다른 칸 값에 따라 보임
+writer_common:
+  - { id: w_birth, label: "생년월일", type: date, required: true, help: "신분증 번호는 적지 않습니다." }
+  - { id: w_nationality, label: "국적", type: text, ph: "예: 중국" }
+writer:
+  parent:
+    - { id: w_parent_kind, label: "신청인의 어머니인가요, 아버지인가요", type: single, options: [{ v: mother, label: "어머니" }, { v: father, label: "아버지" }] }
+    - { id: w_cohabit, label: "신청인과 함께 사나요", type: single, options: [{ v: "yes", label: "함께 삶" }, { v: "no", label: "따로 삶" }] }
+    - { id: w_region, label: "사는 곳(시·도)", type: text, ph: "예: 경기도", when: { w: w_cohabit, in: ["no"] } }
+    - { id: w_in_korea, label: "한국에 살고 있나요", type: single, options: [{ v: "yes", label: "한국에 삶" }, { v: "no", label: "한국 밖에 삶" }] }
+    - { id: w_visa, label: "체류자격(아는 대로)", type: text, ph: "예: F-1", when: { w: w_in_korea, in: ["yes"] } }
+    - { id: w_supported, label: "신청인이 나를 부양하나요", type: single, options: [{ v: "yes", label: "부양함" }, { v: partly, label: "일부 부양함" }, { v: "no", label: "아님" }] }
+  spouse:
+    - { id: w_married, label: "혼인한 시기", type: text, ph: "예: 2015년 5월" }
+    - { id: w_cohabit, label: "신청인과 함께 사나요", type: single, options: [{ v: "yes", label: "함께 삶" }, { v: "no", label: "따로 삶" }] }
+    - { id: w_children, label: "자녀 수(숫자)", type: text, ph: "예: 2" }
+    - { id: w_job, label: "나의 직업", type: text, ph: "예: 식당 조리" }
+  family:
+    - { id: w_rel_exact, label: "신청인과의 정확한 관계", type: single, options: [{ v: son, label: "아들" }, { v: daughter, label: "딸" }, { v: elder_brother, label: "형·오빠" }, { v: elder_sister, label: "누나·언니" }, { v: younger, label: "동생" }, { v: other, label: "그 밖의 가족(직접 입력)" }] }
+    - { id: w_rel_other, label: "관계(직접 입력)", type: text, ph: "예: 사촌 형", when: { w: w_rel_exact, in: [other] } }
+    - { id: w_cohabit, label: "신청인과 함께 사나요", type: single, options: [{ v: "yes", label: "함께 삶" }, { v: "no", label: "따로 삶" }] }
+  coworker:
+    - { id: w_company, label: "직장 이름", type: text, ph: "예: ○○산업" }
+    - { id: w_dept, label: "나의 부서·직책", type: text, ph: "예: 생산1팀 반장" }
+    - { id: w_since, label: "함께 근무하기 시작한 때(연월)", type: text, ph: "예: 2022년 3월" }
+    - { id: w_work_form, label: "함께 일하는 형태", type: single, options: [{ v: same_team, label: "같은 팀" }, { v: same_shift, label: "같은 교대조" }, { v: same_site, label: "같은 현장·건물" }, { v: other, label: "그 밖의 형태" }] }
+  employer:
+    - { id: w_company, label: "회사 이름", type: text, ph: "예: ○○산업" }
+    - { id: w_is_biz, label: "사업자 등록", type: single, options: [{ v: corp, label: "법인" }, { v: sole, label: "개인사업자" }, { v: none, label: "사업자 등록 없음" }] }
+    - { id: w_industry, label: "업종", type: text, ph: "예: 자동차 부품 제조" }
+    - { id: w_position, label: "나의 직책", type: single, options: [{ v: ceo, label: "대표" }, { v: hr, label: "인사담당자" }, { v: manager, label: "현장 관리자" }, { v: other, label: "그 밖의 직책" }] }
+    - { id: w_hired, label: "신청인 채용일", type: date }
+    - { id: w_duty, label: "신청인이 맡은 업무", type: text, ph: "예: 생산라인 검사" }
+    - { id: w_emp_type, label: "신청인의 고용 형태", type: single, options: [{ v: regular, label: "정규직" }, { v: contract, label: "계약직" }, { v: daily, label: "일용직" }, { v: other, label: "그 밖의 형태" }] }
+    - { id: w_records, label: "회사에 확인할 수 있는 기록(인사·근태 등)이 있나요", type: single, options: [{ v: "yes", label: "있음" }, { v: "no", label: "없음" }] }
+  friend:
+    - { id: w_friend_kind, label: "어떻게 아는 사이인가요(해당 모두)", type: multi, options: [{ v: hometown, label: "동향 친구" }, { v: religion, label: "교회·종교단체" }, { v: club, label: "동호회" }, { v: neighbor, label: "이웃" }, { v: school, label: "학교" }, { v: other, label: "직접 입력" }] }
+    - { id: w_friend_other, label: "직접 입력", type: text, ph: "예: 같은 고향 모임", when: { w: w_friend_kind, in: [other] } }
+
 common:
-  - { id: relation, label: "신청인과 어떤 관계인가요", type: text, required: true, ph: "예: 어머니" }
   - { id: known_period, label: "알고 지낸 기간", doc: "알고 지낸 기간", type: text, help: "예: 2019년부터 약 6년", ph: "예: 2019년부터 약 6년" }
   - { id: meet_freq, label: "얼마나 자주 만나거나 함께 일하나요", doc: "만나는 빈도", type: text, ph: "예: 같은 집에서 매일" }
   - { id: changes, label: "사건 이후 달라진 행동 — 직접 보거나 기록으로 확인한 것", type: facts, ph: "예: 사건 뒤 매일 통근버스를 탐" }
@@ -20,7 +60,6 @@ roles:
   - id: parent
     label: "부모"
     questions:
-      - { id: live_together, label: "함께 살고 있나요", doc: "동거 여부", type: single, options: [{ v: yes, label: "함께 삶" }, { v: no, label: "따로 삶" }] }
       - { id: support, label: "신청인에게서 받는 부양(집안일·장보기 등)", doc: "신청인에게서 받는 부양", type: longtext, ph: "예: 장보기, 집안일" }
       - { id: living_freq, label: "실제로 받는 생활비 — 얼마나 자주, 어디에 쓰나요", doc: "받는 생활비(빈도·쓰임)", type: text, help: "금액보다 빈도와 쓰임을 적어 주세요.", ph: "예: 매달 1번, 월세와 약값" }
       - { id: hospital_freq, label: "병원 동행 — 얼마나 자주, 어떤 진료인가요", doc: "병원 동행(빈도·내용)", type: text, ph: "예: 한 달에 두 번, 무릎 치료" }
@@ -41,19 +80,16 @@ roles:
   - id: coworker
     label: "직장동료"
     questions:
-      - { id: work_period, label: "함께 일한 기간", doc: "함께 일한 기간", type: text, ph: "예: 2022년부터 같은 팀" }
       - { id: seen_measures, label: "직접 본 변화(통근 수단 변경·운전 업무 중단 등)", doc: "직접 본 변화", type: facts, ph: "예: 매일 회사 셔틀로 출근하는 것을 봄" }
   - id: employer
     label: "고용주·인사담당자"
     questions:
-      - { id: duty, label: "신청인이 맡은 업무", doc: "신청인의 담당 업무", type: longtext, ph: "예: 생산라인 검사 담당" }
       - { id: measure_dates, label: "직무 변경·배차 제외를 시행한 날짜", doc: "직무 변경·배차 제외 시행일", type: text, help: "실제로 시행한 날짜만 적어 주세요.", ph: "예: 2026-10-10 배차 제외" }
       - { id: company_records, label: "확인할 수 있는 회사 기록(배차표·인사발령 등)", doc: "확인할 수 있는 회사 기록", type: longtext, ph: "예: 배차표, 인사발령 공문" }
       - { id: work_impact, label: "체류가 끊기면 업무에 생기는 영향", doc: "체류가 끊길 때 업무 영향", type: longtext, ph: "예: 숙련 검사자 1명 공백" }
   - id: friend
     label: "친구·지인"
     questions:
-      - { id: contact_freq, label: "얼마나 자주 만나나요", doc: "만나는 빈도", type: text, ph: "예: 주 1회" }
       - { id: accompanied, label: "실제로 함께하거나 확인한 조치", doc: "함께하거나 확인한 조치", type: facts, ph: "예: 상담센터에 같이 감" }
       - { id: ongoing_support, label: "앞으로 계속 도울 수 있는 일", doc: "앞으로 도울 수 있는 일", type: longtext, ph: "예: 출퇴근 차량 동승" }
 
@@ -67,6 +103,8 @@ victim_hide_roles:
   family: [family]
   coworker: [coworker]
   boss: [employer]
+  # LAW-PAY-1201 추가 B-3(맥7 판정): 피해자가 친구·지인이면 친구·지인 탄원 유형도 숨김
+  acquaintance: [friend]
 victim_hidden_note: "피해자(보호 대상자)와 같은 관계의 탄원인 유형은 목록에서 뺐습니다. 그 사람에게 직접 또는 다른 사람을 통해 탄원서·합의를 부탁하지 마세요."
 # 필요서류 답 → 탄원 요청 때 확인 부탁 항목(보스 8699 6절 '같은 답을 문서에 연결')
 #   cond 는 rules.yaml 과 같은 조건 문법. 탄원인에게는 짧은 '확인 부탁' 한 줄만 보인다(사건 내용 아님).
@@ -74,5 +112,11 @@ links:
   - { role: employer, when: { all: [{ q: veh_access, in: [company] }, { q: co_confirmer, in: [hr] }, { q: co_dispatch_excluded, in: [done_ev, done_noev, partial] }] }, ask: "회사차 배차 제외·열쇠 반납·직무 변경을 시행한 날짜(인사 기록으로 확인되는 것만)", stmt: "배차 제외" }
   - { role: coworker, when: { all: [{ q: commute, in: [shuttle, carpool] }, { q: commute_witness, in: [yes] }] }, ask: "신청인이 통근버스·동승으로 출퇴근하는 모습(직접 본 것만)", stmt: "통근 방식" }
   - { role: parent, when: { any: [{ need: parent }, { need: caregiving }] }, ask: "신청인에게서 실제로 받는 생활비·병원 동행·간병의 빈도와 내용", stmt: "부양·간병" }
+  # LAW-PAY-1201 추가 A·8
+  - { role: spouse, when: { any: [{ q: stay_years, set: true }, { q: family_in_korea, in: [spouse, children, parents, siblings] }] }, ask: "신청인이 한국에서 생활한 기간과 가족이 한국에 함께 사는 사정(아는 것만)", stmt: "체류 경력·가족" }
+  - { role: parent, when: { any: [{ q: stay_years, set: true }, { q: family_in_korea, in: [spouse, children, parents, siblings] }] }, ask: "신청인이 한국에서 생활한 기간과 가족이 한국에 함께 사는 사정(아는 것만)", stmt: "체류 경력·가족" }
+  - { role: family, when: { any: [{ q: stay_years, set: true }, { q: family_in_korea, in: [spouse, children, parents, siblings] }] }, ask: "신청인이 한국에서 생활한 기간과 가족이 한국에 함께 사는 사정(아는 것만)", stmt: "체류 경력·가족" }
+  - { role: friend, when: { q: volunteer, in: ["yes"] }, ask: "신청인의 자원봉사 활동(직접 보거나 기록으로 확인한 것만)", stmt: "자원봉사" }
+  - { role: coworker, when: { q: volunteer, in: ["yes"] }, ask: "신청인의 자원봉사 활동(직접 보거나 기록으로 확인한 것만)", stmt: "자원봉사" }
   - { role: spouse, when: { need: child }, ask: "자녀별로 신청인이 맡는 돌봄(등하원·병원 동행 등)과 신청인이 출국하면 바뀌는 일", stmt: "자녀 돌봄" }
 victim_warning: "피해자에게 탄원서를 부탁하거나 직접 연락하지 마세요. 접근·연락 제한 명령이 있으면 반드시 지켜야 합니다."
