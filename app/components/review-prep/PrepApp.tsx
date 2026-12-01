@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { RULES, evalCond, caseQuestionPlan, buildChecklist, needsVictimWarning, PETITION, TIER_LABEL, type PrepState, type Question, type Child, emptyPrep, EDU_Q, isCriminal, eduCards, childList, childName, childOpt, hiddenRoles, petitionLinks, selectedCases, isPending, noticeButPending } from "../../lib/review-prep/rules";
 import { loadPrep, savePrep, clearAll, clearApp, appSavedAt, pauseSaving, KEEP_DAYS, sessionChosen, markChosen } from "../../lib/review-prep/store";
 import { DocIntake } from "./DocIntake";
+import Intro from "./Intro";
 import { JurisPicker } from "./JurisPicker";
 import { applyIntakeToPrep, intakeOf, confirmFromDoc } from "../../lib/review-prep/intake";
 import { useResume } from "./Resume";
@@ -84,6 +85,7 @@ export default function PrepApp() {
       <nav className="rp-crumb"><a href="/ko">홈</a> &gt; <a href="/ko/immigration-offense-review">사범심사 안내</a> &gt; 준비 도구</nav>
       <h1>사범심사 준비 도구 — 필요서류 확인</h1>
       <p className="rp-lead">내 상황을 고르면 준비할 서류를 정리해 드립니다. 이어서 본인 반성문과 가족·지인 탄원서도 만들 수 있습니다.</p>
+      <Intro />
       <div className="rp-tools">
         <a className="rp-tool" href="/ko/review-prep"><b>① 필요서류 확인</b>상황·사건 유형별 준비 서류</a>
         <a className="rp-tool" href="/ko/review-prep/statement"><b>② 반성문 쓰기</b>입력한 사실로 한국어 문서 만들기</a>

@@ -7,6 +7,7 @@ import { payApi, payHeader } from "../../lib/review-prep/pay";
 import { usePay, PayPanel, REFUND_CONFIRM } from "./PayPanel";
 import { loadPrep, savePrep, loadOwner, saveOwner, loadStmt, clearApp, appSavedAt, pauseSaving, KEEP_DAYS, sessionChosen, markChosen, type OwnerRef } from "../../lib/review-prep/store";
 import { DocIntake } from "./DocIntake";
+import Intro from "./Intro";
 import { applyIntakeToPrep, intakeOf } from "../../lib/review-prep/intake";
 import { useResume } from "./Resume";
 import type { JMeta } from "../../lib/review-prep/compose";
@@ -147,12 +148,13 @@ export default function PetitionApp() {
     return { ...d, blocks: [...d.blocks.slice(0, i + 1), ...rows, ...d.blocks.slice(i + 1)] };
   };
 
-  if (resume.gate) return <div className="rp" id="rp-top" data-ready="1"><h1>가족·지인에게 탄원서 부탁하기</h1>{resume.note}{resume.gate}</div>;
+  if (resume.gate) return <div className="rp" id="rp-top" data-ready="1"><h1>가족·지인에게 탄원서 부탁하기</h1><Intro />{resume.note}{resume.gate}</div>;
   return (
     <div className="rp" id="rp-top" data-ready={avail === null ? "0" : "1"}>
       <nav className="rp-crumb"><a href="/ko">홈</a> &gt; <a href="/ko/review-prep">사범심사 준비 도구</a> &gt; 탄원서 요청</nav>
       <h1>가족·지인에게 탄원서 부탁하기</h1>
       <p className="rp-lead">탄원인 유형을 고르면 작성자별 링크가 만들어집니다. 링크를 복사해 직접 보내 주세요. 작성자가 직접 쓰고 확인한 탄원서만 여기서 내려받을 수 있습니다.</p>
+      <Intro />
       {phase === "intake" ? (
         <DocIntake page="pet" selfName={name} onSkip={() => { markChosen("intake.pet"); setPhase("form"); }}
           already={name ? <p className="rp-banner ok" data-rp="intake-already">이미 채운 신청인 이름: {name}. 더 올릴 서류가 없으면 아래 ‘서류 없이 직접 입력하기’를 누르세요.</p> : undefined}
