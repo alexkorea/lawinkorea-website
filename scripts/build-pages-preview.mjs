@@ -191,6 +191,8 @@ fs.writeFileSync(
         "/*.ico",
         // LAW-QA-1123 #10: 준비서류 빈 양식 PDF(public/forms) — 빠뜨리면 워커로 가서 404
         "/forms/*",
+        "/review-prep/fonts/*", // LAW-SABEOM-1201: 문서 글꼴·PDF 라이브러리는 정적 파일 — 워커로 보내면 [locale] 로 잡혀 404
+        "/review-prep/vendor/*",
       ],
     },
     null,

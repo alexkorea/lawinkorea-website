@@ -1,0 +1,21 @@
+// LAW-SABEOM-1201 사범심사 준비 도구 — 1차 한국어만(보스 msg 8662). 프리뷰 검수 전까지 noindex·사이트맵 제외.
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { brandTitle } from "../../../lib/seo";
+import App from "../../../components/review-prep/PetitionApp";
+
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return [{ locale: "ko" }];
+}
+export const metadata: Metadata = {
+  title: brandTitle("사범심사 탄원서 요청"),
+  description: "부모·배우자·직장동료·고용주·친구 등 작성자별 링크를 만들어 탄원서를 부탁하고, 작성자가 확인한 문서를 내려받습니다.",
+  robots: { index: false, follow: false },
+};
+
+export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (locale !== "ko") notFound();
+  return <App />;
+}

@@ -1,0 +1,396 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# 사범심사 준비 도구 — 규칙 설정 파일 (사무소가 직접 고치는 곳)
+#
+#  · 질문(questions) · 사건 유형(offenses) · 서류(docs) · 공통서류(common_docs) · 체류 사정(stay_needs)
+#  · basis(근거) · note(비고) · reviewed(검토일) 는 화면에 나오지 않는다(빌드 때 지워짐).
+#  · 고친 뒤 `node scripts/review-prep-rules.mjs` 로 검사 — 빈 유형·없는 질문/서류 참조·금지어가 있으면 빌드 실패.
+#  · 화면 문구에 금액·확률·보장 표현, 법조 직역 명칭을 쓰지 않는다.
+#  · when(조건) 문법:  {q: 질문id, in: [값,…]} · {q: 질문id, set: true} · {offense: 유형id} · {situation: [값,…]}
+#                      {all: [조건,…]} · {any: [조건,…]} · {not: 조건}
+#  · tier: core = 사건 설명에 우선 준비 / support = 해당 시 보강
+#  · status_q: 그 서류의 '상태' 칸을 이 질문(조치 상태) 답으로 채운다.
+# ─────────────────────────────────────────────────────────────────────────────
+version: 1
+reviewed: "2026-12-01"
+
+# 조치 상태 6단계 (지침 2절)
+status_options:
+  - { v: done_ev, label: "완료 · 증빙 있음" }
+  - { v: done_noev, label: "완료 · 증빙 아직 없음" }
+  - { v: partial, label: "일부만 함" }
+  - { v: ongoing, label: "진행 중" }
+  - { v: planned, label: "예정" }
+  - { v: na, label: "해당 없음" }
+
+situations:
+  - { v: before, label: "출입국에서 아직 연락이 없어요" }
+  - { v: summons, label: "출석 요구(출석 통지)를 받았어요" }
+  - { v: supplement, label: "추가 서류 제출 요청을 받았어요" }
+  - { v: disposition, label: "처분서(결정서)를 받았어요" }
+  - { v: unknown, label: "잘 모르겠어요" }
+
+categories:
+  - { id: traffic, label: "교통" }
+  - { id: violence, label: "폭력·대인" }
+  - { id: property, label: "재산·금융·문서" }
+  - { id: sexual, label: "성범죄·성매매" }
+  - { id: drugs, label: "마약·도박" }
+  - { id: immigration, label: "출입국·체류 위반" }
+
+# ── 질문 목록 ─────────────────────────────────────────────────────────────────
+# type: single | multi | text | longtext | date | status | yesno
+questions:
+  # 기본 정보 (모든 사건 공통 — 1번만 묻는다)
+  notice_title: { label: "받은 통지서·처분서의 제목", type: text, help: "통지서 맨 위 제목을 그대로 적어 주세요. 모르면 비워 두세요." }
+  notice_received: { label: "통지서를 받은 날", type: date }
+  notice_attend: { label: "출석하라고 적힌 날", type: date, when: { situation: [summons] } }
+  notice_supplement_due: { label: "서류 보완 기한", type: date, when: { situation: [supplement] } }
+  notice_requested: { label: "통지서에서 내라고 한 서류(적힌 대로)", type: longtext, help: "한 줄에 하나씩. 결과표 맨 위에 그대로 나옵니다.", when: { situation: [summons, supplement, disposition] } }
+  disp_name:
+    label: "처분서에 적힌 처분 이름"
+    type: single
+    when: { situation: [disposition] }
+    options:
+      - { v: departure_order, label: "출국명령" }
+      - { v: deportation, label: "강제퇴거명령" }
+      - { v: recommendation, label: "출국권고" }
+      - { v: ext_denied, label: "체류기간 연장 불허가" }
+      - { v: permit_cancel, label: "체류허가 취소" }
+      - { v: notice_fine, label: "통고처분(범칙금)" }
+      - { v: other, label: "그 밖의 처분" }
+      - { v: unknown, label: "잘 모르겠어요" }
+  disp_received: { label: "처분서를 받은 날", type: date, when: { situation: [disposition] } }
+  disp_deadline: { label: "처분서에 적힌 기한(출국 기한 등)", type: date, when: { situation: [disposition] } }
+  stay_status: { label: "지금 체류자격(예: E-9, F-6)", type: text }
+  stay_expiry: { label: "체류기간 만료일", type: date }
+  stage:
+    label: "형사사건은 지금 어디에 있나요?"
+    type: single
+    options:
+      - { v: police, label: "경찰 조사 중" }
+      - { v: prosecution, label: "검찰 단계" }
+      - { v: trial, label: "재판 중" }
+      - { v: final, label: "결과가 확정됨" }
+      - { v: unknown, label: "모름" }
+  crim_result:
+    label: "형사처분 결과(받은 경우)"
+    type: single
+    options:
+      - { v: none_yet, label: "아직 결과 없음" }
+      - { v: no_charge, label: "불기소(혐의없음 등)" }
+      - { v: suspended_prosecution, label: "기소유예" }
+      - { v: fine, label: "벌금(약식명령 포함)" }
+      - { v: suspended_sentence, label: "집행유예" }
+      - { v: prison, label: "실형" }
+      - { v: unknown, label: "모름" }
+  crim_final: { label: "그 결과는 확정되었나요?", type: single, options: [{ v: yes, label: "확정됨" }, { v: no, label: "아직 아님(항소 등)" }, { v: unknown, label: "모름" }] }
+  prior_same: { label: "예전에도 같은 종류의 사건이 있었나요?", type: single, options: [{ v: no, label: "없음" }, { v: yes, label: "있음" }, { v: unknown, label: "모름" }] }
+  prior_immig: { label: "예전에 출입국 처분(범칙금·출국명령 등)을 받은 적이 있나요?", type: single, options: [{ v: no, label: "없음" }, { v: yes, label: "있음" }, { v: unknown, label: "모름" }] }
+  prior_detail: { label: "예전 사건·처분을 간단히(언제, 무엇)", type: longtext, when: { any: [{ q: prior_same, in: [yes] }, { q: prior_immig, in: [yes] }] } }
+  dispute:
+    label: "사실관계를 다투는 부분이 있나요?"
+    type: single
+    options:
+      - { v: none, label: "없음 — 사실을 인정해요" }
+      - { v: partial, label: "일부 다퉈요(역할·정도 등)" }
+      - { v: all, label: "혐의 자체를 다퉈요" }
+  facts_admitted: { label: "본인이 인정하거나 직접 확인한 사실", type: longtext, help: "언제·어디서·무엇을 — 직접 확인한 것만 적어 주세요." }
+  facts_disputed: { label: "다투는 사실(본인 기억과 다른 부분)", type: longtext, when: { q: dispute, in: [partial, all] } }
+  facts_judgment: { label: "판결·처분서에 적힌 사실이 본인 기억과 다르면 적어 주세요", type: longtext, when: { q: stage, in: [final] } }
+  victim_exists: { label: "피해를 입은 사람(또는 재산)이 있나요?", type: single, options: [{ v: person, label: "사람이 다쳤거나 피해를 입음" }, { v: property, label: "재산 피해만" }, { v: none, label: "피해자 없음" }, { v: unknown, label: "모름" }] }
+  recovery_status: { label: "피해 회복(배상·사과·반환 등) 상태", type: status, when: { q: victim_exists, in: [person, property, unknown] } }
+  recovery_detail: { label: "피해 회복을 위해 언제 무엇을 했나요", type: longtext, when: { q: victim_exists, in: [person, property, unknown] } }
+  correction_detail: { label: "잘못된 상태를 바로잡은 일(시정)", type: longtext, help: "예: 신고를 다시 했다, 일을 그만두었다" }
+  prevention_detail: { label: "다시 일어나지 않도록 실제로 바꾼 것", type: longtext, help: "이미 한 일만 적어 주세요. 계획은 다음 칸에." }
+  plan_detail: { label: "앞으로 할 조치와 기한", type: longtext }
+
+  # 피해·배상 (교통사고·폭력·재산)
+  injury_kind: { label: "피해 정도", type: single, options: [{ v: minor, label: "가벼운 부상" }, { v: serious, label: "중한 부상" }, { v: death, label: "사망" }, { v: property_only, label: "물건 피해만" }, { v: unknown, label: "모름" }] }
+  insurance_filed: { label: "보험 접수를 했나요?", type: single, options: [{ v: yes, label: "접수함" }, { v: no, label: "안 함" }, { v: no_insurance, label: "보험 없음" }, { v: unknown, label: "모름" }] }
+  insurance_paid: { label: "보험금이 실제로 지급되었나요?", type: single, when: { q: insurance_filed, in: [yes] }, options: [{ v: full, label: "지급 끝남" }, { v: partial, label: "일부 지급" }, { v: pending, label: "아직 지급 전" }, { v: unknown, label: "모름" }] }
+  unpaid_loss: { label: "보험으로 해결되지 않은 손해", type: longtext, help: "예: 위로금, 휴업 손해 — 아는 것만" }
+  settlement: { label: "피해자와 합의", type: single, options: [{ v: done, label: "합의함(합의서 있음)" }, { v: done_nodoc, label: "합의함(서류 없음)" }, { v: talking, label: "협의 중" }, { v: no, label: "합의 못 함" }, { v: na, label: "해당 없음" }] }
+  deposit: { label: "합의를 못 한 경우 법원 공탁을 했나요?", type: status, when: { q: settlement, in: [no, talking] } }
+  report_course: { label: "사고 직후 신고·구호를 어떻게 했나요(시간 순서)", type: longtext }
+  report_evidence: { label: "그 경위를 보여 줄 자료", type: multi, options: [{ v: call_record, label: "신고 통화 기록" }, { v: blackbox, label: "블랙박스·CCTV" }, { v: witness, label: "목격자" }, { v: hospital, label: "병원 이송 기록" }, { v: none, label: "없음" }] }
+
+  # 차량·운전 (음주·측정거부·무면허)
+  veh_owner: { label: "사건 때 운전한 차는 누구 명의인가요?", type: single, options: [{ v: self, label: "본인" }, { v: family, label: "가족" }, { v: company, label: "회사" }, { v: rental, label: "렌터카·공유차" }, { v: other, label: "그 밖의 사람" }] }
+  veh_sale:
+    label: "본인 차를 처분했나요?"
+    type: single
+    when: { q: veh_owner, in: [self] }
+    options:
+      - { v: keep, label: "그대로 가지고 있음" }
+      - { v: plan, label: "팔 예정(계약 전)" }
+      - { v: contract, label: "매매계약만 함(이전·인도 전)" }
+      - { v: transferred, label: "이전등록·인도까지 끝남" }
+  veh_transfer_date: { label: "인도·이전등록 예정일", type: date, when: { q: veh_sale, in: [contract] } }
+  veh_paid: { label: "매매대금을 받았나요?", type: single, when: { q: veh_sale, in: [contract, transferred] }, options: [{ v: full, label: "전부 받음" }, { v: partial, label: "일부 받음" }, { v: no, label: "아직" }] }
+  veh_access: { label: "지금 운전할 수 있는 차가 주변에 있나요?", type: multi, options: [{ v: company, label: "회사차" }, { v: family, label: "가족차" }, { v: none, label: "없음" }] }
+  co_dispatch_excluded: { label: "회사차 배차에서 빠졌나요?", type: status, when: { q: veh_access, in: [company] } }
+  co_key_returned: { label: "회사차 열쇠를 반납했나요?", type: status, when: { q: veh_access, in: [company] } }
+  co_job_changed: { label: "운전하지 않는 업무로 바뀌었나요?", type: status, when: { q: veh_access, in: [company] } }
+  fam_car_measure: { label: "가족차를 쓰지 않도록 한 조치(열쇠 보관 등)", type: longtext, when: { q: veh_access, in: [family] } }
+  driving_duty: { label: "업무상 운전을 그만두었나요?", type: status }
+  commute: { label: "지금 출퇴근은 어떻게 하나요?", type: multi, options: [{ v: shuttle, label: "통근버스" }, { v: transit, label: "대중교통(교통카드)" }, { v: taxi, label: "택시" }, { v: carpool, label: "동료 차 동승" }, { v: walk, label: "걷기·자전거" }, { v: other, label: "그 밖의 방법" }] }
+  license_status: { label: "운전면허 상태", type: single, options: [{ v: revoked, label: "취소" }, { v: suspended, label: "정지" }, { v: valid, label: "유효" }, { v: never, label: "원래 면허 없음" }, { v: unknown, label: "모름" }] }
+  traffic_edu: { label: "교통안전교육·음주 관련 상담", type: status }
+  repeat_prev_measures: { label: "예전 사건 때 한 조치", type: longtext, when: { q: prior_same, in: [yes] } }
+  repeat_why_again: { label: "다시 운전하게 된 경위", type: longtext, when: { q: prior_same, in: [yes] } }
+  repeat_new_measures: { label: "이번에 새로 한 조치와 그 유지 기록", type: longtext, when: { q: prior_same, in: [yes] } }
+
+  # 폭력·대인
+  counseling: { label: "분노조절·상담·교육", type: status }
+  conflict_env: { label: "같은 갈등이 반복되던 환경을 실제로 바꿨나요?", type: status, help: "예: 숙소·근무지 변경, 술자리 중단" }
+  conflict_env_detail: { label: "무엇을 어떻게 바꿨나요", type: longtext, when: { q: conflict_env, in: [done_ev, done_noev, partial, ongoing, planned] } }
+  post_deleted: { label: "문제 된 글·게시물을 지웠나요?", type: status }
+  biz_damage: { label: "업무 피해(영업 손실 등)에 대한 배상", type: status }
+
+  # 접근·연락 제한 (가정폭력·스토킹·성범죄) — 피해자에게 탄원 부탁·직접 연락 안내 금지
+  orders: { label: "받은 명령·조치(해당 모두)", type: multi, options: [{ v: temp_measure, label: "임시조치(접근·연락 금지 등)" }, { v: interim, label: "잠정조치" }, { v: protection, label: "보호처분" }, { v: course, label: "수강·이수명령" }, { v: probation, label: "보호관찰" }, { v: treatment_order, label: "치료명령" }, { v: none, label: "없음" }, { v: unknown, label: "모름" }] }
+  orders_compliance: { label: "그 명령을 지키고 있나요?", type: status, when: { q: orders, in: [temp_measure, interim, protection, course, probation, treatment_order] } }
+  separation: { label: "피해자와 분리", type: single, options: [{ v: separate, label: "따로 살고 연락하지 않음" }, { v: same_home, label: "같이 살고 있음" }, { v: na, label: "해당 없음" }] }
+  treatment_edu: { label: "교육·치료 프로그램 이수", type: status }
+  files_deleted: { label: "촬영물·파일을 지우고 기기를 정리했나요?", type: status }
+
+  # 재산·금융
+  returned: { label: "반환·변제", type: status }
+  remaining: { label: "아직 갚지 못한 금액이 있나요?", type: single, options: [{ v: none, label: "없음" }, { v: some, label: "남아 있음" }, { v: unknown, label: "모름" }] }
+  repay_plan: { label: "남은 금액 상환 계획(직접 적기)", type: longtext, when: { q: remaining, in: [some] } }
+  access_revoked: { label: "업무상 돈·물건·시스템 접근 권한이 회수되었나요?", type: status }
+  account_stopped: { label: "문제 된 계좌·카드·계정 사용을 중단했나요?", type: status }
+  docs_corrected: { label: "잘못된 서류를 바로잡았나요?(정정·재제출)", type: status }
+
+  # 성매매
+  johns_school: { label: "재범방지교육 이수", type: status }
+  biz_closed: { label: "영업·알선을 그만두었나요?", type: status }
+
+  # 마약·도박
+  treatment: { label: "치료·상담·교육", type: status }
+  treatment_detail: { label: "어디서 언제부터 받았나요", type: longtext, when: { q: treatment, in: [done_ev, done_noev, partial, ongoing] } }
+  trigger_env: { label: "다시 하게 만드는 환경(사람·장소·앱)을 바꿨나요?", type: status }
+  trigger_env_detail: { label: "무엇을 바꿨고 어떻게 유지하나요", type: longtext, when: { q: trigger_env, in: [done_ev, done_noev, partial, ongoing] } }
+  maintenance_record: { label: "유지 기록(검사 결과·상담 기록 등)", type: single, options: [{ v: yes, label: "있음" }, { v: no, label: "없음" }] }
+  site_closed: { label: "도박장·사이트 운영을 멈췄나요?", type: status }
+
+  # 출입국·체류 위반
+  viol_start: { label: "위반이 시작된 날(대략)", type: date }
+  viol_end: { label: "위반이 끝난 날(계속 중이면 비워 두세요)", type: date }
+  viol_records: { label: "가지고 있는 기록", type: multi, options: [{ v: contract, label: "근로계약서" }, { v: pay, label: "급여 내역" }, { v: report, label: "신고·신청 접수증" }, { v: none, label: "없음" }] }
+  viol_corrected: { label: "위반을 멈추거나 바로잡았나요?", type: status }
+  stay_now: { label: "현재 체류 상태", type: single, options: [{ v: valid, label: "체류기간 안" }, { v: expired, label: "체류기간 지남" }, { v: deadline, label: "출국 기한을 받음" }, { v: unknown, label: "모름" }] }
+
+# ── 서류 목록 ─────────────────────────────────────────────────────────────────
+docs:
+  # 공통
+  notice_copy: { name: "출입국 통지서·처분서", proves: "무엇을 언제까지 요청받았는지", how: "받은 서류를 그대로 보관(사본 준비)", alt: "문자·우편 봉투 사진", basis: "출입국관리법 시행규칙 서식", reviewed: "2026-12-01" }
+  passport_arc: { name: "여권·외국인등록증", proves: "본인·체류자격 확인", how: "출석할 때 원본 지참", alt: "", basis: "출석 시 신원 확인 관행", note: "번호를 도구에 입력받지 않는다(지침 5절)", reviewed: "2026-12-01" }
+  case_status_note: { name: "사건 진행 상황 메모(사건 번호·담당 기관)", proves: "형사절차가 어디까지 왔는지", how: "받은 문자·출석요구서를 보고 본인이 정리", alt: "", basis: "", reviewed: "2026-12-01" }
+  case_result_cert: { name: "사건처분결과증명서", proves: "검찰 처분 결과", how: "검찰청 민원실 또는 형사사법포털 온라인 발급", alt: "불기소이유 통지서·처분 결과 통지 문자", basis: "검찰사건사무규칙, 형사사법포털 사건처분결과증명 발급", note: "온라인 발급 범위는 사건마다 다를 수 있음", reviewed: "2026-12-01" }
+  judgment: { name: "판결문 또는 약식명령", proves: "확정된 처분 내용", how: "선고한 법원 민원실에서 판결등본 신청(약식명령은 받은 서류 보관)", alt: "사건처분결과증명서", basis: "형사소송법 제45조(재판서 등본 청구)", note: "공개 화면에서 업로드를 요구하지 않는다", reviewed: "2026-12-01" }
+  fine_paid: { name: "벌금 납부 확인 자료", proves: "벌금을 냈다는 사실", how: "납부 영수증 보관 또는 검찰청 징수 담당 확인", alt: "계좌이체 내역", basis: "형의 집행 및 수용자의 처우, 검찰 징수사무규칙", reviewed: "2026-12-01" }
+  trial_docs: { name: "공소장·재판 진행 자료", proves: "재판에서 다투는 내용과 진행 상황", how: "법원에서 받은 서류 보관", alt: "사건 진행 메모", basis: "형사소송법 제266조(공소장 부본 송달)", reviewed: "2026-12-01" }
+  immig_fact_cert: { name: "출입국에 관한 사실증명", proves: "입국·출국 기록과 국내 체류 기간", how: "정부24 온라인 또는 출입국·외국인관서에서 발급", alt: "여권 출입국 도장", basis: "출입국관리법 제88조, 체류민원 매뉴얼 수수료표 '출입국에 관한 사실증명'", note: "하이코리아 온라인 발급 범위는 별도 확인", reviewed: "2026-12-01" }
+  statement_doc: { name: "본인 반성문(이 도구로 작성)", proves: "사건 경위·회복·재발방지·체류 사정", how: "이 도구 '반성문 쓰기'에서 작성 후 직접 서명", alt: "", basis: "", reviewed: "2026-12-01" }
+  petition_doc: { name: "가족·지인 탄원서(이 도구로 요청)", proves: "주변 사람이 직접 본 변화와 출국 시 영향", how: "이 도구 '탄원서 요청'에서 링크를 보내 작성자가 직접 확인·서명", alt: "", basis: "", reviewed: "2026-12-01" }
+
+  # 피해 회복
+  settlement_doc: { name: "합의서", proves: "피해자와 합의한 사실", how: "합의 때 작성한 원본(사본 준비)", alt: "합의 내용이 담긴 문자·이체 내역", basis: "", reviewed: "2026-12-01" }
+  deposit_doc: { name: "공탁서", proves: "합의를 못 했지만 피해 회복을 위해 공탁한 사실", how: "법원 공탁소에서 공탁 후 받은 공탁서(형사공탁은 피해자 인적사항 없이 가능)", alt: "", basis: "공탁법 제5조의2(형사공탁의 특례)", reviewed: "2026-12-01" }
+  compensation_proof: { name: "배상·변제 이체 내역", proves: "실제로 돈을 건넨 날과 대상", how: "은행 앱·창구에서 거래내역 발급", alt: "영수증·확인서", basis: "", reviewed: "2026-12-01" }
+  remaining_plan: { name: "남은 금액 상환 계획서", proves: "남은 손해를 어떻게 갚을지", how: "본인이 작성(상환 날짜·방법)", alt: "", basis: "", reviewed: "2026-12-01" }
+  insurance_doc: { name: "보험 사고 접수·보험금 지급 확인", proves: "보험 처리와 실제 지급 여부", how: "가입한 보험사 고객센터·앱에서 발급", alt: "보험사 안내 문자", basis: "", reviewed: "2026-12-01" }
+  unpaid_note: { name: "보험 밖 손해 정리 메모", proves: "보험으로 해결되지 않은 손해와 처리 계획", how: "본인이 작성", alt: "", basis: "", reviewed: "2026-12-01" }
+  report_proof: { name: "신고·구호 경위 자료", proves: "사고 직후 신고·구호를 한 시점", how: "통신사 통화 기록, 블랙박스·CCTV 사본, 병원 이송 기록", alt: "목격자 확인서", basis: "도로교통법 제54조(사고 발생 시의 조치)", reviewed: "2026-12-01" }
+
+  # 차량·운전
+  car_sale_contract: { name: "자동차 매매계약서", proves: "차를 팔기로 계약한 사실", how: "계약 때 받은 원본(매매업자·상대방)", alt: "계약 문자·이체 내역", basis: "자동차관리법 제12조(이전등록)", reviewed: "2026-12-01" }
+  car_transfer_proof: { name: "이전등록 확인 자료(자동차등록원부 등)", proves: "차가 다른 사람 명의로 넘어간 사실", how: "정부24 또는 시·군·구청 차량등록 담당에서 자동차등록원부 발급", alt: "새 소유자 명의 자동차등록증 사본", basis: "자동차등록령, 정부24 자동차등록원부 발급", reviewed: "2026-12-01" }
+  car_payment_proof: { name: "매매대금 받은 내역", proves: "차값을 실제로 받은 사실", how: "은행 거래내역", alt: "영수증", basis: "", reviewed: "2026-12-01" }
+  car_delivery_proof: { name: "차량 인도 증빙(인수증 등)", proves: "차를 실제로 넘겨준 사실", how: "인도 때 받은 인수증, 매매업자 확인", alt: "인도 장면 사진·문자", basis: "", reviewed: "2026-12-01" }
+  company_measure_cert: { name: "회사 확인서(배차 제외·열쇠 반환·직무 변경)", proves: "회사가 실제로 한 조치와 시행일", how: "회사(대표자·인사담당자)가 작성·날인", alt: "사내 공지·배차표", basis: "", reviewed: "2026-12-01" }
+  family_car_note: { name: "가족차 사용 제한 확인", proves: "가족차를 운전하지 않도록 한 조치", how: "가족이 작성한 확인서", alt: "", basis: "", reviewed: "2026-12-01" }
+  commute_proof: { name: "대체 통근 증빙", proves: "운전 대신 실제로 쓰는 출퇴근 수단", how: "교통카드 이용내역(카드사 앱), 통근버스 이용 확인(회사), 택시 결제 내역, 동승 동료 확인서", alt: "", basis: "", reviewed: "2026-12-01" }
+  license_doc: { name: "운전면허 처분 결과(취소·정지 통지서) 또는 운전경력증명서", proves: "지금 운전할 수 없는 상태", how: "받은 통지서 보관, 운전경력증명서는 경찰서 민원실·정부24에서 발급", alt: "", basis: "도로교통법 제93조, 운전경력증명서 발급", reviewed: "2026-12-01" }
+  traffic_edu_cert: { name: "교통안전교육·상담 이수 확인", proves: "교육·상담을 실제로 받은 사실", how: "교육 기관(도로교통공단 등)·상담 기관에서 발급", alt: "수강 영수증·출석 문자", basis: "도로교통법 제73조(교통안전교육)", reviewed: "2026-12-01" }
+  repeat_record: { name: "이전 사건 이후 조치와 새 조치의 유지 기록", proves: "이번에는 무엇이 다르고 어떻게 유지하는지", how: "본인이 날짜별로 정리 + 관련 증빙", alt: "", basis: "", reviewed: "2026-12-01" }
+
+  # 폭력·대인
+  injury_doc: { name: "피해 정도 정리(진단 기간 등, 수사 서류로 알게 된 범위)", proves: "피해 정도", how: "받은 수사·재판 서류에 적힌 내용으로 정리", alt: "", basis: "", note: "피해자 의료기록 원본 요구 금지(지침 5절)", reviewed: "2026-12-01" }
+  counseling_cert: { name: "상담·교육 이수 확인", proves: "분노조절·상담·교육을 받은 사실", how: "상담 기관에서 발급", alt: "예약·출석 문자", basis: "", reviewed: "2026-12-01" }
+  env_change_proof: { name: "환경 변화 증빙(숙소 이전·근무지 변경 등)", proves: "갈등이 반복되던 환경을 실제로 바꾼 사실", how: "임대차계약서, 회사 확인서 등", alt: "", basis: "", reviewed: "2026-12-01" }
+  post_delete_proof: { name: "게시물 삭제 화면", proves: "문제 된 글을 지운 사실", how: "삭제 후 화면 캡처(날짜 보이게)", alt: "", basis: "", reviewed: "2026-12-01" }
+
+  # 접근·연락 제한
+  order_doc: { name: "법원·수사기관 명령 결정문(임시조치·잠정조치·보호처분 등)", proves: "받은 명령의 내용과 기간", how: "받은 결정문 보관", alt: "", basis: "가정폭력처벌법 제29조·제40조, 스토킹처벌법 제9조", reviewed: "2026-12-01" }
+  order_compliance_proof: { name: "명령 이행 자료", proves: "명령을 지키고 있다는 사실", how: "보호관찰소·상담소 이수 확인, 거주지 분리 자료(임대차계약서 등)", alt: "", basis: "", reviewed: "2026-12-01" }
+  course_cert: { name: "수강·이수명령 이수 확인", proves: "교육·치료 프로그램 이수", how: "관할 보호관찰소에서 확인", alt: "", basis: "보호관찰 등에 관한 법률", reviewed: "2026-12-01" }
+  files_delete_note: { name: "촬영물·파일 삭제 및 기기 정리 확인", proves: "자료를 지우고 다시 쓰지 않도록 한 조치", how: "본인 작성 + 기기 초기화·처분 자료", alt: "", basis: "", reviewed: "2026-12-01" }
+
+  # 재산·금융
+  access_revoked_cert: { name: "업무 권한 회수 확인(회사)", proves: "돈·물건·시스템에 다시 접근할 수 없게 된 사실", how: "회사 확인서", alt: "", basis: "", reviewed: "2026-12-01" }
+  account_close_proof: { name: "계좌·카드 해지 또는 사용 중단 확인", proves: "문제 된 수단을 더 쓰지 않는 사실", how: "은행·카드사에서 해지 확인서 발급", alt: "앱 화면 캡처", basis: "", reviewed: "2026-12-01" }
+  corrected_docs_proof: { name: "정정·재제출 접수 자료", proves: "잘못된 서류를 바로잡은 사실", how: "접수한 기관의 접수증", alt: "", basis: "", reviewed: "2026-12-01" }
+
+  # 성매매
+  johns_school_cert: { name: "재범방지교육 이수 확인", proves: "교육을 이수한 사실", how: "교육을 받은 보호관찰소에서 확인", alt: "", basis: "성매매알선 등 행위의 처벌에 관한 법률, 조건부 기소유예 교육", reviewed: "2026-12-01" }
+  biz_close_proof: { name: "영업 중단 자료(폐업 사실증명 등)", proves: "알선·영업을 그만둔 사실", how: "홈택스·세무서 폐업사실증명", alt: "", basis: "", reviewed: "2026-12-01" }
+
+  # 마약·도박
+  treatment_cert: { name: "치료·상담 이수 자료", proves: "치료·상담·교육을 받고 있다는 사실", how: "치료보호기관·상담 기관(한국마약퇴치운동본부, 한국도박문제예방치유원 등)에서 발급", alt: "예약·출석 기록", basis: "마약류 관리에 관한 법률 제40조(치료보호), 사행산업통합감독위원회법", reviewed: "2026-12-01" }
+  maintenance_proof: { name: "유지 기록(검사 결과·상담 기록)", proves: "다시 하지 않고 있다는 사실이 이어진다는 점", how: "치료·상담 기관 기록", alt: "", basis: "", reviewed: "2026-12-01" }
+  env_trigger_proof: { name: "환경 변화 자료(연락처 정리·앱 삭제·이사 등)", proves: "다시 하게 만드는 환경을 바꾼 사실", how: "본인 정리 + 관련 증빙", alt: "", basis: "", reviewed: "2026-12-01" }
+  site_close_proof: { name: "운영 중단 자료", proves: "도박장·사이트 운영을 멈춘 사실", how: "폐업사실증명, 서버·도메인 해지 자료", alt: "", basis: "", reviewed: "2026-12-01" }
+
+  # 출입국·체류 위반
+  work_records: { name: "근로계약서·급여 내역", proves: "실제로 일한 곳과 기간", how: "회사에서 받은 계약서, 은행 급여 입금 내역", alt: "근로소득 원천징수영수증(홈택스)", basis: "", reviewed: "2026-12-01" }
+  permit_records: { name: "허가·신고 접수 자료", proves: "어떤 허가·신고를 했고 무엇이 빠졌는지", how: "하이코리아 신청 내역, 출입국 접수증", alt: "", basis: "출입국관리법 제20조·제21조·제35조·제36조", reviewed: "2026-12-01" }
+  correction_receipt: { name: "시정 신고·신청 접수증", proves: "위반을 바로잡은 날짜", how: "출입국·외국인관서 또는 하이코리아 접수 내역", alt: "", basis: "", reviewed: "2026-12-01" }
+  stop_work_proof: { name: "일을 그만둔 자료(퇴사 확인 등)", proves: "허가 없는 근무를 멈춘 날짜", how: "회사 퇴사 확인서, 마지막 급여 내역", alt: "", basis: "", reviewed: "2026-12-01" }
+  invitation_docs: { name: "초청·제출 서류 사본과 경위 정리", proves: "어떤 서류가 어떻게 제출되었는지", how: "보관 사본 + 본인 경위서", alt: "", basis: "출입국관리법 제7조의2(허위초청 등의 금지)", reviewed: "2026-12-01" }
+
+  # 체류 사정
+  family_relation: { name: "가족관계 서류", proves: "한국에 있는 가족과의 관계", how: "한국 국적 가족은 가족관계증명서·혼인관계증명서(대법원 전자가족관계등록시스템·주민센터), 외국 국적 가족은 본국 발급 서류+번역", alt: "외국인등록 사실증명(가족)", basis: "가족관계의 등록 등에 관한 법률 제15조", reviewed: "2026-12-01" }
+  child_school: { name: "자녀 재학·재원 증명서", proves: "자녀가 한국에서 학교·어린이집에 다니는 사실", how: "학교·어린이집에서 발급", alt: "", basis: "", reviewed: "2026-12-01" }
+  care_medical: { name: "가족의 진단서·진료확인서", proves: "돌봄·간병이 필요한 가족의 상태", how: "진료 병원에서 발급(가족 동의 필요)", alt: "장애인증명서(주민센터·정부24)", basis: "", reviewed: "2026-12-01" }
+  care_record: { name: "돌봄·간병 기록", proves: "누가 얼마나 자주 돌보는지", how: "병원 동행 기록, 간병 일지", alt: "", basis: "", reviewed: "2026-12-01" }
+  own_medical: { name: "본인 치료 진료확인서", proves: "본인이 한국에서 치료를 받고 있는 사실", how: "진료 병원에서 발급", alt: "", basis: "", reviewed: "2026-12-01" }
+  employment_cert: { name: "재직증명서·근로소득 원천징수영수증", proves: "직장과 근무 기간, 소득", how: "회사 발급, 원천징수영수증은 홈택스에서도 발급", alt: "급여 입금 내역", basis: "", reviewed: "2026-12-01" }
+  business_cert: { name: "사업자등록증명·납세증명서", proves: "사업을 실제로 하고 세금을 낸 사실", how: "홈택스 또는 세무서에서 발급", alt: "부가가치세 신고 자료", basis: "", reviewed: "2026-12-01" }
+  study_cert: { name: "재학증명서·성적증명서", proves: "한국에서 학업 중인 사실", how: "학교에서 발급", alt: "", basis: "", reviewed: "2026-12-01" }
+  support_proof: { name: "생활비 지원 기록", proves: "가족에게 실제로 생활비를 보내거나 내는 사실", how: "이체 내역", alt: "", basis: "", reviewed: "2026-12-01" }
+
+# 모든 사건에 1번만 나오는 공통 서류
+common_docs:
+  - { doc: notice_copy, tier: core, when: { situation: [summons, supplement, disposition] } }
+  - { doc: passport_arc, tier: core }
+  - { doc: case_status_note, tier: core, when: { q: stage, in: [police, prosecution, unknown] } }
+  - { doc: case_result_cert, tier: core, when: { q: crim_result, in: [no_charge, suspended_prosecution] } }
+  - { doc: judgment, tier: core, when: { q: crim_result, in: [fine, suspended_sentence, prison] } }
+  - { doc: fine_paid, tier: support, when: { q: crim_result, in: [fine] } }
+  - { doc: trial_docs, tier: core, when: { q: stage, in: [trial] } }
+  - { doc: immig_fact_cert, tier: support }
+  - { doc: statement_doc, tier: core }
+  - { doc: petition_doc, tier: support }
+
+# 체류 사정 — 고르면 아래 5개 질문을 묻는다(누가 / 어떤 돌봄·지원 / 얼마나 자주 / 출국하면 / 대신할 사람)
+stay_needs:
+  - { id: spouse, label: "배우자", docs: [family_relation, support_proof] }
+  - { id: child, label: "자녀 양육", docs: [family_relation, child_school] }
+  - { id: parent, label: "부모 부양·돌봄", docs: [family_relation, care_record] }
+  - { id: care, label: "가족 치료·간병", docs: [care_medical, care_record] }
+  - { id: own_treatment, label: "본인 치료", docs: [own_medical] }
+  - { id: job, label: "직장", docs: [employment_cert] }
+  - { id: business, label: "사업", docs: [business_cert] }
+  - { id: study, label: "학업", docs: [study_cert] }
+  - { id: other, label: "그 밖의 사정", docs: [] }
+stay_need_questions:
+  who: "누가 나에게 기대고 있나요(관계·나이)"
+  what: "어떤 돌봄·지원을 하나요"
+  freq: "얼마나 자주 하나요"
+  if_leave: "내가 출국하면 무엇이 바뀌나요"
+  alt_person: "대신할 사람이 있나요(없다면 이유)"
+
+# ── 사건 유형 30개 + 출입국 위반 5항목 ────────────────────────────────────────
+# 각 유형: questions(이 유형에서 추가로 묻는 질문 id — 공통 질문은 1번만 나옴), docs(서류 규칙)
+groups:
+  vehicle: [veh_owner, veh_sale, veh_transfer_date, veh_paid, veh_access, co_dispatch_excluded, co_key_returned, co_job_changed, fam_car_measure, driving_duty, commute, license_status, traffic_edu, repeat_prev_measures, repeat_why_again, repeat_new_measures]
+  accident: [injury_kind, insurance_filed, insurance_paid, unpaid_loss, settlement, deposit]
+  harm: [injury_kind, settlement, deposit, counseling, conflict_env, conflict_env_detail]
+  protect: [orders, orders_compliance, separation, treatment_edu]
+  money: [returned, remaining, repay_plan, access_revoked, account_stopped]
+  drug: [orders, orders_compliance, treatment, treatment_detail, trigger_env, trigger_env_detail, maintenance_record]
+  immig: [viol_start, viol_end, viol_records, viol_corrected, stay_now]
+
+doc_sets:
+  vehicle:
+    - { doc: car_sale_contract, tier: core, when: { q: veh_sale, in: [contract, transferred] }, use: "매매계약 단계라면 계약서와 인도·이전 예정일을 함께 정리" }
+    - { doc: car_transfer_proof, tier: core, when: { q: veh_sale, in: [transferred] }, use: "이미 매각한 경우 재발방지 소명에 활용" }
+    - { doc: car_transfer_proof, tier: support, when: { q: veh_sale, in: [contract] }, pending: "이전등록이 끝나면 발급해 추가", use: "이전 완료 후 준비할 자료" }
+    - { doc: car_payment_proof, tier: support, when: { q: veh_paid, in: [full, partial] } }
+    - { doc: car_delivery_proof, tier: core, when: { q: veh_sale, in: [transferred] } }
+    - { doc: car_delivery_proof, tier: support, when: { q: veh_sale, in: [contract] }, pending: "인도 후 준비" }
+    - { doc: company_measure_cert, tier: core, when: { q: veh_access, in: [company] }, status_q: co_dispatch_excluded, use: "배차 제외·열쇠 반환·직무 변경을 실제로 한 날짜가 적혀야 함" }
+    - { doc: family_car_note, tier: support, when: { q: veh_access, in: [family] } }
+    - { doc: commute_proof, tier: core, when: { q: commute, set: true } }
+    - { doc: license_doc, tier: core }
+    - { doc: traffic_edu_cert, tier: support, status_q: traffic_edu, when: { q: traffic_edu, in: [done_ev, done_noev, partial, ongoing] } }
+    - { doc: repeat_record, tier: core, when: { q: prior_same, in: [yes] } }
+  accident:
+    - { doc: insurance_doc, tier: core, when: { q: insurance_filed, in: [yes] } }
+    - { doc: unpaid_note, tier: support, when: { q: unpaid_loss, set: true } }
+    - { doc: settlement_doc, tier: core, when: { q: settlement, in: [done, done_nodoc] } }
+    - { doc: deposit_doc, tier: support, status_q: deposit, when: { q: deposit, in: [done_ev, done_noev, partial, ongoing, planned] } }
+    - { doc: compensation_proof, tier: support, status_q: recovery_status, when: { q: recovery_status, in: [done_ev, done_noev, partial] } }
+  harm:
+    - { doc: injury_doc, tier: support }
+    - { doc: settlement_doc, tier: core, when: { q: settlement, in: [done, done_nodoc] } }
+    - { doc: deposit_doc, tier: support, status_q: deposit, when: { q: deposit, in: [done_ev, done_noev, partial, ongoing, planned] } }
+    - { doc: compensation_proof, tier: core, status_q: recovery_status, when: { q: recovery_status, in: [done_ev, done_noev, partial] } }
+    - { doc: counseling_cert, tier: support, status_q: counseling, when: { q: counseling, in: [done_ev, done_noev, partial, ongoing] } }
+    - { doc: env_change_proof, tier: support, status_q: conflict_env, when: { q: conflict_env, in: [done_ev, done_noev, partial, ongoing] } }
+  protect:
+    - { doc: order_doc, tier: core, when: { q: orders, in: [temp_measure, interim, protection, course, probation, treatment_order] } }
+    - { doc: order_compliance_proof, tier: core, status_q: orders_compliance, when: { q: orders, in: [temp_measure, interim, protection, course, probation, treatment_order] } }
+    - { doc: course_cert, tier: support, status_q: treatment_edu, when: { q: treatment_edu, in: [done_ev, done_noev, partial, ongoing] } }
+  money:
+    - { doc: compensation_proof, tier: core, status_q: returned, when: { q: returned, in: [done_ev, done_noev, partial] } }
+    - { doc: remaining_plan, tier: core, when: { q: remaining, in: [some] } }
+    - { doc: access_revoked_cert, tier: support, status_q: access_revoked, when: { q: access_revoked, in: [done_ev, done_noev, partial] } }
+    - { doc: account_close_proof, tier: support, status_q: account_stopped, when: { q: account_stopped, in: [done_ev, done_noev, partial] } }
+  drug:
+    - { doc: order_doc, tier: core, when: { q: orders, in: [course, probation, treatment_order, protection] } }
+    - { doc: order_compliance_proof, tier: core, status_q: orders_compliance, when: { q: orders, in: [course, probation, treatment_order, protection] } }
+    - { doc: treatment_cert, tier: core, status_q: treatment, when: { q: treatment, in: [done_ev, done_noev, partial, ongoing] } }
+    - { doc: env_trigger_proof, tier: support, status_q: trigger_env, when: { q: trigger_env, in: [done_ev, done_noev, partial, ongoing] } }
+    - { doc: maintenance_proof, tier: support, when: { q: maintenance_record, in: [yes] } }
+  immig:
+    - { doc: immig_fact_cert, tier: core }
+    - { doc: work_records, tier: core, when: { q: viol_records, in: [contract, pay] } }
+    - { doc: permit_records, tier: core }
+    - { doc: correction_receipt, tier: support, status_q: viol_corrected, when: { q: viol_corrected, in: [done_ev, done_noev, partial] } }
+
+offenses:
+  # 교통
+  - { id: dui, no: 1, category: traffic, label: "음주운전", groups: [vehicle], extra_q: [], basis: "도로교통법 제44조·제148조의2", reviewed: "2026-12-01" }
+  - { id: dui_refusal, no: 2, category: traffic, label: "음주측정 거부", groups: [vehicle], basis: "도로교통법 제44조 제2항·제148조의2", reviewed: "2026-12-01" }
+  - { id: unlicensed, no: 3, category: traffic, label: "무면허운전", groups: [vehicle], basis: "도로교통법 제43조·제152조", reviewed: "2026-12-01" }
+  - { id: injury_accident, no: 4, category: traffic, label: "인명피해 교통사고", groups: [accident], extra_q: [victim_exists], extra_docs: [{ doc: report_proof, tier: support, when: { q: report_evidence, set: true } }], basis: "교통사고처리 특례법 제3조", reviewed: "2026-12-01" }
+  - { id: hit_and_run, no: 5, category: traffic, label: "뺑소니·사고 후 미조치", groups: [accident], extra_q: [report_course, report_evidence], extra_docs: [{ doc: report_proof, tier: core }], basis: "도로교통법 제54조·제148조, 특정범죄가중처벌법 제5조의3", reviewed: "2026-12-01" }
+  # 폭력·대인
+  - { id: assault, no: 6, category: violence, label: "폭행", groups: [harm], basis: "형법 제260조", reviewed: "2026-12-01" }
+  - { id: injury, no: 7, category: violence, label: "상해", groups: [harm], basis: "형법 제257조", reviewed: "2026-12-01" }
+  - { id: special_assault, no: 8, category: violence, label: "특수폭행·특수상해", groups: [harm], basis: "형법 제261조·제258조의2", reviewed: "2026-12-01" }
+  - { id: threat, no: 9, category: violence, label: "협박·특수협박", groups: [harm], basis: "형법 제283조·제284조", reviewed: "2026-12-01" }
+  - { id: domestic, no: 10, category: violence, label: "가정폭력", groups: [protect, harm], no_victim_contact: true, basis: "가정폭력범죄의 처벌 등에 관한 특례법", reviewed: "2026-12-01" }
+  - { id: property_damage, no: 11, category: violence, label: "재물손괴", groups: [harm], basis: "형법 제366조", reviewed: "2026-12-01" }
+  - { id: obstruction_business, no: 12, category: violence, label: "업무방해", groups: [harm], extra_q: [biz_damage], extra_docs: [{ doc: compensation_proof, tier: support, status_q: biz_damage, when: { q: biz_damage, in: [done_ev, done_noev, partial] } }], basis: "형법 제314조", reviewed: "2026-12-01" }
+  - { id: obstruction_official, no: 13, category: violence, label: "공무집행방해", groups: [harm], basis: "형법 제136조", reviewed: "2026-12-01" }
+  - { id: stalking, no: 14, category: violence, label: "스토킹", groups: [protect], extra_q: [counseling], no_victim_contact: true, basis: "스토킹범죄의 처벌 등에 관한 법률", reviewed: "2026-12-01" }
+  - { id: defamation, no: 15, category: violence, label: "명예훼손·모욕", groups: [harm], extra_q: [post_deleted], extra_docs: [{ doc: post_delete_proof, tier: core, status_q: post_deleted, when: { q: post_deleted, in: [done_ev, done_noev, partial] } }], basis: "형법 제307조·제311조, 정보통신망법 제70조", reviewed: "2026-12-01" }
+  # 재산·금융·문서
+  - { id: theft, no: 16, category: property, label: "절도", groups: [money], basis: "형법 제329조", reviewed: "2026-12-01" }
+  - { id: lost_property, no: 17, category: property, label: "점유이탈물횡령", groups: [money], basis: "형법 제360조", reviewed: "2026-12-01" }
+  - { id: fraud, no: 18, category: property, label: "사기", groups: [money], basis: "형법 제347조", reviewed: "2026-12-01" }
+  - { id: embezzlement, no: 19, category: property, label: "횡령·업무상횡령", groups: [money], basis: "형법 제355조·제356조", reviewed: "2026-12-01" }
+  - { id: voice_phishing, no: 20, category: property, label: "보이스피싱 관련", groups: [money], basis: "전기통신금융사기 피해 방지 및 피해금 환급에 관한 특별법, 형법 제347조", reviewed: "2026-12-01" }
+  - { id: account_lending, no: 21, category: property, label: "통장·카드 등 대여·양도", groups: [money], basis: "전자금융거래법 제6조·제49조", reviewed: "2026-12-01" }
+  - { id: forgery, no: 22, category: property, label: "문서위조·위조문서 사용", groups: [money], extra_q: [docs_corrected], extra_docs: [{ doc: corrected_docs_proof, tier: core, status_q: docs_corrected, when: { q: docs_corrected, in: [done_ev, done_noev, partial] } }], basis: "형법 제225조~제235조", reviewed: "2026-12-01" }
+  # 성범죄·성매매
+  - { id: indecent_assault, no: 23, category: sexual, label: "강제추행·준강제추행", groups: [protect], extra_q: [counseling], no_victim_contact: true, basis: "형법 제298조·제299조", reviewed: "2026-12-01" }
+  - { id: rape, no: 24, category: sexual, label: "강간·준강간 등", groups: [protect], extra_q: [counseling], no_victim_contact: true, basis: "형법 제297조·제299조", reviewed: "2026-12-01" }
+  - { id: illegal_filming, no: 25, category: sexual, label: "불법촬영·촬영물 유포 등", groups: [protect], extra_q: [files_deleted], extra_docs: [{ doc: files_delete_note, tier: core, status_q: files_deleted, when: { q: files_deleted, in: [done_ev, done_noev, partial, ongoing] } }], no_victim_contact: true, basis: "성폭력범죄의 처벌 등에 관한 특례법 제14조", reviewed: "2026-12-01" }
+  - { id: prostitution, no: 26, category: sexual, label: "성매매·성매매 알선", groups: [], extra_q: [johns_school, biz_closed, orders, orders_compliance], extra_docs: [{ doc: johns_school_cert, tier: core, status_q: johns_school, when: { q: johns_school, in: [done_ev, done_noev, partial, ongoing] } }, { doc: biz_close_proof, tier: core, status_q: biz_closed, when: { q: biz_closed, in: [done_ev, done_noev, partial] } }, { doc: order_doc, tier: support, when: { q: orders, in: [course, probation, protection] } }], basis: "성매매알선 등 행위의 처벌에 관한 법률", reviewed: "2026-12-01" }
+  # 마약·도박
+  - { id: drug_use, no: 27, category: drugs, label: "마약류 투약·흡연·소지", groups: [drug], basis: "마약류 관리에 관한 법률 제58조~제61조", reviewed: "2026-12-01" }
+  - { id: drug_trade, no: 28, category: drugs, label: "마약류 매매·알선·밀반입", groups: [drug], extra_q: [account_stopped], extra_docs: [{ doc: account_close_proof, tier: support, status_q: account_stopped, when: { q: account_stopped, in: [done_ev, done_noev, partial] } }], basis: "마약류 관리에 관한 법률 제58조", reviewed: "2026-12-01" }
+  - { id: gambling, no: 29, category: drugs, label: "도박·상습도박", groups: [drug], basis: "형법 제246조", reviewed: "2026-12-01" }
+  - { id: gambling_operation, no: 30, category: drugs, label: "도박장·불법 도박사이트 운영", groups: [drug], extra_q: [site_closed, account_stopped], extra_docs: [{ doc: site_close_proof, tier: core, status_q: site_closed, when: { q: site_closed, in: [done_ev, done_noev, partial] } }], basis: "형법 제247조, 국민체육진흥법 제48조", reviewed: "2026-12-01" }
+
+immigration_violations:
+  - { id: overstay, label: "체류기간 초과", groups: [immig], basis: "출입국관리법 제17조·제25조", reviewed: "2026-12-01" }
+  - { id: unauthorized_work, label: "허가 없이 일함(무허가 취업)", groups: [immig], extra_docs: [{ doc: stop_work_proof, tier: core, when: { q: viol_corrected, in: [done_ev, done_noev, partial] } }], basis: "출입국관리법 제18조·제20조", reviewed: "2026-12-01" }
+  - { id: out_of_scope, label: "허가 범위 밖 근무(근무처·업무)", groups: [immig], extra_docs: [{ doc: stop_work_proof, tier: support, when: { q: viol_corrected, in: [done_ev, done_noev, partial] } }], basis: "출입국관리법 제18조·제21조", reviewed: "2026-12-01" }
+  - { id: report_missing, label: "변경 신고를 하지 않음", groups: [immig], basis: "출입국관리법 제35조·제36조", reviewed: "2026-12-01" }
+  - { id: false_invitation, label: "허위초청·허위자료 제출", groups: [immig], extra_docs: [{ doc: invitation_docs, tier: core }], basis: "출입국관리법 제7조의2·제26조", reviewed: "2026-12-01" }

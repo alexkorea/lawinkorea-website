@@ -45,3 +45,6 @@ next-env.d.ts
 /.wrangler/
 # NAVER-SEO-FIX-1031: prebuild 생성(커밋일 기반) — 추적하면 커밋마다 작업트리가 더러워져 19:00 배포가 보류된다
 app/data/page-lastmod.generated.ts
+
+# LAW-SABEOM-1201 생성물 — 원고는 content/review-prep/*.yaml (prebuild: scripts/review-prep-rules.mjs)
+/app/data/review-prep-rules.generated.json

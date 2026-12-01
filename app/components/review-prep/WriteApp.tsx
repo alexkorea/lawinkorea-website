@@ -1,0 +1,126 @@
+"use client";
+import "./rp.css";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { PETITION, type PetQ } from "../../lib/review-prep/rules";
+import { composePetition, type PetDraft, type Fact } from "../../lib/review-prep/compose";
+import { rp, ROLE_LABEL } from "../../lib/review-prep/api";
+import { loadPetLocal, savePetLocal } from "../../lib/review-prep/store";
+import { isForeign } from "../../lib/review-prep/doc-model";
+import { DocView, Downloads } from "./ui";
+
+type Info = { role: string; sharedName: string; summary: string; status: string; exp: number; draft: PetDraft | null; shared: unknown };
+const emptyDraft = (): PetDraft => ({ writerName: "", writerPhone: "", office: "", writtenDate: "", answers: {} });
+
+export default function WriteApp() {
+  const [token, setToken] = useState("");
+  const [info, setInfo] = useState<Info | null>(null);
+  const [err, setErr] = useState("");
+  const [d, setD] = useState<PetDraft>(emptyDraft());
+  const [confirmOk, setConfirmOk] = useState(false);
+  const [msg, setMsg] = useState("");
+  const [status, setStatus] = useState("");
+  const loaded = useRef(false);
+  const iid = useMemo(() => { try { return JSON.parse(atob((token.split(".")[0] || "").replace(/-/g, "+").replace(/_/g, "/"))).i as string; } catch { return ""; } }, [token]);
+
+  useEffect(() => {
+    const t = new URLSearchParams(location.hash.slice(1)).get("t") || "";
+    setToken(t);
+    if (!t) { setErr("링크가 올바르지 않습니다. 받은 링크 전체를 그대로 열어 주세요."); return; }
+    rp<Info>("p_get", {}, { token: t })
+      .then((r) => {
+        setInfo(r); setStatus(r.status);
+        let id = ""; try { id = JSON.parse(atob(t.split(".")[0].replace(/-/g, "+").replace(/_/g, "/"))).i; } catch { /* */ }
+        const local = id ? loadPetLocal<PetDraft>(id) : null;
+        setD(local || r.draft || emptyDraft());
+        loaded.current = true;
+      })
+      .catch((e) => setErr((e as { code?: string }).code === "invalid_link" ? "이 링크는 만료되었거나 폐기되었습니다. 요청한 분에게 새 링크를 받아 주세요." : "지금은 열 수 없습니다. 잠시 뒤 다시 시도해 주세요."));
+  }, []);
+  useEffect(() => { if (loaded.current && iid) savePetLocal(iid, d); }, [d, iid]);
+
+  if (err) return <div className="rp"><h1>탄원서 작성</h1><p className="rp-banner warn" data-rp="link-error">{err}</p></div>;
+  if (!info) return <div className="rp"><p>불러오는 중…</p></div>;
+  const R = PETITION.roles.find((r) => r.id === info.role);
+  const qs: PetQ[] = [...PETITION.common.slice(0, 3), ...(R?.questions || []), ...PETITION.common.slice(3)];
+  const setA = (id: string, v: unknown) => setD((x) => ({ ...x, answers: { ...x.answers, [id]: v } }));
+  const doc = composePetition(info.role, info.sharedName, d, confirmOk);
+
+  async function save(share: boolean) {
+    setMsg("");
+    if (share && (!d.writerName.trim() || !confirmOk)) { setMsg("이름을 적고 확인란에 표시해 주세요."); return; }
+    try {
+      const r = await rp<{ status: string; editingAfterShare: boolean }>(share ? "p_share" : "p_save", share ? { draft: d, letter: composePetition(info!.role, info!.sharedName, d, true), confirm: true } : { draft: d }, { token });
+      setStatus(r.status);
+      setMsg(share ? "신청인에게 공유했습니다. 내용을 바꾸면 다시 확인·공유해야 신청인에게 반영됩니다." : r.editingAfterShare ? "임시 저장했습니다. 신청인에게는 다시 확인·공유하기 전까지 이전 문안이 보입니다." : "임시 저장했습니다.");
+    } catch { setMsg("저장하지 못했습니다. 작성 내용은 이 기기에 남아 있으니 잠시 뒤 다시 눌러 주세요."); }
+  }
+
+  return (
+    <div className="rp" id="rp-top">
+      <h1>탄원서 작성 — {ROLE_LABEL[info.role]}</h1>
+      <p className="rp-banner info" data-rp="request-info"><b>{info.sharedName}</b> 님이 탄원서를 부탁했습니다.<br />{info.summary}</p>
+      <p className="rp-banner warn">직접 보거나 기록으로 확인한 사실과 전해 들은 사실을 나눠 적어 주세요. 이 화면에서는 신청인의 반성문이나 다른 사람의 답변을 볼 수 없습니다. 서명은 출력 뒤 직접 합니다.</p>
+
+      <section className="rp-card">
+        <h2>작성자 정보</h2>
+        <div className="rp-q"><label htmlFor="rp-wn">이름</label><input id="rp-wn" type="text" value={d.writerName} onChange={(e) => setD({ ...d, writerName: e.target.value })} /></div>
+        <div className="rp-q"><label htmlFor="rp-wp">연락처(선택)</label><input id="rp-wp" type="tel" value={d.writerPhone} onChange={(e) => setD({ ...d, writerPhone: e.target.value })} /></div>
+      </section>
+
+      <section className="rp-card" data-rp="questions">
+        <h2>질문</h2>
+        {qs.map((q) => <PQ key={q.id} q={q} value={d.answers[q.id]} onChange={(v) => setA(q.id, v)} />)}
+        <div className="rp-q"><label htmlFor="rp-wd">작성일(비우면 오늘 날짜)</label><input id="rp-wd" type="text" value={d.writtenDate} onChange={(e) => setD({ ...d, writtenDate: e.target.value })} /></div>
+      </section>
+
+      <section data-rp="preview">
+        <h2>미리보기</h2>
+        <DocView doc={doc} />
+        <div className="rp-btns"><button type="button" className="rp-btn sub" onClick={() => save(false)} data-rp="save">임시 저장</button></div>
+        <label className="rp-opt" style={{ margin: "10px 0" }}><input type="checkbox" data-rp="confirm" checked={confirmOk} onChange={(e) => setConfirmOk(e.target.checked)} /><span>직접 읽고 사실과 같음을 확인했습니다. 이 문안을 신청인에게 공유합니다.</span></label>
+        <div className="rp-btns"><button type="button" className="rp-btn" onClick={() => save(true)} data-rp="share">확인하고 신청인에게 공유</button></div>
+        {msg && <p className="rp-banner ok" role="status" data-rp="msg">{msg}</p>}
+        {status === "shared" && <p className="rp-small" data-rp="shared-state">공유됨</p>}
+        <Downloads doc={doc} note="내 탄원서를 직접 내려받아 출력·서명할 수도 있습니다." />
+      </section>
+    </div>
+  );
+}
+
+function PQ({ q, value, onChange }: { q: PetQ; value: unknown; onChange: (v: unknown) => void }) {
+  const id = `rp-pq-${q.id}`;
+  if (q.type === "single")
+    return (
+      <fieldset className="rp-q" style={{ border: 0, padding: 0 }} data-pq={q.id}>
+        <legend style={{ fontWeight: 600, marginBottom: 6 }}>{q.label}</legend>
+        <div className="rp-opts">{(q.options || []).map((o) => <label key={o.v} className="rp-opt"><input type="radio" name={id} checked={value === o.v} onChange={() => onChange(o.v)} /><span>{o.label}</span></label>)}</div>
+      </fieldset>
+    );
+  if (q.type === "facts") {
+    const list: Fact[] = Array.isArray(value) ? (value as Fact[]) : [];
+    const set = (i: number, f: Partial<Fact>) => onChange(list.map((x, j) => (j === i ? { ...x, ...f } : x)));
+    return (
+      <div className="rp-q" data-pq={q.id}>
+        <span className="rp-ql" style={{ fontWeight: 600 }}>{q.label}</span>
+        <p className="rp-help">사실 하나씩 적고, 어떻게 알게 되었는지 골라 주세요.</p>
+        {list.map((f, i) => (
+          <div key={i} className="rp-fact">
+            <input type="text" aria-label={`${q.label} ${i + 1}`} value={f.text} onChange={(e) => set(i, { text: e.target.value })} />
+            <select aria-label="어떻게 알았나요" value={f.source} onChange={(e) => set(i, { source: e.target.value as Fact["source"] })}>{PETITION.source_options.map((o) => <option key={o.v} value={o.v}>{o.label}</option>)}</select>
+            <button type="button" className="rp-btn sub" onClick={() => onChange(list.filter((_, j) => j !== i))}>빼기</button>
+          </div>
+        ))}
+        <button type="button" className="rp-btn sub" onClick={() => onChange([...list, { text: "", source: "seen" }])} data-rp="add-fact">사실 추가</button>
+      </div>
+    );
+  }
+  const v = String(value ?? "");
+  return (
+    <div className="rp-q" data-pq={q.id}>
+      <label htmlFor={id}>{q.label}</label>
+      {q.help && <p className="rp-help">{q.help}</p>}
+      {q.type === "longtext" ? <textarea id={id} value={v} onChange={(e) => onChange(e.target.value)} /> : <input id={id} type="text" value={v} onChange={(e) => onChange(e.target.value)} />}
+      {v && isForeign(v) && <p className="rp-help">한국어가 아닌 글은 문서에 〔번역 필요〕로 표시됩니다.</p>}
+    </div>
+  );
+}

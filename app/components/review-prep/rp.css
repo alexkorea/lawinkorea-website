@@ -1,0 +1,64 @@
+/* LAW-SABEOM-1201 사범심사 준비 도구 — rp- 접두사만 쓴다(사이트 다른 화면에 영향 없음) */
+.rp { max-width: 860px; margin: 0 auto; padding: 20px 16px 120px; color: #191c1d; font-size: 16px; line-height: 1.65; }
+.rp * { box-sizing: border-box; }
+.rp h1 { font-size: clamp(22px, 4.2vw, 32px); line-height: 1.35; margin: 8px 0 10px; color: #001f3f; word-break: keep-all; }
+.rp h2 { font-size: 20px; margin: 28px 0 10px; color: #001f3f; word-break: keep-all; }
+.rp h3 { font-size: 17px; margin: 18px 0 8px; color: #0a2a52; word-break: keep-all; }
+.rp p { margin: 6px 0; word-break: keep-all; overflow-wrap: anywhere; }
+.rp-crumb { font-size: 13px; color: #64748b; }
+.rp-crumb a { color: #0056b3; display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; }
+.rp-lead { color: #43474e; }
+.rp-banner { border-radius: 10px; padding: 12px 14px; margin: 12px 0; font-size: 15px; word-break: keep-all; }
+.rp-banner.info { background: #e6effa; border: 1px solid #b9d0ee; }
+.rp-banner.warn { background: #fff6e5; border: 1px solid #f1c27d; }
+.rp-banner.urgent { background: #fdecee; border: 2px solid #d4344a; }
+.rp-banner.ok { background: #eaf7ee; border: 1px solid #9fd4ae; }
+.rp-card { border: 1px solid #dfe3ea; border-radius: 12px; padding: 16px; margin: 14px 0; background: #fff; }
+.rp-steps { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 4px; padding: 0; list-style: none; }
+.rp-steps li { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: #eef1f5; color: #43474e; }
+.rp-steps li.on { background: #0056b3; color: #fff; }
+.rp-q { margin: 14px 0; }
+.rp-q > label, .rp-q > .rp-ql { display: block; font-weight: 600; margin-bottom: 6px; word-break: keep-all; }
+.rp-help { font-size: 13.5px; color: #64748b; margin: -2px 0 6px; }
+.rp input[type="text"], .rp input[type="date"], .rp input[type="tel"], .rp textarea, .rp select { width: 100%; font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid #c4c6cf; border-radius: 8px; background: #fff; min-height: 44px; }
+.rp textarea { min-height: 88px; resize: vertical; }
+.rp-opts { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.rp-opt { display: flex; gap: 10px; align-items: center; min-height: 44px; padding: 8px 12px; border: 1px solid #d5dae2; border-radius: 8px; cursor: pointer; background: #fff; word-break: keep-all; }
+.rp-opt input { width: 20px; height: 20px; flex: none; }
+.rp-opt:has(input:checked) { border-color: #0056b3; background: #e6effa; }
+.rp-btns { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
+.rp-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 18px; border-radius: 10px; border: 1px solid #0056b3; background: #0056b3; color: #fff; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; word-break: keep-all; }
+.rp-btn.sub { background: #fff; color: #0056b3; }
+.rp-btn.warn { background: #fff; color: #b00020; border-color: #b00020; }
+.rp-btn:disabled { opacity: .45; cursor: not-allowed; }
+.rp-tools { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin: 14px 0; }
+.rp-tool { display: block; border: 1px solid #dfe3ea; border-radius: 12px; padding: 16px; text-decoration: none; color: inherit; background: #f8f9fa; min-height: 44px; }
+.rp-tool b { display: block; color: #0056b3; font-size: 17px; margin-bottom: 4px; }
+.rp-sec { margin: 18px 0; }
+.rp-row { border: 1px solid #e3e6ec; border-radius: 10px; padding: 12px 14px; margin: 10px 0; background: #fff; }
+.rp-row .nm { font-weight: 700; word-break: keep-all; }
+.rp-tier { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; margin-right: 6px; vertical-align: 2px; }
+.rp-tier.notice { background: #fdecee; color: #a1122b; }
+.rp-tier.core { background: #e6effa; color: #0a3d7a; }
+.rp-tier.support { background: #eef1f5; color: #43474e; }
+.rp-row dl { display: grid; grid-template-columns: 110px 1fr; gap: 4px 10px; margin: 8px 0 0; font-size: 14.5px; }
+.rp-row dt { color: #64748b; }
+.rp-row dd { margin: 0; word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width: 520px) { .rp-row dl { grid-template-columns: 1fr; } .rp-row dt { margin-top: 4px; } }
+.rp-status select { max-width: 260px; }
+.rp-doc { border: 1px solid #c9ced8; border-radius: 6px; background: #fff; padding: 28px 22px; font-family: "Noto Serif KR", "Nanum Myeongjo", serif; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.rp-doc .t { text-align: center; font-size: 24px; font-weight: 700; letter-spacing: 2px; margin-bottom: 18px; }
+.rp-doc .to { font-weight: 700; margin-bottom: 10px; }
+.rp-doc .h { font-weight: 700; margin-top: 16px; }
+.rp-doc .p, .rp-doc .kv { white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; }
+.rp-doc .note { font-size: 13.5px; color: #555; border-left: 3px solid #aaa; padding-left: 8px; }
+.rp-doc .sign { text-align: right; margin-top: 28px; }
+.rp-doc .draft { color: #b00020; font-size: 13px; margin-bottom: 8px; }
+.rp-doc mark { background: #fff1b8; }
+.rp-edit textarea { min-height: 300px; font-family: inherit; }
+.rp-link { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.rp-link code { flex: 1 1 240px; font-size: 12.5px; background: #f3f4f6; padding: 8px; border-radius: 6px; overflow-wrap: anywhere; }
+.rp-small { font-size: 13.5px; color: #64748b; }
+.rp-fact { display: grid; grid-template-columns: 1fr 170px auto; gap: 8px; margin: 6px 0; }
+@media (max-width: 560px) { .rp-fact { grid-template-columns: 1fr; } }
+.rp-sticky { position: sticky; bottom: 0; background: rgba(255,255,255,.96); border-top: 1px solid #e3e6ec; padding: 10px 0; margin-top: 18px; z-index: 5; }
