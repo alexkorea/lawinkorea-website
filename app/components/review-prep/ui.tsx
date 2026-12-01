@@ -89,7 +89,11 @@ export function UrgentPanel({ p }: { p: PrepState }) {
 }
 
 export function DocView({ doc, foreignMark = true }: { doc: Doc; foreignMark?: boolean }) {
+  // LAW-FILL-1201: 입력이 없어 일반 문장으로 채운 곳 — 미리보기에서만 표시(Word·PDF 에는 표시 없음)
+  const anyFilled = doc.blocks.some((b) => b.t === "p" && b.filled);
   return (
+    <>
+    {anyFilled && <p className="rp-fill-note" data-rp="fill-note"><span className="rp-fill-key" aria-hidden="true">점선 밑줄</span> 입력하지 않아 일반 문장으로 채웠습니다 — 고치면 더 설득력 있어집니다. (Word·PDF 에는 표시되지 않습니다)</p>}
     <div className={doc.watermark ? "rp-doc wm" : "rp-doc"} data-rp="doc" lang="ko" data-watermark={doc.watermark || undefined}>
       {doc.watermark && <div className="rp-wm" aria-hidden="true">{Array.from({ length: 6 }, (_, i) => <span key={i}>{doc.watermark}</span>)}</div>}
       {doc.watermark && <div className="draft" data-rp="wm-note">【{doc.watermark}】</div>}
@@ -103,7 +107,7 @@ export function DocView({ doc, foreignMark = true }: { doc: Doc; foreignMark?: b
           case "note": return <div key={i} className="note">{b.text}</div>;
           case "sign": return <div key={i} className="sign">{b.lines.map((l, j) => <div key={j}>{l}</div>)}</div>;
           default: return (
-            <div key={i} className={b.check ? "p chk" : "p"} data-ai={b.ai ? "1" : undefined} data-check={b.check ? "1" : undefined}>
+            <div key={i} className={["p", b.check && "chk", b.filled && "filled"].filter(Boolean).join(" ")} data-ai={b.ai ? "1" : undefined} data-check={b.check ? "1" : undefined} data-filled={b.filled ? "1" : undefined} title={b.filled ? "입력하지 않아 일반 문장으로 채웠습니다 — 고치면 더 설득력 있어집니다" : undefined}>
               {foreignMark && b.text.startsWith("〔") ? <mark>{b.text}</mark> : b.text}
               {b.check && <span className="rp-chk" data-rp="check">확인 필요: {b.check.join(" · ")}</span>}
             </div>
@@ -111,6 +115,7 @@ export function DocView({ doc, foreignMark = true }: { doc: Doc; foreignMark?: b
         }
       })}
     </div>
+    </>
   );
 }
 

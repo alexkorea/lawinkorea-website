@@ -3,7 +3,8 @@
 //        → 서버 가드가 어긋난 문장을 기본 문장으로 바꾸고 '확인 필요' 표시 → 자리표시자에 이름을 다시 채워 문서에 끼움.
 //  실패·한도 초과·꺼짐이면 throw → 화면은 기본 서식을 그대로 쓴다(입력 유지).
 import type { Block, Doc } from "./doc-model";
-import { NEEDS_WRITER, NEEDS_TRANSLATION, isForeign } from "./doc-model";
+import { NEEDS_TRANSLATION, isForeign } from "./doc-model";
+import { STAY_CLOSING } from "./compose";
 import { maskPII, fillPII, type PolishKind, type PolishRequest, type PolishResult } from "./ai-core";
 
 export const AI_POLISH_ENABLED = true;
@@ -13,6 +14,7 @@ const SEC_IDS: Record<string, string> = {
   "피해·위험에 대한 인식": "harm",
   "피해 회복·시정을 위해 한 일": "recovery",
   "실제로 시행한 재발방지 조치": "prevention",
+  "재발방지를 위한 다짐": "prevention",
   "앞으로의 계획": "plan",
   "체류 유지 요청": "stay",
   "1. 신청인과의 관계": "rel",
@@ -21,12 +23,11 @@ const SEC_IDS: Record<string, string> = {
   "4. 출입국에 드리는 부탁": "request",
 };
 
-/** AI 가 손대지 않는 문단 — 작성 방식 안내·판결 사실·다투는 사실·전해 들은 사실·빈칸 표시 */
+/** AI 가 손대지 않는 문단 — 작성 방식 안내·판결 사실·다투는 사실·전해 들은 사실
+ *  (LAW-FILL-1201: 입력이 없어 채운 일반 문장(filled)은 AI 에 보내고, 그 절 AI 문장에도 filled 표시를 잇는다) */
 function isLocked(b: Extract<Block, { t: "p" }>): boolean {
   const t = b.text;
   return (
-    t === NEEDS_WRITER ||
-    t.startsWith("〔사실관계를 정리한 뒤") ||
     t.startsWith("이 사건은 현재") ||
     t.startsWith("아래에는 제가 직접 확인한 사실만") ||
     t.startsWith("판결(처분)서에는") ||
@@ -39,7 +40,7 @@ function isLocked(b: Extract<Block, { t: "p" }>): boolean {
   );
 }
 
-export type Layout = { sections: { id: string; title: string; free: number[] }[] };
+export type Layout = { sections: { id: string; title: string; free: number[]; filled?: boolean }[] };
 export type Names = { applicant?: string; writer?: string; aliases?: string[]; secrets?: string[] };
 
 export function buildRequest(doc: Doc, o: { kind: PolishKind; mode: PolishRequest["mode"]; role?: string; context: string[]; names: Names }): { req: PolishRequest; layout: Layout } | null {
@@ -50,6 +51,11 @@ export function buildRequest(doc: Doc, o: { kind: PolishKind; mode: PolishReques
     if (b.t === "p" && cur && !isLocked(b)) cur.free.push(i);
   });
   layout.sections = layout.sections.filter((s) => s.free.length);
+  // 절의 AI 대상 문단이 모두 '채운 일반 문장'(+ 체류 절 고정 맺음말)이면 AI 문장도 일반 문장으로 표시
+  for (const s of layout.sections) {
+    const bs = s.free.map((i) => doc.blocks[i] as { text: string; filled?: boolean });
+    s.filled = bs.some((b) => b.filled) && bs.every((b) => b.filled || b.text === STAY_CLOSING);
+  }
   if (!layout.sections.length) return null;
   let foreign = false;
   const sections = layout.sections.map((s) => ({
@@ -78,7 +84,7 @@ export function applyResult(doc: Doc, layout: Layout, res: Pick<PolishResult, "s
   for (const s of layout.sections) {
     const paras = res.sections[s.id];
     if (!paras || !paras.length) continue;
-    replace.set(s.free[0], paras.map((p) => ({ t: "p" as const, text: fillPII(p.text, names), ai: !p.base, check: p.check && p.check.length ? p.check : undefined })));
+    replace.set(s.free[0], paras.map((p) => ({ t: "p" as const, text: fillPII(p.text, names), ai: !p.base, check: p.check && p.check.length ? p.check : undefined, filled: s.filled || undefined })));
     s.free.slice(1).forEach((i) => drop.add(i));
   }
   const blocks: Block[] = [];

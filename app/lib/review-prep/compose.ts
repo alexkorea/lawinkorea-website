@@ -2,7 +2,7 @@
 // 원칙: 입력하지 않은 날짜·가족관계·조치·처분 결과를 만들어 쓰지 않는다. 완료 문장은 조치 상태가 완료일 때만.
 import { RULES, PETITION, type PrepState, buildChecklist, selectedCases, TIER_LABEL, optLabel, isSet, eduCards, childList, childName, childOpt, contactRestricted, petitionLinks, hiddenRoles, isPending, noticeButPending, writerFields } from "./rules";
 import { officeById } from "./juris";
-import { type Block, type Doc, NEEDS_WRITER, NEEDS_TRANSLATION, isForeign, todayKo, dateKo } from "./doc-model";
+import { type Block, type Doc, BLANK, NEEDS_TRANSLATION, isForeign, todayKo, dateKo } from "./doc-model";
 
 const lines = (t: unknown) => String(t || "").split(/\n+/).map((x) => x.trim()).filter(Boolean);
 const mark = (t: string) => (isForeign(t) ? `${NEEDS_TRANSLATION} ${t}` : t);
@@ -178,6 +178,24 @@ function flagAdmit(blocks: Block[], on: boolean): Block[] {
   return blocks.map((b) => (b.t === "p" && b.id && !b.id.startsWith("jf") && ADMIT_RE.test(b.text) ? { ...b, check: [...(b.check || []), "혐의를 다투는 중 — 인정으로 읽힐 수 있는 표현"] } : b));
 }
 
+// ── LAW-FILL-1201(보스 8829): 빈 서술 절을 채우는 일반 문장 — 구체 사실(날짜·사람·조치·결과) 없이 다짐·인식·요청만.
+//   실제 조치를 '했다/하고 있다'고 주장하지 않는다. 다툼·수사/재판 중(neutral)에는 반성·인정 낱말(ADMIT_RE) 없이.
+export const FILL = {
+  events: "이번 일로 사범심사를 받게 된 데 대하여 제 행동을 깊이 돌아보고 있습니다.",
+  eventsNeutral: "사건의 사실관계는 관련 서류를 바탕으로 성실히 확인하겠습니다.",
+  reviewLater: "사실관계를 성실히 확인하여 정리한 뒤 다시 말씀드리겠습니다.",
+  harm: "제 행동이 다른 사람과 사회에 위험을 줄 수 있었다는 점을 무겁게 받아들이고 있습니다.",
+  harmNeutral: "이번 일로 주변 사람들에게 걱정을 끼친 점을 무겁게 생각하고 있습니다.",
+  prevention: "앞으로 같은 일이 되풀이되지 않도록 생활 전반을 돌아보고, 대한민국의 법과 질서를 지키며 성실하게 생활하겠습니다.",
+  preventionNeutral: "앞으로도 대한민국의 법과 질서를 지키며 성실하게 생활하겠습니다.",
+  plan: "맡은 일과 일상생활에 성실하게 임하며, 주변 사람들에게 믿음을 주는 사람이 되도록 노력하겠습니다.",
+  stay: "한국에서 이어 온 생활을 계속할 수 있도록 너그러이 살펴 주시기를 부탁드립니다.",
+  petFacts: "평소 신청인이 성실하게 생활해 온 모습을 지켜보았습니다.",
+  petImpact: "신청인이 한국을 떠나게 되면 신청인을 아끼는 주변 사람들도 어려움을 겪게 될까 걱정됩니다.",
+} as const;
+export const STAY_CLOSING = "위와 같은 사정을 살펴 주시기를 간곡히 부탁드립니다.";
+const filled = (text: string): Block => ({ t: "p", text, filled: true });
+
 // ── 반성문 ───────────────────────────────────────────────────────────────────
 export type StatementInput = {
   office: string; name: string; nationality: string; birth: string; stayStatus: string; phone: string;
@@ -246,17 +264,19 @@ export function composeStatement(p: PrepState, s: StatementInput, x: IdExtra = {
   const B: Block[] = [];
   const dispute = String(a.dispute || "none");
   const stage = String(a.stage || "");
+  // LAW-FILL-1201: 인정·반성 문장을 넣으면 안 되는 경우(수사·재판 중 방식 선택 또는 혐의 다툼)
+  const neutral = s.mode !== "normal" || isDisputed(p);
   const draft = !s.final || s.mode === "review_later";
   B.push({ t: "title", text: "반 성 문" });
   B.push({ t: "to", text: `${s.office.trim() || "관할 출입국·외국인관서장"} 귀하` });
   B.push({ t: "h", text: "본인 정보" });
-  B.push({ t: "kv", k: "성명", v: s.name || NEEDS_WRITER });
-  B.push({ t: "kv", k: "국적", v: s.nationality || NEEDS_WRITER });
-  B.push({ t: "kv", k: "생년월일", v: s.birth || NEEDS_WRITER });
+  B.push({ t: "kv", k: "성명", v: s.name || BLANK });
+  B.push({ t: "kv", k: "국적", v: s.nationality || BLANK });
+  B.push({ t: "kv", k: "생년월일", v: s.birth || BLANK });
   if (x.sex) B.push({ t: "kv", k: "성별", v: x.sex });
-  B.push({ t: "kv", k: "체류자격", v: s.stayStatus || NEEDS_WRITER });
+  B.push({ t: "kv", k: "체류자격", v: s.stayStatus || BLANK });
   if (x.stayPeriod) B.push({ t: "kv", k: "체류기간", v: x.stayPeriod });
-  B.push({ t: "kv", k: "외국인등록번호", v: x.arcNo || "(제출 전 직접 기입)" });
+  B.push({ t: "kv", k: "외국인등록번호", v: x.arcNo || BLANK });
   if (x.passportNo) B.push({ t: "kv", k: "여권번호", v: x.passportNo });
   if (s.phone) B.push({ t: "kv", k: "연락처", v: s.phone });
 
@@ -270,7 +290,7 @@ export function composeStatement(p: PrepState, s: StatementInput, x: IdExtra = {
   // 확인한 사건 경과
   B.push({ t: "h", text: "확인한 사건 경과" });
   if (s.mode === "review_later") {
-    B.push({ t: "p", text: "〔사실관계를 정리한 뒤 작성합니다〕" });
+    B.push(filled(FILL.reviewLater));
   } else {
     if (s.mode === "facts_only") {
       const st = STAGE_LABEL[stage];
@@ -283,7 +303,7 @@ export function composeStatement(p: PrepState, s: StatementInput, x: IdExtra = {
       B.push({ t: "p", text: "제가 직접 확인한 사실은 다음과 같습니다." });
     }
     const f = paras(s.s1, "s1");
-    B.push(...(f.length ? f : [{ t: "p" as const, text: NEEDS_WRITER }]));
+    B.push(...(f.length ? f : [filled(neutral ? FILL.eventsNeutral : FILL.events)]));
     if (s.mode === "facts_only" && ["partial", "all"].includes(dispute) && isSet(a.facts_disputed))
       B.push({ t: "p", text: `다음 부분은 제 기억과 달라 확인하고 있습니다: ${mark(lines(a.facts_disputed).join(" "))}` });
   }
@@ -292,28 +312,32 @@ export function composeStatement(p: PrepState, s: StatementInput, x: IdExtra = {
   const s2 = paras(s.s2, "s2");
   if (s.mode === "review_later") {
     B.push({ t: "h", text: "피해·위험에 대한 인식" });
-    B.push({ t: "p", text: "〔사실관계를 정리한 뒤 작성합니다〕" });
+    B.push(filled(FILL.harmNeutral));
   } else if (s2.length || (s.mode === "normal" && dispute === "none")) {
     B.push({ t: "h", text: "피해·위험에 대한 인식" });
     B.push(...s2);
     if (s.mode === "normal" && dispute === "none" && !s2.length)
-      B.push({ t: "p", text: "저의 행동으로 피해를 입은 분과 주변 사람들에게 걱정을 끼친 점을 깊이 반성하고 있습니다." });
+      B.push(filled(FILL.harm));
   }
 
   const m = autoMeasures(p);
   const rec = [...m.recovery.done.map((t) => ({ t: "p" as const, text: t })), ...paras(s.s3, "s3")];
   if (rec.length) { B.push({ t: "h", text: "피해 회복·시정을 위해 한 일" }); B.push(...rec); }
   const prev = [...m.prevention.done.map((t) => ({ t: "p" as const, text: t })), ...paras(s.s4, "s4"), ...contribution(p)];
-  B.push({ t: "h", text: "실제로 시행한 재발방지 조치" });
-  B.push(...(prev.length ? prev : [{ t: "p" as const, text: NEEDS_WRITER }]));
+  // 실제 조치가 없으면 제목을 '다짐'으로 바꾸고 다짐형 일반 문장만(한 일로 쓰지 않음)
+  B.push({ t: "h", text: prev.length ? "실제로 시행한 재발방지 조치" : "재발방지를 위한 다짐" });
+  B.push(...(prev.length ? prev : [filled(neutral ? FILL.preventionNeutral : FILL.prevention)]));
   const plan = [...m.prevention.planned, ...m.recovery.planned].map((t) => ({ t: "p" as const, text: t }));
   const plan2 = [...plan, ...paras(s.s5, "s5")];
-  if (plan2.length) { B.push({ t: "h", text: "앞으로의 계획" }); B.push(...plan2); }
+  B.push({ t: "h", text: "앞으로의 계획" });
+  B.push(...(plan2.length ? plan2 : [filled(FILL.plan)]));
 
   B.push({ t: "h", text: "체류 유지 요청" });
-  B.push(...stayHistory(p));
-  B.push(...paras(s.s6, "s6"));
-  B.push({ t: "p", text: "위와 같은 사정을 살펴 주시기를 간곡히 부탁드립니다." });
+  const sh = stayHistory(p);
+  const s6 = paras(s.s6, "s6");
+  B.push(...sh, ...s6);
+  if (!sh.length && !s6.length) B.push(filled(FILL.stay));
+  B.push({ t: "p", text: STAY_CLOSING });
   B.push({ t: "sign", lines: [`작성일: ${s.writtenDate.trim() || todayKo()}`, `작성자: ${s.name || "                "}   (서명)`] });
   return { kind: "statement", title: "반성문", draft, blocks: flagAdmit(flagContact(B, contactRestricted(p)), s.mode !== "normal" || isDisputed(p)), fileBase: "반성문" };
 }
@@ -464,23 +488,25 @@ export function composePetition(role0: string, sharedName: string, d: PetDraft, 
   B.push({ t: "title", text: "탄 원 서" });
   B.push({ t: "to", text: `${d.office.trim() || "관할 출입국·외국인관서장"} 귀하` });
   B.push({ t: "h", text: "탄원인 정보" });
-  B.push({ t: "kv", k: "탄원인", v: d.writerName || NEEDS_WRITER });
-  B.push({ t: "kv", k: "생년월일", v: birth || NEEDS_WRITER });
+  B.push({ t: "kv", k: "탄원인", v: d.writerName || BLANK });
+  B.push({ t: "kv", k: "생년월일", v: birth || BLANK });
   if (nat) B.push({ t: "kv", k: "국적", v: nat });
   if (d.writerPhone) B.push({ t: "kv", k: "연락처", v: d.writerPhone });
-  B.push({ t: "kv", k: "신청인과의 관계", v: rel || NEEDS_WRITER });
+  B.push({ t: "kv", k: "신청인과의 관계", v: rel || BLANK });
   B.push({ t: "kv", k: "신청인", v: sharedName });
 
   B.push({ t: "h", text: "1. 신청인과의 관계" });
   const relS = relationSentences(role, sharedName, w);
   B.push(...relS.map((t) => ({ t: "p" as const, text: mark(t) })));
-  for (const k of ["known_period", "meet_freq", ...REL_KEYS]) { const v = val(k); if (v) B.push({ t: "p", text: mark(`${label(k)}: ${v}`) }); }
+  const relKv = ["known_period", "meet_freq", ...REL_KEYS].map((k) => [k, val(k)] as const).filter(([, v]) => v);
+  for (const [k, v] of relKv) B.push({ t: "p", text: mark(`${label(k)}: ${v}`) });
+  if (!relS.length && !relKv.length) B.push(filled(`저는 신청인 ${sharedName}${josaOf(sharedName, "을", "를")} 가까이에서 지켜보아 온 사람입니다.`));
 
   B.push({ t: "h", text: "2. 제가 직접 확인한 사실" });
   const direct = facts.filter((f) => f.source !== "heard");
   for (const f of direct) B.push({ t: "p", text: mark(`· ${f.text.trim()} (${f.source === "seen" ? "직접 봄" : "기록으로 확인"})`) });
   for (const k of FACT_KEYS) { const v = val(k); if (v) B.push({ t: "p", text: mark(`${label(k)}: ${v}`) }); }
-  if (!direct.length && !FACT_KEYS.some((k) => val(k))) B.push({ t: "p", text: NEEDS_WRITER });
+  if (!direct.length && !FACT_KEYS.some((k) => val(k))) B.push(filled(FILL.petFacts));
   const heard = facts.filter((f) => f.source === "heard");
   if (heard.length) {
     B.push({ t: "p", text: "아래는 제가 직접 보지 못하고 전해 들은 내용입니다." });
@@ -489,10 +515,10 @@ export function composePetition(role0: string, sharedName: string, d: PetDraft, 
 
   B.push({ t: "h", text: "3. 신청인이 출국하면 생기는 영향" });
   const imp = [val("leave_impact"), ...IMPACT_KEYS.map((k) => (val(k) ? `${label(k)}: ${val(k)}` : ""))].filter(Boolean);
-  B.push(...(imp.length ? imp.map((t) => ({ t: "p" as const, text: mark(t) })) : [{ t: "p" as const, text: NEEDS_WRITER }]));
+  B.push(...(imp.length ? imp.map((t) => ({ t: "p" as const, text: mark(t) })) : [filled(FILL.petImpact)]));
 
   B.push({ t: "h", text: "4. 출입국에 드리는 부탁" });
-  B.push(...(val("request") ? paras(val("request")) : [{ t: "p" as const, text: "위 사정을 살펴 신청인에 대한 결정을 하실 때 참고해 주시기를 부탁드립니다." }]));
+  B.push(...(val("request") ? paras(val("request")) : [filled("위 사정을 살펴 신청인에 대한 결정을 하실 때 참고해 주시기를 부탁드립니다.")]));
   B.push({ t: "sign", lines: [`작성일: ${d.writtenDate.trim() || todayKo()}`, `탄원인: ${d.writerName || "                "}   (서명)`, `생년월일: ${birth || "                "}`, rel ? `신청인과의 관계: ${rel}` : "신청인과의 관계:"] });
   return { kind: "petition", title: "탄원서", draft: !final, blocks: B, fileBase: "탄원서" };
 }
