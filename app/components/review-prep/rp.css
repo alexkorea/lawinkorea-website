@@ -177,3 +177,21 @@
 }
 .rp-dl2 { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 900px) { .rp-dl2 { grid-template-columns: 1fr 1fr; } }
+/* LAW-INTRO-1201 상단 소개 블록 — 사이트 남색(#001f3f)·파랑(#0056b3) 체계 */
+.rp-intro { border: 1px solid #b9d0ee; border-left: 4px solid #0056b3; border-radius: 12px; background: #f4f8fd; padding: 14px 16px; margin: 12px 0 16px; }
+.rp .rp-intro-t { font-size: 18px; font-weight: 800; line-height: 1.45; color: #001f3f; margin: 0 0 10px; word-break: keep-all; }
+.rp-intro-price { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; background: #001f3f; color: #fff; border-radius: 10px; padding: 10px 14px; }
+.rp-intro-price .lbl { font-size: 14.5px; font-weight: 600; color: #dbe7f6; word-break: keep-all; }
+.rp-intro-price .amt { font-size: 19px; font-weight: 800; color: #fff; white-space: nowrap; }
+.rp-intro-price .amt span { font-size: 13px; font-weight: 600; color: #dbe7f6; }
+.rp .rp-intro-note { font-size: 13px; color: #43474e; margin: 6px 2px 10px; }
+.rp-intro-ben { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(3, 1fr); }
+.rp-intro-ben li { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #dfe3ea; border-radius: 10px; padding: 8px 10px; font-size: 14.5px; font-weight: 600; color: #0a2a52; word-break: keep-all; }
+.rp-intro-ben svg { flex: none; color: #0056b3; }
+.rp .rp-intro-p { font-size: 15px; color: #191c1d; margin: 8px 0 0; }
+@media (max-width: 640px) {
+  .rp-intro { padding: 12px 12px; }
+  .rp .rp-intro-t { font-size: 17px; }
+  .rp-intro-ben { grid-template-columns: 1fr; gap: 6px; }
+  .rp-intro-ben li { padding: 6px 10px; min-height: 0; }
+}

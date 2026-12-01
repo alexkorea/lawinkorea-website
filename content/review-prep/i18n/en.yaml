@@ -896,6 +896,16 @@ ui:
   이름 자리 빠짐: Name placeholder missing
   〔작성자가 직접 적어 주세요〕: 〔to be filled in by the writer〕
   (제출 전 직접 기입): (write in by hand before submitting)
+  출입국 사범심사 전문 행정사의 실무 노하우를 AI에 담았습니다.: The practical know-how of an Administrative Agent specializing in immigration offense reviews, built into AI.
+  ? 저는 출입국 사범심사를 전문으로 다루는 행정사로서, 그동안 다양한 사건을 맡으며 쌓은 경험을 AI의 질문과 작성 기준에 반영했습니다. 사건 유형과 본인의 상황을 입력하면 어떤 서류를 준비해야 하는지, 반성문과 탄원서에 어떤 사실을 담아야 하는지 구체적으로 안내합니다.
+  : As an Administrative Agent who focuses on immigration offense reviews, I have built the experience from many cases into the AI's questions and writing standards. Enter your case type and situation, and it tells you specifically which documents to prepare and which facts to include in your personal statement and petition letters.
+  실제로 한 피해 회복과 재발 방지 노력, 한국에 계속 체류해야 하는 사정이 출입국 담당자에게 구체적으로 전달되도록, 본인의 이야기와 이를 뒷받침하는 자료를 연결해 반성문과 탄원서 초안을 작성해 드립니다.: We draft your personal statement and petition letters by connecting your own story with the documents that support it, so that the immigration officer clearly sees the damage recovery and prevention efforts you actually made and why you need to keep living in Korea.
+  필요서류 안내 + 반성문·탄원서 작성: Document checklist + personal statement and petition letters
+  문서 1장 11,000원: 11,000원 per document
+  반성문 1장 · 탄원서는 작성자 1명당 1장 · 외국어 이용 시 번역본 무료 동봉 · 필요서류 확인은 무료: 1 personal statement = 1 document · 1 petition letter per writer · free translation included when you use another language · document checklist is free
+  내 사건·상황에 맞는 필요서류 목록: Document checklist for your case and situation
+  반성문 초안: Personal statement draft
+  가족·동료 탄원서 초안: Petition letter drafts from family and co-workers
 rules:
   완료 · 증빙 있음: Done · have proof
   완료 · 증빙 아직 없음: Done · no proof yet

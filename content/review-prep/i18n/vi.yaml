@@ -896,6 +896,16 @@ ui:
   이름 자리 빠짐: Thiếu chỗ ghi tên
   〔작성자가 직접 적어 주세요〕: 〔người viết tự điền〕
   (제출 전 직접 기입): (tự điền tay trước khi nộp)
+  출입국 사범심사 전문 행정사의 실무 노하우를 AI에 담았습니다.: Kinh nghiệm thực tế của hành chính sư chuyên về thẩm tra vi phạm xuất nhập cảnh, được đưa vào AI.
+  ? 저는 출입국 사범심사를 전문으로 다루는 행정사로서, 그동안 다양한 사건을 맡으며 쌓은 경험을 AI의 질문과 작성 기준에 반영했습니다. 사건 유형과 본인의 상황을 입력하면 어떤 서류를 준비해야 하는지, 반성문과 탄원서에 어떤 사실을 담아야 하는지 구체적으로 안내합니다.
+  : Là hành chính sư chuyên xử lý thẩm tra vi phạm xuất nhập cảnh, tôi đã đưa kinh nghiệm tích lũy từ nhiều vụ việc vào câu hỏi và tiêu chuẩn soạn thảo của AI. Khi bạn nhập loại vụ việc và hoàn cảnh của mình, công cụ sẽ hướng dẫn cụ thể cần chuẩn bị giấy tờ gì và cần đưa những sự thật nào vào bản tường trình hối lỗi và đơn thỉnh nguyện.
+  실제로 한 피해 회복과 재발 방지 노력, 한국에 계속 체류해야 하는 사정이 출입국 담당자에게 구체적으로 전달되도록, 본인의 이야기와 이를 뒷받침하는 자료를 연결해 반성문과 탄원서 초안을 작성해 드립니다.: Để cán bộ xuất nhập cảnh hiểu rõ những nỗ lực khắc phục thiệt hại và phòng ngừa tái phạm mà bạn đã thực sự làm, cũng như lý do bạn cần tiếp tục lưu trú tại Hàn Quốc, chúng tôi kết nối câu chuyện của bạn với các giấy tờ chứng minh để soạn bản nháp bản tường trình hối lỗi và đơn thỉnh nguyện.
+  필요서류 안내 + 반성문·탄원서 작성: Hướng dẫn giấy tờ + soạn bản tường trình và đơn thỉnh nguyện
+  문서 1장 11,000원: 11.000 won mỗi văn bản
+  반성문 1장 · 탄원서는 작성자 1명당 1장 · 외국어 이용 시 번역본 무료 동봉 · 필요서류 확인은 무료: Bản tường trình 1 văn bản · đơn thỉnh nguyện 1 văn bản cho mỗi người viết · dùng ngoại ngữ được kèm bản dịch miễn phí · kiểm tra giấy tờ cần thiết miễn phí
+  내 사건·상황에 맞는 필요서류 목록: Danh sách giấy tờ theo vụ việc và hoàn cảnh của bạn
+  반성문 초안: Bản nháp bản tường trình hối lỗi
+  가족·동료 탄원서 초안: Bản nháp đơn thỉnh nguyện của gia đình, đồng nghiệp
 rules:
   완료 · 증빙 있음: Đã hoàn thành · có giấy tờ chứng minh
   완료 · 증빙 아직 없음: Đã hoàn thành · chưa có giấy tờ chứng minh

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { emptyPrep, selectedCases, optLabel, isPending, isFinalOutcome, noticeButPending, type PrepState } from "../../lib/review-prep/rules";
 import { loadPrep, savePrep, loadStmt, saveStmt, clearApp, appSavedAt, pauseSaving, KEEP_DAYS, sessionChosen, markChosen } from "../../lib/review-prep/store";
 import { DocIntake } from "./DocIntake";
+import Intro from "./Intro";
 import { JurisPicker } from "./JurisPicker";
 import { applyIntakeToPrep, intakeOf, type IntakeOut } from "../../lib/review-prep/intake";
 import { officeById, officeTo, OFFICES } from "../../lib/review-prep/juris";
@@ -118,7 +119,7 @@ export default function StatementApp() {
   }), [L, trNames, paid, pending, ai.settled]);
   const tr = useDocTranslation(doc, trOpts, st?.tr, (x) => setSt((s) => (s ? { ...s, tr: x } : s)));
 
-  if (resume.gate) return <div className="rp" id="rp-top"><h1>{t("본인 반성문 쓰기")}</h1>{resume.note}{resume.gate}</div>;
+  if (resume.gate) return <div className="rp" id="rp-top"><h1>{t("본인 반성문 쓰기")}</h1><Intro />{resume.note}{resume.gate}</div>;
   if (!st) return <div className="rp"><p>{t("불러오는 중…")}</p></div>;
   const I = st.input;
   const set = (k: keyof StatementInput, v: unknown) => setSt((s) => { if (!s) return s; const fd = { ...(s.fromDoc || {}) }; delete fd[k]; return { ...s, input: { ...s.input, [k]: v }, fromDoc: fd }; });
@@ -176,6 +177,7 @@ export default function StatementApp() {
       <h1>{t("본인 반성문 쓰기")}</h1>
       <p className="rp-lead">{t("필요서류 확인에서 입력한 사실을 가져와 확인·수정한 뒤 한국어 반성문을 만듭니다. 입력하지 않은 사실은 문서에 들어가지 않습니다.")}</p>
       {resume.note}
+      <Intro />
       {phase === "intake" ? (
         <DocIntake page="stmt" selfName={I.name} onApply={(o) => { applyIntake(o); }} onSkip={() => { markChosen("intake.stmt"); setPhase("form"); }}
           already={(I.name || I.office) ? <p className="rp-banner ok" data-rp="intake-already">{t("필요서류 확인에서 올린 서류로 이미 채운 값이 있습니다")}{I.office ? t(" — 제출처: {v}", { v: I.office }) : ""}{I.name ? t(" · 이름: {v}", { v: I.name }) : ""}. {t("더 올릴 서류가 없으면 아래 ‘서류 없이 직접 입력하기’를 누르세요.")}</p> : undefined} />
