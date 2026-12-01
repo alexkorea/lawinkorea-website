@@ -894,8 +894,6 @@ ui:
   제출용 아님 — 확인용 번역: Không dùng để nộp — bản dịch để tham khảo
   번역 안 됨: Chưa dịch
   이름 자리 빠짐: Thiếu chỗ ghi tên
-  〔작성자가 직접 적어 주세요〕: 〔người viết tự điền〕
-  (제출 전 직접 기입): (tự điền tay trước khi nộp)
   출입국 사범심사 전문 행정사의 실무 노하우를 AI에 담았습니다.: Kinh nghiệm thực tế của hành chính sư chuyên về thẩm tra vi phạm xuất nhập cảnh, được đưa vào AI.
   ? 저는 출입국 사범심사를 전문으로 다루는 행정사로서, 그동안 다양한 사건을 맡으며 쌓은 경험을 AI의 질문과 작성 기준에 반영했습니다. 사건 유형과 본인의 상황을 입력하면 어떤 서류를 준비해야 하는지, 반성문과 탄원서에 어떤 사실을 담아야 하는지 구체적으로 안내합니다.
   : Là hành chính sư chuyên xử lý thẩm tra vi phạm xuất nhập cảnh, tôi đã đưa kinh nghiệm tích lũy từ nhiều vụ việc vào câu hỏi và tiêu chuẩn soạn thảo của AI. Khi bạn nhập loại vụ việc và hoàn cảnh của mình, công cụ sẽ hướng dẫn cụ thể cần chuẩn bị giấy tờ gì và cần đưa những sự thật nào vào bản tường trình hối lỗi và đơn thỉnh nguyện.
@@ -906,6 +904,9 @@ ui:
   내 사건·상황에 맞는 필요서류 목록: Danh sách giấy tờ theo vụ việc và hoàn cảnh của bạn
   반성문 초안: Bản nháp bản tường trình hối lỗi
   가족·동료 탄원서 초안: Bản nháp đơn thỉnh nguyện của gia đình, đồng nghiệp
+  입력하지 않아 일반 문장으로 채웠습니다 — 고치면 더 설득력 있어집니다. (Word·PDF 에는 표시되지 않습니다): Do bạn chưa nhập nên đã điền bằng câu chung — sửa lại sẽ thuyết phục hơn. (Không hiển thị trong Word/PDF)
+  점선 밑줄: Gạch chân chấm
+  재발방지를 위한 다짐: Cam kết phòng ngừa tái phạm
 rules:
   완료 · 증빙 있음: Đã hoàn thành · có giấy tờ chứng minh
   완료 · 증빙 아직 없음: Đã hoàn thành · chưa có giấy tờ chứng minh

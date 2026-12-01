@@ -4,7 +4,7 @@ export type Block =
   | { t: "title"; text: string }
   | { t: "to"; text: string }
   | { t: "h"; text: string }
-  | { t: "p"; text: string; id?: string; ai?: boolean; check?: string[] }
+  | { t: "p"; text: string; id?: string; ai?: boolean; check?: string[]; /** LAW-FILL-1201: 입력이 없어 일반 문장으로 채움(미리보기에서만 표시, 파일엔 표시 없음) */ filled?: boolean }
   | { t: "kv"; k: string; v: string }
   | { t: "note"; text: string }
   | { t: "sign"; lines: string[] };
@@ -12,7 +12,8 @@ export type Doc = { kind: "checklist" | "statement" | "petition"; title: string;
   /** LAW-I18N-1201: 문서 언어(없으면 한국어 제출본). 번역본은 글꼴 묶음이 달라진다 */ lang?: Lang;
   /** LAW-I18N-1201: 확인용 번역본 표시 — 첫 쪽 맨 위와 모든 쪽 머리글에 빨간 글씨 */ banner?: string };
 
-export const NEEDS_WRITER = "〔작성자가 직접 적어 주세요〕";
+/** LAW-FILL-1201(보스 8829): 본인 정보 칸이 비면 인쇄 후 손으로 적을 밑줄 — 대괄호 안내문 금지 */
+export const BLANK = "__________";
 export const NEEDS_TRANSLATION = "〔번역 필요〕";
 
 /** 한글 없이 다른 글자(라틴·한자·키릴·태국 등)로만 된 문장 — 제출본은 한국어여야 하므로 표시한다 */

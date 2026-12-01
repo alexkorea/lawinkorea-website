@@ -11,13 +11,12 @@ import type { Names } from "./ai-hook";
 /** 문서의 고정 글 — 번역 원고(content/review-prep/i18n/<언어>.yaml ui:)에서 옮긴다 */
 export const DOC_FIXED = [
   N_("반성문"), N_("탄원서"),
-  N_("확인한 사건 경과"), N_("피해·위험에 대한 인식"), N_("피해 회복·시정을 위해 한 일"), N_("실제로 시행한 재발방지 조치"), N_("앞으로의 계획"), N_("체류 유지 요청"),
+  N_("확인한 사건 경과"), N_("재발방지를 위한 다짐"), N_("피해·위험에 대한 인식"), N_("피해 회복·시정을 위해 한 일"), N_("실제로 시행한 재발방지 조치"), N_("앞으로의 계획"), N_("체류 유지 요청"),
   N_("본인 정보"), N_("탄원인 정보"), N_("판결·처분 정보"),
   N_("1. 신청인과의 관계"), N_("2. 제가 직접 확인한 사실"), N_("3. 신청인이 출국하면 생기는 영향"), N_("4. 출입국에 드리는 부탁"),
   N_("성명"), N_("국적"), N_("생년월일"), N_("성별"), N_("여권번호"), N_("외국인등록번호"), N_("체류자격"), N_("체류기간"), N_("연락처"), N_("신청인"), N_("탄원인"), N_("신청인과의 관계"),
   N_("신청인 국적"), N_("신청인 생년월일"), N_("신청인 여권번호"), N_("신청인 외국인등록번호"),
   N_("작성일"), N_("작성자"), N_("(서명)"),
-  N_("〔작성자가 직접 적어 주세요〕"), N_("(제출 전 직접 기입)"),
 ];
 const TITLE_KO: Record<string, string> = { "반 성 문": "반성문", "탄 원 서": "탄원서" };
 /** 값을 AI 로 보내지 않고 그대로 두는 항목(개인정보·번호·날짜) */
@@ -101,7 +100,7 @@ export function buildTranslated(doc: Doc, l: Lang, names: Names, map: TrMap, chk
     switch (p.t) {
       case "kv": return { t: "kv", k: p.k, v: fill(p.v) };
       case "sign": return { t: "sign", lines: p.lines.map((x) => (x.value ? `${x.label}: ${fill(x.value)}` : x.label)) };
-      case "p": { const o = doc.blocks[i] as Extract<Block, { t: "p" }>; return { t: "p", text: fill(p.slot), id: o.id, ai: o.ai, check: ck(p.slot) }; }
+      case "p": { const o = doc.blocks[i] as Extract<Block, { t: "p" }>; return { t: "p", text: fill(p.slot), id: o.id, ai: o.ai, check: ck(p.slot), ...(o.filled ? { filled: true } : {}) }; }
       default: return { t: p.t, text: fill(p.slot) } as Block;
     }
   });

@@ -108,7 +108,7 @@ function BlockView({ b, edit }: { b: Block; edit?: ReactNode }) {
     case "note": return <div className="note">{b.text}</div>;
     case "sign": return <div className="sign">{b.lines.map((l, j) => <div key={j}>{l}</div>)}</div>;
     default: return (
-      <div className={b.check ? "p chk" : "p"} data-ai={b.ai ? "1" : undefined} data-check={b.check ? "1" : undefined}>
+      <div className={`p${b.check ? " chk" : ""}${b.filled ? " filled" : ""}`} title={b.filled ? t("입력하지 않아 일반 문장으로 채웠습니다 — 고치면 더 설득력 있어집니다. (Word·PDF 에는 표시되지 않습니다)") : undefined} data-ai={b.ai ? "1" : undefined} data-check={b.check ? "1" : undefined}>
         {b.text.startsWith("〔") ? <mark>{b.text}</mark> : b.text || <span className="rp-small" data-rp="tr-pending">{t("번역 중…")}</span>}
         {b.check && <span className="rp-chk" data-rp="check">{t("확인 필요:")} {b.check.map((c) => t(c)).join(" · ")}</span>}
         {edit}

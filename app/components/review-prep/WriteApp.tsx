@@ -89,7 +89,7 @@ export default function WriteApp() {
     setMsg("");
     if (share && (!d.writerName.trim() || !String(d.answers.w_birth || "").trim() || !confirmOk)) { setMsg(t("이름과 생년월일을 적고 확인란에 표시해 주세요.")); return; }
     try {
-      const r = await rp<{ status: string; editingAfterShare: boolean }>(share ? "p_share" : "p_save", share ? { draft: d, letter: { ...doc, draft: false, blocks: doc.blocks.map((b) => (b.t === "p" ? { t: "p", text: b.text } : b)), ...(trDone && trDoc ? { tr: { ...trDoc, draft: false, blocks: trDoc.blocks.map((b) => (b.t === "p" ? { t: "p", text: b.text } : b)) } } : {}) }, confirm: true } : { draft: d }, { token });
+      const r = await rp<{ status: string; editingAfterShare: boolean }>(share ? "p_share" : "p_save", share ? { draft: d, letter: { ...doc, draft: false, blocks: doc.blocks.map((b) => (b.t === "p" ? (b.filled ? { t: "p", text: b.text, filled: true } : { t: "p", text: b.text }) : b)) /* LAW-FILL-1201 */, ...(trDone && trDoc ? { tr: { ...trDoc, draft: false, blocks: trDoc.blocks.map((b) => (b.t === "p" ? { t: "p", text: b.text } : b)) } } : {}) }, confirm: true } : { draft: d }, { token });
       setStatus(r.status);
       setMsg(share ? t("신청인에게 보냈습니다. 내용을 바꾸면 다시 확인·공유해야 신청인에게 반영됩니다.") : r.editingAfterShare ? t("임시 저장했습니다. 신청인에게는 다시 확인·공유하기 전까지 이전 문안이 보입니다.") : t("임시 저장했습니다."));
     } catch { setMsg(t("저장하지 못했습니다. 작성 내용은 이 기기에 남아 있으니 잠시 뒤 다시 눌러 주세요.")); }
