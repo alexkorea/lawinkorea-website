@@ -37,8 +37,11 @@ const RE_ARC = /\b\d{6}\s*-\s*[1-8]\d{6}\b/g;
 const RE_PHONE = /(?:\+?82[-\s]?)?0?1[016789][-\s.]?\d{3,4}[-\s.]?\d{4}|0\d{1,2}[-\s.]\d{3,4}[-\s.]\d{4}/g;
 const RE_MAIL = /[\w.+-]+@[\w-]+\.[\w.-]+/g;
 const RE_PASSPORT = /\b[A-Z]{1,2}\d{7,8}\b/g;
-export function maskPII(text: string, names: { applicant?: string; writer?: string }): string {
+export function maskPII(text: string, names: { applicant?: string; writer?: string; aliases?: string[]; secrets?: string[] }): string {
   let t = text.replace(RE_ARC, "[등록번호]").replace(RE_MAIL, "[메일]").replace(RE_PHONE, "[연락처]").replace(RE_PASSPORT, "[여권번호]");
+  // LAW-UPLOAD-1201: 신분증에서 불러온 번호(등록번호·여권번호)는 형식과 상관없이 글자 그대로 가린다. 영문 이름 등 별칭은 신청인 자리표시자로.
+  for (const s of names.secrets || []) { const v = (s || "").trim(); if (v.length >= 4) t = t.split(v).join("[가림]"); }
+  for (const a of names.aliases || []) { const v = (a || "").trim(); if (v.length >= 2) t = t.split(v).join(PH_APPLICANT); }
   for (const [n, ph] of [[names.applicant, PH_APPLICANT], [names.writer, PH_WRITER]] as const) {
     const s = (n || "").trim();
     if (s.length >= 2) t = t.split(s).join(ph);

@@ -120,7 +120,7 @@ function save(blob: Blob, name: string) {
 }
 const stamp = () => { const d = new Date(); return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`; };
 
-export function Downloads({ doc, disabled, note }: { doc: Doc; disabled?: boolean; note?: string }) {
+export function Downloads({ doc, disabled, note, onDone }: { doc: Doc; disabled?: boolean; note?: string; onDone?: (kind: "docx" | "pdf") => void }) {
   const [busy, setBusy] = useState<string>("");
   const [msg, setMsg] = useState<string>("");
   const base = `${doc.fileBase}_${doc.draft ? "초안" : "최종본"}_${stamp()}`;
@@ -131,6 +131,7 @@ export function Downloads({ doc, disabled, note }: { doc: Doc; disabled?: boolea
       let font: Uint8Array | null = null;
       try { font = await loadFont(); } catch { setMsg("글꼴을 받지 못해 글꼴 없이 만들었습니다(한글은 컴퓨터 기본 글꼴로 보입니다)."); }
       save(await buildDocx(doc, font), base + ".docx");
+      onDone?.("docx");
     } catch { setMsg("Word 파일을 만들지 못했습니다. 작성 내용은 그대로 남아 있으니 다시 눌러 주세요."); }
     setBusy("");
   }
@@ -139,6 +140,7 @@ export function Downloads({ doc, disabled, note }: { doc: Doc; disabled?: boolea
     try {
       const { buildPdf } = await import("../../lib/review-prep/pdf");
       save(await buildPdf(doc), base + ".pdf");
+      onDone?.("pdf");
     } catch { setMsg("PDF 를 만들지 못했습니다. 작성 내용은 그대로 남아 있으니 다시 누르거나 Word 로 내려받아 주세요."); }
     setBusy("");
   }

@@ -65,6 +65,7 @@ export function workersAi(env: ProviderEnv): TextProvider {
         temperature: i.temperature,
       };
       if (model.includes("gpt-oss")) input.reasoning = { effort: "low" };
+      // LAW-UPLOAD-1201(보스 8693): 세 번째 인자 { gateway } 를 넣지 않는다 — AI Gateway 를 거치면 요청 본문이 게이트웨이 로그에 남을 수 있다.
       const r = await env.AI.run(model, input);
       return { text: extractText(r), model, usage: extractUsage(r) };
     },

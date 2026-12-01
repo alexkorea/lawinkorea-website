@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { PETITION, type PetQ } from "../../lib/review-prep/rules";
 import { composePetition, type PetDraft, type Fact } from "../../lib/review-prep/compose";
 import { rp, ROLE_LABEL } from "../../lib/review-prep/api";
-import { loadPetLocal, savePetLocal } from "../../lib/review-prep/store";
+import { loadPetLocal, savePetLocal, petDraftKey } from "../../lib/review-prep/store";
 import { isForeign } from "../../lib/review-prep/doc-model";
 import { DocView, Downloads } from "./ui";
 import { useAiPolish, type AiState } from "./AiPolish";
@@ -21,6 +21,7 @@ export default function WriteApp() {
   const [msg, setMsg] = useState("");
   const [status, setStatus] = useState("");
   const [ai, setAiState] = useState<AiState | null>(null);
+  const [dl, setDl] = useState(false);
   const loaded = useRef(false);
   const iid = useMemo(() => { try { return JSON.parse(atob((token.split(".")[0] || "").replace(/-/g, "+").replace(/_/g, "/"))).i as string; } catch { return ""; } }, [token]);
 
@@ -39,7 +40,13 @@ export default function WriteApp() {
       })
       .catch((e) => setErr((e as { code?: string }).code === "invalid_link" ? "이 링크는 만료되었거나 폐기되었습니다. 요청한 분에게 새 링크를 받아 주세요." : "지금은 열 수 없습니다. 잠시 뒤 다시 시도해 주세요."));
   }, []);
-  useEffect(() => { if (loaded.current && iid) savePetLocal(iid, d); }, [d, iid]);
+  useEffect(() => {
+    if (!loaded.current || !iid) return;
+    // 빈 초안은 기기에 남기지 않는다(답변 삭제 뒤 빈 값이 다시 저장되지 않게)
+    const empty = !d.writerName && !d.writerPhone && !d.office && !d.writtenDate && !Object.keys(d.answers).length;
+    if (empty) { try { localStorage.removeItem(petDraftKey(iid)); } catch { /* */ } }
+    else savePetLocal(iid, d);
+  }, [d, iid]);
   const setAi = (a: AiState | null) => { setAiState(a); if (iid) savePetLocal(`${iid}.ai`, a); };
   // AI 문장(LAW-AI-1201) — AI 결과는 이 기기에만 저장(서버 임시 저장 p_save 에는 넣지 않음)
   const baseDoc = useMemo(() => (info ? composePetition(info.role, info.sharedName, d, confirmOk) : null), [info, d, confirmOk]);
@@ -61,6 +68,16 @@ export default function WriteApp() {
       setStatus(r.status);
       setMsg(share ? "신청인에게 공유했습니다. 내용을 바꾸면 다시 확인·공유해야 신청인에게 반영됩니다." : r.editingAfterShare ? "임시 저장했습니다. 신청인에게는 다시 확인·공유하기 전까지 이전 문안이 보입니다." : "임시 저장했습니다.");
     } catch { setMsg("저장하지 못했습니다. 작성 내용은 이 기기에 남아 있으니 잠시 뒤 다시 눌러 주세요."); }
+  }
+
+  // LAW-UPLOAD-1201: 내 답변을 서버(임시 저장·공유본)와 이 기기에서 바로 지운다
+  async function removeMine() {
+    if (!confirm("내 답변을 지금 삭제할까요? 서버에 임시 저장·공유된 내 탄원서와 이 기기에 남은 작성 내용이 바로 지워집니다.")) return;
+    try { await rp("p_delete", {}, { token }); }
+    catch { setMsg("서버에서 지우지 못했습니다. 잠시 뒤 다시 눌러 주세요."); return; }
+    try { localStorage.removeItem(petDraftKey(iid)); localStorage.removeItem(petDraftKey(`${iid}.ai`)); } catch { /* */ }
+    setD(emptyDraft()); setAiState(null); setConfirmOk(false); setStatus("withdrawn"); setDl(false);
+    setMsg("내 답변을 삭제했습니다. 서버와 이 기기에 내 작성 내용이 남아 있지 않습니다.");
   }
 
   return (
@@ -90,7 +107,13 @@ export default function WriteApp() {
         <div className="rp-btns"><button type="button" className="rp-btn" onClick={() => save(true)} data-rp="share">확인하고 신청인에게 공유</button></div>
         {msg && <p className="rp-banner ok" role="status" data-rp="msg">{msg}</p>}
         {status === "shared" && <p className="rp-small" data-rp="shared-state">공유됨</p>}
-        <Downloads doc={doc} note="내 탄원서를 직접 내려받아 출력·서명할 수도 있습니다." />
+        <Downloads doc={doc} note="내 탄원서를 직접 내려받아 출력·서명할 수도 있습니다." onDone={() => setDl(true)} />
+        {dl && <p className="rp-banner ok" data-rp="dl-done">내려받기가 끝났습니다. 서버에 남은 내 사본이 필요 없으면 아래 [내 답변 지금 삭제]로 바로 지우세요.</p>}
+        <section className="rp-card" data-rp="delete-mine">
+          <h2 style={{ marginTop: 0 }}>내 답변 지우기</h2>
+          <p className="rp-help">서버에 임시 저장·공유한 내 탄원서는 14일 뒤 자동으로 지워집니다. 지금 바로 지울 수도 있습니다(신청인에게 공유한 문안도 함께 지워집니다).</p>
+          <button type="button" className="rp-btn warn" onClick={removeMine} data-rp="p-delete">내 답변 지금 삭제</button>
+        </section>
       </section>
     </div>
   );

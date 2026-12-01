@@ -30,6 +30,7 @@ function isLocked(b: Extract<Block, { t: "p" }>): boolean {
     t.startsWith("이 사건은 현재") ||
     t.startsWith("아래에는 제가 직접 확인한 사실만") ||
     t.startsWith("판결(처분)서에는") ||
+    t.startsWith("판결(처분)서에서 인정된 사실") ||
     t === "제가 직접 확인한 사실은 다음과 같습니다." ||
     (b.id || "").startsWith("jf") ||
     t.startsWith("다음 부분은 제 기억과 달라") ||
@@ -39,7 +40,7 @@ function isLocked(b: Extract<Block, { t: "p" }>): boolean {
 }
 
 export type Layout = { sections: { id: string; title: string; free: number[] }[] };
-export type Names = { applicant?: string; writer?: string };
+export type Names = { applicant?: string; writer?: string; aliases?: string[]; secrets?: string[] };
 
 export function buildRequest(doc: Doc, o: { kind: PolishKind; mode: PolishRequest["mode"]; role?: string; context: string[]; names: Names }): { req: PolishRequest; layout: Layout } | null {
   const layout: Layout = { sections: [] };

@@ -194,6 +194,7 @@ function Result({ p, setP }: { p: PrepState; setP: (f: (s: PrepState) => PrepSta
       <h2>다음 단계</h2>
       <div className="rp-tools">
         <a className="rp-tool" href="/ko/review-prep/statement" data-rp="to-statement"><b>반성문 쓰기</b>지금 입력한 사실을 가져와 확인·수정합니다</a>
+        <a className="rp-tool" href="/ko/review-prep/statement#import" data-rp="to-statement-import"><b>판결문으로 이어 쓰기(선택)</b>판결문·결정서가 있으면 반성문 화면에서 불러와 칸 채우기를 도울 수 있습니다. 없어도 됩니다 — 파일은 서버로 보내지 않습니다</a>
         <a className="rp-tool" href="/ko/review-prep/petition" data-rp="to-petition"><b>탄원서 요청</b>부모·배우자·동료·고용주·친구에게 링크 보내기</a>
       </div>
     </section>

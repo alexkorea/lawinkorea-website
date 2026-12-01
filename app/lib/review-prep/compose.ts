@@ -109,7 +109,14 @@ export type StatementInput = {
   mode: "normal" | "facts_only" | "review_later";
   jFacts: string; s1: string; s2: string; s3: string; s4: string; s5: string; s6: string;
   writtenDate: string; final: boolean;
+  /** LAW-UPLOAD-1201: 판결문·결정서에서 불러와 사용자가 '맞음/고침'으로 확인한 항목만(원문은 저장하지 않음) */
+  jMeta?: JMeta;
 };
+export type JMeta = { docType?: string; caseNo?: string; court?: string; date?: string; charge?: string; order?: string; final?: string };
+/** 신분증에서 불러온 값 중 이 화면 메모리에만 두는 것(저장·전송 안 함) */
+export type IdExtra = { arcNo?: string; passportNo?: string; sex?: string; stayPeriod?: string };
+const J_ROWS: [keyof JMeta, string][] = [["docType", "문서 종류"], ["caseNo", "사건번호"], ["court", "법원·기관"], ["date", "선고(결정·처분)일"], ["charge", "죄명"], ["order", "주문(형량·처분)"], ["final", "확정 여부"]];
+export const hasJMeta = (j?: JMeta) => !!j && Object.values(j).some((v) => !!String(v || "").trim());
 export const STAGE_LABEL: Record<string, string> = { police: "경찰 조사", prosecution: "검찰 단계의 절차", trial: "재판", final: "", unknown: "" };
 
 export function needsFactMode(p: PrepState) {
@@ -144,7 +151,7 @@ export function statementFromPrep(p: PrepState): StatementInput {
   };
 }
 
-export function composeStatement(p: PrepState, s: StatementInput): Doc {
+export function composeStatement(p: PrepState, s: StatementInput, x: IdExtra = {}): Doc {
   const a = p.answers;
   const B: Block[] = [];
   const dispute = String(a.dispute || "none");
@@ -156,9 +163,19 @@ export function composeStatement(p: PrepState, s: StatementInput): Doc {
   B.push({ t: "kv", k: "성명", v: s.name || NEEDS_WRITER });
   B.push({ t: "kv", k: "국적", v: s.nationality || NEEDS_WRITER });
   B.push({ t: "kv", k: "생년월일", v: s.birth || NEEDS_WRITER });
+  if (x.sex) B.push({ t: "kv", k: "성별", v: x.sex });
   B.push({ t: "kv", k: "체류자격", v: s.stayStatus || NEEDS_WRITER });
-  B.push({ t: "kv", k: "외국인등록번호", v: "(제출 전 직접 기입)" });
+  if (x.stayPeriod) B.push({ t: "kv", k: "체류기간", v: x.stayPeriod });
+  B.push({ t: "kv", k: "외국인등록번호", v: x.arcNo || "(제출 전 직접 기입)" });
+  if (x.passportNo) B.push({ t: "kv", k: "여권번호", v: x.passportNo });
   if (s.phone) B.push({ t: "kv", k: "연락처", v: s.phone });
+
+  // 판결·처분 정보(불러와 확인한 것만) — 고정 표, AI 에 보내지 않는다
+  const hasJ = hasJMeta(s.jMeta);
+  if (hasJ) {
+    B.push({ t: "h", text: "판결·처분 정보" });
+    for (const [k, l] of J_ROWS) { const v = String(s.jMeta?.[k] || "").trim(); if (v) B.push({ t: "kv", k: l, v: v.replace(/\n+/g, " ") }); }
+  }
 
   // 확인한 사건 경과
   B.push({ t: "h", text: "확인한 사건 경과" });
@@ -169,8 +186,9 @@ export function composeStatement(p: PrepState, s: StatementInput): Doc {
       const st = STAGE_LABEL[stage];
       B.push({ t: "p", text: st ? `이 사건은 현재 ${st} 중이므로, 아래에는 제가 직접 확인한 사실만 적습니다.` : "아래에는 제가 직접 확인한 사실만 적습니다." });
     }
-    if (stage === "final" && s.jFacts.trim()) {
-      B.push({ t: "p", text: "판결(처분)서에는 다음과 같이 적혀 있습니다." });
+    if (s.jFacts.trim()) {
+      // 판결에서 인정된 사실 — 본인이 인정한 사실과 주체를 나눈다(아래 '제가 직접 확인한 사실')
+      B.push({ t: "p", text: "판결(처분)서에서 인정된 사실은 다음과 같습니다." });
       B.push(...paras(s.jFacts, "jf"));
       B.push({ t: "p", text: "제가 직접 확인한 사실은 다음과 같습니다." });
     }

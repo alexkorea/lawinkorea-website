@@ -2,9 +2,12 @@
 import "./rp.css";
 import { useCallback, useEffect, useState } from "react";
 import { PETITION, emptyPrep, needsVictimWarning, type PrepState } from "../../lib/review-prep/rules";
-import { loadPrep, loadOwner, saveOwner, type OwnerRef } from "../../lib/review-prep/store";
+import { loadPrep, loadOwner, saveOwner, loadStmt, type OwnerRef } from "../../lib/review-prep/store";
+import type { JMeta } from "../../lib/review-prep/compose";
+import { IdImport } from "./Imports";
+import { maskSensitive, maskTail } from "../../lib/review-prep/upload/mask";
 import { rp, ROLE_LABEL, STATUS_KO } from "../../lib/review-prep/api";
-import type { Doc } from "../../lib/review-prep/doc-model";
+import type { Block, Doc } from "../../lib/review-prep/doc-model";
 import { UrgentPanel, DocView, Downloads } from "./ui";
 
 type Inv = { id: string; role: string; label: string; status: string; exp: number; sharedAt: string | null; editingAfterShare: boolean };
@@ -23,9 +26,19 @@ export default function PetitionApp() {
   const [busy, setBusy] = useState(false);
   const [open, setOpen] = useState<Record<string, Doc | null>>({});
   const [copied, setCopied] = useState("");
+  // LAW-UPLOAD-1201
+  const [jm, setJm] = useState<JMeta | null>(null); // 반성문 화면에서 확인한 판결 정보(이 기기 저장분)
+  const [addJ, setAddJ] = useState(false); // 탄원인에게 보여 줄 요약에 판결 요지 한 줄 넣기 — 기본 끔
+  const [idv, setIdv] = useState<{ nationality?: string; birth?: string; arcNo?: string; passportNo?: string }>({}); // 메모리 전용
+  const [maskPreview, setMaskPreview] = useState(true);
+  const [maskDoc, setMaskDoc] = useState(false);
+  const [dlDone, setDlDone] = useState<Record<string, boolean>>({});
+  const [done, setDone] = useState("");
 
   useEffect(() => {
     setP(loadPrep());
+    const sv = loadStmt<{ input?: { jMeta?: JMeta } }>();
+    if (sv?.input?.jMeta && (sv.input.jMeta.charge || sv.input.jMeta.order)) setJm(sv.input.jMeta);
     const o = loadOwner() as Owner | null;
     if (o) { setOwn(o); setName(o.sharedName || ""); if (o.summary) setSummary(o.summary); }
     fetch("/api/review-prep", { cache: "no-store" }).then((r) => r.json()).then((j) => setAvail(!!j.available)).catch(() => setAvail(false));
@@ -50,7 +63,7 @@ export default function PetitionApp() {
         const c = await rp<{ caseId: string; ownerKey: string; exp: number }>("create_case");
         o = { caseId: c.caseId, ownerKey: c.ownerKey, exp: c.exp, tokens: {} };
       }
-      const r = await rp<{ invite: Inv; token: string }>("invite", { role, label, sharedName: name.trim(), summary }, { owner: `${o.caseId}.${o.ownerKey}` });
+      const r = await rp<{ invite: Inv; token: string }>("invite", { role, label, sharedName: name.trim(), summary: sentSummary }, { owner: `${o.caseId}.${o.ownerKey}` });
       o = { ...o, sharedName: name.trim(), summary, tokens: { ...(o.tokens || {}), [r.invite.id]: r.token } };
       saveOwner(o); setOwn(o); setList((l) => [...l, r.invite]); setLabel("");
     } catch (e) {
@@ -59,22 +72,47 @@ export default function PetitionApp() {
     }
     setBusy(false);
   }
-  async function revoke(id: string) {
-    if (!confirm("이 링크를 폐기할까요? 폐기하면 작성자가 더 이상 열 수 없고, 작성 내용도 지워집니다.")) return;
-    try { await rp("revoke", { inviteId: id }, { owner: auth }); refresh(); setOpen((o) => ({ ...o, [id]: null })); } catch { setErr("폐기하지 못했습니다."); }
+  async function revoke(id: string, after?: string) {
+    if (!confirm(after ? "서버에 있는 이 탄원서 사본을 지금 지울까요? 내려받은 파일은 그대로 남고, 링크는 더 이상 열리지 않습니다." : "이 링크를 폐기할까요? 폐기하면 작성자가 더 이상 열 수 없고, 서버에 있는 작성 내용도 바로 지워집니다.")) return;
+    try {
+      await rp("delete_invite", { inviteId: id }, { owner: auth });
+      setList((l) => l.filter((v) => v.id !== id)); setOpen((o) => ({ ...o, [id]: null }));
+      if (own?.tokens?.[id]) { const t = { ...own.tokens }; delete t[id]; const o2 = { ...own, tokens: t }; saveOwner(o2); setOwn(o2); }
+      setDone(after || "링크를 폐기하고 서버에 있던 작성 내용을 지웠습니다.");
+    } catch { setErr("지우지 못했습니다. 잠시 뒤 다시 눌러 주세요."); }
   }
   async function view(id: string) {
     try { const r = await rp<{ letter: Doc }>("shared", { inviteId: id }, { owner: auth }); setOpen((o) => ({ ...o, [id]: r.letter })); } catch { setErr("공유된 문서를 불러오지 못했습니다."); }
   }
   async function wipe() {
-    if (!confirm("만든 링크와 서버에 저장된 탄원서를 모두 지울까요?")) return;
-    try { await rp("delete_case", {}, { owner: auth }); } catch { /* 이미 만료 */ }
-    saveOwner(null); setOwn(null); setList([]); setOpen({});
+    setDone("");
+    if (!confirm("지금 모두 삭제할까요? 만든 링크와 서버에 저장된 탄원서·작성 중인 답변이 바로 지워지고 되돌릴 수 없습니다.")) return;
+    let ok = true;
+    try { await rp("delete_case", {}, { owner: auth }); } catch (e) { ok = (e as { code?: string }).code === "not_owner"; /* 이미 만료·삭제 */ }
+    if (!ok) { setErr("서버에서 지우지 못했습니다. 잠시 뒤 다시 눌러 주세요."); return; }
+    saveOwner(null); setOwn(null); setList([]); setOpen({}); setDlDone({});
+    setDone("모두 삭제했습니다. 서버에 이 사건의 링크·탄원서·답변이 남아 있지 않습니다.");
   }
   async function copy(id: string) {
     const l = linkOf(id);
     try { await navigator.clipboard.writeText(l); setCopied(id); setTimeout(() => setCopied(""), 2500); } catch { prompt("링크를 길게 눌러 복사하세요", l); }
   }
+
+  // 판결 요지 한 줄(가림 처리) — 체크했을 때만 탄원인에게 보이는 요약에 붙인다
+  const jLine = jm ? maskSensitive(`판결 요지: ${[jm.charge, jm.order?.split(/\n/)[0]].filter(Boolean).join(" — ")}`).text.slice(0, 160) : "";
+  const sentSummary = (addJ && jLine ? `${summary.trim()}\n${jLine}` : summary).slice(0, 400);
+  // 공유된 탄원서를 이 화면에서 볼 때만 신청인 정보(신분증에서 불러온 값)를 브라우저에서 끼워 넣는다 — 서버에는 없음
+  const withApplicant = (d: Doc, maskNo: boolean): Doc => {
+    const rows: Block[] = [];
+    if (idv.nationality) rows.push({ t: "kv", k: "신청인 국적", v: idv.nationality });
+    if (idv.birth) rows.push({ t: "kv", k: "신청인 생년월일", v: idv.birth });
+    if (idv.arcNo) rows.push({ t: "kv", k: "신청인 외국인등록번호", v: maskNo ? maskTail(idv.arcNo, "arc") : idv.arcNo });
+    if (idv.passportNo) rows.push({ t: "kv", k: "신청인 여권번호", v: maskNo ? maskTail(idv.passportNo, "passport") : idv.passportNo });
+    if (!rows.length) return d;
+    const i = d.blocks.findIndex((b) => b.t === "kv" && b.k === "신청인");
+    if (i < 0) return d;
+    return { ...d, blocks: [...d.blocks.slice(0, i + 1), ...rows, ...d.blocks.slice(i + 1)] };
+  };
 
   return (
     <div className="rp" id="rp-top" data-ready={avail === null ? "0" : "1"}>
@@ -83,13 +121,41 @@ export default function PetitionApp() {
       <p className="rp-lead">탄원인 유형을 고르면 작성자별 링크가 만들어집니다. 링크를 복사해 직접 보내 주세요. 작성자가 직접 쓰고 확인한 탄원서만 여기서 내려받을 수 있습니다.</p>
       <UrgentPanel p={p} />
       {needsVictimWarning(p) && <p className="rp-banner urgent" data-rp="victim-warning">{PETITION.victim_warning}</p>}
-      <p className="rp-banner info">탄원인에게는 아래에 적은 <b>이름과 짧은 요약만</b> 보입니다. 반성문이나 다른 탄원인의 답변은 보이지 않습니다. 링크와 작성 내용은 30일 뒤 자동으로 지워집니다.</p>
+      <p className="rp-banner info">탄원인에게는 아래에 적은 <b>이름과 짧은 요약만</b> 보입니다. 반성문이나 다른 탄원인의 답변은 보이지 않습니다. 링크와 작성 내용은 <b>14일</b> 뒤 자동으로 지워지며, 아래 <b>[지금 모두 삭제]</b>로 언제든 바로 지울 수 있습니다. 탄원서를 내려받았으면 서버 사본을 바로 지우세요.</p>
+      {done && <p className="rp-banner ok" role="status" data-rp="deleted">{done}</p>}
       {avail === false && <p className="rp-banner warn" data-rp="unavailable">이 환경에서는 탄원 링크 기능이 꺼져 있습니다(검수용 미리보기에서만 동작).</p>}
 
       <section className="rp-card">
         <h2>탄원인에게 보여 줄 정보</h2>
         <div className="rp-q"><label htmlFor="rp-pn">신청인 이름(탄원인이 알아볼 이름)</label><input id="rp-pn" type="text" value={name} maxLength={40} onChange={(e) => setName(e.target.value)} /></div>
         <div className="rp-q"><label htmlFor="rp-ps">짧은 요약(최소한만)</label><p className="rp-help">사건 내용을 자세히 적지 마세요. 탄원인이 알아야 할 최소한만 적습니다.</p><textarea id="rp-ps" maxLength={400} value={summary} onChange={(e) => setSummary(e.target.value)} /></div>
+        <div className="rp-q" data-rp="jline">
+          <label className="rp-opt"><input type="checkbox" data-rp="add-jline" disabled={!jLine} checked={addJ && !!jLine} onChange={(e) => setAddJ(e.target.checked)} /><span>요약에 판결 요지 한 줄 넣기(선택 — 기본은 넣지 않음)</span></label>
+          {jLine ? <p className="rp-help" style={{ marginTop: 6 }}>넣을 문장: <q data-rp="jline-text">{jLine}</q> — 탄원인에게 그대로 보입니다. 꼭 필요할 때만 넣으세요.</p> : <p className="rp-help" style={{ marginTop: 6 }}>반성문 화면에서 판결문을 불러와 죄명·주문을 확인하면 쓸 수 있습니다.</p>}
+        </div>
+        <IdImport
+          intro={<>외국인등록증·여권 사진에서 신청인 이름을 읽어 위 칸을 채울 수 있습니다(선택). 국적·생년월일·번호는 <b>서버로 보내지 않고</b>, 공유받은 탄원서를 이 화면에서 내려받을 때만 브라우저에서 ‘신청인’ 줄 아래에 넣습니다.</>}
+          onApply={(v) => {
+            const nm = v.nameKo || v.nameEn;
+            if (nm) setName(nm.slice(0, 40));
+            setIdv({ nationality: v.nationality, birth: v.birth, arcNo: v.arcNo, passportNo: v.passportNo });
+            return `확인한 ${Object.keys(v).length}개 항목을 반영했습니다${nm ? "(이름 칸)" : ""}. 국적·생년월일·번호는 이 화면 메모리에만 있습니다.`;
+          }}
+        />
+        {(idv.nationality || idv.birth || idv.arcNo || idv.passportNo) && (
+          <div className="rp-card" data-rp="id-mem" style={{ background: "#f8f9fa" }}>
+            <b>탄원서에 넣을 신청인 정보(이 화면에만 있음)</b>
+            <ul style={{ paddingLeft: 20, margin: "6px 0" }}>
+              {idv.nationality && <li>국적: {idv.nationality}</li>}
+              {idv.birth && <li>생년월일: {idv.birth}</li>}
+              {idv.arcNo && <li>외국인등록번호: {maskPreview ? maskTail(idv.arcNo, "arc") : idv.arcNo}</li>}
+              {idv.passportNo && <li>여권번호: {maskPreview ? maskTail(idv.passportNo, "passport") : idv.passportNo}</li>}
+            </ul>
+            <label className="rp-opt"><input type="checkbox" checked={maskPreview} onChange={(e) => setMaskPreview(e.target.checked)} /><span>화면에서 번호 뒷자리 가리기</span></label>
+            <label className="rp-opt" style={{ marginTop: 6 }}><input type="checkbox" checked={maskDoc} onChange={(e) => setMaskDoc(e.target.checked)} /><span>내려받는 문서에서도 번호 뒷자리 가리기</span></label>
+            <button type="button" className="rp-btn warn" onClick={() => setIdv({})} data-rp="id-mem-clear">불러온 정보 지우기</button>
+          </div>
+        )}
       </section>
 
       <section className="rp-card">
@@ -112,19 +178,30 @@ export default function PetitionApp() {
                 <div className="rp-link" style={{ marginTop: 8 }}>
                   {linkOf(v.id) ? <code data-rp="link">{linkOf(v.id)}</code> : <span className="rp-small">이 기기에서 만든 링크가 아니어서 주소를 다시 보여 줄 수 없습니다.</span>}
                   {linkOf(v.id) && <button type="button" className="rp-btn sub" onClick={() => copy(v.id)} data-rp="copy">{copied === v.id ? "복사됨" : "링크 복사"}</button>}
-                  <button type="button" className="rp-btn warn" onClick={() => revoke(v.id)} data-rp="revoke">폐기</button>
+                  <button type="button" className="rp-btn warn" onClick={() => revoke(v.id)} data-rp="revoke">폐기(서버에서 삭제)</button>
                   {v.status === "shared" && <button type="button" className="rp-btn" onClick={() => view(v.id)} data-rp="view">공유된 탄원서 보기</button>}
                 </div>
               )}
               {open[v.id] && (
                 <div style={{ marginTop: 12 }}>
-                  <DocView doc={open[v.id]!} />
-                  <Downloads doc={open[v.id]!} note="문안은 작성자가 확인한 그대로입니다. 고쳐야 하면 작성자에게 다시 확인을 부탁하세요." />
+                  <DocView doc={withApplicant(open[v.id]!, maskPreview)} />
+                  <Downloads doc={withApplicant(open[v.id]!, maskDoc)} note="문안은 작성자가 확인한 그대로입니다. 고쳐야 하면 작성자에게 다시 확인을 부탁하세요." onDone={() => setDlDone((d) => ({ ...d, [v.id]: true }))} />
+                  {dlDone[v.id] && (
+                    <p className="rp-banner ok" data-rp="dl-done">내려받기가 끝났습니다. 서버에 있는 사본은 더 필요 없으면 바로 지우세요.
+                      <button type="button" className="rp-btn warn" style={{ marginLeft: 8 }} onClick={() => revoke(v.id, "서버 사본을 지웠습니다. 내려받은 파일은 이 기기에만 있습니다.")} data-rp="delete-server-copy">서버 사본 바로 지우기</button>
+                    </p>
+                  )}
                 </div>
               )}
             </div>
           ))}
-          <button type="button" className="rp-btn warn" onClick={wipe} data-rp="wipe">모든 링크와 저장 내용 지우기</button>
+        </section>
+      )}
+      {own && (
+        <section className="rp-card" data-rp="wipe-box">
+          <h2 style={{ marginTop: 0 }}>서버에 저장된 내용 지우기</h2>
+          <p className="rp-help">이 사건으로 만든 모든 링크, 탄원인이 작성·공유한 탄원서를 서버에서 바로 지웁니다. 지우지 않아도 14일 뒤 자동으로 지워집니다.</p>
+          <button type="button" className="rp-btn warn" onClick={wipe} data-rp="wipe">지금 모두 삭제</button>
         </section>
       )}
     </div>

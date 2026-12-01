@@ -3,10 +3,12 @@ import "./rp.css";
 import { useEffect, useMemo, useState } from "react";
 import { emptyPrep, selectedCases, optLabel, type PrepState } from "../../lib/review-prep/rules";
 import { loadPrep, loadStmt, saveStmt } from "../../lib/review-prep/store";
-import { composeStatement, statementFromPrep, needsFactMode, autoMeasures, type StatementInput } from "../../lib/review-prep/compose";
+import { composeStatement, statementFromPrep, needsFactMode, autoMeasures, hasJMeta, type StatementInput, type IdExtra, type JMeta } from "../../lib/review-prep/compose";
+import { JudgmentImport, IdImport } from "./Imports";
+import { maskSensitive, maskTail } from "../../lib/review-prep/upload/mask";
 import { useAiPolish, type AiState } from "./AiPolish";
 import { STAGE_LABEL } from "../../lib/review-prep/compose";
-import type { Block } from "../../lib/review-prep/doc-model";
+import type { Block, Doc } from "../../lib/review-prep/doc-model";
 import { isForeign } from "../../lib/review-prep/doc-model";
 import { UrgentPanel, DocView, Downloads } from "./ui";
 
@@ -25,6 +27,12 @@ export default function StatementApp() {
   const [p, setP] = useState<PrepState>(emptyPrep());
   const [st, setSt] = useState<Saved | null>(null);
   const [editing, setEditing] = useState(false);
+  // LAW-UPLOAD-1201: 신분증에서 불러온 번호·성별·체류기간 — 이 화면 메모리에만(저장·전송 안 함, 새로고침하면 사라짐)
+  const [idX, setIdX] = useState<IdExtra & { aliases?: string[] }>({});
+  const [maskPreview, setMaskPreview] = useState(true);
+  const [maskDoc, setMaskDoc] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
+  useEffect(() => { if (location.hash === "#import") { setImportOpen(true); setTimeout(() => document.getElementById("rp-import")?.scrollIntoView(), 50); } }, []);
 
   useEffect(() => {
     const prep = loadPrep();
@@ -42,7 +50,8 @@ export default function StatementApp() {
   }, []);
   useEffect(() => { if (st) saveStmt(st); }, [st]);
 
-  const baseDoc = useMemo(() => (st ? composeStatement(p, st.input) : null), [p, st]);
+  const idExtra = useMemo<IdExtra>(() => ({ arcNo: idX.arcNo, passportNo: idX.passportNo, sex: idX.sex, stayPeriod: idX.stayPeriod }), [idX]);
+  const baseDoc = useMemo(() => (st ? composeStatement(p, st.input, idExtra) : null), [p, st, idExtra]);
   // AI 문장(LAW-AI-1201) — 실패·한도 초과면 기본 서식 그대로(입력 유지)
   const aiOpts = useMemo(() => {
     const ctx: string[] = [];
@@ -52,8 +61,11 @@ export default function StatementApp() {
     if (stg) ctx.push(`현재 형사절차: ${stg} 중`);
     if (p.answers.stage === "final") ctx.push("형사절차: 끝남(판결·처분 내용은 문서의 고정 문단에 따로 적혀 있음)");
     if (p.answers.dispute && p.answers.dispute !== "none") ctx.push("본인이 사실관계 일부 또는 전부를 다투고 있음");
-    return { kind: "statement" as const, mode: st?.input.mode || "normal", context: ctx, names: { applicant: st?.input.name } };
-  }, [p, st?.input.mode, st?.input.name]);
+    // 판결문에서 불러와 사용자가 확인한 요지만(가림 처리) — 사건번호·원문 전체는 보내지 않는다
+    const j = st?.input.jMeta;
+    if (j && (j.charge || j.order)) ctx.push(maskSensitive(`판결 확인 내용(신청인이 확인함): ${[j.charge && `죄명 ${j.charge}`, j.order && `주문 ${j.order.split(/\n/)[0]}`, j.final && j.final.replace(/\(.*\)/, "")].filter(Boolean).join(" / ")}`).text.slice(0, 290));
+    return { kind: "statement" as const, mode: st?.input.mode || "normal", context: ctx, names: { applicant: st?.input.name, aliases: idX.aliases, secrets: [idX.arcNo || "", idX.passportNo || ""] } };
+  }, [p, st?.input.mode, st?.input.name, st?.input.jMeta, idX]);
   const ai = useAiPolish(baseDoc, aiOpts, st?.ai, (a) => setSt((s) => (s ? { ...s, ai: a } : s)));
   // 직접 고친 문단을 반영(원래 문장이 바뀌면 그 수정은 버린다)
   const shownBase = ai.shown;
@@ -73,6 +85,23 @@ export default function StatementApp() {
   const m = autoMeasures(p);
   const foreign = Q6.filter(([k]) => String(I[k] || "").split(/\n+/).some((l) => isForeign(l)));
   const gated = disp && !st.ack;
+  const hasJ = hasJMeta(I.jMeta);
+  // 등록번호·여권번호 뒷자리 가림(기본: 화면 미리보기만 가림, 문서는 전체)
+  const maskNos = (d: Doc | null, on: boolean): Doc | null => (!d || !on ? d : { ...d, blocks: d.blocks.map((b) => (b.t === "kv" && idX.arcNo && b.k === "외국인등록번호" ? { ...b, v: maskTail(b.v, "arc") } : b.t === "kv" && idX.passportNo && b.k === "여권번호" ? { ...b, v: maskTail(b.v, "passport") } : b)) });
+  const previewDoc = maskNos(doc, maskPreview);
+  const dlDoc = maskNos(doc, maskDoc);
+  function applyJudgment(v: Record<string, string>) {
+    const meta: JMeta = { ...(I.jMeta || {}) };
+    for (const k of ["docType", "caseNo", "court", "date", "charge", "order", "final"] as const) if (v[k] !== undefined) meta[k] = v[k];
+    setSt((s) => (s ? { ...s, input: { ...s.input, jMeta: meta, jFacts: v.facts !== undefined ? v.facts : s.input.jFacts } } : s));
+    return `확인한 ${Object.keys(v).length}개 항목을 반성문에 반영했습니다(‘판결·처분 정보’${v.facts !== undefined ? "·‘판결에서 인정된 사실’" : ""}).`;
+  }
+  function applyId(v: Record<string, string>) {
+    const name = v.nameKo && v.nameEn ? `${v.nameKo}(${v.nameEn})` : v.nameKo || v.nameEn;
+    setSt((s) => (s ? { ...s, input: { ...s.input, ...(name ? { name } : {}), ...(v.nationality ? { nationality: v.nationality } : {}), ...(v.birth ? { birth: v.birth } : {}), ...(v.stayStatus ? { stayStatus: v.stayStatus } : {}) } } : s));
+    setIdX((x) => ({ ...x, ...(v.arcNo ? { arcNo: v.arcNo } : {}), ...(v.passportNo ? { passportNo: v.passportNo } : {}), ...(v.sex ? { sex: v.sex } : {}), ...(v.stayPeriod ? { stayPeriod: v.stayPeriod } : {}), aliases: [v.nameEn, v.nameKo, name].filter((n): n is string => !!n && n !== name) }));
+    return `확인한 ${Object.keys(v).length}개 항목을 ‘본인 정보’와 서명란에 반영했습니다.`;
+  }
 
   return (
     <div className="rp" id="rp-top">
@@ -105,6 +134,18 @@ export default function StatementApp() {
             <p className="rp-small">조치 문장은 필요서류 확인에서 고른 상태(완료·진행 중·예정)대로만 들어갑니다. 바꾸려면 <a href="/ko/review-prep?step=caseq">사건별 질문</a>에서 고쳐 주세요.</p>
           </section>
 
+          <JudgmentImport selfName={I.name} onApply={applyJudgment} defaultOpen={importOpen} />
+          {hasJ && (
+            <section className="rp-card" data-rp="jmeta">
+              <h2>반영한 판결·처분 정보</h2>
+              <ul style={{ paddingLeft: 20, margin: 0 }}>
+                {([["docType", "문서 종류"], ["caseNo", "사건번호"], ["court", "법원·기관"], ["date", "선고(결정·처분)일"], ["charge", "죄명"], ["order", "주문"], ["final", "확정 여부"]] as const).map(([k, l]) => (I.jMeta?.[k] ? <li key={k}>{l}: {I.jMeta[k]}</li> : null))}
+              </ul>
+              {p.answers.stage !== "final" && <p className="rp-banner warn" data-rp="jmeta-stage">필요서류 확인의 형사절차가 ‘끝남’이 아닙니다. 판결이 확정되었다면 <a href="/ko/review-prep?step=caseq">형사절차</a>를 고쳐 주세요. 판결 사실은 ‘판결에서 인정된 사실’로만 따로 적히고, 본인이 인정한 문장으로 바뀌지 않습니다.</p>}
+              <button type="button" className="rp-btn warn" onClick={() => setSt((s) => (s ? { ...s, input: { ...s.input, jMeta: undefined } } : s))} data-rp="jmeta-clear">판결 정보 빼기</button>
+            </section>
+          )}
+
           {factMode && (
             <section className="rp-card" data-rp="mode">
               <h2>수사·재판 중이거나 다투는 사실이 있습니다</h2>
@@ -121,7 +162,22 @@ export default function StatementApp() {
             {([["office", "제출처(예: ○○출입국·외국인사무소장)", "비우면 '관할 출입국·외국인관서장'으로 적힙니다."], ["name", "이름", ""], ["nationality", "국적", ""], ["birth", "생년월일", ""], ["stayStatus", "체류자격", ""], ["phone", "연락처(선택)", ""]] as const).map(([k, l, h]) => (
               <div key={k} className="rp-q"><label htmlFor={`rp-s-${k}`}>{l}</label>{h && <p className="rp-help">{h}</p>}<input id={`rp-s-${k}`} type="text" value={String(I[k] || "")} onChange={(e) => set(k, e.target.value)} /></div>
             ))}
-            <p className="rp-help">외국인등록번호는 이 화면에 넣지 않고, 출력한 뒤 직접 적어 주세요.</p>
+            <IdImport onApply={applyId} />
+            {(idX.arcNo || idX.passportNo || idX.sex || idX.stayPeriod) ? (
+              <div className="rp-card" data-rp="id-mem" style={{ background: "#f8f9fa" }}>
+                <b>신분증에서 불러온 값(이 화면에만 있음)</b>
+                <ul style={{ paddingLeft: 20, margin: "6px 0" }}>
+                  {idX.arcNo && <li>외국인등록번호: {maskPreview ? maskTail(idX.arcNo, "arc") : idX.arcNo}</li>}
+                  {idX.passportNo && <li>여권번호: {maskPreview ? maskTail(idX.passportNo, "passport") : idX.passportNo}</li>}
+                  {idX.sex && <li>성별: {idX.sex}</li>}
+                  {idX.stayPeriod && <li>체류기간: {idX.stayPeriod}</li>}
+                </ul>
+                <label className="rp-opt"><input type="checkbox" data-rp="mask-preview" checked={maskPreview} onChange={(e) => setMaskPreview(e.target.checked)} /><span>화면 미리보기에서 번호 뒷자리 가리기</span></label>
+                <label className="rp-opt" style={{ marginTop: 6 }}><input type="checkbox" data-rp="mask-doc" checked={maskDoc} onChange={(e) => setMaskDoc(e.target.checked)} /><span>내려받는 문서에서도 번호 뒷자리 가리기(출력 뒤 직접 적기)</span></label>
+                <p className="rp-small">번호는 저장하지 않으므로 새로고침하거나 화면을 닫으면 사라집니다. 번호는 필수가 아닙니다.</p>
+                <button type="button" className="rp-btn warn" onClick={() => setIdX({})} data-rp="id-mem-clear">불러온 번호 지우기</button>
+              </div>
+            ) : <p className="rp-help">외국인등록번호는 넣지 않아도 됩니다. 비워 두면 출력한 뒤 직접 적는 칸으로 나옵니다.</p>}
           </section>
 
           <section className="rp-card">
@@ -134,8 +190,8 @@ export default function StatementApp() {
               </select>
               <p className="rp-help">제출 문서는 한국어로 만들어집니다. 기본 서식에서는 한국어가 아닌 문장이 〔번역 필요〕로 표시되고, [AI로 문장 다듬기]를 누르면 한국어 문장으로 옮겨 씁니다(뜻이 같은지 꼭 확인).</p>
             </div>
-            {p.answers.stage === "final" && I.mode !== "review_later" && (
-              <div className="rp-q"><label htmlFor="rp-s-jFacts">판결·처분서에 적힌 사실(요약)</label><p className="rp-help">판결에서 인정된 사실과 내가 확인한 사실이 다르면 둘을 나눠 적습니다.</p><textarea id="rp-s-jFacts" value={I.jFacts} onChange={(e) => set("jFacts", e.target.value)} /></div>
+            {(p.answers.stage === "final" || hasJ || !!I.jFacts) && I.mode !== "review_later" && (
+              <div className="rp-q"><label htmlFor="rp-s-jFacts">판결에서 인정된 사실(요약)</label><p className="rp-help">판결(처분)서가 인정한 사실입니다. 문서에는 ‘판결(처분)서에서 인정된 사실’로 따로 적히고, 아래 1)의 ‘내가 인정하거나 직접 확인한 사실’과 구분됩니다. AI 문장 다듬기에는 보내지 않습니다.</p><textarea id="rp-s-jFacts" value={I.jFacts} onChange={(e) => set("jFacts", e.target.value)} /></div>
             )}
             {Q6.map(([k, l, h, ph]) => (I.mode === "review_later" && (k === "s1" || k === "s2") ? null : (
               <div key={k} className="rp-q"><label htmlFor={`rp-s-${k}`}>{l}</label>{h && <p className="rp-help">{h}</p>}<textarea id={`rp-s-${k}`} rows={2} style={{ minHeight: 64 }} placeholder={ph} value={String(I[k] || "")} onChange={(e) => set(k, e.target.value)} /></div>
@@ -158,12 +214,12 @@ export default function StatementApp() {
                   <div key={i} className="rp-q"><textarea aria-label={`문단 ${i}`} style={{ minHeight: 70 }} value={st.edits[`${i}:${b.text}`] ?? b.text} onChange={(e) => setSt((s) => (s ? { ...s, edits: { ...s.edits, [`${i}:${b.text}`]: e.target.value } } : s))} /></div>
                 ) : b.t === "h" ? <h3 key={i}>{b.text}</h3> : null))}
               </div>
-            ) : doc && <DocView doc={doc} />}
+            ) : previewDoc && <DocView doc={previewDoc} />}
             <label className="rp-opt" style={{ margin: "14px 0" }}>
               <input type="checkbox" data-rp="final" disabled={I.mode === "review_later"} checked={I.final && I.mode !== "review_later"} onChange={(e) => set("final", e.target.checked)} />
               <span>내용을 직접 읽고 사실과 같음을 확인했습니다(최종본으로 내려받기){I.mode === "review_later" ? " — '사실관계 정리 후 검토'는 초안만 가능합니다" : ""}</span>
             </label>
-            {doc && <Downloads doc={doc} note="서명은 출력한 뒤 본인이 직접 합니다. 이 도구는 출입국에 자동으로 제출하지 않습니다." />}
+            {dlDoc && <Downloads doc={dlDoc} note="서명은 출력한 뒤 본인이 직접 합니다. 이 도구는 출입국에 자동으로 제출하지 않습니다." />}
           </section>
           <p><a className="rp-btn sub" href="/ko/review-prep/petition">다음: 탄원서 요청</a></p>
         </>

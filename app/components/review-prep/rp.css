@@ -69,3 +69,28 @@
 .rp-ai .rp-btns { margin: 8px 0 0; }
 .rp-ai-sec { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .rp-ai-sec .rp-btn { min-height: 44px; font-size: 14px; }
+/* LAW-UPLOAD-1201 파일 불러오기(선택) */
+.rp-imp { position: relative; }
+.rp-imp-file { display: flex; gap: 12px; align-items: flex-start; margin: 12px 0; flex-wrap: wrap; }
+.rp-imp-file b { overflow-wrap: anywhere; }
+.rp-imp-thumb { width: 120px; max-height: 160px; object-fit: contain; border: 1px solid #dfe3ea; border-radius: 6px; background: #fff; }
+.rp-imp-thumb.blur { filter: blur(3px); }
+.rp-imp-rows { display: grid; gap: 8px; }
+.rp-imp-row { display: grid; grid-template-columns: 150px 1fr auto; gap: 8px 12px; align-items: start; border: 1px solid #e3e6ec; border-radius: 10px; padding: 10px 12px; background: #fff; }
+.rp-imp-row[data-choice="ok"], .rp-imp-row[data-choice="edit"] { border-color: #9fd4ae; background: #f6fbf7; }
+.rp-imp-row[data-choice="drop"] { opacity: .6; }
+.rp-imp-k { font-weight: 600; word-break: keep-all; }
+.rp-imp-v { min-width: 0; overflow-wrap: anywhere; word-break: keep-all; }
+.rp-imp-v .long { white-space: pre-wrap; display: block; max-height: 220px; overflow: auto; }
+.rp-imp-v input, .rp-imp-v textarea { margin-top: 6px; }
+.rp-imp-ch { display: flex; gap: 6px; }
+.rp-chip { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 4px 10px; border: 1px solid #d5dae2; border-radius: 8px; cursor: pointer; background: #fff; white-space: nowrap; }
+.rp-chip input { width: 18px; height: 18px; }
+.rp-chip:has(input:checked) { border-color: #0056b3; background: #e6effa; }
+.rp-chip.off { opacity: .4; cursor: not-allowed; }
+.rp-linkbtn { border: 0; background: none; color: #0056b3; text-decoration: underline; font: inherit; font-size: 13.5px; min-height: 44px; padding: 0 8px; cursor: pointer; }
+.rp-imp-text pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; background: #f6f7f9; border-radius: 6px; padding: 10px; max-height: 320px; overflow: auto; }
+.rp-imp-text summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: #0056b3; }
+.rp-imp label.rp-btn { position: relative; }
+.rp-imp label.rp-btn:focus-within { outline: 3px solid #8ab4f8; outline-offset: 2px; }
+@media (max-width: 620px) { .rp-imp-row { grid-template-columns: 1fr; } .rp-imp-ch { flex-wrap: wrap; } }

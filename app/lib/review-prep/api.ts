@@ -10,4 +10,4 @@ export async function rp<T>(op: string, body: Record<string, unknown> = {}, auth
   return j as T;
 }
 export const ROLE_LABEL: Record<string, string> = { parent: "부모", spouse: "배우자", family: "성인 자녀·그 밖의 가족", coworker: "직장동료", employer: "고용주·인사담당자", friend: "친구·지인" };
-export const STATUS_KO: Record<string, string> = { issued: "링크 보냄(작성 전)", draft: "작성 중", shared: "작성자가 확인·공유함", revoked: "폐기됨" };
+export const STATUS_KO: Record<string, string> = { issued: "링크 보냄(작성 전)", draft: "작성 중", shared: "작성자가 확인·공유함", revoked: "폐기됨", withdrawn: "작성자가 답변을 지움" };

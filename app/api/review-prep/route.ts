@@ -1,5 +1,7 @@
 // LAW-SABEOM-1201 — 탄원 링크 API (계정 시스템이 없어 서명 토큰 + KV).
-//  · 저장: KV(SABEOM_KV) — 모든 키 30일 뒤 자동 삭제(expiration). 신청인 필요서류·반성문은 서버에 오지 않는다.
+//  · 저장: KV(SABEOM_KV) — 모든 키 14일 뒤 자동 삭제(expiration, LAW-UPLOAD-1201 보스 8693: 30→14일). 신청인 필요서류·반성문은 서버에 오지 않는다.
+//  · 즉시 삭제: 신청인 delete_case(사건 전체 — c:·i: 키 모두 지우고 남기는 키 없음), delete_invite(링크 하나), 탄원인 p_delete(자기 답변).
+//    폐기 표시(r:) 키도 남기지 않는다 — 토큰은 i: 키가 없으면 그 자체로 무효.
 //  · 신청인 인증: x-rp-owner: <caseId>.<ownerKey>  (ownerKey 는 SHA-256 해시로만 저장)
 //  · 탄원인 인증: x-rp-token: HMAC-SHA256 서명 토큰(caseId·inviteId·역할·만료) + KV 상태(폐기 목록 r:<id>)
 //  · 탄원인은 자기 초대 1건만 읽고 쓴다 — 반성문·다른 탄원인 답변은 어떤 경로로도 내주지 않는다.
@@ -17,7 +19,7 @@ type KV = {
 };
 type Env = { SABEOM_KV?: KV; SABEOM_SECRET?: string; SABEOM_ENABLED?: string };
 
-const TTL_DAYS = 30;
+const TTL_DAYS = 14;
 const MAX_BODY = 64 * 1024;
 const MAX_INVITES = 12;
 const ROLES = ["parent", "spouse", "family", "coworker", "employer", "friend"];
@@ -62,7 +64,7 @@ const J = (body: unknown, status = 200) => NextResponse.json(body, { status, hea
 const clip = (v: unknown, n: number) => String(v ?? "").slice(0, n);
 
 type CaseRec = { ok: string; exp: number; invites: string[] };
-type Invite = { c: string; role: string; label: string; sharedName: string; summary: string; status: "issued" | "draft" | "shared" | "revoked"; exp: number; draft?: unknown; draftAt?: string; shared?: unknown; sharedAt?: string; editingAfterShare?: boolean };
+type Invite = { c: string; role: string; label: string; sharedName: string; summary: string; status: "issued" | "draft" | "shared" | "revoked" | "withdrawn"; exp: number; draft?: unknown; draftAt?: string; shared?: unknown; sharedAt?: string; editingAfterShare?: boolean };
 
 async function getJSON<T>(kv: KV, k: string): Promise<T | null> { const s = await kv.get(k); return s ? (JSON.parse(s) as T) : null; }
 const putJSON = (kv: KV, k: string, v: unknown, exp: number) => kv.put(k, JSON.stringify(v), { expiration: Math.floor(exp / 1000) });
@@ -129,6 +131,12 @@ export async function POST(req: Request) {
       await putJSON(kv, `i:${id}`, inv, inv.exp);
       return J({ ok: true, status: inv.status, sharedAt: inv.sharedAt || null, editingAfterShare: !!inv.editingAfterShare });
     }
+    if (op === "p_delete") {
+      // 탄원인이 자기 답변(임시 저장·공유본)을 서버에서 바로 지운다. 초대 자체(신청인이 만든 링크)는 남는다.
+      const clean: Invite = { c: inv.c, role: inv.role, label: inv.label, sharedName: inv.sharedName, summary: inv.summary, status: "withdrawn", exp: inv.exp };
+      await putJSON(kv, `i:${id}`, clean, inv.exp);
+      return J({ ok: true, status: "withdrawn" });
+    }
     return J({ error: "bad_op" }, 400);
   }
 
@@ -156,18 +164,20 @@ export async function POST(req: Request) {
     return J({ invites: list, exp: rec.exp });
   }
   if (op === "delete_case") {
-    for (const x of rec.invites) { await kv.delete(`i:${x}`); await kv.put(`r:${x}`, "1", { expiration: Math.floor(rec.exp / 1000) }); }
+    for (const x of rec.invites) { await kv.delete(`i:${x}`); await kv.delete(`r:${x}`); }
     await kv.delete(`c:${caseId}`);
-    return J({ ok: true });
+    return J({ ok: true, deleted: rec.invites.length + 1 });
   }
   const iid = String(body.inviteId || "");
   if (!rec.invites.includes(iid)) return J({ error: "not_found" }, 404);
   const inv = await getJSON<Invite>(kv, `i:${iid}`);
   if (!inv) return J({ error: "not_found" }, 404);
-  if (op === "revoke") {
-    inv.status = "revoked"; inv.draft = undefined; inv.shared = undefined;
-    await putJSON(kv, `i:${iid}`, inv, rec.exp);
-    await kv.put(`r:${iid}`, "1", { expiration: Math.floor(rec.exp / 1000) });
+  if (op === "revoke" || op === "delete_invite") {
+    // 폐기 = 서버 사본 삭제: 초대 기록(이름·요약·답변)을 통째로 지우고 목록에서 뺀다
+    await kv.delete(`i:${iid}`);
+    await kv.delete(`r:${iid}`);
+    rec.invites = rec.invites.filter((x) => x !== iid);
+    await putJSON(kv, `c:${caseId}`, rec, rec.exp);
     return J({ ok: true });
   }
   if (op === "shared") {
