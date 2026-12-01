@@ -6,6 +6,7 @@
 import { NextResponse } from "next/server";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { buildPrompt, parseOutput, guardOutput, findRepeats, dropRepeats, copiedFromExamples, type PolishRequest, type PolishResult, SRC_KO, srcKoRule, crossCheckSrc, buildTranslatePrompt, parseNumbered, guardTranslation, type TrRequest, type TrPara, type PolishKind } from "../../../lib/review-prep/ai-core";
+import { isForeign, NEEDS_TRANSLATION } from "../../../lib/review-prep/doc-model";
 import { invitee, orderAuth } from "../../../lib/review-prep/server";
 import { pickProvider, workersAi, neuronsFor, usdFor, WORKERS_MODELS, type ProviderEnv, type TextProvider, type GenOut } from "../../../lib/review-prep/ai-providers";
 
@@ -235,7 +236,9 @@ export async function POST(req: Request) {
   }
   const dr = dropRepeats(parsed, reps);
   parsed = dr.sections;
-  const g = guardOutput(foreign ? { ...req2, context: [...req2.context, ...srcKo.map((x) => `[입력 사실 한국어 옮김] ${x}`)] } : req2, parsed);
+  const g0 = guardOutput(foreign ? { ...req2, context: [...req2.context, ...srcKo.map((x) => `[입력 사실 한국어 옮김] ${x}`)] } : req2, parsed);
+  // 외국어 입력: 가드가 기본 문장(입력 원문)으로 바꾼 곳이 한국어가 아니면 〔번역 필요〕 표시(제출본에 외국어 문장이 그대로 들어가지 않게)
+  const g = foreign ? { ...g0, sections: Object.fromEntries(Object.entries(g0.sections).map(([k, ps]) => [k, ps.map((p) => (p.base && isForeign(p.text) && !p.text.startsWith(NEEDS_TRANSLATION) ? { ...p, text: `${NEEDS_TRANSLATION} ${p.text}` } : p))])) } : g0;
   const res: PolishResult = {
     sections: g.sections, flagged: g.flagged, provider: prov.name, model: out.model, fallback,
     usage: { input: usage.input, output: usage.output, neurons: usage.neurons, usd: Math.round(usage.usd * 1e6) / 1e6, calls: usage.calls },

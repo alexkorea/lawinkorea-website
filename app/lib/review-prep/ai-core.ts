@@ -211,7 +211,11 @@ export function parseOutput(raw: string, ids: string[]): Record<string, string[]
 }
 
 // ── 가드 ─────────────────────────────────────────────────────────────────
-export const splitSentences = (p: string) => p.match(/[^.!?。]+[.!?。]?["'”’)]*\s*/g)?.map((s) => s.trim()).filter(Boolean) || [];
+// LAW-I18N-1201: 천 단위 구분(7,000,000 · 7.000.000(베트남어 등) · 7 000 000)은 한 숫자로 본다 — 입력 언어와 출력 한국어 숫자 대조
+export const NUMSEP = /(\d{1,3})((?:[.,\u00a0 ]\d{3})+)(?!\d)|(\d),(\d)/g;
+export const numJoin = (_m: string, a?: string, b?: string, c?: string, d?: string) => (a ? a + (b || "").replace(/[.,\u00a0 ]/g, "") : `${c}${d}`);
+// 숫자 사이 점(7.000.000·2026.10.03)에서는 문장을 자르지 않는다
+export const splitSentences = (p: string) => p.match(/(?:[^.!?。]|\.(?=\d))+[.!?。]?["'”’)]*\s*/g)?.map((s) => s.trim()).filter(Boolean) || [];
 const norm = (s: string) => s.replace(/[\s,]/g, "");
 const QUAL = /아직|예정|않았|않은|않고|진행 중|진행하고|진행하는|하겠|할 것|계획|일부|협의|받고 있|하고 있|중입니다/;
 
@@ -256,18 +260,18 @@ export function checkSentence(s: string, g: GuardCtx): string[] {
   const C = g.corpus;
   const Cn = norm(C);
   // 숫자·날짜·금액
-  const digits = Array.from(s.replace(/(\d),(\d)/g, "$1$2").matchAll(/\d+/g), (x) => x[0]);
-  const cDigits = new Set(Array.from(C.replace(/(\d),(\d)/g, "$1$2").matchAll(/\d+/g), (x) => String(+x[0])));
+  const digits = Array.from(s.replace(NUMSEP, numJoin).matchAll(/\d+/g), (x) => x[0]);
+  const cDigits = new Set(Array.from(C.replace(NUMSEP, numJoin).matchAll(/\d+/g), (x) => String(+x[0])));
   for (const d of digits) if (!cDigits.has(String(+d))) { why.push(`입력에 없는 숫자(${d})`); break; }
   // 숫자+단위(3년 ≠ 3개월) — 단위가 붙은 수는 입력에도 같은 수·단위가 있어야 한다
   if (!why.length) {
     const U = /(\d+)\s*(년(?!도)|개월|달|주일?|일|시간|분|명|회|번|차례|살|세|km|킬로미터|원|만\s*원)/g;
     const unitN = (u: string) => (u === "킬로미터" ? "km" : u === "달" ? "개월" : u === "세" ? "살" : u === "번" || u === "차례" ? "회" : u.replace(/\s/g, ""));
-    const cU = new Set(Array.from(C.replace(/(\d),(\d)/g, "$1$2").matchAll(U), (x) => `${+x[1]}${unitN(x[2])}`));
+    const cU = new Set(Array.from(C.replace(NUMSEP, numJoin).matchAll(U), (x) => `${+x[1]}${unitN(x[2])}`));
     // 날짜 표기(2026-10-10, 10-03)는 년·월·일 로 풀어 쓴 것도 인정
     for (const m of C.matchAll(/(?:(\d{4})[-.])?(\d{1,2})[-.](\d{1,2})/g)) { if (m[1]) cU.add(`${+m[1]}년`); cU.add(`${+m[2]}월`); cU.add(`${+m[3]}일`); }
     for (const m of C.matchAll(/(\d+)\s*월/g)) cU.add(`${+m[1]}월`);
-    for (const x of s.replace(/(\d),(\d)/g, "$1$2").matchAll(U)) {
+    for (const x of s.replace(NUMSEP, numJoin).matchAll(U)) {
       const k = `${+x[1]}${unitN(x[2])}`;
       if (!cU.has(k)) { why.push(`입력에 없는 수치(${x[0].trim()})`); break; }
     }
@@ -360,10 +364,10 @@ export function guardOutput(req: PolishRequest, parsed: Record<string, string[]>
       if (reasons.length) flagged++;
     }
     // 누락 보완: 입력의 숫자(날짜·기한)가 출력 절에서 빠지면 기본 문장을 덧붙인다
-    const outDigits = new Set(Array.from(res.map((r) => r.text).join(" ").replace(/(\d),(\d)/g, "$1$2").matchAll(/\d+/g), (x) => String(+x[0])));
+    const outDigits = new Set(Array.from(res.map((r) => r.text).join(" ").replace(NUMSEP, numJoin).matchAll(/\d+/g), (x) => String(+x[0])));
     for (const b of baseSents) {
       // 날짜·기한·금액만 누락 보완 대상(‘1명’ 같은 수는 문장에서 자연스럽게 빠질 수 있다)
-      const ds = Array.from(b.replace(/(\d),(\d)/g, "$1$2").matchAll(/(\d+)\s*(?=년|월|일|원|만\s*원|개월|-\d)|(?<=-)(\d+)/g), (x) => String(+(x[1] || x[2])));
+      const ds = Array.from(b.replace(NUMSEP, numJoin).matchAll(/(\d+)\s*(?=년|월|일|원|만\s*원|개월|-\d)|(?<=-)(\d+)/g), (x) => String(+(x[1] || x[2])));
       if (ds.length && ds.some((d) => !outDigits.has(d)) && !used.has(b)) { res.push({ text: b, base: true, check: ["AI 문장에서 빠진 날짜·숫자를 기본 문장으로 보완"] }); ds.forEach((d) => outDigits.add(d)); flagged++; }
     }
     out[sec.id] = res.length ? res : sec.facts.map((t) => ({ text: t, base: true, check: ["AI 문장 없음 — 기본 서식"] }));
@@ -379,10 +383,10 @@ export function srcKoRule(langName: string): string {
 }
 /** 옮긴 줄 중 원문에 없는 숫자가 들어간 줄은 버린다(입력 언어의 사실과 대조) */
 export function crossCheckSrc(lines: string[], original: string): { ok: string[]; dropped: string[] } {
-  const nums = new Set(Array.from(original.replace(/(\d),(\d)/g, "$1$2").matchAll(/\d+/g), (x) => String(+x[0])));
+  const nums = new Set(Array.from(original.replace(NUMSEP, numJoin).matchAll(/\d+/g), (x) => String(+x[0])));
   const ok: string[] = [], dropped: string[] = [];
   for (const l of lines) {
-    const ds = Array.from(l.replace(/(\d),(\d)/g, "$1$2").matchAll(/\d+/g), (x) => String(+x[0]));
+    const ds = Array.from(l.replace(NUMSEP, numJoin).matchAll(/\d+/g), (x) => String(+x[0]));
     (ds.every((d) => nums.has(d)) ? ok : dropped).push(l);
   }
   return { ok, dropped };
@@ -427,7 +431,7 @@ export function parseNumbered(raw: string, n: number): (string | undefined)[] {
 /** 번역 검사: 원문에 없는 숫자가 생기면 표시, 자리표시자가 빠지면 표시. x2ko 는 한국어 비율도 본다. */
 export function guardTranslation(src: string, out: string, dir: TrDir): string[] {
   const why: string[] = [];
-  const nums = (s: string) => Array.from(s.replace(/(\d),(\d)/g, "$1$2").matchAll(/\d+/g), (x) => String(+x[0]));
+  const nums = (s: string) => Array.from(s.replace(NUMSEP, numJoin).matchAll(/\d+/g), (x) => String(+x[0]));
   const sN = new Set(nums(src));
   const extra = nums(out).filter((d) => !sN.has(d));
   if (extra.length) why.push(`원문에 없는 숫자(${extra[0]})`);

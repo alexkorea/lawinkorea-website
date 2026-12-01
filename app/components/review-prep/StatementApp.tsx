@@ -21,7 +21,7 @@ import { isForeign } from "../../lib/review-prep/doc-model";
 import { UrgentPanel, DocView, Downloads } from "./ui";
 import { useDocTranslation, DualDoc, type TrState } from "./DualDoc";
 import { LANG_NAME } from "../../lib/review-prep/i18n";
-import { t, N_, langPath, getLang } from "../../lib/review-prep/i18n";
+import { t, N_, langPath, getLang, withLang } from "../../lib/review-prep/i18n";
 
 // fromDoc: 서류에서 읽어 채운 칸(확인 전) — 칸 이름 → 서류 이름. officeId: 제출처로 고른 관할 관서
 type Saved = { input: StatementInput; edits: Record<string, string>; lang: string; ack: boolean; ai?: AiState | null; fromDoc?: Record<string, string>; officeId?: string; /** LAW-I18N-1201 확인용 번역(이 기기에만) */ tr?: TrState | null };
@@ -86,7 +86,8 @@ export default function StatementApp() {
   const idExtra = useMemo<IdExtra>(() => ({ arcNo: idX.arcNo, passportNo: idX.passportNo, sex: idX.sex, stayPeriod: idX.stayPeriod }), [idX]);
   const baseDoc = useMemo(() => (st ? composeStatement(p, st.input, idExtra) : null), [p, st, idExtra]);
   // AI 문장(LAW-AI-1201) — 실패·한도 초과면 기본 서식 그대로(입력 유지)
-  const aiOpts = useMemo(() => {
+  // LAW-I18N-1201: AI 맥락·가드 말뭉치는 한국어여야 한다(벌금·기소유예 같은 처분 결과를 한국어로 대조) — 규칙 라벨을 한국어로 읽는다
+  const aiOpts = useMemo(() => withLang("ko", () => {
     const ctx: string[] = [];
     const cs = selectedCases(p).map((c) => c.label);
     if (cs.length) ctx.push(`사건 유형(공식 죄명이 아닐 수 있음): ${cs.join(", ")}`); // i18n-ignore
@@ -99,7 +100,7 @@ export default function StatementApp() {
     if (j && (j.charge || j.order)) ctx.push(maskSensitive(`판결 확인 내용(신청인이 확인함): ${[j.charge && `죄명 ${j.charge}`, j.order && `주문 ${j.order.split(/\n/)[0]}`, j.final && j.final.replace(/\(.*\)/, "")].filter(Boolean).join(" / ")}`).text.slice(0, 290)); // i18n-ignore
     const locked = paid ? undefined : pending ? N_("AI 작성본은 형사절차가 끝난 뒤 반성문 이용권을 결제하면 만들어집니다. 지금은 기본 서식 미리 준비 초안만 볼 수 있습니다.") : N_("AI 작성본은 반성문 이용권 결제 후 자동으로 만들어집니다. 지금은 기본 서식 초안만 볼 수 있습니다(위 ‘완성본 이용권’).");
     return { kind: "statement" as const, mode: st?.input.mode || "normal", context: ctx, names: { applicant: st?.input.name, aliases: idX.aliases, secrets: [idX.arcNo || "", idX.passportNo || ""] }, locked };
-  }, [p, st?.input.mode, st?.input.name, st?.input.jMeta, idX, paid, pending]);
+  }), [p, st?.input.mode, st?.input.name, st?.input.jMeta, idX, paid, pending]);
   const ai = useAiPolish(baseDoc, aiOpts, st?.ai, (a) => setSt((s) => (s ? { ...s, ai: a } : s)));
   // 직접 고친 문단을 반영(원래 문장이 바뀌면 그 수정은 버린다)
   const shownBase = ai.shown;
