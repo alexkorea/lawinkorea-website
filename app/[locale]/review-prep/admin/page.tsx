@@ -2,7 +2,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { brandTitle } from "../../../lib/seo";
-import App from "../../../components/review-prep/AdminApp";
+import { AdminLazy as App } from "../../../components/review-prep/Lazy";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
