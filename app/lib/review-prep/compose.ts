@@ -1,6 +1,6 @@
 // LAW-SABEOM-1201 — 반성문·탄원서·서류목록 조립(규칙 + 기본 서식). AI 문장 정리는 없다(ai-hook.ts 자리만).
 // 원칙: 입력하지 않은 날짜·가족관계·조치·처분 결과를 만들어 쓰지 않는다. 완료 문장은 조치 상태가 완료일 때만.
-import { RULES, PETITION, type PrepState, buildChecklist, selectedCases, TIER_LABEL, optLabel, isSet } from "./rules";
+import { RULES, PETITION, type PrepState, buildChecklist, selectedCases, TIER_LABEL, optLabel, isSet, eduCards, childList, childName, childOpt, contactRestricted, petitionLinks, hiddenRoles } from "./rules";
 import { type Block, type Doc, NEEDS_WRITER, NEEDS_TRANSLATION, isForeign, todayKo, dateKo } from "./doc-model";
 
 const lines = (t: unknown) => String(t || "").split(/\n+/).map((x) => x.trim()).filter(Boolean);
@@ -14,25 +14,30 @@ const MEASURES: Record<string, Ph> = {
   co_key_returned: { done: "회사차 열쇠를 반납하였습니다.", partial: "회사차 열쇠를 일부 반납하였습니다.", ongoing: "회사차 열쇠 반납을 진행하고 있습니다.", planned: "회사차 열쇠를 반납할 예정입니다." },
   co_job_changed: { done: "운전하지 않는 업무로 바뀌었습니다.", partial: "운전 업무가 일부 줄었습니다.", ongoing: "운전하지 않는 업무로 바꾸는 절차가 진행 중입니다.", planned: "운전하지 않는 업무로 바뀔 예정입니다." },
   driving_duty: { done: "업무상 운전을 그만두었습니다.", partial: "업무상 운전을 일부 줄였습니다.", ongoing: "업무상 운전을 그만두는 절차가 진행 중입니다.", planned: "업무상 운전을 그만둘 예정입니다." },
-  traffic_edu: { done: "교통안전교육·상담을 받았습니다.", partial: "교통안전교육·상담을 일부 받았습니다.", ongoing: "교통안전교육·상담을 받고 있습니다.", planned: "교통안전교육·상담을 받을 예정입니다." },
   counseling: { done: "상담·교육을 받았습니다.", partial: "상담·교육을 일부 받았습니다.", ongoing: "상담·교육을 받고 있습니다.", planned: "상담·교육을 받을 예정입니다." },
   conflict_env: { done: "갈등이 반복되던 환경을 바꾸었습니다.", partial: "갈등이 반복되던 환경을 일부 바꾸었습니다.", ongoing: "갈등이 반복되던 환경을 바꾸고 있습니다.", planned: "갈등이 반복되던 환경을 바꿀 예정입니다." },
   orders_compliance: { done: "받은 명령을 지키고 있습니다.", partial: "받은 명령의 일부를 이행하였습니다.", ongoing: "받은 명령을 이행하고 있습니다." },
-  treatment_edu: { done: "교육·치료 프로그램을 이수하였습니다.", partial: "교육·치료 프로그램을 일부 이수하였습니다.", ongoing: "교육·치료 프로그램을 받고 있습니다.", planned: "교육·치료 프로그램을 받을 예정입니다." },
-  files_deleted: { done: "촬영물·파일을 삭제하고 기기를 정리하였습니다.", partial: "촬영물·파일을 일부 삭제하였습니다.", ongoing: "촬영물·파일 삭제와 기기 정리를 진행하고 있습니다.", planned: "촬영물·파일을 삭제하고 기기를 정리할 예정입니다." },
   access_revoked: { done: "업무상 접근 권한이 회수되었습니다.", partial: "업무상 접근 권한이 일부 회수되었습니다.", ongoing: "업무상 접근 권한 회수가 진행 중입니다.", planned: "업무상 접근 권한이 회수될 예정입니다." },
   account_stopped: { done: "문제가 된 계좌·카드·계정 사용을 중단하였습니다.", partial: "문제가 된 계좌·카드·계정 일부의 사용을 중단하였습니다.", ongoing: "문제가 된 계좌·카드·계정 해지를 진행하고 있습니다.", planned: "문제가 된 계좌·카드·계정을 해지할 예정입니다." },
-  johns_school: { done: "재범방지교육을 이수하였습니다.", partial: "재범방지교육을 일부 이수하였습니다.", ongoing: "재범방지교육을 받고 있습니다.", planned: "재범방지교육을 받을 예정입니다." },
   biz_closed: { done: "영업·알선을 그만두었습니다.", partial: "영업·알선을 일부 정리하였습니다.", ongoing: "영업·알선을 정리하고 있습니다.", planned: "영업·알선을 정리할 예정입니다." },
   treatment: { done: "치료·상담을 받았습니다.", partial: "치료·상담을 일부 받았습니다.", ongoing: "치료·상담을 받고 있습니다.", planned: "치료·상담을 받을 예정입니다." },
-  trigger_env: { done: "다시 하게 만드는 환경(사람·장소·앱)을 정리하였습니다.", partial: "다시 하게 만드는 환경을 일부 정리하였습니다.", ongoing: "다시 하게 만드는 환경을 정리하고 있습니다.", planned: "다시 하게 만드는 환경을 정리할 예정입니다." },
+  trigger_env: { done: "사건과 관련된 사람·장소·앱과의 연락과 이용을 정리하였습니다.", partial: "사건과 관련된 사람·장소·앱과의 연락과 이용을 일부 정리하였습니다.", ongoing: "사건과 관련된 사람·장소·앱과의 연락과 이용을 정리하고 있습니다.", planned: "사건과 관련된 사람·장소·앱과의 연락과 이용을 정리할 예정입니다." },
+  contact_reduced: { done: "근무조·근무지를 바꿔 상대방과의 업무상 접촉을 줄였습니다.", partial: "상대방과의 업무상 접촉을 일부 줄였습니다.", ongoing: "상대방과의 업무상 접촉을 줄이는 조치를 진행하고 있습니다.", planned: "상대방과의 업무상 접촉을 줄이는 조치를 할 예정입니다." },
+  route_changed: { done: "접근·연락 제한을 지키기 위해 주소·근무지·동선을 바꾸었습니다.", partial: "주소·근무지·동선을 일부 바꾸었습니다.", ongoing: "주소·근무지·동선을 바꾸고 있습니다.", planned: "주소·근무지·동선을 바꿀 예정입니다." },
+  money_mgmt: { done: "도박 계정 이용을 중단하고 금전관리 방식을 바꾸었습니다.", partial: "도박 계정 이용 중단과 금전관리 조치를 일부 하였습니다.", ongoing: "도박 계정 이용 중단과 금전관리 조치를 진행하고 있습니다.", planned: "도박 계정 이용 중단과 금전관리 조치를 할 예정입니다." },
+  op_authority_ended: { done: "운영·정산 권한을 모두 정리하였습니다.", partial: "운영·정산 권한을 일부 정리하였습니다.", ongoing: "운영·정산 권한을 정리하고 있습니다.", planned: "운영·정산 권한을 정리할 예정입니다." },
+  account_mgmt: { done: "반복 게시를 막도록 계정 관리 방식을 바꾸었습니다.", partial: "계정 관리 방식을 일부 바꾸었습니다.", ongoing: "계정 관리 방식을 바꾸고 있습니다.", planned: "계정 관리 방식을 바꿀 예정입니다." },
+  alcohol_care: { done: "음주 문제로 상담·치료를 받았습니다.", partial: "음주 문제 상담·치료를 일부 받았습니다.", ongoing: "음주 문제로 상담·치료를 받고 있습니다.", planned: "음주 문제 상담·치료를 받을 예정입니다." },
+  veh_returned: { done: "리스·렌터카 계약을 끝내고 차량을 반납하였습니다.", partial: "리스·렌터카 반납 절차를 일부 마쳤습니다.", ongoing: "리스·렌터카 반납 절차를 진행하고 있습니다.", planned: "리스·렌터카를 반납할 예정입니다." },
+  veh_insurance: { done: "그 차량의 보험도 변경·해지하였습니다.", ongoing: "그 차량의 보험 변경·해지를 진행하고 있습니다.", planned: "그 차량의 보험을 변경·해지할 예정입니다." },
   site_closed: { done: "도박장·사이트 운영을 중단하였습니다.", partial: "운영을 일부 중단하였습니다.", ongoing: "운영 중단을 진행하고 있습니다.", planned: "운영을 중단할 예정입니다." },
 };
 const RECOVERY: Record<string, Ph> = {
+  damage_paid: { done: "치료비·수리비를 직접 지급하였습니다.", partial: "치료비·수리비 일부를 직접 지급하였습니다.", ongoing: "치료비·수리비 지급을 진행하고 있습니다.", planned: "치료비·수리비를 지급할 예정입니다." },
   deposit: { done: "법원에 공탁하였습니다.", partial: "법원에 일부 공탁하였습니다.", ongoing: "법원 공탁 절차를 진행하고 있습니다.", planned: "법원에 공탁할 예정입니다." },
   returned: { done: "피해를 입힌 금액·물건을 반환·변제하였습니다.", partial: "피해를 입힌 금액·물건 일부를 반환·변제하였습니다.", ongoing: "반환·변제를 진행하고 있습니다.", planned: "반환·변제할 예정입니다." },
   biz_damage: { done: "업무 피해를 배상하였습니다.", partial: "업무 피해 일부를 배상하였습니다.", ongoing: "업무 피해 배상을 진행하고 있습니다.", planned: "업무 피해를 배상할 예정입니다." },
-  post_deleted: { done: "문제가 된 게시물을 삭제하였습니다.", partial: "문제가 된 게시물 일부를 삭제하였습니다.", ongoing: "문제가 된 게시물 삭제를 진행하고 있습니다.", planned: "문제가 된 게시물을 삭제할 예정입니다." },
+  post_deleted: { done: "문제가 된 게시물을 비공개·삭제 또는 정정하였습니다.", partial: "문제가 된 게시물 일부를 비공개·삭제 또는 정정하였습니다.", ongoing: "문제가 된 게시물의 비공개·삭제·정정을 진행하고 있습니다.", planned: "문제가 된 게시물을 비공개·삭제 또는 정정할 예정입니다." },
   docs_corrected: { done: "잘못된 서류를 정정·재제출하였습니다.", partial: "잘못된 서류 일부를 정정하였습니다.", ongoing: "잘못된 서류 정정을 진행하고 있습니다.", planned: "잘못된 서류를 정정할 예정입니다." },
   viol_corrected: { done: "위반 상태를 멈추고 바로잡았습니다.", partial: "위반 상태를 일부 바로잡았습니다.", ongoing: "위반 상태를 바로잡는 절차를 진행하고 있습니다.", planned: "위반 상태를 바로잡을 예정입니다." },
 };
@@ -58,6 +63,42 @@ function askedSet(p: PrepState): Set<string> {
   return s;
 }
 
+const DRUG_IDS = ["drug_use", "drug_trade"];
+/** 다투는 사건에서 인정으로 읽힐 수 있는 말 — 자동 문장에서 빼는 기준(보스 8698 3절) */
+export const ADMIT_RE = /투약|중독|단약|흡연하였|소지하였|마약을|재범|범행|잘못을\s*인정|인정합니다|반성/;
+export const isDisputed = (p: PrepState) => ["partial", "all"].includes(String(p.answers.dispute || ""));
+const disputedDrug = (p: PrepState) => isDisputed(p) && selectedCases(p).some((c) => DRUG_IDS.includes(c.id));
+// 교육·명령 문장 — 예약과 이수를 나눈다. 다투는 사건은 '참석' 사실만(과정 성격을 붙이지 않음)
+function eduSentences(p: PrepState, into: Bucket) {
+  const a = p.answers;
+  const disp = isDisputed(p);
+  for (const kind of RULES.edu.kinds) {
+    if (!String(a.edu_basis || "").length || !(Array.isArray(a.edu_basis) ? a.edu_basis : [a.edu_basis]).includes(kind)) continue;
+    const st = String(a[`edu_${kind}_status`] || "");
+    const nm0 = String(a[`edu_${kind}_name`] || "").trim();
+    const org = String(a[`edu_${kind}_org`] || "").trim();
+    const d = dateKo(a[`edu_${kind}_date`]);
+    const nm = disp ? "교육 과정" : nm0 || (kind === "license" ? "특별교통안전교육" : "교육 과정");
+    const at = [org && `${org}의`, disp && nm0 ? `${nm0}` : nm].filter(Boolean).join(" ");
+    const obj = `${at}${josaEul(at)}`;
+    if (disp) {
+      if (st === "done_cert" || st === "done_nocert" || st === "attending") into.done.push(`${d ? d + "에 " : ""}${at}에 참석하였습니다.`);
+      else if (st === "reserved") into.planned.push(`${at}에 참석하기로 신청하였습니다${d ? `(${d} 예정)` : ""}.`);
+      continue;
+    }
+    if (st === "done_cert") into.done.push(`${d ? d + "에 " : ""}${obj} 이수하였습니다.`);
+    else if (st === "done_nocert") into.done.push(`${d ? d + "에 " : ""}${obj} 이수하였으며, 이수 확인 자료는 받는 대로 내겠습니다.`);
+    else if (st === "attending") into.done.push(`${obj} 받고 있습니다.`);
+    else if (st === "reserved") into.planned.push(`${obj} 받기로 예약하였습니다${d ? `(${d} 예정, 아직 이수 전)` : "(아직 이수 전)"}.`);
+    else if (st === "not_applied") into.planned.push(`${obj} 신청할 예정입니다.`);
+  }
+}
+function josaEul(w: string) {
+  const c = w.charCodeAt(w.length - 1);
+  if (c < 0xac00 || c > 0xd7a3) return "을(를)";
+  return (c - 0xac00) % 28 === 0 ? "를" : "을";
+}
+
 export function autoMeasures(p: PrepState) {
   const a = p.answers;
   const asked = askedSet(p);
@@ -72,8 +113,10 @@ export function autoMeasures(p: PrepState) {
       prevention.done.push("사건 당시 운전한 제 차량에 대해 매매계약을 체결하였습니다.");
       prevention.planned.push(d ? `차량의 인도와 이전등록은 아직 끝나지 않았으며, ${d}에 마칠 예정입니다.` : "차량의 인도와 이전등록은 아직 끝나지 않았으며, 마치는 대로 관련 자료를 제출하겠습니다.");
     } else if (s === "plan") prevention.planned.push("사건 당시 운전한 제 차량을 매각할 계획입니다.");
+    else if (s === "scrapped") prevention.done.push("사건 당시 운전한 제 차량을 폐차하고 말소등록을 마쳤습니다.");
   }
   statusInto(MEASURES, a, asked, prevention);
+  eduSentences(p, prevention);
   if (asked.has("commute") && Array.isArray(a.commute) && a.commute.length) {
     const L: Record<string, string> = { shuttle: "통근버스", transit: "대중교통", taxi: "택시", carpool: "동료 차 동승", walk: "걷기·자전거", other: "그 밖의 방법" };
     const list = (a.commute as string[]).map((x) => L[x] || x).join(", ");
@@ -83,9 +126,16 @@ export function autoMeasures(p: PrepState) {
     if (a.license_status === "revoked") prevention.done.push("현재 운전면허는 취소된 상태입니다.");
     if (a.license_status === "suspended") prevention.done.push("현재 운전면허는 정지된 상태입니다.");
   }
+  // 합의서 작성과 합의 이행은 따로(보스 8699 6절). 접근·연락 제한 사건은 '협의 중' 문장도 만들지 않는다.
   if (asked.has("settlement")) {
-    if (a.settlement === "done" || a.settlement === "done_nodoc") recovery.done.push("피해자와 합의하였습니다.");
-    if (a.settlement === "talking") recovery.done.push("피해자와 합의를 위해 협의하고 있습니다.");
+    if (a.settlement === "done") recovery.done.push("피해자와 합의하였습니다.", "합의한 내용은 합의서로 작성하였습니다.");
+    if (a.settlement === "done_nodoc") recovery.done.push("피해자와 말로 합의하였습니다(합의서는 없습니다).");
+    if (a.settlement === "talking" && !contactRestricted(p)) recovery.done.push("피해자와 합의를 위해 협의하고 있습니다.");
+    if (a.settlement === "done" || a.settlement === "done_nodoc") {
+      if (a.settlement_paid === "full") recovery.done.push("합의한 내용을 모두 이행하였습니다.");
+      if (a.settlement_paid === "partial") recovery.done.push("합의한 내용 중 일부를 이행하였고, 나머지를 이행하고 있습니다.");
+      if (a.settlement_paid === "not_yet") recovery.planned.push("합의한 내용은 아직 이행하지 못했으며, 이행하는 대로 자료를 내겠습니다.");
+    }
   }
   if (asked.has("insurance_paid")) {
     if (a.insurance_paid === "full") recovery.done.push("보험을 통해 피해 배상금이 지급되었습니다.");
@@ -94,6 +144,15 @@ export function autoMeasures(p: PrepState) {
   }
   statusInto(RECOVERY, a, asked, recovery);
   if (asked.has("remaining") && a.remaining === "some") recovery.planned.push(isSet(a.repay_plan) ? "아직 갚지 못한 금액이 남아 있으며, 아래 계획에 따라 갚겠습니다." : "아직 갚지 못한 금액이 남아 있습니다.");
+  // 다투는 마약 사건: 치료·유지 문장은 사용을 전제하므로 빼고, 인정으로 읽힐 말이 든 자동 문장도 뺀다
+  if (disputedDrug(p)) {
+    const T = [MEASURES.treatment.done, MEASURES.treatment.partial, MEASURES.treatment.ongoing, MEASURES.treatment.planned];
+    for (const b of [recovery, prevention]) for (const k of ["done", "planned"] as const) b[k] = b[k].filter((t) => !T.includes(t) && !ADMIT_RE.test(t));
+  } else if (isDisputed(p)) {
+    for (const b of [recovery, prevention]) for (const k of ["done", "planned"] as const) b[k] = b[k].filter((t) => !ADMIT_RE.test(t));
+  }
+  // 접근·연락 제한 사건: 피해자 연락·탄원·합의 요청 문장은 만들지 않는다(검사기와 같은 규칙)
+  if (contactRestricted(p)) for (const b of [recovery, prevention]) for (const k of ["done", "planned"] as const) b[k] = b[k].filter((t) => !solicits(t));
   return { recovery, prevention };
 }
 function josaRo(w: string) {
@@ -101,6 +160,21 @@ function josaRo(w: string) {
   if (c < 0xac00 || c > 0xd7a3) return "(으)로";
   const jong = (c - 0xac00) % 28;
   return jong === 0 || jong === 8 ? "로" : "으로";
+}
+
+// ── 피해자 연락 금지(보스 8698 4절) — scripts/review-prep-rules.mjs 의 SOLICIT·NEG 와 같은 규칙 ──
+const SOLICIT = /(피해자|상대방|보호\s*대상자|고소인)[^.\n。]{0,25}(탄원|합의|연락|사과)[^.\n。]{0,20}(부탁|요청|받아\s*(오|주|두)|구하|하세요|해\s*주|드리세요|받으세요)|(통해|대신|를\s*시켜)[^.\n。]{0,20}(피해자|상대방)[^.\n。]{0,20}(탄원|합의|연락)/;
+const NEG = /(하지\s*마|않|금지|말고|마세요|숨|빼)/;
+export const solicits = (t: string) => SOLICIT.test(t) && !NEG.test(t);
+/** 사용자가 직접 쓴 문장 중 연락·요청 문구 — 접근·연락 제한 사건이면 '확인 필요'로 표시 */
+function flagContact(blocks: Block[], on: boolean): Block[] {
+  if (!on) return blocks;
+  return blocks.map((b) => (b.t === "p" && solicits(b.text) ? { ...b, check: [...(b.check || []), "접근·연락 제한 — 피해자에게 직접·다른 사람을 통한 탄원·합의 요청 문구는 빼 주세요"] } : b));
+}
+/** 다투는 사건에서 사용자가 쓴 문장 중 인정으로 읽힐 말 — '확인 필요' 표시(자동 문장에는 처음부터 넣지 않음) */
+function flagAdmit(blocks: Block[], on: boolean): Block[] {
+  if (!on) return blocks;
+  return blocks.map((b) => (b.t === "p" && b.id && !b.id.startsWith("jf") && ADMIT_RE.test(b.text) ? { ...b, check: [...(b.check || []), "혐의를 다투는 중 — 인정으로 읽힐 수 있는 표현"] } : b));
 }
 
 // ── 반성문 ───────────────────────────────────────────────────────────────────
@@ -135,8 +209,19 @@ export function statementFromPrep(p: PrepState): StatementInput {
       const parts = [v.who && `${v.who}`, v.what && `${v.what}`, v.freq && `빈도: ${v.freq}`, v.if_leave && `제가 출국하면: ${v.if_leave}`, v.alt_person && `대신할 사람: ${v.alt_person}`].filter(Boolean);
       return parts.length ? `[${need?.label || n}] ${parts.join(" / ")}` : "";
     })
-    .filter(Boolean)
-    .join("\n");
+    .filter(Boolean);
+  // 자녀별: 국내 재학 → 함께 사는 사람 → 내가 맡는 돌봄 → 출국 시 변화
+  childList(p).forEach((k, i) => {
+    const parts = [
+      k.school && `재학: ${childOpt("school", k.school)}`,
+      k.lives_with && `함께 사는 사람: ${childOpt("lives_with", k.lives_with)}`,
+      Array.isArray(k.my_care) && k.my_care.length && `제가 맡는 돌봄: ${childOpt("my_care", k.my_care)}`,
+      k.special === "yes" && "치료나 특별한 돌봄이 필요함",
+      String(k.if_leave || "").trim() && `제가 출국하면: ${String(k.if_leave).trim()}`,
+    ].filter(Boolean);
+    if (parts.length) stay.push(`[자녀 ${childName(k, i)}] ${parts.join(" / ")}`);
+  });
+  const stayText = stay.join("\n");
   return {
     office: "", name: "", nationality: "", birth: "", stayStatus: String(a.stay_status || ""), phone: "",
     mode: needsFactMode(p) ? "facts_only" : "normal",
@@ -146,7 +231,7 @@ export function statementFromPrep(p: PrepState): StatementInput {
     s3: [a.recovery_detail, a.correction_detail].filter(isSet).join("\n"),
     s4: [a.prevention_detail, a.conflict_env_detail, a.trigger_env_detail, a.fam_car_measure, a.repeat_new_measures].filter(isSet).join("\n"),
     s5: [a.plan_detail, a.repay_plan].filter(isSet).join("\n"),
-    s6: stay,
+    s6: stayText,
     writtenDate: "", final: false,
   };
 }
@@ -224,14 +309,14 @@ export function composeStatement(p: PrepState, s: StatementInput, x: IdExtra = {
   B.push(...paras(s.s6, "s6"));
   B.push({ t: "p", text: "위와 같은 사정을 살펴 주시기를 간곡히 부탁드립니다." });
   B.push({ t: "sign", lines: [`작성일: ${s.writtenDate.trim() || todayKo()}`, `작성자: ${s.name || "                "}   (서명)`] });
-  return { kind: "statement", title: "반성문", draft, blocks: B, fileBase: "반성문" };
+  return { kind: "statement", title: "반성문", draft, blocks: flagAdmit(flagContact(B, contactRestricted(p)), s.mode !== "normal" || isDisputed(p)), fileBase: "반성문" };
 }
 
 // ── 탄원서 ───────────────────────────────────────────────────────────────────
 export type Fact = { text: string; source: "seen" | "record" | "heard" };
 export type PetDraft = { writerName: string; writerPhone: string; office: string; writtenDate: string; answers: Record<string, unknown> };
 const REL_KEYS = ["live_together", "life_together", "work_period", "duty", "contact_freq"];
-const FACT_KEYS = ["support", "hospital_freq", "care_support", "childcare_share", "measure_dates", "company_records"];
+const FACT_KEYS = ["support", "living_freq", "hospital_freq", "care_freq", "care_support", "childcare_share", "measure_dates", "company_records"];
 const IMPACT_KEYS = ["alt_guardian", "daily_change", "living_cost", "alt_family", "work_impact", "ongoing_support"];
 
 export function composePetition(role: string, sharedName: string, d: PetDraft, final: boolean): Doc {
@@ -284,16 +369,37 @@ export function composeChecklist(p: PrepState): Doc {
   B.push({ t: "note", text: "관할 출입국이 요청한 서류를 우선 확인하세요. 이 목록은 입력한 내용으로 만든 준비 안내이며 결과를 약속하지 않습니다." });
   const cases = selectedCases(p).map((c) => c.label);
   if (cases.length) B.push({ t: "kv", k: "선택한 사건 유형", v: cases.join(", ") + " (공식 죄명이 아닐 수 있음)" });
-  for (const sec of buildChecklist(p)) {
-    if (!sec.rows.length) continue;
+  if (isDisputed(p)) B.push({ t: "note", text: "혐의(사실관계)를 다투는 중 — 서류와 문서에는 확인된 사실만 적고, 인정하는 표현은 넣지 않습니다." });
+  const secs = buildChecklist(p);
+  const cards = eduCards(p);
+  const put = (sec: (typeof secs)[number]) => {
+    if (!sec.rows.length) return;
     B.push({ t: "h", text: sec.title });
     for (const r of sec.rows) {
-      const parts = [`□ ${r.name}  [${TIER_LABEL[r.tier]} · ${r.status}]`, `입증할 사실: ${r.proves}`, `발급·확보 방법: ${r.how}`];
+      const parts = [`□ ${r.name}  [${TIER_LABEL[r.tier]} · ${r.status}${r.tier !== "notice" && r.missing ? " · 증빙 미확보" : ""}]`, `입증할 사실: ${r.proves}`, `발급·확보 방법: ${r.how}`];
       if (r.alt) parts.push(`대체자료: ${r.alt}`);
       if (r.use) parts.push(`활용: ${r.use}`);
       B.push({ t: "p", text: parts.join("\n") });
     }
+  };
+  // 통지서에서 요구한 자료가 맨 위 → 교육·명령 카드 → 나머지
+  secs.filter((x) => x.id === "notice").forEach(put);
+  if (cards.length) {
+    B.push({ t: "h", text: "교육·명령 카드" });
+    for (const c of cards) {
+      const parts = [`■ ${c.userName || c.program} [${c.kindLabel}]`, `프로그램: ${c.program}`, `대상: ${c.target}`, `신청·확인처: ${c.userOrg ? `${c.userOrg} (안내: ${c.where})` : c.where}`, `확보할 증빙: ${c.evidence}`, `이행 상태: ${c.status}${c.date ? ` · ${dateKo(c.date)}` : ""}`];
+      if (c.certNote) parts.push(c.certNote);
+      if (c.disputed) parts.push("혐의를 다투는 중 — 참석 사실만 표시");
+      B.push({ t: "p", text: parts.join("\n") });
+    }
   }
+  secs.filter((x) => x.id !== "notice").forEach(put);
+  const links = petitionLinks(p);
+  if (links.length) {
+    B.push({ t: "h", text: "같은 답을 문서에 연결" });
+    for (const l of links) B.push({ t: "p", text: `${PETITION.roles.find((r) => r.id === l.role)?.label || l.role} 탄원서 — ${l.ask}` });
+  }
+  if (hiddenRoles(p).length) B.push({ t: "note", text: PETITION.victim_hidden_note });
   if (p.situation === "disposition") {
     B.splice(2, 0, { t: "note", text: `처분서: ${optLabel("disp_name", p.answers.disp_name) || "(이름 미입력)"} · 받은 날 ${dateKo(p.answers.disp_received) || "(미입력)"} · 적힌 기한 ${dateKo(p.answers.disp_deadline) || "(미입력)"} — 입력한 값이므로 처분서 원본과 꼭 대조하세요.` });
   }

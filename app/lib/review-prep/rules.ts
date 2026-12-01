@@ -2,13 +2,15 @@
 // 데이터 원고: content/review-prep/rules.yaml · petition.yaml → 생성물 app/data/review-prep-rules.generated.json
 import DATA from "../../data/review-prep-rules.generated.json";
 
-export type Opt = { v: string; label: string };
+export type Opt = { v: string; label: string; when?: Cond };
 export type Question = { label: string; type: "single" | "multi" | "text" | "longtext" | "date" | "status" | "yesno" | "facts"; help?: string; ph?: string; options?: Opt[]; when?: Cond };
-export type Cond = { q?: string; in?: string[]; set?: boolean; offense?: string; situation?: string[]; all?: Cond[]; any?: Cond[]; not?: Cond };
+export type Cond = { q?: string; c?: string; need?: string; in?: string[]; set?: boolean; offense?: string; situation?: string[]; all?: Cond[]; any?: Cond[]; not?: Cond };
 export type DocDef = { name: string; proves: string; how: string; alt?: string };
 export type DocRule = { doc: string; tier: "core" | "support"; when?: Cond; status_q?: string; use?: string; pending?: string };
 export type CaseDef = { id: string; no?: number; category?: string; label: string; groups?: string[]; extra_q?: string[]; extra_docs?: DocRule[]; no_victim_contact?: boolean };
-export type StayNeed = { id: string; label: string; docs: string[] };
+export type StayNeed = { id: string; label: string; docs: DocRule[]; per_child?: boolean };
+export type EduProgram = { id: string; kind: string; offenses: string[]; name: string; target: string; where: string; evidence: string; cert: boolean };
+export type Child = Record<string, unknown>;
 export type PetQ = { id: string; label: string; doc?: string; type: string; help?: string; ph?: string; required?: boolean; options?: Opt[] };
 export type PetRole = { id: string; label: string; questions: PetQ[] };
 
@@ -25,8 +27,12 @@ type Rules = {
   doc_sets: Record<string, DocRule[]>;
   offenses: CaseDef[];
   immigration_violations: CaseDef[];
+  edu_status_options: Opt[];
+  children: { max: number; questions: Record<string, Question>; docs: DocRule[]; once: DocRule[] };
+  edu: { kinds: string[]; kind_labels: Record<string, string>; programs: EduProgram[] };
 };
-type Petition = { source_options: Opt[]; common: PetQ[]; roles: PetRole[]; victim_warning: string };
+export type PetLink = { role: string; when: Cond; ask: string; stmt: string };
+type Petition = { source_options: Opt[]; common: PetQ[]; roles: PetRole[]; victim_warning: string; victim_hide_roles: Record<string, string[]>; victim_hidden_note: string; links: PetLink[] };
 
 export const RULES = (DATA as unknown as { rules: Rules }).rules;
 export const PETITION = (DATA as unknown as { petition: Petition }).petition;
@@ -41,11 +47,13 @@ export type PrepState = {
   immig: string[];
   needs: string[];
   needAnswers: Record<string, Record<string, string>>;
+  /** LAW-DOCS-1201: 자녀별 반복 입력(국내 재학 → 거주 → 돌봄 → 출국 시 변화) */
+  children?: Child[];
   docStatus: Record<string, string>;
   updatedAt?: string;
 };
 
-export const emptyPrep = (): PrepState => ({ v: 1, answers: {}, offenses: [], immig: [], needs: [], needAnswers: {}, docStatus: {} });
+export const emptyPrep = (): PrepState => ({ v: 1, answers: {}, offenses: [], immig: [], needs: [], needAnswers: {}, children: [], docStatus: {} });
 
 export const STATUS_LABEL: Record<string, string> = Object.fromEntries(RULES.status_options.map((o) => [o.v, o.label]));
 export const caseById = (id: string): CaseDef | undefined => RULES.offenses.find((o) => o.id === id) || RULES.immigration_violations.find((o) => o.id === id);
@@ -60,11 +68,17 @@ export function isSet(v: unknown): boolean {
   return v !== undefined && v !== null && String(v).trim() !== "";
 }
 
-export function evalCond(c: Cond | undefined, s: PrepState): boolean {
+export function evalCond(c: Cond | undefined, s: PrepState, child?: Child): boolean {
   if (!c) return true;
-  if (c.all && !c.all.every((x) => evalCond(x, s))) return false;
-  if (c.any && !c.any.some((x) => evalCond(x, s))) return false;
-  if (c.not && evalCond(c.not, s)) return false;
+  if (c.all && !c.all.every((x) => evalCond(x, s, child))) return false;
+  if (c.any && !c.any.some((x) => evalCond(x, s, child))) return false;
+  if (c.not && evalCond(c.not, s, child)) return false;
+  if (c.need && !s.needs.includes(c.need)) return false;
+  if (c.c) {
+    const v = child?.[c.c];
+    if (c.set !== undefined && isSet(v) !== c.set) return false;
+    if (c.in && !asList(v).some((x) => c.in!.includes(x))) return false;
+  }
   if (c.situation && !c.situation.includes(s.situation || "")) return false;
   if (c.offense && !s.offenses.includes(c.offense) && !s.immig.includes(c.offense)) return false;
   if (c.q) {
@@ -99,7 +113,7 @@ export function caseQuestionPlan(s: PrepState): { c: CaseDef; ids: string[]; sha
   });
 }
 
-export const needsVictimWarning = (s: PrepState) => selectedCases(s).some((c) => c.no_victim_contact);
+export const needsVictimWarning = (s: PrepState) => contactRestricted(s) || hiddenRoles(s).length > 0;
 
 export type Row = {
   key: string;
@@ -112,6 +126,8 @@ export type Row = {
   status: string; // 표시용 라벨
   statusV?: string;
   use?: string;
+  /** 증빙 미확보(완료·증빙 있음이 아닌 것) — 결과에 '미확보'로 표시 */
+  missing?: boolean;
 };
 export type Section = { id: string; title: string; rows: Row[] };
 
@@ -128,7 +144,7 @@ function makeRow(r: DocRule, s: PrepState, scope: string): Row | null {
   }
   let status = statusV ? STATUS_LABEL[statusV] || statusV : DEFAULT_STATUS;
   if (!statusV && r.pending) status = `예정 — ${r.pending}`;
-  return { key, doc: r.doc, name: d.name, proves: d.proves, how: d.how, alt: d.alt || "", tier: r.tier, status, statusV, use: r.use };
+  return { key, doc: r.doc, name: d.name, proves: d.proves, how: d.how, alt: d.alt || "", tier: r.tier, status, statusV, use: r.use, missing: statusV !== "done_ev" };
 }
 
 /** 결과표 — 통지서 요구 자료 → 공통 서류(1번만) → 사건별 서류(사건마다 전부 유지) */
@@ -156,16 +172,39 @@ export function buildChecklist(s: PrepState): Section[] {
     const row = makeRow(r, s, "common");
     if (row && !seen.has(r.doc)) { seen.add(r.doc); common.push(row); }
   }
+  out.push({ id: "common", title: "공통 서류", rows: sortTier(common) });
+
+  // 체류 사정(가족) — 상황별 서류 1번씩 + 자녀별 서류(자녀마다 따로)
+  const fam: Row[] = [];
+  const famSeen = new Set<string>();
   for (const n of RULES.stay_needs) {
     if (!s.needs.includes(n.id)) continue;
-    for (const d of n.docs) {
-      if (seen.has(d)) continue;
-      seen.add(d);
-      const row = makeRow({ doc: d, tier: "core" }, s, "common");
-      if (row) common.push({ ...row, use: `체류 사정(${n.label}) 소명` });
+    for (const r of n.docs || []) {
+      if (famSeen.has(r.doc) || !evalCond(r.when, s)) continue;
+      famSeen.add(r.doc);
+      const row = makeRow(r, s, "family");
+      if (row) fam.push({ ...row, use: r.use || `체류 사정(${n.label.replace(/\(.*\)/, "")}) 소명` });
     }
   }
-  out.push({ id: "common", title: "공통 서류", rows: sortTier(common) });
+  const kids = childList(s);
+  for (const r of RULES.children.once) {
+    if (famSeen.has(r.doc) || !kids.some((k) => evalCond(r.when, s, k))) continue;
+    famSeen.add(r.doc);
+    const row = makeRow(r, s, "family");
+    if (row) fam.push({ ...row, use: r.use || "자녀 양육 소명" });
+  }
+  if (fam.length) out.push({ id: "family", title: "체류 사정 — 가족", rows: sortTier(fam) });
+  kids.forEach((k, i) => {
+    const rows: Row[] = [];
+    const seenK = new Set<string>();
+    for (const r of RULES.children.docs) {
+      if (seenK.has(r.doc) || !evalCond(r.when, s, k)) continue;
+      seenK.add(r.doc);
+      const row = makeRow(r, s, `child${i}`);
+      if (row) rows.push(row);
+    }
+    out.push({ id: `child${i}`, title: `체류 사정 — 자녀 ${childName(k, i)}`, rows: sortTier(rows) });
+  });
 
   for (const c of selectedCases(s)) {
     const rules = [...(c.groups || []).flatMap((g) => RULES.doc_sets[g] || []), ...(c.extra_docs || [])];
@@ -193,6 +232,67 @@ function sortTier(rows: Row[]): Row[] {
   const o = { notice: 0, core: 1, support: 2 } as const;
   return [...rows].sort((a, b) => o[a.tier] - o[b.tier]);
 }
+// ── 자녀별 입력 ──────────────────────────────────────────────────────────────
+export const childList = (s: PrepState): Child[] => (s.needs.includes("child") ? (s.children || []).filter((k) => Object.values(k || {}).some(isSet)) : []);
+export function childName(k: Child, i: number): string {
+  const l = String(k.label || "").trim() || `${i + 1}번째 자녀`;
+  const a = String(k.age || "").trim();
+  return a ? `${l}(${a})` : l;
+}
+export function childOpt(key: string, v: unknown): string {
+  const q = RULES.children.questions[key];
+  if (!q?.options) return String(v ?? "");
+  return asList(v).map((x) => q.options!.find((o) => o.v === x)?.label || x).join(", ");
+}
+
+// ── 교육·명령 카드 (보스 8699 6절) ───────────────────────────────────────────
+export const EDU_Q = ["edu_src", "edu_basis", ...RULES.edu.kinds.flatMap((k) => ["name", "org", "date", "status"].map((f) => `edu_${k}_${f}`))];
+export const EDU_STATUS_LABEL: Record<string, string> = Object.fromEntries(RULES.edu_status_options.map((o) => [o.v, o.label]));
+export const isCriminal = (s: PrepState) => s.offenses.length > 0;
+export type EduCard = { key: string; kind: string; kindLabel: string; program: string; userName: string; target: string; where: string; userOrg: string; evidence: string; status: string; statusV: string; date: string; certNote: string; disputed: boolean };
+export const CERT_ASK = "참석·이행 확인서 발급 가능 여부를 기관에 문의";
+export function eduCards(s: PrepState): EduCard[] {
+  const basis = asList(s.answers.edu_basis);
+  const offs = selectedCases(s).map((c) => c.id);
+  const disputed = ["partial", "all"].includes(String(s.answers.dispute || ""));
+  const out: EduCard[] = [];
+  for (const kind of RULES.edu.kinds) {
+    if (!basis.includes(kind)) continue;
+    const progs = RULES.edu.programs.filter((p) => p.kind === kind);
+    // 선택한 사건마다 가장 먼저 맞는 카드 — 같은 카드는 1번만
+    const picked = new Map<string, EduProgram>();
+    for (const o of offs) { const p = progs.find((x) => x.offenses.includes(o)) || progs.find((x) => !x.offenses.length); if (p) picked.set(p.id, p); }
+    if (!picked.size) { const p = progs.find((x) => !x.offenses.length); if (p) picked.set(p.id, p); }
+    const a = s.answers;
+    const st = String(a[`edu_${kind}_status`] || "");
+    const userName = String(a[`edu_${kind}_name`] || "").trim();
+    const userOrg = String(a[`edu_${kind}_org`] || "").trim();
+    for (const p of picked.values()) {
+      const certNote = p.cert && st !== "done_nocert" ? "" : CERT_ASK;
+      out.push({ key: `edu:${kind}:${p.id}`, kind, kindLabel: RULES.edu.kind_labels[kind] || kind, program: p.name, userName, target: p.target, where: p.where, userOrg, evidence: p.evidence, statusV: st, status: EDU_STATUS_LABEL[st] || "이행 상태 미입력", date: String(a[`edu_${kind}_date`] || ""), certNote, disputed });
+    }
+  }
+  return out;
+}
+
+// ── 피해자·보호 대상자 (보스 8698 4절) ───────────────────────────────────────
+const ASKS_VICTIM = (s: PrepState) => selectedCases(s).some((c) => (c.groups || []).some((g) => (RULES.groups[g] || []).includes("victim_relation")));
+/** 탄원 요청 화면에서 숨길 탄원인 유형 — 피해자가 가족·직장동료면 그 관계 */
+export function hiddenRoles(s: PrepState): string[] {
+  if (!ASKS_VICTIM(s)) return [];
+  return PETITION.victim_hide_roles[String(s.answers.victim_relation || "")] || [];
+}
+/** 접근·연락 제한이 있는 사건(유형 또는 명령) — 피해자 연락·탄원·합의 요청 문구를 만들지 않는다 */
+export function contactRestricted(s: PrepState): boolean {
+  if (selectedCases(s).some((c) => c.no_victim_contact)) return true;
+  return asList(s.answers.orders).some((x) => ["temp_measure", "interim", "protection"].includes(x));
+}
+/** 같은 답을 탄원서에 연결 — 조건이 맞고 숨긴 유형이 아닌 것만 */
+export function petitionLinks(s: PrepState): PetLink[] {
+  const hide = hiddenRoles(s);
+  return (PETITION.links || []).filter((l) => !hide.includes(l.role) && evalCond(l.when, s));
+}
+
 export const TIER_LABEL = { notice: "통지서에서 요구한 자료", core: "사건 설명에 우선 준비", support: "해당 시 보강" } as const;
 
 export function optLabel(qid: string, v: unknown): string {

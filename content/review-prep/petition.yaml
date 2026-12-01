@@ -21,8 +21,10 @@ roles:
     label: "부모"
     questions:
       - { id: live_together, label: "함께 살고 있나요", doc: "동거 여부", type: single, options: [{ v: yes, label: "함께 삶" }, { v: no, label: "따로 삶" }] }
-      - { id: support, label: "신청인에게서 받는 부양(생활비·집안일 등)", doc: "신청인에게서 받는 부양", type: longtext, ph: "예: 생활비 매달 보내 줌, 장보기" }
-      - { id: hospital_freq, label: "병원 동행·간병을 얼마나 자주 받나요", doc: "병원 동행·간병 빈도", type: text, ph: "예: 한 달에 두 번" }
+      - { id: support, label: "신청인에게서 받는 부양(집안일·장보기 등)", doc: "신청인에게서 받는 부양", type: longtext, ph: "예: 장보기, 집안일" }
+      - { id: living_freq, label: "실제로 받는 생활비 — 얼마나 자주, 어디에 쓰나요", doc: "받는 생활비(빈도·쓰임)", type: text, help: "금액보다 빈도와 쓰임을 적어 주세요.", ph: "예: 매달 1번, 월세와 약값" }
+      - { id: hospital_freq, label: "병원 동행 — 얼마나 자주, 어떤 진료인가요", doc: "병원 동행(빈도·내용)", type: text, ph: "예: 한 달에 두 번, 무릎 치료" }
+      - { id: care_freq, label: "간병·돌봄 — 얼마나 자주, 무엇을 도와주나요", doc: "간병·돌봄(빈도·내용)", type: text, ph: "예: 주 3번, 목욕과 식사 준비" }
       - { id: alt_guardian, label: "신청인 대신 돌봐 줄 사람이 있나요", doc: "대신 돌봐 줄 사람", type: longtext, ph: "예: 다른 자녀는 외국에 삶" }
   - id: spouse
     label: "배우자"
@@ -56,4 +58,21 @@ roles:
       - { id: ongoing_support, label: "앞으로 계속 도울 수 있는 일", doc: "앞으로 도울 수 있는 일", type: longtext, ph: "예: 출퇴근 차량 동승" }
 
 # 탄원인 유형에서 빼는 대상(지침 2절): 가정폭력·스토킹·성범죄 유형이 선택되면 신청인 화면에 경고를 띄운다
+# LAW-DOCS-1201 (보스 8698 4절): 피해자·보호 대상자가 가족·직장동료면 그 사람에게 탄원서를 부탁하는 안내를 숨긴다.
+#   필요서류 폼의 victim_relation 답 → 숨길 탄원인 유형
+victim_hide_roles:
+  spouse: [spouse]
+  child: [family]
+  parent: [parent]
+  family: [family]
+  coworker: [coworker]
+  boss: [employer]
+victim_hidden_note: "피해자(보호 대상자)와 같은 관계의 탄원인 유형은 목록에서 뺐습니다. 그 사람에게 직접 또는 다른 사람을 통해 탄원서·합의를 부탁하지 마세요."
+# 필요서류 답 → 탄원 요청 때 확인 부탁 항목(보스 8699 6절 '같은 답을 문서에 연결')
+#   cond 는 rules.yaml 과 같은 조건 문법. 탄원인에게는 짧은 '확인 부탁' 한 줄만 보인다(사건 내용 아님).
+links:
+  - { role: employer, when: { all: [{ q: veh_access, in: [company] }, { q: co_confirmer, in: [hr] }, { q: co_dispatch_excluded, in: [done_ev, done_noev, partial] }] }, ask: "회사차 배차 제외·열쇠 반납·직무 변경을 시행한 날짜(인사 기록으로 확인되는 것만)", stmt: "배차 제외" }
+  - { role: coworker, when: { all: [{ q: commute, in: [shuttle, carpool] }, { q: commute_witness, in: [yes] }] }, ask: "신청인이 통근버스·동승으로 출퇴근하는 모습(직접 본 것만)", stmt: "통근 방식" }
+  - { role: parent, when: { any: [{ need: parent }, { need: caregiving }] }, ask: "신청인에게서 실제로 받는 생활비·병원 동행·간병의 빈도와 내용", stmt: "부양·간병" }
+  - { role: spouse, when: { need: child }, ask: "자녀별로 신청인이 맡는 돌봄(등하원·병원 동행 등)과 신청인이 출국하면 바뀌는 일", stmt: "자녀 돌봄" }
 victim_warning: "피해자에게 탄원서를 부탁하거나 직접 연락하지 마세요. 접근·연락 제한 명령이 있으면 반드시 지켜야 합니다."

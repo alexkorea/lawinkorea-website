@@ -5,6 +5,9 @@
  *   생성물(고치지 말 것):   app/data/review-prep-rules.generated.json  — basis·note·reviewed 를 지운 화면용
  * 검사: 30개 사건 유형(no 1~30)·출입국 위반 항목마다 질문·서류 규칙 ≥1(빈 유형 금지), 없는 질문/서류/묶음 참조,
  *       화면 문구의 금액·확률·보장 표현, seo-gate 금지어(법조 직역 명칭). 위반이면 exit 1.
+ * LAW-DOCS-1201: 자녀별 질문({c:…} 조건)·교육 카드(edu.programs)·선택지 조건 검사, 그리고
+ *   피해자 연락 금지 규칙 — 규칙 원고·탄원 질문·문서 조립 코드(compose.ts)의 자동 문구에
+ *   '피해자(보호 대상자)에게 직접 또는 다른 사람을 통해 탄원·합의·연락을 요청하라'는 문장이 있으면 실패.
  * 사용: node scripts/review-prep-rules.mjs [--check]
  */
 import fs from 'node:fs'
@@ -51,9 +54,13 @@ const Q = rules.questions || {}
 const D = rules.docs || {}
 const G = rules.groups || {}
 const DS = rules.doc_sets || {}
+const CQ = rules.children?.questions || {}
 const condRefs = (c, where) => {
   if (!c) return
   if (c.q && !Q[c.q]) bad.push(`${where}: 조건이 없는 질문 '${c.q}' 참조`)
+  if (c.c && !CQ[c.c]) bad.push(`${where}: 조건이 없는 자녀 질문 '${c.c}' 참조`)
+  if (c.need && !(rules.stay_needs || []).some((n) => n.id === c.need)) bad.push(`${where}: 없는 체류 사정 '${c.need}' 참조`)
+  if (c.offense && ![...(rules.offenses || []), ...(rules.immigration_violations || [])].some((o) => o.id === c.offense)) bad.push(`${where}: 없는 사건 '${c.offense}' 참조`)
   for (const k of ['all', 'any']) if (c[k]) c[k].forEach((x) => condRefs(x, where))
   if (c.not) condRefs(c.not, where)
 }
@@ -61,6 +68,7 @@ for (const [id, q] of Object.entries(Q)) {
   if (!q.label) bad.push(`질문 ${id}: label 없음`)
   if (['single', 'multi'].includes(q.type) && !(q.options || []).length) bad.push(`질문 ${id}: options 없음`)
   condRefs(q.when, `질문 ${id}`)
+  for (const o of q.options || []) condRefs(o.when, `질문 ${id} 선택지 ${o.v}`)
 }
 for (const [g, ids] of Object.entries(G)) for (const id of ids) if (!Q[id]) bad.push(`묶음 ${g}: 없는 질문 ${id}`)
 const docRule = (r, where) => {
@@ -71,7 +79,31 @@ const docRule = (r, where) => {
 }
 for (const [g, list] of Object.entries(DS)) list.forEach((r, i) => docRule(r, `서류묶음 ${g}[${i}]`))
 ;(rules.common_docs || []).forEach((r, i) => docRule(r, `공통서류[${i}]`))
-for (const n of rules.stay_needs || []) for (const d of n.docs) if (!D[d]) bad.push(`체류사정 ${n.id}: 없는 서류 ${d}`)
+for (const n of rules.stay_needs || []) (n.docs || []).forEach((r, i) => docRule(r, `체류사정 ${n.id}[${i}]`))
+if (!rules.stay_needs?.some((n) => n.per_child)) bad.push('자녀별 입력(per_child) 체류 사정이 없음')
+const CH = rules.children || {}
+for (const k of ['label', 'school', 'lives_with', 'my_care', 'if_leave']) if (!CQ[k]) bad.push(`자녀 질문 ${k} 없음(국내 재학→거주→돌봄→출국 시 변화 순서)`)
+for (const [id, q] of Object.entries(CQ)) { if (!q.label) bad.push(`자녀 질문 ${id}: label 없음`); condRefs(q.when, `자녀 질문 ${id}`) }
+;(CH.docs || []).forEach((r, i) => docRule(r, `자녀 서류[${i}]`))
+;(CH.once || []).forEach((r, i) => docRule(r, `자녀 1회 서류[${i}]`))
+// 교육 카드
+const EDU = rules.edu || {}
+const allCaseIds = new Set([...(rules.offenses || []), ...(rules.immigration_violations || [])].map((o) => o.id))
+for (const k of EDU.kinds || []) {
+  for (const f of ['name', 'org', 'date', 'status']) if (!Q[`edu_${k}_${f}`]) bad.push(`교육 근거 ${k}: 질문 edu_${k}_${f} 없음`)
+  if (k !== 'license' && !(EDU.programs || []).some((p) => p.kind === k && !(p.offenses || []).length)) bad.push(`교육 근거 ${k}: 모든 사건용 기본 카드(offenses: []) 없음`)
+  if (!(EDU.programs || []).some((p) => p.kind === k)) bad.push(`교육 근거 ${k}: 카드 없음`)
+}
+const bOpts = (Q.edu_basis?.options || []).map((o) => o.v)
+for (const v of ['court', 'pros', 'license', 'voluntary', 'none', 'unknown']) if (!bOpts.includes(v)) bad.push(`edu_basis 선택지 ${v} 없음(6택)`)
+for (const p of EDU.programs || []) {
+  for (const f of ['id', 'kind', 'name', 'target', 'where', 'evidence']) if (!p[f]) bad.push(`교육 카드 ${p.id}: ${f} 없음`)
+  if (typeof p.cert !== 'boolean') bad.push(`교육 카드 ${p.id}: cert(true|false) 없음`)
+  if (!(EDU.kinds || []).includes(p.kind)) bad.push(`교육 카드 ${p.id}: 없는 근거 ${p.kind}`)
+  for (const o of p.offenses || []) if (!allCaseIds.has(o)) bad.push(`교육 카드 ${p.id}: 없는 사건 ${o}`)
+  // 기관 연락처(전화번호)는 근거(basis)에 공식 사이트 확인 기록이 있어야 한다
+  if (/\b1\d{3}(-\d{4})?\b/.test(p.where || '') && !/(\.go\.kr|\.or\.kr)/.test(p.basis || '')) bad.push(`교육 카드 ${p.id}: 연락처가 있는데 basis 에 공식 사이트 확인 기록 없음`)
+}
 
 function checkCase(o, kind) {
   const qs = new Set([...(o.groups || []).flatMap((g) => { if (!G[g]) bad.push(`${kind} ${o.id}: 없는 묶음 ${g}`); return G[g] || [] }), ...(o.extra_q || [])])
@@ -98,9 +130,35 @@ const iv = rules.immigration_violations || []
 if (iv.length < 5) bad.push(`출입국 위반 항목 ${iv.length}개(5개 이상)`)
 for (const o of iv) table.push({ no: '출입국', id: o.id, label: o.label, ...checkCase(o, '출입국 위반') })
 for (const r of pet.roles || []) if (!(r.questions || []).length) bad.push(`탄원인 ${r.id}: 추가 질문 0개`)
+const roleIds = new Set((pet.roles || []).map((r) => r.id))
+for (const [rel, roles] of Object.entries(pet.victim_hide_roles || {})) {
+  if (!(Q.victim_relation?.options || []).some((o) => o.v === rel)) bad.push(`victim_hide_roles: victim_relation 에 없는 값 ${rel}`)
+  for (const r of roles) if (!roleIds.has(r)) bad.push(`victim_hide_roles.${rel}: 없는 탄원인 유형 ${r}`)
+}
+for (const [rel, want] of [['spouse', 'spouse'], ['coworker', 'coworker']]) if (!(pet.victim_hide_roles?.[rel] || []).includes(want)) bad.push(`victim_hide_roles: ${rel} 이 피해자면 ${want} 탄원 안내를 숨겨야 함`)
+;(pet.links || []).forEach((l, i) => { if (!roleIds.has(l.role)) bad.push(`links[${i}]: 없는 탄원인 유형 ${l.role}`); condRefs(l.when, `links[${i}]`) })
 
 const out = { rules: strip(rules), petition: strip(pet) }
 scanText(out, 'rules')
+
+// ── 피해자 연락 금지 규칙 (보스 8698 4절) ───────────────────────────────────
+// 피해자·보호 대상자에게 직접 또는 제삼자를 통해 탄원·합의·연락을 '요청'하게 하는 문구를 금지한다.
+// 금지·부정 문맥('하지 마세요', '않', '금지')은 허용.
+export const SOLICIT = /(피해자|상대방|보호\s*대상자|고소인)[^.\n。]{0,25}(탄원|합의|연락|사과)[^.\n。]{0,20}(부탁|요청|받아\s*(오|주|두)|구하|하세요|해\s*주|드리세요|받으세요)|(통해|대신|를\s*시켜)[^.\n。]{0,20}(피해자|상대방)[^.\n。]{0,20}(탄원|합의|연락)/
+const NEG = /(하지\s*마|않|금지|말고|마세요|숨|빼)/
+function scanSolicit(v, where) {
+  if (typeof v === 'string') { if (SOLICIT.test(v) && !NEG.test(v)) bad.push(`${where}: 피해자 탄원·합의·연락 요청 문구 "${v}"`) }
+  else if (Array.isArray(v)) v.forEach((x, i) => scanSolicit(x, `${where}[${i}]`))
+  else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) scanSolicit(x, `${where}.${k}`)
+}
+scanSolicit(out, 'rules')
+// 문서 조립 코드의 자동 문장(문자열 상수)도 같은 규칙으로 검사
+const composeSrc = fs.readFileSync(path.join(ROOT, 'app/lib/review-prep/compose.ts'), 'utf8')
+for (const m of composeSrc.matchAll(/(["'`])((?:(?!\1)[^\\\n]|\\.)*[가-힣](?:(?!\1)[^\\\n]|\\.)*)\1/g)) scanSolicit(m[2], 'compose.ts 문자열')
+// 자체 시험 — 규칙이 실제로 걸러 내는지
+for (const [t, want] of [['피해자에게 탄원서를 부탁하세요', true], ['지인을 통해 피해자에게 합의를 요청', true], ['피해자에게 탄원서를 부탁하지 마세요', false], ['피해자와 합의하였습니다', false]]) {
+  if ((SOLICIT.test(t) && !NEG.test(t)) !== want) bad.push(`피해자 연락 금지 규칙 자체 시험 실패: "${t}"`)
+}
 
 if (bad.length) {
   console.error(`[review-prep-rules] 실패 ${bad.length}건`)

@@ -83,7 +83,7 @@ export default function WriteApp() {
   return (
     <div className="rp" id="rp-top">
       <h1>탄원서 작성 — {ROLE_LABEL[info.role]}</h1>
-      <p className="rp-banner info" data-rp="request-info"><b>{info.sharedName}</b> 님이 탄원서를 부탁했습니다.<br />{info.summary}</p>
+      <p className="rp-banner info" data-rp="request-info" style={{ whiteSpace: "pre-line" }}><b>{info.sharedName}</b> 님이 탄원서를 부탁했습니다.<br />{info.summary}</p>
       <p className="rp-banner warn">직접 보거나 기록으로 확인한 사실과 전해 들은 사실을 나눠 적어 주세요. 이 화면에서는 신청인의 반성문이나 다른 사람의 답변을 볼 수 없습니다. 서명은 출력 뒤 직접 합니다.</p>
 
       <section className="rp-card">

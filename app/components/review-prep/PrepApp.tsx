@@ -1,9 +1,9 @@
 "use client";
 import "./rp.css";
 import { useEffect, useMemo, useState } from "react";
-import { RULES, evalCond, caseQuestionPlan, buildChecklist, needsVictimWarning, PETITION, TIER_LABEL, type PrepState, emptyPrep } from "../../lib/review-prep/rules";
+import { RULES, evalCond, caseQuestionPlan, buildChecklist, needsVictimWarning, PETITION, TIER_LABEL, type PrepState, type Question, type Child, emptyPrep, EDU_Q, isCriminal, eduCards, childList, childName, childOpt, hiddenRoles, petitionLinks, selectedCases } from "../../lib/review-prep/rules";
 import { loadPrep, savePrep, clearAll } from "../../lib/review-prep/store";
-import { composeChecklist } from "../../lib/review-prep/compose";
+import { composeChecklist, isDisputed } from "../../lib/review-prep/compose";
 import { Field, UrgentPanel, Downloads, StatusSelect } from "./ui";
 
 const BASIC = ["notice_title", "notice_received", "notice_attend", "notice_supplement_due", "notice_requested", "stay_status", "stay_expiry", "stage", "crim_result", "crim_final", "prior_same", "prior_immig", "prior_detail"];
@@ -30,8 +30,11 @@ export default function PrepApp() {
   const idx = steps.indexOf(step);
   const go = (d: number) => { const n = steps[Math.min(steps.length - 1, Math.max(0, idx + d))]; setStep(n); requestAnimationFrame(() => document.getElementById("rp-top")?.scrollIntoView({ block: "start" })); };
   const setA = (id: string, v: unknown) => setP((s) => ({ ...s, answers: { ...s.answers, [id]: v } }));
-  const qs = (ids: string[]) => ids.filter((id) => RULES.questions[id] && evalCond(RULES.questions[id].when, p)).map((id) => <Field key={id} id={id} q={RULES.questions[id]} value={p.answers[id]} onChange={(v) => setA(id, v)} />);
-  const toggle = (key: "offenses" | "immig" | "needs", id: string, on: boolean) => setP((s) => ({ ...s, [key]: on ? [...new Set([...s[key], id])] : s[key].filter((x) => x !== id) }));
+  // 선택지에도 조건(when)이 붙을 수 있다 — 예: '면허 관련 교육'은 교통 사건에서만
+  const withOpts = (q: Question): Question => (q.options ? { ...q, options: q.options.filter((o) => evalCond(o.when, p)) } : q);
+  const qs = (ids: string[]) => ids.filter((id) => RULES.questions[id] && evalCond(RULES.questions[id].when, p)).map((id) => <Field key={id} id={id} q={withOpts(RULES.questions[id])} value={p.answers[id]} onChange={(v) => setA(id, v)} />);
+  const toggle = (key: "offenses" | "immig" | "needs", id: string, on: boolean) =>
+    setP((s) => ({ ...s, [key]: on ? [...new Set([...s[key], id])] : s[key].filter((x) => x !== id), ...(key === "needs" && id === "child" && on && !(s.children || []).length ? { children: [{}] } : {}) }));
   const nCases = p.offenses.length + p.immig.length;
 
   return (
@@ -110,6 +113,15 @@ export default function PrepApp() {
           <h2>사건별 추가 질문</h2>
           {needsVictimWarning(p) && <p className="rp-banner urgent" data-rp="victim-warning">{PETITION.victim_warning}</p>}
           {!nCases && <p className="rp-banner warn">사건 유형을 고르지 않았습니다. 앞 단계에서 고르거나 &apos;죄명을 모르겠어요&apos;를 선택해 주세요.</p>}
+          {isCriminal(p) && (
+            <div className="rp-card" data-rp="edu-block">
+              <h3>교육·명령 — 먼저 판결문·통지서를 확인하세요</h3>
+              <p className="rp-help">교육을 먼저 고르지 마세요. 판결문·처분통지서·면허 처분 통지서에 교육이나 명령이 적혀 있는지부터 확인하고, 적힌 근거대로 고릅니다. 예약만 한 것과 이수한 것은 다른 상태로 고릅니다.</p>
+              {qs(EDU_Q.slice(0, 1))}
+              {p.answers.edu_src === "not_checked" && <p className="rp-banner warn" data-rp="edu-check-first">판결문의 &apos;주문&apos;, 검찰 처분통지의 &apos;조건&apos;, 면허 처분 통지서를 먼저 확인한 뒤 아래를 고르는 것이 정확합니다. 모르면 &apos;모름&apos;을 고르세요.</p>}
+              {qs(EDU_Q.slice(1))}
+            </div>
+          )}
           {caseQuestionPlan(p).map(({ c, ids, shared }) => (
             <div key={c.id} className="rp-card" data-case={c.id}>
               <h3>{c.label}</h3>
@@ -136,7 +148,8 @@ export default function PrepApp() {
           <div className="rp-opts">
             {RULES.stay_needs.map((n) => <label key={n.id} className="rp-opt"><input type="checkbox" data-need={n.id} checked={p.needs.includes(n.id)} onChange={(e) => toggle("needs", n.id, e.target.checked)} /><span>{n.label}</span></label>)}
           </div>
-          {p.needs.map((nid) => {
+          {p.needs.includes("child") && <Children p={p} setP={setP} />}
+          {p.needs.filter((nid) => !RULES.stay_needs.find((x) => x.id === nid)?.per_child).map((nid) => {
             const n = RULES.stay_needs.find((x) => x.id === nid);
             return (
               <div key={nid} className="rp-card" data-need-q={nid}>
@@ -163,15 +176,71 @@ export default function PrepApp() {
   );
 }
 
-function Result({ p, setP }: { p: PrepState; setP: (f: (s: PrepState) => PrepState) => void }) {
+type SetP = (f: (s: PrepState) => PrepState) => void;
+const CHILD_ORDER = ["label", "age", "school", "school_event", "lives_with", "main_carer", "my_care", "special", "if_leave"];
+
+/** 자녀별 반복 입력 — 국내 재학 → 누구와 거주 → 본인이 맡는 돌봄 → 출국 시 변화 */
+function Children({ p, setP }: { p: PrepState; setP: SetP }) {
+  const kids = p.children || [];
+  const max = RULES.children.max || 8;
+  const setK = (i: number, key: string, v: unknown) => setP((s) => { const k = [...(s.children || [])]; k[i] = { ...(k[i] || {}), [key]: v }; return { ...s, children: k }; });
+  const add = () => setP((s) => ({ ...s, children: [...(s.children || []), {}] }));
+  const del = (i: number) => setP((s) => ({ ...s, children: (s.children || []).filter((_, j) => j !== i) }));
+  return (
+    <div className="rp-card" data-rp="children">
+      <h3>자녀별로 적어 주세요</h3>
+      <p className="rp-help">자녀마다 따로 — 한국에서 학교·어린이집에 다니는지 → 누구와 사는지 → 내가 맡는 돌봄 → 내가 출국하면 생기는 변화. 재학증명서·돌봄 자료가 자녀별로 나옵니다.</p>
+      {kids.map((k, i) => (
+        <fieldset key={i} className="rp-card" data-child={i} style={{ background: "#f8fafc" }}>
+          <legend style={{ fontWeight: 700, padding: "0 6px" }}>자녀 {i + 1}</legend>
+          {CHILD_ORDER.filter((key) => RULES.children.questions[key] && evalCond(RULES.children.questions[key].when, p, k)).map((key) => (
+            <Field key={key} id={`child${i}-${key}`} q={RULES.children.questions[key]} value={k[key]} onChange={(v) => setK(i, key, v)} />
+          ))}
+          <button type="button" className="rp-btn warn" style={{ minHeight: 44 }} onClick={() => del(i)} data-rp="child-del">자녀 {i + 1} 지우기</button>
+        </fieldset>
+      ))}
+      {kids.length < max && <button type="button" className="rp-btn sub" onClick={add} data-rp="child-add">자녀 추가</button>}
+    </div>
+  );
+}
+
+/** 사건 + 체류 사정 결합 요약 — 사건 이후 달라진 것과 출국하면 생기는 영향을 한 화면에 */
+function Combined({ p }: { p: PrepState }) {
+  const cards = eduCards(p);
+  const cases = selectedCases(p);
+  const a = p.answers;
+  const changed: string[] = [];
+  if (cards.length) changed.push(`교육·명령: ${cards.map((c) => `${c.userName || c.program}(${c.status})`).join(", ")}`);
+  if (Array.isArray(a.veh_access) && (a.veh_access as string[]).includes("company")) changed.push("회사차: 배차 제외·열쇠 반환·직무 변경 확인서");
+  if (a.veh_sale === "transferred") changed.push("본인 차: 이전등록·인도 완료 자료");
+  if (a.veh_sale === "contract") changed.push("본인 차: 매각 진행 중(이전등록 전)");
+  if (Array.isArray(a.commute) && (a.commute as string[]).length) changed.push("운전 대신 쓰는 출퇴근 수단 기록");
+  const kids = childList(p);
+  const impact: string[] = kids.map((k, i) => `자녀 ${childName(k, i)}: ${[k.school && childOpt("school", k.school), Array.isArray(k.my_care) && (k.my_care as string[]).length ? `내가 맡는 돌봄 ${childOpt("my_care", k.my_care)}` : ""].filter(Boolean).join(" · ") || "입력 필요"}`);
+  for (const nid of p.needs) { const n = RULES.stay_needs.find((x) => x.id === nid); if (n && !n.per_child) impact.push(n.label); }
+  if (!cases.length && !impact.length) return null;
+  return (
+    <div className="rp-card" data-rp="combined">
+      <h3 style={{ marginTop: 0 }}>한눈에 보기 — 사건 이후 달라진 것 + 출국하면 생기는 영향</h3>
+      <p className="rp-help">출입국 담당자가 확인하는 것은 사건 이후 무엇이 실제로 달라졌는지, 그리고 출국하면 누구에게 어떤 영향이 생기는지입니다.</p>
+      <div className="rp-two">
+        <div><b>사건 이후 달라진 것</b>{cases.length ? <span className="rp-small"> ({cases.map((c) => c.label).join(", ")})</span> : null}<ul>{(changed.length ? changed : ["아래 사건별 서류에서 실제로 한 조치를 확인하세요"]).map((t) => <li key={t}>{t}</li>)}</ul></div>
+        <div><b>출국하면 생기는 영향</b><ul>{(impact.length ? impact : ["체류 사정을 입력하지 않았습니다"]).map((t) => <li key={t} data-rp="impact">{t}</li>)}</ul></div>
+      </div>
+    </div>
+  );
+}
+
+function Result({ p, setP }: { p: PrepState; setP: SetP }) {
   const secs = buildChecklist(p);
   const doc = composeChecklist(p);
-  return (
-    <section data-step="result">
-      <h2>준비할 서류</h2>
-      <p className="rp-banner info"><b>관할 출입국이 요청한 서류를 우선 확인하세요.</b> 아래 목록은 입력한 내용으로 정리한 준비 안내이며, 서류를 낸다고 결과가 정해지지는 않습니다.</p>
-      <p className="rp-small">우선순위: <span className="rp-tier notice">{TIER_LABEL.notice}</span><span className="rp-tier core">{TIER_LABEL.core}</span><span className="rp-tier support">{TIER_LABEL.support}</span></p>
-      {secs.map((s) => s.rows.length > 0 && (
+  const cards = eduCards(p);
+  const links = petitionLinks(p);
+  const hide = hiddenRoles(p);
+  const roleNames = PETITION.roles.filter((r) => !hide.includes(r.id)).map((r) => r.label).join("·");
+  const notice = secs.filter((s) => s.id === "notice");
+  const rest = secs.filter((s) => s.id !== "notice");
+  const Sec = (s: (typeof secs)[number]) => s.rows.length > 0 && (
         <div key={s.id} className="rp-sec" data-sec={s.id}>
           <h3>{s.title}</h3>
           {s.rows.map((r) => (
@@ -182,20 +251,56 @@ function Result({ p, setP }: { p: PrepState; setP: (f: (s: PrepState) => PrepSta
                 <dt>발급·확보 방법</dt><dd>{r.how}</dd>
                 {r.alt && (<><dt>대체자료</dt><dd>{r.alt}</dd></>)}
                 {r.use && (<><dt>활용</dt><dd>{r.use}</dd></>)}
-                <dt>상태</dt><dd data-rp="status">{r.status}</dd>
+                <dt>상태</dt><dd data-rp="status">{r.status}{r.tier !== "notice" && r.missing ? <span className="rp-chip" data-rp="missing">증빙 미확보</span> : null}</dd>
               </dl>
               <StatusSelect label="상태 바꾸기" value={r.statusV} onChange={(v) => setP((st) => ({ ...st, docStatus: { ...st.docStatus, [r.key]: v } }))} />
             </div>
           ))}
         </div>
-      ))}
+      );
+  return (
+    <section data-step="result">
+      <h2>준비할 서류</h2>
+      <p className="rp-banner info"><b>관할 출입국이 요청한 서류를 우선 확인하세요.</b> 아래 목록은 입력한 내용으로 정리한 준비 안내이며, 서류를 낸다고 결과가 정해지지는 않습니다.</p>
+      {notice.map(Sec)}
+      {isDisputed(p) && <p className="rp-banner warn" data-rp="disputed">혐의(사실관계)를 다투는 중입니다 — 서류와 문서에는 확인된 사실만 적고, 인정하는 표현은 자동으로 넣지 않습니다. 교육·상담은 참석 사실만 표시합니다.</p>}
+      <Combined p={p} />
+      {cards.length > 0 && (
+        <div className="rp-sec" data-sec="edu">
+          <h3>교육·명령 카드</h3>
+          {cards.map((c) => (
+            <div key={c.key} className="rp-row" data-edu={c.key} data-edu-status={c.statusV}>
+              <div className="nm"><span className="rp-tier core">{c.kindLabel}</span>{c.userName || c.program}</div>
+              <dl>
+                <dt>프로그램명</dt><dd>{c.program}{c.userName && c.userName !== c.program ? ` (입력: ${c.userName})` : ""}</dd>
+                <dt>대상</dt><dd>{c.target}</dd>
+                <dt>신청·확인처</dt><dd>{c.userOrg ? <>{c.userOrg}<br /><span className="rp-small">안내: {c.where}</span></> : c.where}</dd>
+                <dt>확보할 증빙</dt><dd>{c.evidence}{c.certNote && <><br /><b data-rp="cert-ask">{c.certNote}</b></>}</dd>
+                <dt>이행 상태</dt><dd data-rp="edu-status">{c.status}{c.date ? ` · ${c.date}` : ""}{c.disputed ? " · 참석 사실만 표시" : ""}{c.statusV === "reserved" || !c.statusV ? <span className="rp-chip" data-rp="missing"> 미확보</span> : null}</dd>
+              </dl>
+            </div>
+          ))}
+        </div>
+      )}
+      <p className="rp-small">우선순위: <span className="rp-tier notice">{TIER_LABEL.notice}</span><span className="rp-tier core">{TIER_LABEL.core}</span><span className="rp-tier support">{TIER_LABEL.support}</span> · <span className="rp-chip">미확보</span> = 아직 증빙이 없는 자료</p>
+      {rest.map(Sec)}
+      {(links.length > 0 || hide.length > 0) && (
+        <div className="rp-card" data-rp="links-panel">
+          <h3 style={{ marginTop: 0 }}>같은 답을 문서에 연결</h3>
+          <ul>
+            {p.answers.veh_sale === "transferred" && <li>차량 이전등록·인도 완료 → <b>본인 반성문</b> &apos;재발방지 조치&apos;</li>}
+            {links.map((l) => <li key={l.role + l.stmt} data-link={l.role}>{l.stmt} → <b>{PETITION.roles.find((r) => r.id === l.role)?.label} 탄원서</b>: {l.ask}</li>)}
+          </ul>
+          {hide.length > 0 && <p className="rp-banner urgent" data-rp="victim-hidden">{PETITION.victim_hidden_note}</p>}
+        </div>
+      )}
       <h2>목록 내려받기</h2>
       <Downloads doc={doc} />
       <h2>다음 단계</h2>
       <div className="rp-tools">
         <a className="rp-tool" href="/ko/review-prep/statement" data-rp="to-statement"><b>반성문 쓰기</b>지금 입력한 사실을 가져와 확인·수정합니다</a>
         <a className="rp-tool" href="/ko/review-prep/statement#import" data-rp="to-statement-import"><b>판결문으로 이어 쓰기(선택)</b>판결문·결정서가 있으면 반성문 화면에서 불러와 칸 채우기를 도울 수 있습니다. 없어도 됩니다 — 파일은 서버로 보내지 않습니다</a>
-        <a className="rp-tool" href="/ko/review-prep/petition" data-rp="to-petition"><b>탄원서 요청</b>부모·배우자·동료·고용주·친구에게 링크 보내기</a>
+        <a className="rp-tool" href="/ko/review-prep/petition" data-rp="to-petition"><b>탄원서 요청</b>{roleNames}에게 링크 보내기</a>
       </div>
     </section>
   );

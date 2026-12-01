@@ -1,7 +1,7 @@
 "use client";
 import "./rp.css";
 import { useCallback, useEffect, useState } from "react";
-import { PETITION, emptyPrep, needsVictimWarning, type PrepState } from "../../lib/review-prep/rules";
+import { PETITION, emptyPrep, needsVictimWarning, hiddenRoles, petitionLinks, type PrepState } from "../../lib/review-prep/rules";
 import { loadPrep, loadOwner, saveOwner, loadStmt, type OwnerRef } from "../../lib/review-prep/store";
 import type { JMeta } from "../../lib/review-prep/compose";
 import { IdImport } from "./Imports";
@@ -34,6 +34,12 @@ export default function PetitionApp() {
   const [maskDoc, setMaskDoc] = useState(false);
   const [dlDone, setDlDone] = useState<Record<string, boolean>>({});
   const [done, setDone] = useState("");
+  // LAW-DOCS-1201: 필요서류 답과 연결된 '확인 부탁' 한 줄(기본 넣음, 끌 수 있음)
+  const [useAsk, setUseAsk] = useState(true);
+  const hide = hiddenRoles(p);
+  const roles = PETITION.roles.filter((r) => !hide.includes(r.id));
+  const ask = petitionLinks(p).find((l) => l.role === role);
+  useEffect(() => { if (hide.includes(role) && roles[0]) setRole(roles[0].id); }, [hide.join(","), role]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     setP(loadPrep());
@@ -100,7 +106,8 @@ export default function PetitionApp() {
 
   // 판결 요지 한 줄(가림 처리) — 체크했을 때만 탄원인에게 보이는 요약에 붙인다
   const jLine = jm ? maskSensitive(`판결 요지: ${[jm.charge, jm.order?.split(/\n/)[0]].filter(Boolean).join(" — ")}`).text.slice(0, 160) : "";
-  const sentSummary = (addJ && jLine ? `${summary.trim()}\n${jLine}` : summary).slice(0, 400);
+  const askLine = ask && useAsk ? `확인 부탁: ${ask.ask}` : "";
+  const sentSummary = [summary.trim(), addJ && jLine ? jLine : "", askLine].filter(Boolean).join("\n").slice(0, 400);
   // 공유된 탄원서를 이 화면에서 볼 때만 신청인 정보(신분증에서 불러온 값)를 브라우저에서 끼워 넣는다 — 서버에는 없음
   const withApplicant = (d: Doc, maskNo: boolean): Doc => {
     const rows: Block[] = [];
@@ -161,8 +168,15 @@ export default function PetitionApp() {
       <section className="rp-card">
         <h2>링크 만들기</h2>
         <div className="rp-opts" role="radiogroup" aria-label="탄원인 유형">
-          {PETITION.roles.map((r) => <label key={r.id} className="rp-opt"><input type="radio" name="rp-role" data-role={r.id} checked={role === r.id} onChange={() => setRole(r.id)} /><span>{r.label}</span></label>)}
+          {roles.map((r) => <label key={r.id} className="rp-opt"><input type="radio" name="rp-role" data-role={r.id} checked={role === r.id} onChange={() => setRole(r.id)} /><span>{r.label}</span></label>)}
         </div>
+        {hide.length > 0 && <p className="rp-banner urgent" data-rp="victim-hidden">{PETITION.victim_hidden_note}</p>}
+        {ask && (
+          <div className="rp-q" data-rp="ask-line">
+            <label className="rp-opt"><input type="checkbox" data-rp="use-ask" checked={useAsk} onChange={(e) => setUseAsk(e.target.checked)} /><span>필요서류에 적은 내용과 연결 — 이 탄원인에게 확인 부탁 한 줄 넣기</span></label>
+            <p className="rp-help" style={{ marginTop: 6 }}>넣을 문장: <q data-rp="ask-text">확인 부탁: {ask.ask}</q> — 직접 보거나 기록으로 확인한 것만 적어 달라는 뜻입니다.</p>
+          </div>
+        )}
         <div className="rp-q"><label htmlFor="rp-pl">구분 이름(선택, 신청인만 봄 — 예: 어머니, 김 반장)</label><input id="rp-pl" type="text" maxLength={30} value={label} onChange={(e) => setLabel(e.target.value)} /></div>
         <button type="button" className="rp-btn" onClick={create} disabled={busy || avail === false} data-rp="create-link">{busy ? "만드는 중…" : "링크 만들기"}</button>
         {err && <p className="rp-banner warn" role="alert">{err}</p>}
