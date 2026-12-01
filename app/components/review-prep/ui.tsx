@@ -45,9 +45,9 @@ export function Field({ id, q, value, onChange }: { id: string; q: Question; val
       <label htmlFor={fid}>{q.label}</label>
       {q.help && <p className="rp-help">{q.help}</p>}
       {q.type === "longtext" ? (
-        <textarea id={fid} value={String(value ?? "")} onChange={(e) => onChange(e.target.value)} />
+        <textarea id={fid} rows={2} style={{ minHeight: 64 }} placeholder={q.ph} value={String(value ?? "")} onChange={(e) => onChange(e.target.value)} />
       ) : (
-        <input id={fid} type={q.type === "date" ? "date" : "text"} value={String(value ?? "")} onChange={(e) => onChange(e.target.value)} />
+        <input id={fid} type={q.type === "date" ? "date" : "text"} placeholder={q.type === "date" ? undefined : q.ph} value={String(value ?? "")} onChange={(e) => onChange(e.target.value)} />
       )}
       {typeof value === "string" && value && q.type !== "date" && isForeign(value) && <p className="rp-help">한국어가 아닌 글은 제출 문서에 〔번역 필요〕로 표시됩니다.</p>}
     </div>
@@ -99,7 +99,12 @@ export function DocView({ doc, foreignMark = true }: { doc: Doc; foreignMark?: b
           case "kv": return <div key={i} className="kv"><b>{b.k}:</b> {b.v}</div>;
           case "note": return <div key={i} className="note">{b.text}</div>;
           case "sign": return <div key={i} className="sign">{b.lines.map((l, j) => <div key={j}>{l}</div>)}</div>;
-          default: return <div key={i} className="p">{foreignMark && b.text.startsWith("〔") ? <mark>{b.text}</mark> : b.text}</div>;
+          default: return (
+            <div key={i} className={b.check ? "p chk" : "p"} data-ai={b.ai ? "1" : undefined} data-check={b.check ? "1" : undefined}>
+              {foreignMark && b.text.startsWith("〔") ? <mark>{b.text}</mark> : b.text}
+              {b.check && <span className="rp-chk" data-rp="check">확인 필요: {b.check.join(" · ")}</span>}
+            </div>
+          );
         }
       })}
     </div>

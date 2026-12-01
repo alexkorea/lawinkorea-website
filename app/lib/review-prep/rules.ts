@@ -3,13 +3,13 @@
 import DATA from "../../data/review-prep-rules.generated.json";
 
 export type Opt = { v: string; label: string };
-export type Question = { label: string; type: "single" | "multi" | "text" | "longtext" | "date" | "status" | "yesno" | "facts"; help?: string; options?: Opt[]; when?: Cond };
+export type Question = { label: string; type: "single" | "multi" | "text" | "longtext" | "date" | "status" | "yesno" | "facts"; help?: string; ph?: string; options?: Opt[]; when?: Cond };
 export type Cond = { q?: string; in?: string[]; set?: boolean; offense?: string; situation?: string[]; all?: Cond[]; any?: Cond[]; not?: Cond };
 export type DocDef = { name: string; proves: string; how: string; alt?: string };
 export type DocRule = { doc: string; tier: "core" | "support"; when?: Cond; status_q?: string; use?: string; pending?: string };
 export type CaseDef = { id: string; no?: number; category?: string; label: string; groups?: string[]; extra_q?: string[]; extra_docs?: DocRule[]; no_victim_contact?: boolean };
 export type StayNeed = { id: string; label: string; docs: string[] };
-export type PetQ = { id: string; label: string; doc?: string; type: string; help?: string; required?: boolean; options?: Opt[] };
+export type PetQ = { id: string; label: string; doc?: string; type: string; help?: string; ph?: string; required?: boolean; options?: Opt[] };
 export type PetRole = { id: string; label: string; questions: PetQ[] };
 
 type Rules = {

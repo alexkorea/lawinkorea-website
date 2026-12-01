@@ -7,6 +7,7 @@ import { rp, ROLE_LABEL } from "../../lib/review-prep/api";
 import { loadPetLocal, savePetLocal } from "../../lib/review-prep/store";
 import { isForeign } from "../../lib/review-prep/doc-model";
 import { DocView, Downloads } from "./ui";
+import { useAiPolish, type AiState } from "./AiPolish";
 
 type Info = { role: string; sharedName: string; summary: string; status: string; exp: number; draft: PetDraft | null; shared: unknown };
 const emptyDraft = (): PetDraft => ({ writerName: "", writerPhone: "", office: "", writtenDate: "", answers: {} });
@@ -19,6 +20,7 @@ export default function WriteApp() {
   const [confirmOk, setConfirmOk] = useState(false);
   const [msg, setMsg] = useState("");
   const [status, setStatus] = useState("");
+  const [ai, setAiState] = useState<AiState | null>(null);
   const loaded = useRef(false);
   const iid = useMemo(() => { try { return JSON.parse(atob((token.split(".")[0] || "").replace(/-/g, "+").replace(/_/g, "/"))).i as string; } catch { return ""; } }, [token]);
 
@@ -32,24 +34,30 @@ export default function WriteApp() {
         let id = ""; try { id = JSON.parse(atob(t.split(".")[0].replace(/-/g, "+").replace(/_/g, "/"))).i; } catch { /* */ }
         const local = id ? loadPetLocal<PetDraft>(id) : null;
         setD(local || r.draft || emptyDraft());
+        if (id) setAiState(loadPetLocal<AiState>(`${id}.ai`));
         loaded.current = true;
       })
       .catch((e) => setErr((e as { code?: string }).code === "invalid_link" ? "이 링크는 만료되었거나 폐기되었습니다. 요청한 분에게 새 링크를 받아 주세요." : "지금은 열 수 없습니다. 잠시 뒤 다시 시도해 주세요."));
   }, []);
   useEffect(() => { if (loaded.current && iid) savePetLocal(iid, d); }, [d, iid]);
+  const setAi = (a: AiState | null) => { setAiState(a); if (iid) savePetLocal(`${iid}.ai`, a); };
+  // AI 문장(LAW-AI-1201) — AI 결과는 이 기기에만 저장(서버 임시 저장 p_save 에는 넣지 않음)
+  const baseDoc = useMemo(() => (info ? composePetition(info.role, info.sharedName, d, confirmOk) : null), [info, d, confirmOk]);
+  const aiOpts = useMemo(() => ({ kind: "petition" as const, mode: "normal" as const, role: info ? ROLE_LABEL[info.role] : "", context: info ? [`탄원인 유형: ${ROLE_LABEL[info.role]}`] : [], names: { applicant: info?.sharedName, writer: d.writerName } }), [info, d.writerName]);
+  const aiP = useAiPolish(baseDoc, aiOpts, ai, setAi);
 
   if (err) return <div className="rp"><h1>탄원서 작성</h1><p className="rp-banner warn" data-rp="link-error">{err}</p></div>;
   if (!info) return <div className="rp"><p>불러오는 중…</p></div>;
   const R = PETITION.roles.find((r) => r.id === info.role);
   const qs: PetQ[] = [...PETITION.common.slice(0, 3), ...(R?.questions || []), ...PETITION.common.slice(3)];
   const setA = (id: string, v: unknown) => setD((x) => ({ ...x, answers: { ...x.answers, [id]: v } }));
-  const doc = composePetition(info.role, info.sharedName, d, confirmOk);
+  const doc = aiP.shown || composePetition(info.role, info.sharedName, d, confirmOk);
 
   async function save(share: boolean) {
     setMsg("");
     if (share && (!d.writerName.trim() || !confirmOk)) { setMsg("이름을 적고 확인란에 표시해 주세요."); return; }
     try {
-      const r = await rp<{ status: string; editingAfterShare: boolean }>(share ? "p_share" : "p_save", share ? { draft: d, letter: composePetition(info!.role, info!.sharedName, d, true), confirm: true } : { draft: d }, { token });
+      const r = await rp<{ status: string; editingAfterShare: boolean }>(share ? "p_share" : "p_save", share ? { draft: d, letter: { ...doc, draft: false, blocks: doc.blocks.map((b) => (b.t === "p" ? { t: "p", text: b.text } : b)) }, confirm: true } : { draft: d }, { token });
       setStatus(r.status);
       setMsg(share ? "신청인에게 공유했습니다. 내용을 바꾸면 다시 확인·공유해야 신청인에게 반영됩니다." : r.editingAfterShare ? "임시 저장했습니다. 신청인에게는 다시 확인·공유하기 전까지 이전 문안이 보입니다." : "임시 저장했습니다.");
     } catch { setMsg("저장하지 못했습니다. 작성 내용은 이 기기에 남아 있으니 잠시 뒤 다시 눌러 주세요."); }
@@ -75,6 +83,7 @@ export default function WriteApp() {
 
       <section data-rp="preview">
         <h2>미리보기</h2>
+        {aiP.panel}
         <DocView doc={doc} />
         <div className="rp-btns"><button type="button" className="rp-btn sub" onClick={() => save(false)} data-rp="save">임시 저장</button></div>
         <label className="rp-opt" style={{ margin: "10px 0" }}><input type="checkbox" data-rp="confirm" checked={confirmOk} onChange={(e) => setConfirmOk(e.target.checked)} /><span>직접 읽고 사실과 같음을 확인했습니다. 이 문안을 신청인에게 공유합니다.</span></label>
@@ -105,7 +114,7 @@ function PQ({ q, value, onChange }: { q: PetQ; value: unknown; onChange: (v: unk
         <p className="rp-help">사실 하나씩 적고, 어떻게 알게 되었는지 골라 주세요.</p>
         {list.map((f, i) => (
           <div key={i} className="rp-fact">
-            <input type="text" aria-label={`${q.label} ${i + 1}`} value={f.text} onChange={(e) => set(i, { text: e.target.value })} />
+            <input type="text" aria-label={`${q.label} ${i + 1}`} placeholder={q.ph} value={f.text} onChange={(e) => set(i, { text: e.target.value })} />
             <select aria-label="어떻게 알았나요" value={f.source} onChange={(e) => set(i, { source: e.target.value as Fact["source"] })}>{PETITION.source_options.map((o) => <option key={o.v} value={o.v}>{o.label}</option>)}</select>
             <button type="button" className="rp-btn sub" onClick={() => onChange(list.filter((_, j) => j !== i))}>빼기</button>
           </div>
@@ -119,8 +128,8 @@ function PQ({ q, value, onChange }: { q: PetQ; value: unknown; onChange: (v: unk
     <div className="rp-q" data-pq={q.id}>
       <label htmlFor={id}>{q.label}</label>
       {q.help && <p className="rp-help">{q.help}</p>}
-      {q.type === "longtext" ? <textarea id={id} value={v} onChange={(e) => onChange(e.target.value)} /> : <input id={id} type="text" value={v} onChange={(e) => onChange(e.target.value)} />}
-      {v && isForeign(v) && <p className="rp-help">한국어가 아닌 글은 문서에 〔번역 필요〕로 표시됩니다.</p>}
+      {q.type === "longtext" ? <textarea id={id} rows={2} style={{ minHeight: 64 }} placeholder={q.ph} value={v} onChange={(e) => onChange(e.target.value)} /> : <input id={id} type="text" placeholder={q.ph} value={v} onChange={(e) => onChange(e.target.value)} />}
+      {v && isForeign(v) && <p className="rp-help">한국어가 아닌 글은 기본 서식에 〔번역 필요〕로 표시됩니다. [AI로 문장 다듬기]를 누르면 한국어로 옮겨 씁니다.</p>}
     </div>
   );
 }

@@ -86,7 +86,7 @@ questions:
   crim_final: { label: "그 결과는 확정되었나요?", type: single, options: [{ v: yes, label: "확정됨" }, { v: no, label: "아직 아님(항소 등)" }, { v: unknown, label: "모름" }] }
   prior_same: { label: "예전에도 같은 종류의 사건이 있었나요?", type: single, options: [{ v: no, label: "없음" }, { v: yes, label: "있음" }, { v: unknown, label: "모름" }] }
   prior_immig: { label: "예전에 출입국 처분(범칙금·출국명령 등)을 받은 적이 있나요?", type: single, options: [{ v: no, label: "없음" }, { v: yes, label: "있음" }, { v: unknown, label: "모름" }] }
-  prior_detail: { label: "예전 사건·처분을 간단히(언제, 무엇)", type: longtext, when: { any: [{ q: prior_same, in: [yes] }, { q: prior_immig, in: [yes] }] } }
+  prior_detail: { label: "예전 사건·처분을 간단히(언제, 무엇)", type: longtext, when: { any: [{ q: prior_same, in: [yes] }, { q: prior_immig, in: [yes] }] }, ph: "예: 2023년 음주운전 벌금" }
   dispute:
     label: "사실관계를 다투는 부분이 있나요?"
     type: single
@@ -94,21 +94,21 @@ questions:
       - { v: none, label: "없음 — 사실을 인정해요" }
       - { v: partial, label: "일부 다퉈요(역할·정도 등)" }
       - { v: all, label: "혐의 자체를 다퉈요" }
-  facts_admitted: { label: "본인이 인정하거나 직접 확인한 사실", type: longtext, help: "언제·어디서·무엇을 — 직접 확인한 것만 적어 주세요." }
-  facts_disputed: { label: "다투는 사실(본인 기억과 다른 부분)", type: longtext, when: { q: dispute, in: [partial, all] } }
+  facts_admitted: { label: "본인이 인정하거나 직접 확인한 사실", type: longtext, help: "언제·어디서·무엇을 — 직접 확인한 것만 적어 주세요.", ph: "예: 10-03 밤 회식 뒤 제 차 운전, 단속됨" }
+  facts_disputed: { label: "다투는 사실(본인 기억과 다른 부분)", type: longtext, when: { q: dispute, in: [partial, all] }, ph: "예: 혈중알코올 수치가 기억과 다름" }
   facts_judgment: { label: "판결·처분서에 적힌 사실이 본인 기억과 다르면 적어 주세요", type: longtext, when: { q: stage, in: [final] } }
   victim_exists: { label: "피해를 입은 사람(또는 재산)이 있나요?", type: single, options: [{ v: person, label: "사람이 다쳤거나 피해를 입음" }, { v: property, label: "재산 피해만" }, { v: none, label: "피해자 없음" }, { v: unknown, label: "모름" }] }
   recovery_status: { label: "피해 회복(배상·사과·반환 등) 상태", type: status, when: { q: victim_exists, in: [person, property, unknown] } }
-  recovery_detail: { label: "피해 회복을 위해 언제 무엇을 했나요", type: longtext, when: { q: victim_exists, in: [person, property, unknown] } }
-  correction_detail: { label: "잘못된 상태를 바로잡은 일(시정)", type: longtext, help: "예: 신고를 다시 했다, 일을 그만두었다" }
-  prevention_detail: { label: "다시 일어나지 않도록 실제로 바꾼 것", type: longtext, help: "이미 한 일만 적어 주세요. 계획은 다음 칸에." }
-  plan_detail: { label: "앞으로 할 조치와 기한", type: longtext }
+  recovery_detail: { label: "피해 회복을 위해 언제 무엇을 했나요", type: longtext, when: { q: victim_exists, in: [person, property, unknown] }, ph: "예: 11-20 피해 금액 반환" }
+  correction_detail: { label: "잘못된 상태를 바로잡은 일(시정)", type: longtext, help: "예: 신고를 다시 했다, 일을 그만두었다", ph: "예: 11-05 체류지 변경 신고" }
+  prevention_detail: { label: "다시 일어나지 않도록 실제로 바꾼 것", type: longtext, help: "이미 한 일만 적어 주세요. 계획은 다음 칸에.", ph: "예: 통근버스로 출퇴근" }
+  plan_detail: { label: "앞으로 할 조치와 기한", type: longtext, ph: "예: 12월 교통안전교육 예정" }
 
   # 피해·배상 (교통사고·폭력·재산)
   injury_kind: { label: "피해 정도", type: single, options: [{ v: minor, label: "가벼운 부상" }, { v: serious, label: "중한 부상" }, { v: death, label: "사망" }, { v: property_only, label: "물건 피해만" }, { v: unknown, label: "모름" }] }
   insurance_filed: { label: "보험 접수를 했나요?", type: single, options: [{ v: yes, label: "접수함" }, { v: no, label: "안 함" }, { v: no_insurance, label: "보험 없음" }, { v: unknown, label: "모름" }] }
   insurance_paid: { label: "보험금이 실제로 지급되었나요?", type: single, when: { q: insurance_filed, in: [yes] }, options: [{ v: full, label: "지급 끝남" }, { v: partial, label: "일부 지급" }, { v: pending, label: "아직 지급 전" }, { v: unknown, label: "모름" }] }
-  unpaid_loss: { label: "보험으로 해결되지 않은 손해", type: longtext, help: "예: 위로금, 휴업 손해 — 아는 것만" }
+  unpaid_loss: { label: "보험으로 해결되지 않은 손해", type: longtext, help: "예: 위로금, 휴업 손해 — 아는 것만", ph: "예: 휴업 손해 일부" }
   settlement: { label: "피해자와 합의", type: single, options: [{ v: done, label: "합의함(합의서 있음)" }, { v: done_nodoc, label: "합의함(서류 없음)" }, { v: talking, label: "협의 중" }, { v: no, label: "합의 못 함" }, { v: na, label: "해당 없음" }] }
   deposit: { label: "합의를 못 한 경우 법원 공탁을 했나요?", type: status, when: { q: settlement, in: [no, talking] } }
   report_course: { label: "사고 직후 신고·구호를 어떻게 했나요(시간 순서)", type: longtext }
@@ -131,19 +131,19 @@ questions:
   co_dispatch_excluded: { label: "회사차 배차에서 빠졌나요?", type: status, when: { q: veh_access, in: [company] } }
   co_key_returned: { label: "회사차 열쇠를 반납했나요?", type: status, when: { q: veh_access, in: [company] } }
   co_job_changed: { label: "운전하지 않는 업무로 바뀌었나요?", type: status, when: { q: veh_access, in: [company] } }
-  fam_car_measure: { label: "가족차를 쓰지 않도록 한 조치(열쇠 보관 등)", type: longtext, when: { q: veh_access, in: [family] } }
+  fam_car_measure: { label: "가족차를 쓰지 않도록 한 조치(열쇠 보관 등)", type: longtext, when: { q: veh_access, in: [family] }, ph: "예: 가족차 열쇠는 아내가 보관" }
   driving_duty: { label: "업무상 운전을 그만두었나요?", type: status }
   commute: { label: "지금 출퇴근은 어떻게 하나요?", type: multi, options: [{ v: shuttle, label: "통근버스" }, { v: transit, label: "대중교통(교통카드)" }, { v: taxi, label: "택시" }, { v: carpool, label: "동료 차 동승" }, { v: walk, label: "걷기·자전거" }, { v: other, label: "그 밖의 방법" }] }
   license_status: { label: "운전면허 상태", type: single, options: [{ v: revoked, label: "취소" }, { v: suspended, label: "정지" }, { v: valid, label: "유효" }, { v: never, label: "원래 면허 없음" }, { v: unknown, label: "모름" }] }
   traffic_edu: { label: "교통안전교육·음주 관련 상담", type: status }
   repeat_prev_measures: { label: "예전 사건 때 한 조치", type: longtext, when: { q: prior_same, in: [yes] } }
   repeat_why_again: { label: "다시 운전하게 된 경위", type: longtext, when: { q: prior_same, in: [yes] } }
-  repeat_new_measures: { label: "이번에 새로 한 조치와 그 유지 기록", type: longtext, when: { q: prior_same, in: [yes] } }
+  repeat_new_measures: { label: "이번에 새로 한 조치와 그 유지 기록", type: longtext, when: { q: prior_same, in: [yes] }, ph: "예: 차 매각, 매일 통근버스" }
 
   # 폭력·대인
   counseling: { label: "분노조절·상담·교육", type: status }
   conflict_env: { label: "같은 갈등이 반복되던 환경을 실제로 바꿨나요?", type: status, help: "예: 숙소·근무지 변경, 술자리 중단" }
-  conflict_env_detail: { label: "무엇을 어떻게 바꿨나요", type: longtext, when: { q: conflict_env, in: [done_ev, done_noev, partial, ongoing, planned] } }
+  conflict_env_detail: { label: "무엇을 어떻게 바꿨나요", type: longtext, when: { q: conflict_env, in: [done_ev, done_noev, partial, ongoing, planned] }, ph: "예: 숙소를 옮김" }
   post_deleted: { label: "문제 된 글·게시물을 지웠나요?", type: status }
   biz_damage: { label: "업무 피해(영업 손실 등)에 대한 배상", type: status }
 
@@ -157,7 +157,7 @@ questions:
   # 재산·금융
   returned: { label: "반환·변제", type: status }
   remaining: { label: "아직 갚지 못한 금액이 있나요?", type: single, options: [{ v: none, label: "없음" }, { v: some, label: "남아 있음" }, { v: unknown, label: "모름" }] }
-  repay_plan: { label: "남은 금액 상환 계획(직접 적기)", type: longtext, when: { q: remaining, in: [some] } }
+  repay_plan: { label: "남은 금액 상환 계획(직접 적기)", type: longtext, when: { q: remaining, in: [some] }, ph: "예: 12월부터 매달 나눠 갚기" }
   access_revoked: { label: "업무상 돈·물건·시스템 접근 권한이 회수되었나요?", type: status }
   account_stopped: { label: "문제 된 계좌·카드·계정 사용을 중단했나요?", type: status }
   docs_corrected: { label: "잘못된 서류를 바로잡았나요?(정정·재제출)", type: status }
@@ -168,9 +168,9 @@ questions:
 
   # 마약·도박
   treatment: { label: "치료·상담·교육", type: status }
-  treatment_detail: { label: "어디서 언제부터 받았나요", type: longtext, when: { q: treatment, in: [done_ev, done_noev, partial, ongoing] } }
+  treatment_detail: { label: "어디서 언제부터 받았나요", type: longtext, when: { q: treatment, in: [done_ev, done_noev, partial, ongoing] }, ph: "예: 10월부터 중독관리센터 주 1회" }
   trigger_env: { label: "다시 하게 만드는 환경(사람·장소·앱)을 바꿨나요?", type: status }
-  trigger_env_detail: { label: "무엇을 바꿨고 어떻게 유지하나요", type: longtext, when: { q: trigger_env, in: [done_ev, done_noev, partial, ongoing] } }
+  trigger_env_detail: { label: "무엇을 바꿨고 어떻게 유지하나요", type: longtext, when: { q: trigger_env, in: [done_ev, done_noev, partial, ongoing] }, ph: "예: 관련 앱 삭제, 연락처 정리" }
   maintenance_record: { label: "유지 기록(검사 결과·상담 기록 등)", type: single, options: [{ v: yes, label: "있음" }, { v: no, label: "없음" }] }
   site_closed: { label: "도박장·사이트 운영을 멈췄나요?", type: status }
 

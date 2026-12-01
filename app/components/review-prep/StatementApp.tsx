@@ -4,27 +4,27 @@ import { useEffect, useMemo, useState } from "react";
 import { emptyPrep, selectedCases, optLabel, type PrepState } from "../../lib/review-prep/rules";
 import { loadPrep, loadStmt, saveStmt } from "../../lib/review-prep/store";
 import { composeStatement, statementFromPrep, needsFactMode, autoMeasures, type StatementInput } from "../../lib/review-prep/compose";
-import { polish } from "../../lib/review-prep/ai-hook";
-import type { Doc, Block } from "../../lib/review-prep/doc-model";
+import { useAiPolish, type AiState } from "./AiPolish";
+import { STAGE_LABEL } from "../../lib/review-prep/compose";
+import type { Block } from "../../lib/review-prep/doc-model";
 import { isForeign } from "../../lib/review-prep/doc-model";
 import { UrgentPanel, DocView, Downloads } from "./ui";
 
-type Saved = { input: StatementInput; edits: Record<string, string>; lang: string; ack: boolean };
-const Q6: [keyof StatementInput, string, string][] = [
-  ["s1", "1) 내가 인정하거나 직접 확인한 사실", "언제·어디서·무엇을 — 직접 확인한 것만 적어 주세요."],
-  ["s2", "2) 이 일로 생긴 피해나 위험을 어떻게 생각하나요", "다른 사람이나 가족에게 어떤 피해·걱정이 생겼는지"],
-  ["s3", "3) 피해를 회복하거나 바로잡기 위해 언제 무엇을 했나요", "이미 한 일만 적어 주세요."],
-  ["s4", "4) 다시 일어나지 않도록 실제로 바꾼 것", "이미 한 일만 적어 주세요."],
-  ["s5", "5) 앞으로 할 조치와 기한", ""],
-  ["s6", "6) 한국에서 가족 돌봄·치료·직장·학업 등 구체적인 사정", ""],
+type Saved = { input: StatementInput; edits: Record<string, string>; lang: string; ack: boolean; ai?: AiState | null };
+// 짧게 적어도 된다 — 문장은 [AI로 문장 다듬기]가 만든다(입력에 없는 사실은 넣지 않음)
+const Q6: [keyof StatementInput, string, string, string][] = [
+  ["s1", "1) 내가 인정하거나 직접 확인한 사실", "한두 줄이면 됩니다. 직접 확인한 것만.", "예: 2026-10-03 밤 회식 뒤 제 차를 운전, 단속에 걸림"],
+  ["s2", "2) 이 일로 생긴 피해나 위험을 어떻게 생각하나요", "한두 줄이면 됩니다.", "예: 사고가 났다면 다른 사람이 크게 다칠 수 있었음"],
+  ["s3", "3) 피해를 회복하거나 바로잡기 위해 언제 무엇을 했나요", "이미 한 일만, 한두 줄.", "예: 11-20 피해 금액 반환"],
+  ["s4", "4) 다시 일어나지 않도록 실제로 바꾼 것", "이미 한 일만, 한두 줄.", "예: 통근버스로 출퇴근, 차 열쇠는 아내가 보관"],
+  ["s5", "5) 앞으로 할 조치와 기한", "", "예: 12월 안에 교통안전교육 받을 예정"],
+  ["s6", "6) 한국에서 가족 돌봄·치료·직장·학업 등 구체적인 사정", "", "예: 초등학생 딸 둘 양육, 아내 혼자 돌보기 어려움"],
 ];
 
 export default function StatementApp() {
   const [p, setP] = useState<PrepState>(emptyPrep());
   const [st, setSt] = useState<Saved | null>(null);
   const [editing, setEditing] = useState(false);
-  const [notice, setNotice] = useState("");
-  const [doc, setDoc] = useState<Doc | null>(null);
 
   useEffect(() => {
     const prep = loadPrep();
@@ -43,23 +43,25 @@ export default function StatementApp() {
   useEffect(() => { if (st) saveStmt(st); }, [st]);
 
   const baseDoc = useMemo(() => (st ? composeStatement(p, st.input) : null), [p, st]);
+  // AI 문장(LAW-AI-1201) — 실패·한도 초과면 기본 서식 그대로(입력 유지)
+  const aiOpts = useMemo(() => {
+    const ctx: string[] = [];
+    const cs = selectedCases(p).map((c) => c.label);
+    if (cs.length) ctx.push(`사건 유형(공식 죄명이 아닐 수 있음): ${cs.join(", ")}`);
+    const stg = STAGE_LABEL[String(p.answers.stage || "")];
+    if (stg) ctx.push(`현재 형사절차: ${stg} 중`);
+    if (p.answers.stage === "final") ctx.push("형사절차: 끝남(판결·처분 내용은 문서의 고정 문단에 따로 적혀 있음)");
+    if (p.answers.dispute && p.answers.dispute !== "none") ctx.push("본인이 사실관계 일부 또는 전부를 다투고 있음");
+    return { kind: "statement" as const, mode: st?.input.mode || "normal", context: ctx, names: { applicant: st?.input.name } };
+  }, [p, st?.input.mode, st?.input.name]);
+  const ai = useAiPolish(baseDoc, aiOpts, st?.ai, (a) => setSt((s) => (s ? { ...s, ai: a } : s)));
   // 직접 고친 문단을 반영(원래 문장이 바뀌면 그 수정은 버린다)
-  const edited = useMemo(() => {
-    if (!baseDoc || !st) return null;
-    const blocks: Block[] = baseDoc.blocks.map((b, i) => (b.t === "p" && st.edits[`${i}:${b.text}`] !== undefined ? { ...b, text: st.edits[`${i}:${b.text}`] } : b));
-    return { ...baseDoc, blocks };
-  }, [baseDoc, st]);
-
-  // 문장 정리 훅(1차는 꺼짐). 실패해도 입력 내용으로 기본 서식을 유지한다(완료 기준 8).
-  useEffect(() => {
-    if (!edited || !st) return;
-    let alive = true;
-    const simulateFail = new URLSearchParams(location.search).get("polish") === "fail";
-    polish(edited, { lang: st.lang, simulateFail })
-      .then((r) => { if (alive) { setDoc(r || edited); setNotice(""); } })
-      .catch(() => { if (alive) { setDoc(edited); setNotice("문장 정리를 하지 못해 입력한 내용으로 기본 서식을 채웠습니다. 작성한 내용은 그대로 남아 있습니다."); } });
-    return () => { alive = false; };
-  }, [edited, st]);
+  const shownBase = ai.shown;
+  const doc = useMemo(() => {
+    if (!shownBase || !st) return null;
+    const blocks: Block[] = shownBase.blocks.map((b, i) => (b.t === "p" && st.edits[`${i}:${b.text}`] !== undefined ? { ...b, text: st.edits[`${i}:${b.text}`], check: undefined } : b));
+    return { ...shownBase, blocks };
+  }, [shownBase, st]);
 
   if (!st) return <div className="rp"><p>불러오는 중…</p></div>;
   const I = st.input;
@@ -130,19 +132,19 @@ export default function StatementApp() {
                 <option value="ko">한국어</option>
                 <option value="other">그 밖의 언어(한국어 문장은 직접 옮겨야 함)</option>
               </select>
-              <p className="rp-help">제출 문서는 한국어로 만들어집니다. 한국어가 아닌 문장은 〔번역 필요〕로 표시됩니다.</p>
+              <p className="rp-help">제출 문서는 한국어로 만들어집니다. 기본 서식에서는 한국어가 아닌 문장이 〔번역 필요〕로 표시되고, [AI로 문장 다듬기]를 누르면 한국어 문장으로 옮겨 씁니다(뜻이 같은지 꼭 확인).</p>
             </div>
             {p.answers.stage === "final" && I.mode !== "review_later" && (
               <div className="rp-q"><label htmlFor="rp-s-jFacts">판결·처분서에 적힌 사실(요약)</label><p className="rp-help">판결에서 인정된 사실과 내가 확인한 사실이 다르면 둘을 나눠 적습니다.</p><textarea id="rp-s-jFacts" value={I.jFacts} onChange={(e) => set("jFacts", e.target.value)} /></div>
             )}
-            {Q6.map(([k, l, h]) => (I.mode === "review_later" && (k === "s1" || k === "s2") ? null : (
-              <div key={k} className="rp-q"><label htmlFor={`rp-s-${k}`}>{l}</label>{h && <p className="rp-help">{h}</p>}<textarea id={`rp-s-${k}`} value={String(I[k] || "")} onChange={(e) => set(k, e.target.value)} /></div>
+            {Q6.map(([k, l, h, ph]) => (I.mode === "review_later" && (k === "s1" || k === "s2") ? null : (
+              <div key={k} className="rp-q"><label htmlFor={`rp-s-${k}`}>{l}</label>{h && <p className="rp-help">{h}</p>}<textarea id={`rp-s-${k}`} rows={2} style={{ minHeight: 64 }} placeholder={ph} value={String(I[k] || "")} onChange={(e) => set(k, e.target.value)} /></div>
             )))}
             <div className="rp-q"><label htmlFor="rp-s-writtenDate">작성일(비우면 오늘 날짜)</label><input id="rp-s-writtenDate" type="text" placeholder="예: 2026년 12월 1일" value={I.writtenDate} onChange={(e) => set("writtenDate", e.target.value)} /></div>
           </section>
 
-          {foreign.length > 0 && <p className="rp-banner warn" data-rp="foreign">한국어가 아닌 문장이 있습니다({foreign.map(([, l]) => l.slice(0, 2)).join(" ")}). 1차 화면은 자동 번역을 하지 않으므로 문서에 〔번역 필요〕로 표시됩니다. 제출 전 한국어로 옮겨 주세요.</p>}
-          {notice && <p className="rp-banner warn" data-rp="polish-fail" role="status">{notice}</p>}
+          {foreign.length > 0 && <p className="rp-banner warn" data-rp="foreign">한국어가 아닌 문장이 있습니다({foreign.map(([, l]) => l.slice(0, 2)).join(" ")}). 기본 서식에는 〔번역 필요〕로 표시됩니다. [AI로 문장 다듬기]로 한국어 문장을 만들거나 직접 옮겨 주세요.</p>}
+          {ai.panel}
 
           <section data-rp="preview">
             <h2>미리보기 {doc?.draft ? "(초안)" : "(최종본)"}</h2>
@@ -150,9 +152,9 @@ export default function StatementApp() {
               <button type="button" className="rp-btn sub" onClick={() => setEditing((x) => !x)} data-rp="edit-toggle">{editing ? "고치기 끝" : "문장 직접 고치기"}</button>
               {Object.keys(st.edits).length > 0 && <button type="button" className="rp-btn warn" onClick={() => setSt((s) => (s ? { ...s, edits: {} } : s))}>고친 문장 되돌리기</button>}
             </div>
-            {editing && baseDoc ? (
+            {editing && shownBase ? (
               <div className="rp-card rp-edit">
-                {baseDoc.blocks.map((b, i) => (b.t === "p" ? (
+                {shownBase.blocks.map((b, i) => (b.t === "p" ? (
                   <div key={i} className="rp-q"><textarea aria-label={`문단 ${i}`} style={{ minHeight: 70 }} value={st.edits[`${i}:${b.text}`] ?? b.text} onChange={(e) => setSt((s) => (s ? { ...s, edits: { ...s.edits, [`${i}:${b.text}`]: e.target.value } } : s))} /></div>
                 ) : b.t === "h" ? <h3 key={i}>{b.text}</h3> : null))}
               </div>

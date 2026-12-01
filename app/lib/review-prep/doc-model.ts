@@ -3,7 +3,7 @@ export type Block =
   | { t: "title"; text: string }
   | { t: "to"; text: string }
   | { t: "h"; text: string }
-  | { t: "p"; text: string; id?: string }
+  | { t: "p"; text: string; id?: string; ai?: boolean; check?: string[] }
   | { t: "kv"; k: string; v: string }
   | { t: "note"; text: string }
   | { t: "sign"; lines: string[] };

@@ -9,51 +9,51 @@ source_options:
   - { v: heard, label: "전해 들었어요" }
 
 common:
-  - { id: relation, label: "신청인과 어떤 관계인가요", type: text, required: true }
-  - { id: known_period, label: "알고 지낸 기간", doc: "알고 지낸 기간", type: text, help: "예: 2019년부터 약 6년" }
-  - { id: meet_freq, label: "얼마나 자주 만나거나 함께 일하나요", doc: "만나는 빈도", type: text }
-  - { id: changes, label: "사건 이후 달라진 행동 — 직접 보거나 기록으로 확인한 것", type: facts }
-  - { id: leave_impact, label: "신청인이 출국하면 누구에게 어떤 영향이 있나요(구체적으로)", type: longtext }
-  - { id: request, label: "출입국에 바라는 점", type: longtext, help: "결과를 단정하는 표현 대신 사정을 살펴 달라는 부탁으로 적어 주세요." }
+  - { id: relation, label: "신청인과 어떤 관계인가요", type: text, required: true, ph: "예: 어머니" }
+  - { id: known_period, label: "알고 지낸 기간", doc: "알고 지낸 기간", type: text, help: "예: 2019년부터 약 6년", ph: "예: 2019년부터 약 6년" }
+  - { id: meet_freq, label: "얼마나 자주 만나거나 함께 일하나요", doc: "만나는 빈도", type: text, ph: "예: 같은 집에서 매일" }
+  - { id: changes, label: "사건 이후 달라진 행동 — 직접 보거나 기록으로 확인한 것", type: facts, ph: "예: 사건 뒤 매일 통근버스를 탐" }
+  - { id: leave_impact, label: "신청인이 출국하면 누구에게 어떤 영향이 있나요(구체적으로)", type: longtext, ph: "예: 제 병원 동행을 해 줄 사람이 없음" }
+  - { id: request, label: "출입국에 바라는 점", type: longtext, help: "결과를 단정하는 표현 대신 사정을 살펴 달라는 부탁으로 적어 주세요.", ph: "예: 가족 사정을 살펴 주시기 바람" }
 
 roles:
   - id: parent
     label: "부모"
     questions:
       - { id: live_together, label: "함께 살고 있나요", doc: "동거 여부", type: single, options: [{ v: yes, label: "함께 삶" }, { v: no, label: "따로 삶" }] }
-      - { id: support, label: "신청인에게서 받는 부양(생활비·집안일 등)", doc: "신청인에게서 받는 부양", type: longtext }
-      - { id: hospital_freq, label: "병원 동행·간병을 얼마나 자주 받나요", doc: "병원 동행·간병 빈도", type: text }
-      - { id: alt_guardian, label: "신청인 대신 돌봐 줄 사람이 있나요", doc: "대신 돌봐 줄 사람", type: longtext }
+      - { id: support, label: "신청인에게서 받는 부양(생활비·집안일 등)", doc: "신청인에게서 받는 부양", type: longtext, ph: "예: 생활비 매달 보내 줌, 장보기" }
+      - { id: hospital_freq, label: "병원 동행·간병을 얼마나 자주 받나요", doc: "병원 동행·간병 빈도", type: text, ph: "예: 한 달에 두 번" }
+      - { id: alt_guardian, label: "신청인 대신 돌봐 줄 사람이 있나요", doc: "대신 돌봐 줄 사람", type: longtext, ph: "예: 다른 자녀는 외국에 삶" }
   - id: spouse
     label: "배우자"
     questions:
-      - { id: life_together, label: "함께 생활하는 모습(주거·일과)", doc: "함께 생활하는 모습", type: longtext }
-      - { id: childcare_share, label: "자녀 양육을 어떻게 나눠 하나요", doc: "자녀 양육 분담", type: longtext }
-      - { id: living_cost, label: "생활비는 어떻게 마련하나요", doc: "생활비 마련", type: longtext }
-      - { id: daily_change, label: "신청인이 출국하면 바뀌는 일상", doc: "신청인 출국 시 바뀌는 일상", type: longtext }
+      - { id: life_together, label: "함께 생활하는 모습(주거·일과)", doc: "함께 생활하는 모습", type: longtext, ph: "예: 같은 집, 맞벌이" }
+      - { id: childcare_share, label: "자녀 양육을 어떻게 나눠 하나요", doc: "자녀 양육 분담", type: longtext, ph: "예: 아이 등하원은 남편 담당" }
+      - { id: living_cost, label: "생활비는 어떻게 마련하나요", doc: "생활비 마련", type: longtext, ph: "예: 둘이 같이 벎" }
+      - { id: daily_change, label: "신청인이 출국하면 바뀌는 일상", doc: "신청인 출국 시 바뀌는 일상", type: longtext, ph: "예: 아이 등하원할 사람이 없음" }
   - id: family
     label: "성인 자녀·그 밖의 가족"
     questions:
-      - { id: care_support, label: "신청인이 실제로 하는 돌봄·생계 지원", doc: "신청인이 하는 돌봄·생계 지원", type: longtext }
-      - { id: alt_family, label: "대신할 가족이 있나요(없다면 이유)", doc: "대신할 가족", type: longtext }
+      - { id: care_support, label: "신청인이 실제로 하는 돌봄·생계 지원", doc: "신청인이 하는 돌봄·생계 지원", type: longtext, ph: "예: 아버지 투석 병원 동행" }
+      - { id: alt_family, label: "대신할 가족이 있나요(없다면 이유)", doc: "대신할 가족", type: longtext, ph: "예: 형제 없음" }
   - id: coworker
     label: "직장동료"
     questions:
-      - { id: work_period, label: "함께 일한 기간", doc: "함께 일한 기간", type: text }
-      - { id: seen_measures, label: "직접 본 변화(통근 수단 변경·운전 업무 중단 등)", doc: "직접 본 변화", type: facts }
+      - { id: work_period, label: "함께 일한 기간", doc: "함께 일한 기간", type: text, ph: "예: 2022년부터 같은 팀" }
+      - { id: seen_measures, label: "직접 본 변화(통근 수단 변경·운전 업무 중단 등)", doc: "직접 본 변화", type: facts, ph: "예: 매일 회사 셔틀로 출근하는 것을 봄" }
   - id: employer
     label: "고용주·인사담당자"
     questions:
-      - { id: duty, label: "신청인이 맡은 업무", doc: "신청인의 담당 업무", type: longtext }
-      - { id: measure_dates, label: "직무 변경·배차 제외를 시행한 날짜", doc: "직무 변경·배차 제외 시행일", type: text, help: "실제로 시행한 날짜만 적어 주세요." }
-      - { id: company_records, label: "확인할 수 있는 회사 기록(배차표·인사발령 등)", doc: "확인할 수 있는 회사 기록", type: longtext }
-      - { id: work_impact, label: "체류가 끊기면 업무에 생기는 영향", doc: "체류가 끊길 때 업무 영향", type: longtext }
+      - { id: duty, label: "신청인이 맡은 업무", doc: "신청인의 담당 업무", type: longtext, ph: "예: 생산라인 검사 담당" }
+      - { id: measure_dates, label: "직무 변경·배차 제외를 시행한 날짜", doc: "직무 변경·배차 제외 시행일", type: text, help: "실제로 시행한 날짜만 적어 주세요.", ph: "예: 2026-10-10 배차 제외" }
+      - { id: company_records, label: "확인할 수 있는 회사 기록(배차표·인사발령 등)", doc: "확인할 수 있는 회사 기록", type: longtext, ph: "예: 배차표, 인사발령 공문" }
+      - { id: work_impact, label: "체류가 끊기면 업무에 생기는 영향", doc: "체류가 끊길 때 업무 영향", type: longtext, ph: "예: 숙련 검사자 1명 공백" }
   - id: friend
     label: "친구·지인"
     questions:
-      - { id: contact_freq, label: "얼마나 자주 만나나요", doc: "만나는 빈도", type: text }
-      - { id: accompanied, label: "실제로 함께하거나 확인한 조치", doc: "함께하거나 확인한 조치", type: facts }
-      - { id: ongoing_support, label: "앞으로 계속 도울 수 있는 일", doc: "앞으로 도울 수 있는 일", type: longtext }
+      - { id: contact_freq, label: "얼마나 자주 만나나요", doc: "만나는 빈도", type: text, ph: "예: 주 1회" }
+      - { id: accompanied, label: "실제로 함께하거나 확인한 조치", doc: "함께하거나 확인한 조치", type: facts, ph: "예: 상담센터에 같이 감" }
+      - { id: ongoing_support, label: "앞으로 계속 도울 수 있는 일", doc: "앞으로 도울 수 있는 일", type: longtext, ph: "예: 출퇴근 차량 동승" }
 
 # 탄원인 유형에서 빼는 대상(지침 2절): 가정폭력·스토킹·성범죄 유형이 선택되면 신청인 화면에 경고를 띄운다
 victim_warning: "피해자에게 탄원서를 부탁하거나 직접 연락하지 마세요. 접근·연락 제한 명령이 있으면 반드시 지켜야 합니다."

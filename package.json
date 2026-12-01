@@ -12,6 +12,7 @@
     "nocite:gate": "node scripts/nocite-src.mjs && node scripts/nocite-gate.mjs .next/server/app"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.15.0",
     "gray-matter": "^4.0.3",
     "next": "16.2.4",
     "react": "19.2.4",
