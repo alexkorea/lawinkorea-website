@@ -199,7 +199,8 @@ export async function POST(req: Request) {
   }
 
   const clean = (t: string) => {
-    let text = t.replace(/[\u200b-\u200d\ufeff]/g, "").replace(/\{\s*신청인\s*\}/g, "{신청인}").replace(/\{\s*탄원인\s*\}/g, "{탄원인}");
+    // LAW-I18N-1201: 외국어 입력의 천 단위 점(7.000.000)을 한국어 문서 표기(7,000,000)로
+    let text = t.replace(/[\u200b-\u200d\ufeff]/g, "").replace(/(?<![\d.])(\d{1,3})((?:\.\d{3})+)(?![\d.])/g, (_m, a: string, b: string) => a + b.replace(/\./g, ",")).replace(/\{\s*신청인\s*\}/g, "{신청인}").replace(/\{\s*탄원인\s*\}/g, "{탄원인}");
     // 반성문은 본인 1인칭 — 모델이 {신청인}을 주어로 쓰면 '저'로 바꾼다
     if (pr.kind === "statement") text = text.replace(/\{신청인\}(은|는)/g, "저는").replace(/\{신청인\}(이|가)/g, "제가").replace(/\{신청인\}의/g, "저의").replace(/\{신청인\}(을|를)/g, "저를").replace(/\{신청인\}에게/g, "저에게").replace(/\{신청인\}/g, "저");
     return parseOutput(text, [...(foreign ? [SRC_KO] : []), ...req2.sections.map((s) => s.id)]);
