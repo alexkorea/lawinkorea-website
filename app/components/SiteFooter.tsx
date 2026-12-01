@@ -94,6 +94,8 @@ function SiteFooter__Raw() {
           <nav style={{ display: "flex", flexDirection: "column" as const, gap: 0 }}>
             {[
               { href: `${base}/`, label: t.about },
+              // LAW-PUB-1201: 사범심사 준비 도구(1차 한국어만)
+              ...(locale === "ko" ? [{ href: "/ko/review-prep", label: "사범심사 준비" }] : []),
               { href: `${base}/offenses`, label: t.offenses },
               { href: `${base}/dispositions`, label: t.dispositions },
               { href: `${base}/cases`, label: t.cases },

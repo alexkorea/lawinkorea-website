@@ -101,6 +101,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
+  // LAW-PUB-1201(보스 msg 8788): 사범심사 준비 도구 3쪽 — 1차 한국어만(hreflang ko + x-default). 탄원인 write·관리 admin 은 noindex 라 제외.
+  for (const page of ["/review-prep", "/review-prep/statement", "/review-prep/petition"]) {
+    entries.push({
+      url: `${baseUrl}/ko${page}`,
+      ...(PAGE_LASTMOD[page] ? { lastModified: new Date(PAGE_LASTMOD[page]) } : {}),
+      changeFrequency: "monthly",
+      priority: 0.8,
+      alternates: { languages: languagesFor(page, ["ko"]) },
+    });
+  }
+
   // 블로그 글 — 언어별 전체 수록 (기존 사이트맵에서 누락돼 있던 부분)
   for (const post of BLOG_POSTS_DATA) {
     const path = `/blog/${post.slug}`;

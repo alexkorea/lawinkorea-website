@@ -36,7 +36,10 @@
   "/dispositions/visa-denial",
   "/situations/immigration-summons",
   "/situations/family-in-detention",
-  "/situations/departure-order-received"
+  "/situations/departure-order-received",
+  "/review-prep",
+  "/review-prep/statement",
+  "/review-prep/petition"
  ],
  "extra": {
   "/immigration-offense-review": [

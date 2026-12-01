@@ -69,6 +69,9 @@ function SiteHeader__Raw() {
     { key: "blog", href: `${base}/blog`, match: "/blog" },
   ];
 
+  // LAW-PUB-1201(보스 msg 8788): '사범심사 준비'(도구) — '사범심사' 바로 옆. 도구는 1차 한국어만이라 ko 에만 건다.
+  const prep = locale === "ko" ? { href: "/ko/review-prep", match: "/review-prep", label: "사범심사 준비" } : null;
+
   const isActive = (item: { key: NavKey; match: string }) =>
     item.key === "home" ? new RegExp(item.match).test(pathname) : pathname.includes(item.match);
 
@@ -141,6 +144,16 @@ function SiteHeader__Raw() {
                 >
                   {t[item.key]}
                 </Link>
+                {item.key === "review" && prep && (
+                  <Link
+                    href={prep.href}
+                    className={`site-nav-link${pathname.includes(prep.match) ? " is-active" : ""}`}
+                    aria-current={pathname.includes(prep.match) ? "page" : undefined}
+                    data-nav="review-prep"
+                  >
+                    {prep.label}
+                  </Link>
+                )}
                 {/* QA1103-FIX 5(맥7 2026-11-04) — '사건 유형'·'받은 처분' 드롭다운. 마우스 올림·클릭·키보드(Enter/Space·Esc) 모두 연다 */}
                 {item.key === "review" &&
                   megaGroups.map((g) => (
@@ -262,6 +275,16 @@ function SiteHeader__Raw() {
               >
                 {t[item.key]}
               </Link>
+              {item.key === "review" && prep && (
+                <Link
+                  href={prep.href}
+                  className={`drawer-link${pathname.includes(prep.match) ? " is-active" : ""}`}
+                  aria-current={pathname.includes(prep.match) ? "page" : undefined}
+                  data-nav="review-prep"
+                >
+                  {prep.label}
+                </Link>
+              )}
               {item.key === "review" &&
                 megaGroups.map((g) => (
                   <details key={g} className="drawer-group">
