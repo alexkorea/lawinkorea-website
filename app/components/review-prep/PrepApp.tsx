@@ -2,7 +2,8 @@
 import "./rp.css";
 import { useEffect, useMemo, useState } from "react";
 import { RULES, evalCond, caseQuestionPlan, buildChecklist, needsVictimWarning, PETITION, TIER_LABEL, type PrepState, type Question, type Child, emptyPrep, EDU_Q, isCriminal, eduCards, childList, childName, childOpt, hiddenRoles, petitionLinks, selectedCases } from "../../lib/review-prep/rules";
-import { loadPrep, savePrep, clearAll } from "../../lib/review-prep/store";
+import { loadPrep, savePrep, clearAll, clearApp, appSavedAt, pauseSaving, KEEP_DAYS } from "../../lib/review-prep/store";
+import { useResume } from "./Resume";
 import { composeChecklist, isDisputed } from "../../lib/review-prep/compose";
 import { Field, UrgentPanel, Downloads, StatusSelect } from "./ui";
 
@@ -17,6 +18,7 @@ export default function PrepApp() {
   const [p, setP] = useState<PrepState>(emptyPrep());
   const [ready, setReady] = useState(false);
   const [step, setStep] = useState<Step>("situation");
+  const resume = useResume("app", appSavedAt, clearApp);
   useEffect(() => {
     const s = loadPrep();
     setP(s);
@@ -47,8 +49,11 @@ export default function PrepApp() {
         <a className="rp-tool" href="/ko/review-prep/statement"><b>② 반성문 쓰기</b>입력한 사실로 한국어 문서 만들기</a>
         <a className="rp-tool" href="/ko/review-prep/petition"><b>③ 탄원서 요청</b>작성자별 링크 보내기</a>
       </div>
-      <p className="rp-banner info">입력한 내용은 이 기기(브라우저)에만 저장되고 서버로 보내지 않습니다. 여권번호·외국인등록번호나 판결문·진료기록 원본은 넣지 마세요. <button type="button" className="rp-btn sub" style={{ minHeight: 40, padding: "4px 12px", marginLeft: 6 }} onClick={() => { if (confirm("이 기기에 저장된 입력을 모두 지울까요?")) { clearAll(); setP(emptyPrep()); setStep("situation"); } }}>이 기기에서 지우기</button></p>
+      <p className="rp-banner info">입력한 내용은 이 기기(브라우저)에만 저장되고 서버로 보내지 않습니다. 마지막 수정 후 {KEEP_DAYS}일이 지나면 자동으로 지워집니다. 여권번호·외국인등록번호나 판결문·진료기록 원본은 넣지 마세요. <button type="button" className="rp-btn sub" style={{ minHeight: 40, padding: "4px 12px", marginLeft: 6 }} onClick={() => { if (confirm("이 기기에 저장된 입력을 모두 지울까요?")) { clearAll(); setP(emptyPrep()); setStep("situation"); } }}>이 기기에서 지우기</button></p>
 
+      {resume.note}
+      {resume.gate}
+      {!resume.gate && <>
       <ol className="rp-steps" aria-label="진행 단계">{steps.map((s) => <li key={s} className={s === step ? "on" : ""}>{LABEL[s]}</li>)}</ol>
       {step !== "situation" && step !== "urgent" && <UrgentPanel p={p} />}
 
@@ -172,6 +177,7 @@ export default function PrepApp() {
         {idx > 0 && <button type="button" className="rp-btn sub" onClick={() => go(-1)} data-rp="prev">이전</button>}
         {step !== "result" && <button type="button" className="rp-btn" onClick={() => go(1)} disabled={step === "situation" && !p.situation} data-rp="next">{steps[idx + 1] === "result" ? "결과 보기" : "다음"}</button>}
       </div>
+      </>}
     </div>
   );
 }
@@ -295,7 +301,7 @@ function Result({ p, setP }: { p: PrepState; setP: SetP }) {
         </div>
       )}
       <h2>목록 내려받기</h2>
-      <Downloads doc={doc} />
+      <Downloads doc={doc} askClear={{ onClear: () => { clearApp(); pauseSaving(); } }} />
       <h2>다음 단계</h2>
       <div className="rp-tools">
         <a className="rp-tool" href="/ko/review-prep/statement" data-rp="to-statement"><b>반성문 쓰기</b>지금 입력한 사실을 가져와 확인·수정합니다</a>

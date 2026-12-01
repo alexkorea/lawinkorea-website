@@ -2,7 +2,8 @@
 import "./rp.css";
 import { useCallback, useEffect, useState } from "react";
 import { PETITION, emptyPrep, needsVictimWarning, hiddenRoles, petitionLinks, type PrepState } from "../../lib/review-prep/rules";
-import { loadPrep, loadOwner, saveOwner, loadStmt, type OwnerRef } from "../../lib/review-prep/store";
+import { loadPrep, loadOwner, saveOwner, loadStmt, clearApp, appSavedAt, pauseSaving, KEEP_DAYS, type OwnerRef } from "../../lib/review-prep/store";
+import { useResume } from "./Resume";
 import type { JMeta } from "../../lib/review-prep/compose";
 import { IdImport } from "./Imports";
 import { maskSensitive, maskTail } from "../../lib/review-prep/upload/mask";
@@ -41,6 +42,7 @@ export default function PetitionApp() {
   const ask = petitionLinks(p).find((l) => l.role === role);
   useEffect(() => { if (hide.includes(role) && roles[0]) setRole(roles[0].id); }, [hide.join(","), role]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const resume = useResume("app", appSavedAt, clearApp);
   useEffect(() => {
     setP(loadPrep());
     const sv = loadStmt<{ input?: { jMeta?: JMeta } }>();
@@ -121,6 +123,7 @@ export default function PetitionApp() {
     return { ...d, blocks: [...d.blocks.slice(0, i + 1), ...rows, ...d.blocks.slice(i + 1)] };
   };
 
+  if (resume.gate) return <div className="rp" id="rp-top" data-ready="1"><h1>가족·지인에게 탄원서 부탁하기</h1>{resume.note}{resume.gate}</div>;
   return (
     <div className="rp" id="rp-top" data-ready={avail === null ? "0" : "1"}>
       <nav className="rp-crumb"><a href="/ko">홈</a> &gt; <a href="/ko/review-prep">사범심사 준비 도구</a> &gt; 탄원서 요청</nav>
@@ -129,6 +132,8 @@ export default function PetitionApp() {
       <UrgentPanel p={p} />
       {needsVictimWarning(p) && <p className="rp-banner urgent" data-rp="victim-warning">{PETITION.victim_warning}</p>}
       <p className="rp-banner info">탄원인에게는 아래에 적은 <b>이름과 짧은 요약만</b> 보입니다. 반성문이나 다른 탄원인의 답변은 보이지 않습니다. 링크와 작성 내용은 <b>14일</b> 뒤 자동으로 지워지며, 아래 <b>[지금 모두 삭제]</b>로 언제든 바로 지울 수 있습니다. 탄원서를 내려받았으면 서버 사본을 바로 지우세요.</p>
+      {resume.note}
+      <p className="rp-small" data-rp="store-note">이 화면의 입력과 링크 관리 기록은 이 기기(브라우저)에만 저장되며 마지막 수정 후 {KEEP_DAYS}일이 지나면 자동으로 지워집니다.</p>
       {done && <p className="rp-banner ok" role="status" data-rp="deleted">{done}</p>}
       {avail === false && <p className="rp-banner warn" data-rp="unavailable">이 환경에서는 탄원 링크 기능이 꺼져 있습니다(검수용 미리보기에서만 동작).</p>}
 
@@ -199,7 +204,7 @@ export default function PetitionApp() {
               {open[v.id] && (
                 <div style={{ marginTop: 12 }}>
                   <DocView doc={withApplicant(open[v.id]!, maskPreview)} />
-                  <Downloads doc={withApplicant(open[v.id]!, maskDoc)} note="문안은 작성자가 확인한 그대로입니다. 고쳐야 하면 작성자에게 다시 확인을 부탁하세요." onDone={() => setDlDone((d) => ({ ...d, [v.id]: true }))} />
+                  <Downloads doc={withApplicant(open[v.id]!, maskDoc)} note="문안은 작성자가 확인한 그대로입니다. 고쳐야 하면 작성자에게 다시 확인을 부탁하세요." onDone={() => setDlDone((d) => ({ ...d, [v.id]: true }))} askClear={{ onClear: () => { clearApp(); pauseSaving(); }, note: "필요서류 확인·반성문 입력과 이 기기의 탄원 링크 관리 기록이 지워집니다(서버의 탄원서 사본은 [서버 사본 바로 지우기]·[지금 모두 삭제]로 따로 지웁니다)." }} />
                   {dlDone[v.id] && (
                     <p className="rp-banner ok" data-rp="dl-done">내려받기가 끝났습니다. 서버에 있는 사본은 더 필요 없으면 바로 지우세요.
                       <button type="button" className="rp-btn warn" style={{ marginLeft: 8 }} onClick={() => revoke(v.id, "서버 사본을 지웠습니다. 내려받은 파일은 이 기기에만 있습니다.")} data-rp="delete-server-copy">서버 사본 바로 지우기</button>

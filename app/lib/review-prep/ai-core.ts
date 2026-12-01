@@ -26,7 +26,10 @@ export type PolishResult = {
   provider: string;
   model: string;
   crossCheck?: string; // 원문 언어 대조 요약(2차 — 지금은 구조만)
-  usage?: { input: number; output: number; neurons?: number };
+  usage?: { input: number; output: number; neurons?: number; usd?: number; calls?: number };
+  /** limit = Claude 사용 한도 초과로 무료 AI 로 씀, error = Claude 오류로 무료 AI 로 씀 */
+  fallback?: "limit" | "error";
+  repeats?: { first: number; after: number; dropped: number; copiedFirst?: number; copiedAfter?: number };
 };
 
 export const PH_APPLICANT = "{신청인}";
@@ -70,6 +73,83 @@ const SEC_GUIDE: Record<string, string> = {
   request: "출입국에 드리는 부탁. 결과를 단정하거나 요구하지 않고 사정을 살펴 달라는 정중한 부탁 1~2문장.",
 };
 
+/** LAW-STORE-1201(보스 8709): 짧은 입력 → 좋은 문단 예시 3쌍. 사실은 입력 그대로, '왜 의미 있는지·누가 어떤 어려움'만 덧붙인다. */
+export const FEWSHOT = [
+  "〈예시 1 — 재발방지 조치〉\n입력: 차 열쇠는 아내가 보관 / 통근버스로 출퇴근\n좋은 문단: 저는 차 열쇠를 아내에게 맡겨 두어, 제 판단만으로는 운전대를 잡을 수 없도록 하였습니다. 출퇴근도 통근버스로 하고 있어 평소 생활에서 제가 차를 몰아야 할 일이 생기지 않습니다. 운전을 결심하는 순간에 다른 사람의 손을 거치도록 바꾸어 둔 것이어서, 같은 일이 다시 일어날 수 있는 상황 자체를 줄이고 있습니다.",
+  "〈예시 2 — 체류 사정(반성문)〉\n입력: 한국에 같이 사는 어머니 신장 투석, 병원 동행은 저만 가능\n좋은 문단: 저는 한국에서 어머니와 함께 살며 어머니를 돌보고 있습니다. 어머니는 신장 투석 치료를 받고 계신데, 병원에 모시고 갈 수 있는 가족은 저 한 사람뿐입니다. 제가 출국하게 되면 어머니는 정해진 치료를 받으러 다니는 일부터 어려워지고, 곁에서 돌볼 사람도 없게 됩니다.",
+  "〈예시 3 — 출국 시 영향(직장 동료 탄원서)〉\n입력: 같은 라인에서 함께 일함, 빠지면 야간조 인원 부족\n좋은 문단: 저는 신청인과 같은 라인에서 함께 일하고 있습니다. 신청인이 출국하게 되면 야간조 인원이 모자라 남은 동료들이 그 자리를 나누어 맡아야 합니다. 함께 일하는 사람으로서, 신청인이 빠진 자리가 곧바로 동료들의 부담으로 이어진다는 점을 말씀드립니다.",
+].join("\n\n");
+
+// ── 반복 표현 검사(LAW-STORE-1201) ─────────────────────────────────────────
+const eoj = (s: string) => s.replace(/[^\p{L}\p{N}\s{}]/gu, " ").split(/\s+/).filter(Boolean);
+const nz = (s: string) => s.replace(/[^\p{L}\p{N}]/gu, "");
+/** 출력 문장들 사이에서 되풀이된 표현(3어절 이상 같은 연쇄, 또는 띄어쓰기 빼고 14자 이상 같은 부분)을 찾는다. 입력 사실에 있는 표현은 제외. */
+export function findRepeats(paras: string[], corpus: string): string[] {
+  const sents = paras.flatMap(splitSentences);
+  const C = nz(corpus);
+  const seen = new Map<string, number>();
+  const out = new Set<string>();
+  sents.forEach((s, si) => {
+    const w = eoj(s);
+    const mine = new Set<string>();
+    for (let i = 0; i + 3 <= w.length; i++) {
+      const seq = w.slice(i, i + 3);
+      const key = seq.join(" ");
+      if (nz(key).length < 9 || !seq.some((x) => x.length >= 3) || C.includes(nz(key)) || /\{/.test(key)) continue;
+      if (mine.has(key)) continue;
+      mine.add(key);
+      const prev = seen.get(key);
+      if (prev !== undefined && prev !== si) out.add(key); else seen.set(key, si);
+    }
+  });
+  // 띄어쓰기만 다른 긴 공통 부분(14자 이상)
+  const N = sents.map(nz);
+  for (let a = 0; a < N.length; a++) for (let b = a + 1; b < N.length; b++) {
+    const x = N[a], y = N[b];
+    for (let i = 0; i + 14 <= x.length; i++) {
+      const sub = x.slice(i, i + 14);
+      if (y.includes(sub) && !C.includes(sub)) { out.add(sub); break; }
+    }
+  }
+  // 겹치는 조각은 긴 것 하나만
+  const arr = Array.from(out);
+  return arr.filter((k) => !arr.some((o) => o !== k && nz(o).includes(nz(k)) && nz(o).length > nz(k).length)).slice(0, 8);
+}
+/** 예시(FEWSHOT) 문장을 그대로 베낀 부분(띄어쓰기 빼고 16자 이상, 입력에 없는 것) */
+export function copiedFromExamples(paras: string[], corpus: string): string[] {
+  const ex = nz(FEWSHOT.split("\n").filter((l) => l.startsWith("좋은 문단:")).join(""));
+  const C = nz(corpus);
+  const out = new Set<string>();
+  for (const s of paras.flatMap(splitSentences)) {
+    const x = nz(s);
+    for (let i = 0; i + 16 <= x.length; i++) { const sub = x.slice(i, i + 16); if (ex.includes(sub) && !C.includes(sub)) { out.add(s.slice(0, 40)); break; } }
+  }
+  return Array.from(out).slice(0, 5);
+}
+/** 다시 쓰기 뒤에도 남은 반복: 뒤에 나온 문장 중 반복 표현을 담고 숫자가 없는 문장을 뺀다(절에 문장이 하나뿐이면 둔다). */
+export function dropRepeats(sections: Record<string, string[]>, reps: string[]): { sections: Record<string, string[]>; dropped: number } {
+  if (!reps.length) return { sections, dropped: 0 };
+  const firstSeen = new Set<string>();
+  let dropped = 0;
+  const res: Record<string, string[]> = {};
+  for (const [id, paras] of Object.entries(sections)) {
+    const total = paras.flatMap(splitSentences).length;
+    let kept = 0;
+    res[id] = paras.map((p) => splitSentences(p).filter((s) => {
+      const n = nz(s);
+      const hit = reps.filter((r) => n.includes(nz(r)));
+      if (!hit.length) { kept++; return true; }
+      const fresh = hit.some((r) => !firstSeen.has(r));
+      hit.forEach((r) => firstSeen.add(r));
+      if (fresh || /\d/.test(s) || (kept === 0 && total <= 1)) { kept++; return true; }
+      dropped++;
+      return false;
+    }).join(" ")).filter(Boolean);
+    if (!res[id].length) res[id] = paras;
+  }
+  return { sections: res, dropped };
+}
+
 export function buildPrompt(req: PolishRequest): { system: string; user: string } {
   const who = req.kind === "statement"
     ? "신청인 본인이 관할 출입국·외국인관서장에게 내는 반성문"
@@ -97,6 +177,10 @@ export function buildPrompt(req: PolishRequest): { system: string; user: string 
     rules.push("11. 이 사건은 수사·재판 중이거나 본인이 사실을 다투고 있습니다. 혐의를 인정하거나 반성·사죄·범행·잘못을 인정하는 표현을 쓰지 말고, 입력에 적힌 '직접 확인한 사실'만 중립적으로 쓰세요.");
   if (req.kind === "petition")
     rules.push("10. 탄원인 1인칭('저는')으로 쓰고, 탄원인이 직접 보지 않은 일을 본 것처럼 쓰지 마세요.");
+  rules.push("12. 같은 표현·같은 문장 틀을 문서 안에서 두 번 이상 쓰지 마세요(예: '…의 중요성을 다시 한번 깨닫게 해주었습니다', '이러한 조치들은 저에게 …'를 여러 절에서 되풀이). 같은 사실을 여러 절에 되풀이하지 말고, 절마다 그 절에서만 할 수 있는 말을 쓰세요. 막연한 다짐('더욱 책임감 있게 행동하겠습니다')보다 입력된 구체적 사실을 쓰세요.");
+  rules.push("13. 짧은 입력을 풀어 쓰는 방법: ① 입력된 사실을 그대로 분명하게 쓰고 ② 그 사실이 왜 의미 있는지 — 재발방지 조치는 '어떤 위험 상황을 어떻게 막는지', 체류 사정은 '출국하면 누가 어떤 구체적 어려움을 겪는지' — 를 입력된 사실에서 바로 따라 나오는 범위에서 설명합니다. 이 설명에도 새 사실(새 사람, 새 장소, 새 날짜·기간, 새 행동, 새 진단·병명)은 넣지 않습니다.");
+  rules.push("14. 이 규칙들을 문서에 드러내지 마세요. 예정인 일은 그냥 예정으로 쓰면 되고, '완료되었다고 말씀드리지 않겠습니다', '예정된 일로 구분하여 두겠습니다', '확인한 범위를 넘어 단정하여 적지 않았습니다', '입력하신 대로' 같은, 글을 어떻게 썼는지 설명하는 문장은 쓰지 마세요.");
+  rules.push(`아래는 짧은 입력을 좋은 문단으로 바꾼 예시입니다. 문장을 쓰는 방식만 참고하세요. 예시의 사실과 문장(예: '…다니는 일부터 어려워지고', '상황 자체를 줄이고 있습니다')을 그대로 옮기지 말고, 이 문서의 입력에 맞는 새 문장을 쓰세요.\n${FEWSHOT}`);
   rules.push("분량: 문서 전체 본문 900~1,600자(A4 1~1.5쪽). 절마다 1~3문단.");
   rules.push("출력 형식(절 순서 그대로, 각 절 첫 줄은 [절id]만):\n[절id]\n문단\n\n문단\n[다음 절id]\n문단");
   if (req.variant) rules.push(`다시 쓰기 ${req.variant}회차: 사실은 그대로 두고 문장 표현만 앞과 다르게 쓰세요.`);
@@ -131,14 +215,15 @@ const norm = (s: string) => s.replace(/[\s,]/g, "");
 const QUAL = /아직|예정|않았|않은|않고|진행 중|진행하고|진행하는|하겠|할 것|계획|일부|협의|받고 있|하고 있|중입니다/;
 
 // 완료·합의·전액 주장 — 입력에도 같은 주장이 있어야 한다
-const CLAIMS: { k: string; re: RegExp }[] = [
+const CLAIMS: { k: string; re: RegExp; src?: RegExp }[] = [
   { k: "합의", re: /합의(하였|했|를 (마쳤|하였|했)|가 (이루어|성립|되었)|서를 (작성|받|썼))/ },
   { k: "변제·배상", re: /(변제|반환|배상|상환|보상)(하였|했|을 (마쳤|완료|하였)|되었|금을 (지급|전달|드렸))|갚았/ },
   { k: "전액", re: /전액|모두 (갚|변제|배상|반환|상환)|완전히 (갚|변제|배상|회복)|남김없이/ },
   { k: "공탁", re: /공탁(하였|했|을 (마쳤|하였|했)|금을 (납부|냈))/ },
   { k: "치료·교육 완료", re: /이수(하였|했|를 마|를 완료)|수료|완치|(치료|교육|상담|프로그램)(을|를)? ?(모두 )?(마쳤|끝냈|끝마쳤|받았|완료)/ },
   { k: "차량 처분 완료", re: /(매각|이전등록|인도|명의 ?이전)(을|를|이|가)? ?(마쳤|마치었|완료|끝났|끝냈|하였|했|되었)|(매각|처분)(함으로써|하여|해서|한 뒤|한 후)|차(량)?(을|를)? (팔았|팔아|처분하였|처분했|넘겼|매각하였|매각했)|소유가 아니|소유권(이|을)? ?(넘|이전)|명의(가|를)? ?(넘|바뀌|이전)/ },
-  { k: "직장 조치", re: /(배차|직무|부서|업무|보직)[^.]{0,14}(제외|변경|바뀌|바꾸|전환|이동|배치)(되었|하였|했|었|됐)/ },
+  // src: 입력은 '2026-10-10 배차 제외, 검사 전담 발령'처럼 명사형으로 적히는 일이 많다(LAW-STORE-1201 오탐 수정)
+  { k: "직장 조치", re: /(배차|직무|부서|업무|보직)[^.]{0,14}(제외|변경|바뀌|바꾸|전환|이동|배치)(되었|하였|했|었|됐)/, src: /(배차|직무|부서|업무|보직)\s?(에서\s?)?(제외|변경|전환|이동|배치)(?!\s?(예정|검토|협의))|전담\s?발령/ },
   { k: "완료", re: /완료(하였|했|되었|됐|하여|된)|마무리(하였|했|되었)/ },
 ];
 const RESULT_TERMS = /벌금|집행유예|징역|금고|기소유예|선고유예|무혐의|불기소|혐의없음|약식명령|구약식|보호관찰|사회봉사|수강명령|판결|선고|과태료|범칙금|면허 ?(취소|정지)|강제퇴거|출국명령|출국권고/g;
@@ -189,10 +274,15 @@ export function checkSentence(s: string, g: GuardCtx): string[] {
   for (const w of hits(MONEY_WORD, s)) if (!Cn.includes(norm(w))) { why.push(`입력에 없는 금액(${w})`); break; }
   for (const w of hits(REL_DATE, s)) if (!C.includes(w)) { why.push(`입력에 없는 날짜 표현(${w})`); break; }
   for (const w of hits(KO_COUNT, s)) if (!Cn.includes(norm(w))) { why.push(`입력에 없는 횟수·기간(${w})`); break; }
-  // 가족관계
+  // 가족관계 — LAW-STORE-1201: 입력에 자녀(아들·딸·자녀·아이)가 있으면 '아이·자녀'는 같은 사람으로 본다.
+  //   반성문에서는 신청인 본인이 그 자녀의 부모이므로 '아버지·어머니·부모'(본인을 가리킴)도 허용.
+  const hasChild = /아들|딸|자녀|아이/.test(C);
   for (const w of hits(REL_WORDS, s)) {
     const base = REL_NORM[w] || w;
-    if (!C.includes(base) && !C.includes(w)) { why.push(`입력에 없는 가족관계(${w})`); break; }
+    if (C.includes(base) || C.includes(w)) continue;
+    if (hasChild && /^(아이|아이들|자녀)$/.test(w)) continue;
+    if (hasChild && g.kind === "statement" && /^(아버지|아버님|어머니|어머님|부모|부모님|아빠|엄마)$/.test(w)) continue;
+    why.push(`입력에 없는 가족관계(${w})`); break;
   }
   // 고유명사(라틴 문자 단어·기관 이름)
   for (const w of hits(/[A-Za-z][A-Za-z0-9&.-]{1,}/g, s)) if (!C.toLowerCase().includes(w.toLowerCase())) { why.push(`입력에 없는 이름(${w})`); break; }
@@ -206,7 +296,8 @@ export function checkSentence(s: string, g: GuardCtx): string[] {
   if (!QUAL.test(s)) {
     for (const c of CLAIMS) {
       if (!c.re.test(s)) continue;
-      const src = splitSentences(C).filter((x) => c.re.test(x));
+      // 입력 사실은 줄 단위로 따로 적혀 온다 — 줄바꿈도 문장 경계로 본다(다른 줄의 '하고 있'이 섞여 '진행 중'으로 오판하지 않게)
+      const src = C.split(/\n+/).flatMap(splitSentences).filter((x) => c.re.test(x) || (!!c.src && c.src.test(x)));
       const unq = src.some((x) => !QUAL.test(x));
       if (!unq) { why.push(src.length ? `입력은 '일부·진행 중·예정'인데 완료처럼 씀(${c.k})` : `입력에 없는 ${c.k} 표현`); break; }
     }

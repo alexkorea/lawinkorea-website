@@ -5,13 +5,13 @@
 //  · SABEOM_ENABLED=1 이고 공급자(Workers AI 바인딩 또는 ANTHROPIC_API_KEY)가 있는 환경(현재 Pages preview)에서만 동작, 그 밖에는 503.
 import { NextResponse } from "next/server";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
-import { buildPrompt, parseOutput, guardOutput, type PolishRequest, type PolishResult } from "../../../lib/review-prep/ai-core";
-import { pickProvider, neuronsFor, WORKERS_MODELS, type ProviderEnv } from "../../../lib/review-prep/ai-providers";
+import { buildPrompt, parseOutput, guardOutput, findRepeats, dropRepeats, copiedFromExamples, type PolishRequest, type PolishResult } from "../../../lib/review-prep/ai-core";
+import { pickProvider, workersAi, neuronsFor, usdFor, WORKERS_MODELS, type ProviderEnv, type TextProvider, type GenOut } from "../../../lib/review-prep/ai-providers";
 
 export const dynamic = "force-dynamic";
 
 type KV = { get(k: string): Promise<string | null>; put(k: string, v: string, o?: { expirationTtl?: number }): Promise<void> };
-type Env = ProviderEnv & { SABEOM_ENABLED?: string; SABEOM_KV?: KV; AI_DAILY_CALLS?: string; AI_DAILY_NEURONS?: string };
+type Env = ProviderEnv & { SABEOM_ENABLED?: string; SABEOM_KV?: KV; AI_DAILY_CALLS?: string; AI_DAILY_NEURONS?: string; CLAUDE_DAILY_CALLS?: string; CLAUDE_MONTHLY_USD?: string };
 
 const MAX_BODY = 24 * 1024;
 const J = (body: unknown, status = 200) => NextResponse.json(body, { status, headers: { "cache-control": "no-store", "x-robots-tag": "noindex" } });
@@ -45,11 +45,19 @@ function validate(b: unknown): PolishRequest | null {
   };
 }
 
+const RESULT_ERR = (e: unknown) => (e instanceof Error ? e.message : "x");
+async function readJ<T>(kv: KV | undefined, k: string, d: T): Promise<T> {
+  if (!kv) return d;
+  try { return { ...d, ...JSON.parse((await kv.get(k)) || "{}") }; } catch { return d; }
+}
+
 export async function POST(req: Request) {
+  const t0 = Date.now();
   const e = env();
   if (!e) return J({ error: "disabled" }, 503);
-  const provider = pickProvider(e);
-  if (!provider) return J({ error: "disabled" }, 503);
+  const primary = pickProvider(e);
+  const free = e.AI ? workersAi(e) : null;
+  if (!primary && !free) return J({ error: "disabled" }, 503);
   // 같은 사이트 화면에서만
   const origin = req.headers.get("origin");
   if (!origin || new URL(origin).host !== new URL(req.url).host) return J({ error: "forbidden" }, 403);
@@ -59,45 +67,123 @@ export async function POST(req: Request) {
   try { body = JSON.parse(raw); } catch { return J({ error: "bad_request" }, 400); }
   const pr = validate(body);
   if (!pr) return J({ error: "bad_request" }, 400);
+  const qa = (body as { qa?: boolean }).qa === true;
+  // QA(전·후 비교) 전용: 무료 공급자로 강제. 유료 쪽으로 강제하는 값은 받지 않는다.
+  const forceFree = qa && (body as { provider?: string }).provider === "workers-ai";
 
-  // 일일 상한(UTC 날짜 — Workers AI 무료 할당이 00:00 UTC 에 초기화)
-  const day = new Date().toISOString().slice(0, 10);
-  const qk = `ai:q:${day}`;
+  // ── 한도(UTC 날짜) ──
+  //  · Claude: 하루 호출 수(기본 60) + 월 비용(기본 USD 20, 실제 토큰×요금으로 누적). 넘으면 무료 Workers AI 로 자동 전환.
+  //  · Workers AI: 기존 하루 40회·3,000뉴런(무료 할당 보호). 이것도 넘으면 429.
+  const now = new Date();
+  const day = now.toISOString().slice(0, 10);
+  const mon = day.slice(0, 7);
+  const qk = `ai:q:${day}`, ck = `ai:c:${day}`, mk = `ai:cm:${mon}`;
   const maxCalls = Number(e.AI_DAILY_CALLS || 40);
   const maxNeurons = Number(e.AI_DAILY_NEURONS || 3000);
-  let q = { calls: 0, neurons: 0 };
-  if (e.SABEOM_KV) { try { q = { ...q, ...JSON.parse((await e.SABEOM_KV.get(qk)) || "{}") }; } catch { /* */ } }
-  if (q.calls >= maxCalls || q.neurons >= maxNeurons) return J({ error: "quota" }, 429);
+  const cMaxCalls = Number(e.CLAUDE_DAILY_CALLS || 60);
+  const cMaxUsd = Number(e.CLAUDE_MONTHLY_USD || 20);
+  const KVS = e.SABEOM_KV;
+  const q = await readJ(KVS, qk, { calls: 0, neurons: 0 });
+  const cq = await readJ(KVS, ck, { calls: 0, usd: 0 });
+  const mq = await readJ(KVS, mk, { usd: 0 });
+  const EST_USD = 0.08; // 1건 최대 추정(다시 쓰기 포함) — 한도 직전 초과 방지
+  const claudeOk = () => cq.calls < cMaxCalls && mq.usd + EST_USD <= cMaxUsd;
+  const claudeRetryOk = () => mq.usd + EST_USD / 2 <= cMaxUsd;
+  const freeOk = () => q.calls < maxCalls && q.neurons < maxNeurons;
+  let fallback: "limit" | "error" | undefined;
+  let prov: TextProvider | null = null;
+  if (primary && primary.name === "anthropic" && !forceFree) {
+    if (claudeOk()) prov = primary; else fallback = "limit";
+  } else prov = primary && primary.name !== "anthropic" ? primary : free;
+  if (!prov) {
+    if (!free || !freeOk()) return J({ error: "quota", fallback }, 429);
+    prov = free;
+  }
+  if (prov.name === "workers-ai" && !freeOk()) return J({ error: "quota", fallback }, 429);
 
   const req2: PolishRequest = pr.only ? { ...pr, sections: pr.sections.filter((s) => s.id === pr.only) } : pr;
   const { system, user } = buildPrompt(req2);
-  let out;
-  try {
-    out = await Promise.race([
-      provider.generate({ system, user, maxTokens: pr.only ? 900 : 2600, temperature: pr.variant ? 0.7 : 0.3, model: pr.model }),
-      new Promise<never>((_, rej) => setTimeout(() => rej(new Error("timeout")), 55_000)),
-    ]);
-  } catch {
-    if (e.SABEOM_KV) await e.SABEOM_KV.put(qk, JSON.stringify({ calls: q.calls + 1, neurons: q.neurons }), { expirationTtl: 3 * 86400 }).catch(() => {});
-    return J({ error: "ai_failed" }, 502);
-  }
-  const neurons = provider.name === "workers-ai" ? neuronsFor(out.model, out.usage) : 0;
-  if (e.SABEOM_KV) await e.SABEOM_KV.put(qk, JSON.stringify({ calls: q.calls + 1, neurons: q.neurons + neurons }), { expirationTtl: 3 * 86400 }).catch(() => {});
+  const corpus = [...req2.context, ...req2.sections.flatMap((s) => s.facts)].join("\n");
+  const usage = { input: 0, output: 0, neurons: 0, usd: 0, calls: 0 };
+  // '하루 60건'은 문서(요청) 기준 — 반복 고쳐 쓰기로 한 번 더 부른 것은 건수에 더하지 않고 비용에만 더한다
+  let claudeCounted = false;
+  const count = async (p: TextProvider, o?: GenOut) => {
+    usage.calls++;
+    if (p.name === "anthropic") {
+      const usd = usdFor(o?.model || p.defaultModel, o?.usage);
+      usage.usd += usd;
+      if (!claudeCounted) { cq.calls++; claudeCounted = true; }
+      cq.usd += usd; mq.usd += usd;
+      await KVS?.put(ck, JSON.stringify(cq), { expirationTtl: 3 * 86400 }).catch(() => {});
+      await KVS?.put(mk, JSON.stringify(mq), { expirationTtl: 40 * 86400 }).catch(() => {});
+    } else {
+      const n = o ? neuronsFor(o.model, o.usage) : 0;
+      usage.neurons += n;
+      q.calls++; q.neurons += n;
+      await KVS?.put(qk, JSON.stringify(q), { expirationTtl: 3 * 86400 }).catch(() => {});
+    }
+    if (o?.usage) { usage.input += o.usage.input; usage.output += o.usage.output; }
+  };
+  const call = async (p: TextProvider, u: string, ms: number) => {
+    try {
+      const o = await Promise.race([
+        p.generate({ system, user: u, maxTokens: pr.only ? 900 : 2600, temperature: pr.variant ? 0.7 : 0.3, model: p.name === "workers-ai" ? pr.model : undefined }),
+        new Promise<never>((_, rej) => setTimeout(() => rej(new Error("timeout")), ms)),
+      ]);
+      await count(p, o);
+      return o;
+    } catch (err) { await count(p); throw err; }
+  };
 
-  let text = out.text.replace(/[\u200b-\u200d\ufeff]/g, "").replace(/\{\s*신청인\s*\}/g, "{신청인}").replace(/\{\s*탄원인\s*\}/g, "{탄원인}");
-  // 반성문은 본인 1인칭 — 모델이 {신청인}을 주어로 쓰면 '저'로 바꾼다
-  if (pr.kind === "statement") text = text.replace(/\{신청인\}(은|는)/g, "저는").replace(/\{신청인\}(이|가)/g, "제가").replace(/\{신청인\}의/g, "저의").replace(/\{신청인\}(을|를)/g, "저를").replace(/\{신청인\}에게/g, "저에게").replace(/\{신청인\}/g, "저");
-  const parsed = parseOutput(text, req2.sections.map((s) => s.id));
-  if (!Object.keys(parsed).length) return J({ error: "ai_empty" }, 502);
+  let out: GenOut | undefined;
+  let errCode = "";
+  try { out = await call(prov, user, prov.name === "anthropic" ? 45_000 : 55_000); }
+  catch (err) { errCode = RESULT_ERR(err); }
+  // Claude 실패(시간 초과·거절·오류) → 무료 Workers AI 로 한 번 더
+  if (!out && prov.name === "anthropic" && free && freeOk() && Date.now() - t0 < 50_000) {
+    fallback = "error"; prov = free;
+    try { out = await call(free, user, Math.max(10_000, 62_000 - (Date.now() - t0))); } catch (err) { errCode = RESULT_ERR(err); }
+  }
+  if (!out) return J({ error: "ai_failed", fallback, detail: qa ? errCode : undefined }, 502);
+
+  const clean = (t: string) => {
+    let text = t.replace(/[\u200b-\u200d\ufeff]/g, "").replace(/\{\s*신청인\s*\}/g, "{신청인}").replace(/\{\s*탄원인\s*\}/g, "{탄원인}");
+    // 반성문은 본인 1인칭 — 모델이 {신청인}을 주어로 쓰면 '저'로 바꾼다
+    if (pr.kind === "statement") text = text.replace(/\{신청인\}(은|는)/g, "저는").replace(/\{신청인\}(이|가)/g, "제가").replace(/\{신청인\}의/g, "저의").replace(/\{신청인\}(을|를)/g, "저를").replace(/\{신청인\}에게/g, "저에게").replace(/\{신청인\}/g, "저");
+    return parseOutput(text, req2.sections.map((s) => s.id));
+  };
+  let parsed = clean(out.text);
+  if (!Object.keys(parsed).length) return J({ error: "ai_empty", fallback }, 502);
+  // 반복 표현 검사(보스 8709): 같은 표현·문장 틀이 2번 이상이면 그 표현을 알려 주고 한 번 다시 쓴다(시간 여유가 있을 때만)
+  let reps = findRepeats(Object.values(parsed).flat(), corpus);
+  let copied = copiedFromExamples(Object.values(parsed).flat(), corpus);
+  const firstReps = reps.slice();
+  const firstCopied = copied.slice();
+  const raws = [out.text];
+  if ((reps.length || copied.length) && Date.now() - t0 < (prov.name === "anthropic" ? 30_000 : 25_000) && (prov.name === "anthropic" ? claudeRetryOk() : freeOk())) {
+    const fix = `${user}\n\n[고쳐 쓰기 요청]\n${reps.length ? `앞서 쓴 글에서 다음 표현이 문서 안에 두 번 이상 나왔습니다: ${reps.map((r) => `'${r}'`).join(", ")}\n이 표현들은 한 번만 쓰거나 다른 말로 바꾸세요. 다른 문장 틀도 되풀이하지 마세요.\n` : ""}${copied.length ? `다음 문장은 예시 문장을 거의 그대로 옮겼습니다: ${copied.map((r) => `'${r}…'`).join(", ")}\n예시를 베끼지 말고 이 문서의 입력에 맞게 새로 쓰세요.\n` : ""}같은 사실은 그대로 두고 모든 절을 처음부터 다시 쓰세요.`;
+    try {
+      const o2 = await call(prov, fix, Math.max(10_000, 60_000 - (Date.now() - t0)));
+      const p2 = clean(o2.text);
+      if (Object.keys(p2).length >= Object.keys(parsed).length) {
+        const r2 = findRepeats(Object.values(p2).flat(), corpus);
+        const c2 = copiedFromExamples(Object.values(p2).flat(), corpus);
+        if (r2.length + c2.length <= reps.length + copied.length) { parsed = p2; reps = r2; copied = c2; out = o2; raws.push(o2.text); }
+      }
+    } catch { /* 첫 결과로 계속 */ }
+  }
+  const dr = dropRepeats(parsed, reps);
+  parsed = dr.sections;
   const g = guardOutput(req2, parsed);
   const res: PolishResult = {
-    sections: g.sections, flagged: g.flagged, provider: provider.name, model: out.model,
-    usage: out.usage ? { ...out.usage, neurons } : undefined,
+    sections: g.sections, flagged: g.flagged, provider: prov.name, model: out.model, fallback,
+    usage: { input: usage.input, output: usage.output, neurons: usage.neurons, usd: Math.round(usage.usd * 1e6) / 1e6, calls: usage.calls },
+    repeats: { first: firstReps.length, after: reps.length, dropped: dr.dropped, copiedFirst: firstCopied.length, copiedAfter: copied.length },
     // 원문 언어 대조 요약 — 2차(다국어 화면)에서 채운다. 지금은 자리만.
     crossCheck: pr.srcLang === "other" ? "" : undefined,
   };
   // QA(모델 비교·보고서)용: 요청한 브라우저에만 가드 전 원문을 함께 돌려준다(저장 안 함)
-  return J((body as { qa?: boolean }).qa === true ? { ...res, raw: out.text } : res);
+  return J(qa ? { ...res, raw: raws[raws.length - 1], raws, firstRepeats: firstReps, firstCopied, ms: Date.now() - t0 } : res);
 }
 
 export async function GET() { return J({ error: "method" }, 405); }

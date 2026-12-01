@@ -120,9 +120,15 @@ function save(blob: Blob, name: string) {
 }
 const stamp = () => { const d = new Date(); return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`; };
 
-export function Downloads({ doc, disabled, note, onDone }: { doc: Doc; disabled?: boolean; note?: string; onDone?: (kind: "docx" | "pdf") => void }) {
+// LAW-STORE-1201: 내려받은 직후 '이 기기에 저장된 입력을 지울까요?'를 한 화면에서 한 번만 묻는다(여러 Downloads 가 있어도)
+let askedAfterDl = false;
+export type AskClear = { onClear: () => void; note?: string };
+
+export function Downloads({ doc, disabled, note, onDone, askClear }: { doc: Doc; disabled?: boolean; note?: string; onDone?: (kind: "docx" | "pdf") => void; askClear?: AskClear }) {
   const [busy, setBusy] = useState<string>("");
   const [msg, setMsg] = useState<string>("");
+  const [ask, setAsk] = useState<"" | "ask" | "done">("");
+  const afterDl = () => { if (askClear && !askedAfterDl) { askedAfterDl = true; setAsk("ask"); } };
   const base = `${doc.fileBase}_${doc.draft ? "초안" : "최종본"}_${stamp()}`;
   async function word() {
     setBusy("docx"); setMsg("");
@@ -131,7 +137,7 @@ export function Downloads({ doc, disabled, note, onDone }: { doc: Doc; disabled?
       let font: Uint8Array | null = null;
       try { font = await loadFont(); } catch { setMsg("글꼴을 받지 못해 글꼴 없이 만들었습니다(한글은 컴퓨터 기본 글꼴로 보입니다)."); }
       save(await buildDocx(doc, font), base + ".docx");
-      onDone?.("docx");
+      onDone?.("docx"); afterDl();
     } catch { setMsg("Word 파일을 만들지 못했습니다. 작성 내용은 그대로 남아 있으니 다시 눌러 주세요."); }
     setBusy("");
   }
@@ -140,7 +146,7 @@ export function Downloads({ doc, disabled, note, onDone }: { doc: Doc; disabled?
     try {
       const { buildPdf } = await import("../../lib/review-prep/pdf");
       save(await buildPdf(doc), base + ".pdf");
-      onDone?.("pdf");
+      onDone?.("pdf"); afterDl();
     } catch { setMsg("PDF 를 만들지 못했습니다. 작성 내용은 그대로 남아 있으니 다시 누르거나 Word 로 내려받아 주세요."); }
     setBusy("");
   }
@@ -152,6 +158,17 @@ export function Downloads({ doc, disabled, note, onDone }: { doc: Doc; disabled?
       </div>
       {note && <p className="rp-small">{note}</p>}
       {msg && <p className="rp-banner warn" role="status">{msg}</p>}
+      {ask === "ask" && askClear && (
+        <div className="rp-card rp-askclear" data-rp="ask-clear" role="alertdialog" aria-labelledby="rp-ask-h">
+          <b id="rp-ask-h">이 기기에 저장된 입력을 지울까요?</b>
+          <p className="rp-help" style={{ margin: "4px 0 0" }}>내려받은 파일은 그대로 남습니다. 다른 사람과 함께 쓰는 기기라면 지우는 것이 안전합니다.{askClear.note ? ` ${askClear.note}` : ""}</p>
+          <div className="rp-btns">
+            <button type="button" className="rp-btn warn" data-rp="ask-clear-yes" onClick={() => { askClear.onClear(); setAsk("done"); }}>지우기</button>
+            <button type="button" className="rp-btn sub" data-rp="ask-clear-later" onClick={() => setAsk("")}>나중에</button>
+          </div>
+        </div>
+      )}
+      {ask === "done" && <p className="rp-banner ok" data-rp="ask-clear-done" role="status">이 기기에 저장된 입력을 지웠습니다. 지금 화면의 내용은 새로고침하거나 닫으면 사라지며, 이 화면에서 더 고쳐도 기기에 저장하지 않습니다.</p>}
     </div>
   );
 }

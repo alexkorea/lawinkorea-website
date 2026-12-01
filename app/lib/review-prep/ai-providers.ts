@@ -1,6 +1,7 @@
 // LAW-AI-1201 — 문장 작성 공급자(서버 전용). 공급자를 바꿔도 route·가드·화면은 그대로다.
 //  · workers-ai (기본): Cloudflare Workers AI 바인딩 env.AI — 계정 무료 할당(하루 10,000 뉴런) 안에서만 쓰도록 route 가 일일 상한을 건다.
-//  · anthropic: Claude API — 환경변수 ANTHROPIC_API_KEY 가 있을 때만(지금은 키 없음, 코드만). 모델 AI_MODEL(claude-haiku-4-5 / claude-sonnet-4-5 자리).
+//  · anthropic: Claude API — 환경변수 ANTHROPIC_API_KEY 가 있을 때만(LAW-STORE-1201: Pages preview env 에만 등록). 모델 AI_MODEL(기본 claude-sonnet-5-5).
+//    route 가 하루 호출 수·월 비용(USD, 실제 토큰 기준) 한도를 넘으면 workers-ai 로 자동 전환한다.
 //  선택: 환경변수 AI_PROVIDER = workers-ai | anthropic, AI_MODEL = 모델 ID(비우면 공급자 기본값).
 // 입력·출력 본문은 저장하거나 로그로 남기지 않는다(console 출력 없음).
 
@@ -72,19 +73,50 @@ export function workersAi(env: ProviderEnv): TextProvider {
   };
 }
 
+/** Claude 요금(USD / 백만 토큰 [입력, 출력]) — Anthropic 공식 요금, 2026-12-01 확인. 사고(thinking) 토큰은 출력으로 과금된다. */
+export const CLAUDE_PRICE: Record<string, [number, number]> = {
+  "claude-sonnet-5-5": [2, 10],
+  "claude-sonnet-5": [2, 10],
+  "claude-haiku-5-5": [0.1, 0.5],
+  "claude-haiku-4-5": [1, 5],
+  "claude-opus-5-5": [4, 20],
+};
+/** 실제 사용 토큰으로 계산한 비용(USD). 모르는 모델이면 표의 가장 비싼 값으로(한도 계산을 보수적으로) */
+export const usdFor = (model: string, u?: { input: number; output: number }) => {
+  if (!u) return 0;
+  const r = CLAUDE_PRICE[model] || CLAUDE_PRICE[Object.keys(CLAUDE_PRICE).find((k) => model.startsWith(k)) || ""] || [4, 20];
+  return (u.input * r[0] + u.output * r[1]) / 1e6;
+};
+/** 2026-11-30 폐기된 모델 — AI_MODEL 에 남아 있어도 쓰지 않는다 */
+const RETIRED = new Set(["claude-sonnet-4-5"]);
+export const ANTHROPIC_DEFAULT_MODEL = "claude-sonnet-5-5";
+
 export function anthropic(env: ProviderEnv): TextProvider {
+  const want = (env.AI_MODEL || "").trim();
   return {
     name: "anthropic",
-    defaultModel: env.AI_MODEL || "claude-haiku-4-5",
+    defaultModel: want && want.startsWith("claude-") && !RETIRED.has(want) ? want : ANTHROPIC_DEFAULT_MODEL,
     async generate(i) {
       if (!env.ANTHROPIC_API_KEY) throw new Error("no_key");
       const { default: Anthropic } = await import("@anthropic-ai/sdk");
-      const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 1, timeout: 60_000 });
+      const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 1, timeout: 50_000 });
       const model = this.defaultModel;
-      const msg = await client.messages.create({ model, max_tokens: i.maxTokens, system: i.system, messages: [{ role: "user", content: i.user }] });
+      // Sonnet 5.5: temperature 등 표본 추출 값은 기본값 외 400 → 보내지 않는다. 사고는 적응형(기본), 깊이는 effort 로.
+      // 안전 분류기가 거절하면 서버 쪽 fallback("default")이 같은 요청을 다른 모델로 이어 쓴다(응답 model 로 확인).
+      const msg = await client.beta.messages.create({
+        model,
+        max_tokens: i.maxTokens + 6000,
+        system: i.system,
+        messages: [{ role: "user", content: i.user }],
+        output_config: { effort: "medium" },
+        betas: ["server-side-fallback-2026-07-01"],
+        fallbacks: "default",
+      });
       if (msg.stop_reason === "refusal") throw new Error("refusal");
       const text = msg.content.map((b) => (b.type === "text" ? b.text : "")).join("");
-      return { text, model, usage: { input: msg.usage.input_tokens, output: msg.usage.output_tokens } };
+      const u = msg.usage as { input_tokens: number; output_tokens: number; cache_read_input_tokens?: number | null; cache_creation_input_tokens?: number | null };
+      const input = u.input_tokens + (u.cache_read_input_tokens || 0) + (u.cache_creation_input_tokens || 0);
+      return { text, model: msg.model || model, usage: { input, output: u.output_tokens } };
     },
   };
 }

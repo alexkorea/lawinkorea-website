@@ -4,7 +4,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { PETITION, type PetQ } from "../../lib/review-prep/rules";
 import { composePetition, type PetDraft, type Fact } from "../../lib/review-prep/compose";
 import { rp, ROLE_LABEL } from "../../lib/review-prep/api";
-import { loadPetLocal, savePetLocal, petDraftKey } from "../../lib/review-prep/store";
+import { loadPetLocal, savePetLocal, petDraftKey, clearPet, petSavedAt, pauseSaving, purgeExpired, KEEP_DAYS } from "../../lib/review-prep/store";
+import { useResume } from "./Resume";
 import { isForeign } from "../../lib/review-prep/doc-model";
 import { DocView, Downloads } from "./ui";
 import { useAiPolish, type AiState } from "./AiPolish";
@@ -24,6 +25,8 @@ export default function WriteApp() {
   const [dl, setDl] = useState(false);
   const loaded = useRef(false);
   const iid = useMemo(() => { try { return JSON.parse(atob((token.split(".")[0] || "").replace(/-/g, "+").replace(/_/g, "/"))).i as string; } catch { return ""; } }, [token]);
+  // LAW-STORE-1201: 탄원인 자기 답변도 같은 원칙(이어서/새로 시작, 7일 자동 삭제, 내려받은 뒤 지우기)
+  const resume = useResume(iid ? `pet:${iid}` : null, () => petSavedAt(iid), () => clearPet(iid), "서버에 임시 저장한 답변이 있으면 그 내용은 그대로 남습니다(지우려면 아래 [내 답변 지금 삭제]).");
 
   useEffect(() => {
     const t = new URLSearchParams(location.hash.slice(1)).get("t") || "";
@@ -33,6 +36,7 @@ export default function WriteApp() {
       .then((r) => {
         setInfo(r); setStatus(r.status);
         let id = ""; try { id = JSON.parse(atob(t.split(".")[0].replace(/-/g, "+").replace(/_/g, "/"))).i; } catch { /* */ }
+        purgeExpired();
         const local = id ? loadPetLocal<PetDraft>(id) : null;
         setD(local || r.draft || emptyDraft());
         if (id) setAiState(loadPetLocal<AiState>(`${id}.ai`));
@@ -55,6 +59,7 @@ export default function WriteApp() {
 
   if (err) return <div className="rp"><h1>탄원서 작성</h1><p className="rp-banner warn" data-rp="link-error">{err}</p></div>;
   if (!info) return <div className="rp"><p>불러오는 중…</p></div>;
+  if (resume.gate) return <div className="rp" id="rp-top"><h1>탄원서 작성 — {ROLE_LABEL[info.role]}</h1>{resume.note}{resume.gate}</div>;
   const R = PETITION.roles.find((r) => r.id === info.role);
   const qs: PetQ[] = [...PETITION.common.slice(0, 3), ...(R?.questions || []), ...PETITION.common.slice(3)];
   const setA = (id: string, v: unknown) => setD((x) => ({ ...x, answers: { ...x.answers, [id]: v } }));
@@ -75,7 +80,7 @@ export default function WriteApp() {
     if (!confirm("내 답변을 지금 삭제할까요? 서버에 임시 저장·공유된 내 탄원서와 이 기기에 남은 작성 내용이 바로 지워집니다.")) return;
     try { await rp("p_delete", {}, { token }); }
     catch { setMsg("서버에서 지우지 못했습니다. 잠시 뒤 다시 눌러 주세요."); return; }
-    try { localStorage.removeItem(petDraftKey(iid)); localStorage.removeItem(petDraftKey(`${iid}.ai`)); } catch { /* */ }
+    clearPet(iid);
     setD(emptyDraft()); setAiState(null); setConfirmOk(false); setStatus("withdrawn"); setDl(false);
     setMsg("내 답변을 삭제했습니다. 서버와 이 기기에 내 작성 내용이 남아 있지 않습니다.");
   }
@@ -84,6 +89,8 @@ export default function WriteApp() {
     <div className="rp" id="rp-top">
       <h1>탄원서 작성 — {ROLE_LABEL[info.role]}</h1>
       <p className="rp-banner info" data-rp="request-info" style={{ whiteSpace: "pre-line" }}><b>{info.sharedName}</b> 님이 탄원서를 부탁했습니다.<br />{info.summary}</p>
+      {resume.note}
+      <p className="rp-small" data-rp="store-note">작성 중인 답변은 이 기기(브라우저)에도 저장되며 마지막 수정 후 {KEEP_DAYS}일이 지나면 이 기기에서 자동으로 지워집니다.</p>
       <p className="rp-banner warn">직접 보거나 기록으로 확인한 사실과 전해 들은 사실을 나눠 적어 주세요. 이 화면에서는 신청인의 반성문이나 다른 사람의 답변을 볼 수 없습니다. 서명은 출력 뒤 직접 합니다.</p>
 
       <section className="rp-card">
@@ -98,16 +105,16 @@ export default function WriteApp() {
         <div className="rp-q"><label htmlFor="rp-wd">작성일(비우면 오늘 날짜)</label><input id="rp-wd" type="text" value={d.writtenDate} onChange={(e) => setD({ ...d, writtenDate: e.target.value })} /></div>
       </section>
 
-      <section data-rp="preview">
+      <section data-rp="preview" ref={aiP.previewRef}>
         <h2>미리보기</h2>
-        {aiP.panel}
+        {aiP.top}
         <DocView doc={doc} />
         <div className="rp-btns"><button type="button" className="rp-btn sub" onClick={() => save(false)} data-rp="save">임시 저장</button></div>
         <label className="rp-opt" style={{ margin: "10px 0" }}><input type="checkbox" data-rp="confirm" checked={confirmOk} onChange={(e) => setConfirmOk(e.target.checked)} /><span>직접 읽고 사실과 같음을 확인했습니다. 이 문안을 신청인에게 공유합니다.</span></label>
         <div className="rp-btns"><button type="button" className="rp-btn" onClick={() => save(true)} data-rp="share">확인하고 신청인에게 공유</button></div>
         {msg && <p className="rp-banner ok" role="status" data-rp="msg">{msg}</p>}
         {status === "shared" && <p className="rp-small" data-rp="shared-state">공유됨</p>}
-        <Downloads doc={doc} note="내 탄원서를 직접 내려받아 출력·서명할 수도 있습니다." onDone={() => setDl(true)} />
+        <Downloads doc={doc} note="내 탄원서를 직접 내려받아 출력·서명할 수도 있습니다." onDone={() => setDl(true)} askClear={{ onClear: () => { clearPet(iid); pauseSaving(); }, note: "이 기기에 남은 내 작성 내용만 지웁니다(서버 사본은 아래 [내 답변 지금 삭제])." }} />
         {dl && <p className="rp-banner ok" data-rp="dl-done">내려받기가 끝났습니다. 서버에 남은 내 사본이 필요 없으면 아래 [내 답변 지금 삭제]로 바로 지우세요.</p>}
         <section className="rp-card" data-rp="delete-mine">
           <h2 style={{ marginTop: 0 }}>내 답변 지우기</h2>
@@ -152,7 +159,7 @@ function PQ({ q, value, onChange }: { q: PetQ; value: unknown; onChange: (v: unk
       <label htmlFor={id}>{q.label}</label>
       {q.help && <p className="rp-help">{q.help}</p>}
       {q.type === "longtext" ? <textarea id={id} rows={2} style={{ minHeight: 64 }} placeholder={q.ph} value={v} onChange={(e) => onChange(e.target.value)} /> : <input id={id} type="text" placeholder={q.ph} value={v} onChange={(e) => onChange(e.target.value)} />}
-      {v && isForeign(v) && <p className="rp-help">한국어가 아닌 글은 기본 서식에 〔번역 필요〕로 표시됩니다. [AI로 문장 다듬기]를 누르면 한국어로 옮겨 씁니다.</p>}
+      {v && isForeign(v) && <p className="rp-help">한국어가 아닌 글은 기본 서식에 〔번역 필요〕로 표시됩니다. 미리보기의 ‘AI 작성본’은 한국어로 옮겨 씁니다.</p>}
     </div>
   );
 }

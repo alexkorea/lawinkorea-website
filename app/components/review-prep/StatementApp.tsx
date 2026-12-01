@@ -2,7 +2,8 @@
 import "./rp.css";
 import { useEffect, useMemo, useState } from "react";
 import { emptyPrep, selectedCases, optLabel, type PrepState } from "../../lib/review-prep/rules";
-import { loadPrep, loadStmt, saveStmt } from "../../lib/review-prep/store";
+import { loadPrep, loadStmt, saveStmt, clearApp, appSavedAt, pauseSaving, KEEP_DAYS } from "../../lib/review-prep/store";
+import { useResume } from "./Resume";
 import { composeStatement, statementFromPrep, needsFactMode, autoMeasures, hasJMeta, type StatementInput, type IdExtra, type JMeta } from "../../lib/review-prep/compose";
 import { JudgmentImport, IdImport } from "./Imports";
 import { maskSensitive, maskTail } from "../../lib/review-prep/upload/mask";
@@ -13,7 +14,7 @@ import { isForeign } from "../../lib/review-prep/doc-model";
 import { UrgentPanel, DocView, Downloads } from "./ui";
 
 type Saved = { input: StatementInput; edits: Record<string, string>; lang: string; ack: boolean; ai?: AiState | null };
-// 짧게 적어도 된다 — 문장은 [AI로 문장 다듬기]가 만든다(입력에 없는 사실은 넣지 않음)
+// 짧게 적어도 된다 — 문장은 AI 작성본이 자동으로 만든다(입력에 없는 사실은 넣지 않음)
 const Q6: [keyof StatementInput, string, string, string][] = [
   ["s1", "1) 내가 인정하거나 직접 확인한 사실", "한두 줄이면 됩니다. 직접 확인한 것만.", "예: 2026-10-03 밤 회식 뒤 제 차를 운전, 단속에 걸림"],
   ["s2", "2) 이 일로 생긴 피해나 위험을 어떻게 생각하나요", "한두 줄이면 됩니다.", "예: 사고가 났다면 다른 사람이 크게 다칠 수 있었음"],
@@ -32,6 +33,7 @@ export default function StatementApp() {
   const [maskPreview, setMaskPreview] = useState(true);
   const [maskDoc, setMaskDoc] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
+  const resume = useResume("app", appSavedAt, clearApp);
   useEffect(() => { if (location.hash === "#import") { setImportOpen(true); setTimeout(() => document.getElementById("rp-import")?.scrollIntoView(), 50); } }, []);
 
   useEffect(() => {
@@ -75,6 +77,7 @@ export default function StatementApp() {
     return { ...shownBase, blocks };
   }, [shownBase, st]);
 
+  if (resume.gate) return <div className="rp" id="rp-top"><h1>본인 반성문 쓰기</h1>{resume.note}{resume.gate}</div>;
   if (!st) return <div className="rp"><p>불러오는 중…</p></div>;
   const I = st.input;
   const set = (k: keyof StatementInput, v: unknown) => setSt((s) => (s ? { ...s, input: { ...s.input, [k]: v } } : s));
@@ -108,7 +111,9 @@ export default function StatementApp() {
       <nav className="rp-crumb"><a href="/ko">홈</a> &gt; <a href="/ko/review-prep">사범심사 준비 도구</a> &gt; 반성문</nav>
       <h1>본인 반성문 쓰기</h1>
       <p className="rp-lead">필요서류 확인에서 입력한 사실을 가져와 확인·수정한 뒤 한국어 반성문을 만듭니다. 입력하지 않은 사실은 문서에 들어가지 않습니다.</p>
+      {resume.note}
       <p className="rp-banner info">관할 출입국이 요청한 서류를 우선 확인하세요. 반성문은 사정을 설명하는 서류이며 결과를 정하지 않습니다.</p>
+      <p className="rp-small" data-rp="store-note">입력은 이 기기(브라우저)에만 저장되며 마지막 수정 후 {KEEP_DAYS}일이 지나면 자동으로 지워집니다. <button type="button" className="rp-btn sub" style={{ minHeight: 40, padding: "4px 12px" }} data-rp="clear-device" onClick={() => { if (confirm("이 기기에 저장된 입력을 모두 지울까요?")) { clearApp(); location.reload(); } }}>이 기기에서 지우기</button></p>
 
       {disp && (
         <>
@@ -188,7 +193,7 @@ export default function StatementApp() {
                 <option value="ko">한국어</option>
                 <option value="other">그 밖의 언어(한국어 문장은 직접 옮겨야 함)</option>
               </select>
-              <p className="rp-help">제출 문서는 한국어로 만들어집니다. 기본 서식에서는 한국어가 아닌 문장이 〔번역 필요〕로 표시되고, [AI로 문장 다듬기]를 누르면 한국어 문장으로 옮겨 씁니다(뜻이 같은지 꼭 확인).</p>
+              <p className="rp-help">제출 문서는 한국어로 만들어집니다. 기본 서식에서는 한국어가 아닌 문장이 〔번역 필요〕로 표시되고, 미리보기의 ‘AI 작성본’은 한국어 문장으로 옮겨 씁니다(뜻이 같은지 꼭 확인).</p>
             </div>
             {(p.answers.stage === "final" || hasJ || !!I.jFacts) && I.mode !== "review_later" && (
               <div className="rp-q"><label htmlFor="rp-s-jFacts">판결에서 인정된 사실(요약)</label><p className="rp-help">판결(처분)서가 인정한 사실입니다. 문서에는 ‘판결(처분)서에서 인정된 사실’로 따로 적히고, 아래 1)의 ‘내가 인정하거나 직접 확인한 사실’과 구분됩니다. AI 문장 다듬기에는 보내지 않습니다.</p><textarea id="rp-s-jFacts" value={I.jFacts} onChange={(e) => set("jFacts", e.target.value)} /></div>
@@ -199,11 +204,10 @@ export default function StatementApp() {
             <div className="rp-q"><label htmlFor="rp-s-writtenDate">작성일(비우면 오늘 날짜)</label><input id="rp-s-writtenDate" type="text" placeholder="예: 2026년 12월 1일" value={I.writtenDate} onChange={(e) => set("writtenDate", e.target.value)} /></div>
           </section>
 
-          {foreign.length > 0 && <p className="rp-banner warn" data-rp="foreign">한국어가 아닌 문장이 있습니다({foreign.map(([, l]) => l.slice(0, 2)).join(" ")}). 기본 서식에는 〔번역 필요〕로 표시됩니다. [AI로 문장 다듬기]로 한국어 문장을 만들거나 직접 옮겨 주세요.</p>}
-          {ai.panel}
-
-          <section data-rp="preview">
+          {foreign.length > 0 && <p className="rp-banner warn" data-rp="foreign">한국어가 아닌 문장이 있습니다({foreign.map(([, l]) => l.slice(0, 2)).join(" ")}). 기본 서식에는 〔번역 필요〕로 표시됩니다. 미리보기의 ‘AI 작성본’이 한국어 문장으로 옮겨 쓰며, 직접 옮겨도 됩니다.</p>}
+          <section data-rp="preview" ref={ai.previewRef}>
             <h2>미리보기 {doc?.draft ? "(초안)" : "(최종본)"}</h2>
+            {ai.top}
             <div className="rp-btns" style={{ marginTop: 0 }}>
               <button type="button" className="rp-btn sub" onClick={() => setEditing((x) => !x)} data-rp="edit-toggle">{editing ? "고치기 끝" : "문장 직접 고치기"}</button>
               {Object.keys(st.edits).length > 0 && <button type="button" className="rp-btn warn" onClick={() => setSt((s) => (s ? { ...s, edits: {} } : s))}>고친 문장 되돌리기</button>}
@@ -219,7 +223,7 @@ export default function StatementApp() {
               <input type="checkbox" data-rp="final" disabled={I.mode === "review_later"} checked={I.final && I.mode !== "review_later"} onChange={(e) => set("final", e.target.checked)} />
               <span>내용을 직접 읽고 사실과 같음을 확인했습니다(최종본으로 내려받기){I.mode === "review_later" ? " — '사실관계 정리 후 검토'는 초안만 가능합니다" : ""}</span>
             </label>
-            {dlDoc && <Downloads doc={dlDoc} note="서명은 출력한 뒤 본인이 직접 합니다. 이 도구는 출입국에 자동으로 제출하지 않습니다." />}
+            {dlDoc && <Downloads doc={dlDoc} note="서명은 출력한 뒤 본인이 직접 합니다. 이 도구는 출입국에 자동으로 제출하지 않습니다." askClear={{ onClear: () => { clearApp(); pauseSaving(); }, note: "필요서류 확인·반성문·탄원 요청 기록이 함께 지워집니다." }} />}
           </section>
           <p><a className="rp-btn sub" href="/ko/review-prep/petition">다음: 탄원서 요청</a></p>
         </>
