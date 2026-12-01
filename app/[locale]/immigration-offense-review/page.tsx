@@ -126,6 +126,10 @@ async function PageBody({ params }: { params: Promise<{ locale: string }> }) {
         <a href="/ko/contact" style={{ display: "inline-block", background: "#1e40af", color: "#fff", padding: "12px 24px", borderRadius: 6, fontWeight: 600, textDecoration: "none", fontSize: 15 }}>
           상담 신청
         </a>
+        {/* LAW-SABEOM-1201(프리뷰): 사범심사 준비 도구 연결 */}
+        <a href="/ko/review-prep" data-rp-entry="hub" style={{ display: "inline-block", marginLeft: 8, marginTop: 8, background: "#fff", color: "#1e40af", border: "1px solid #1e40af", padding: "11px 20px", borderRadius: 6, fontWeight: 600, textDecoration: "none", fontSize: 15 }}>
+          준비 도구: 필요서류·반성문·탄원서
+        </a>
       </section>
 
       <div style={{ maxWidth: 800, margin: "0 auto", padding: "48px 24px" }}>
