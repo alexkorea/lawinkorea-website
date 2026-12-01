@@ -4,7 +4,8 @@
 //  실패·한도 초과·꺼짐이면 throw → 화면은 기본 서식을 그대로 쓴다(입력 유지).
 import type { Block, Doc } from "./doc-model";
 import { NEEDS_WRITER, NEEDS_TRANSLATION, isForeign } from "./doc-model";
-import { maskPII, fillPII, type PolishKind, type PolishRequest, type PolishResult } from "./ai-core";
+import { t, N_, getLang } from "./i18n";
+import { maskPII, fillPII, type PolishKind, type PolishRequest, type PolishResult, type TrDir, type TrPara } from "./ai-core";
 
 export const AI_POLISH_ENABLED = true;
 
@@ -23,19 +24,19 @@ const SEC_IDS: Record<string, string> = {
 
 /** AI 가 손대지 않는 문단 — 작성 방식 안내·판결 사실·다투는 사실·전해 들은 사실·빈칸 표시 */
 function isLocked(b: Extract<Block, { t: "p" }>): boolean {
-  const t = b.text;
+  const tx = b.text;
   return (
-    t === NEEDS_WRITER ||
-    t.startsWith("〔사실관계를 정리한 뒤") ||
-    t.startsWith("이 사건은 현재") ||
-    t.startsWith("아래에는 제가 직접 확인한 사실만") ||
-    t.startsWith("판결(처분)서에는") ||
-    t.startsWith("판결(처분)서에서 인정된 사실") ||
-    t === "제가 직접 확인한 사실은 다음과 같습니다." ||
+    tx === NEEDS_WRITER ||
+    tx.startsWith("〔사실관계를 정리한 뒤") ||
+    tx.startsWith("이 사건은 현재") ||
+    tx.startsWith("아래에는 제가 직접 확인한 사실만") ||
+    tx.startsWith("판결(처분)서에는") ||
+    tx.startsWith("판결(처분)서에서 인정된 사실") ||
+    tx === "제가 직접 확인한 사실은 다음과 같습니다." ||
     (b.id || "").startsWith("jf") ||
-    t.startsWith("다음 부분은 제 기억과 달라") ||
-    t.startsWith("아래는 제가 직접 보지 못하고 전해 들은") ||
-    t.endsWith("(전해 들음)")
+    tx.startsWith("다음 부분은 제 기억과 달라") ||
+    tx.startsWith("아래는 제가 직접 보지 못하고 전해 들은") ||
+    tx.endsWith("(전해 들음)")
   );
 }
 
@@ -55,18 +56,18 @@ export function buildRequest(doc: Doc, o: { kind: PolishKind; mode: PolishReques
   const sections = layout.sections.map((s) => ({
     id: s.id, title: s.title,
     facts: s.free.map((i) => {
-      let t = (doc.blocks[i] as { text: string }).text.replace(NEEDS_TRANSLATION, "").trim();
-      if (isForeign(t)) foreign = true;
-      t = t.replace(/^·\s*/, "");
-      return maskPII(t, o.names);
+      let tx = (doc.blocks[i] as { text: string }).text.replace(NEEDS_TRANSLATION, "").trim();
+      if (isForeign(tx)) foreign = true;
+      tx = tx.replace(/^·\s*/, "");
+      return maskPII(tx, o.names);
     }),
   }));
-  return { req: { kind: o.kind, mode: o.mode, role: o.role, context: o.context.map((c) => maskPII(c, o.names)), sections, srcLang: foreign ? "other" : "ko" }, layout };
+  return { req: { kind: o.kind, mode: o.mode, role: o.role, context: o.context.map((c) => maskPII(c, o.names)), sections, srcLang: foreign ? "other" : "ko", ...(foreign && getLang() !== "ko" ? { lang: getLang() } : {}) }, layout };
 }
 
 /** 같은 입력이면 같은 값 — 입력이 바뀌었는지(이전 AI 문장을 써도 되는지) 판단 */
 export function reqSig(r: PolishRequest): string {
-  const s = JSON.stringify([r.kind, r.mode, r.role, r.context, r.sections]);
+  const s = JSON.stringify([r.kind, r.mode, r.role, r.context, r.sections, r.lang || ""]);
   let h = 5381;
   for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
   return (h >>> 0).toString(36) + ":" + s.length;
@@ -111,10 +112,30 @@ export async function requestPolish(req: PolishRequest, opts: { simulateFail?: b
 }
 
 export const POLISH_ERR_KO: Record<string, string> = {
-  quota: "오늘 AI 문장 작성 한도를 넘었습니다.",
-  pay_required: "AI 작성본은 이용권 결제 후 쓸 수 있습니다.",
-  disabled: "지금은 AI 문장 작성을 쓸 수 없습니다.",
-  simulated: "문장 정리를 하지 못했습니다(시험용 실패).",
+  quota: N_("오늘 AI 문장 작성 한도를 넘었습니다."),
+  pay_required: N_("AI 작성본은 이용권 결제 후 쓸 수 있습니다."),
+  disabled: N_("지금은 AI 문장 작성을 쓸 수 없습니다."),
+  simulated: N_("문장 정리를 하지 못했습니다(시험용 실패)."),
 };
 export const polishFailText = (code: string) =>
-  `${POLISH_ERR_KO[code] || "문장 정리를 하지 못했습니다."} 입력한 내용으로 기본 서식을 채웠습니다. 작성한 내용은 그대로 남아 있습니다.`;
+  t("{err} 입력한 내용으로 기본 서식을 채웠습니다. 작성한 내용은 그대로 남아 있습니다.", { err: POLISH_ERR_KO[code] ? t(POLISH_ERR_KO[code]) : t("문장 정리를 하지 못했습니다.") });
+
+// ── LAW-I18N-1201 문단 번역(한국어 제출본 ↔ 사용자 언어 확인본) ──
+export type TrUsage = { input: number; output: number; usd: number; calls: number };
+export type TrResult = { paras: TrPara[]; provider: string; model: string; fallback?: string; usage?: TrUsage; missing?: number };
+export async function requestTranslate(body: { kind: PolishKind; dir: TrDir; lang: string; paras: { id: string; text: string }[] }): Promise<TrResult> {
+  if (!AI_POLISH_ENABLED) throw new PolishError("disabled");
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 70_000);
+  try {
+    const r = await fetch("/api/review-prep/polish", {
+      method: "POST", headers: { "content-type": "application/json", ...authHeaders }, cache: "no-store", referrerPolicy: "no-referrer", signal: ctl.signal,
+      body: JSON.stringify({ op: "translate", ...body }),
+    });
+    const j = await r.json().catch(() => ({ error: "bad_response" }));
+    if (!r.ok || !Array.isArray(j.paras)) throw new PolishError(j.error || String(r.status));
+    return j as TrResult;
+  } catch (e) {
+    throw e instanceof PolishError ? e : new PolishError("network");
+  } finally { clearTimeout(timer); }
+}

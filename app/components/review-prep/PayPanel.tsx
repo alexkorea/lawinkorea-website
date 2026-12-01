@@ -6,11 +6,13 @@
 //  · 탄원인 화면(write)에서는 이 컴포넌트를 쓰지 않는다(탄원인은 결제와 무관).
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { COMPANY } from "../../lib/constants";
+import { t, N_, getLang } from "../../lib/review-prep/i18n";
 import { loadPayRefs, savePayRefs, payApi, summarize, won, PRICE_FALLBACK, type PayCfg, type PayOrder, type PayRef, type PubOrder } from "../../lib/review-prep/pay";
 
-export const REFUND_TEXT = "완성본(Word·PDF)을 내려받은 뒤에는 디지털 콘텐츠 특성상 환불되지 않습니다. 입금 후 완성본을 내려받기 전이라면 사무소로 연락 주시면 환불해 드립니다.";
-export const REFUND_CONFIRM = "내려받으면 환불되지 않습니다.\n\n완성본(Word·PDF)을 내려받은 뒤에는 디지털 콘텐츠 특성상 이 부수는 환불되지 않습니다. 내려받을까요?";
-const STATUS_KO: Record<string, string> = { pending: "입금 확인 중", paid: "결제 완료 — 이용권 사용 가능", review: "입금 내용 확인 중(사무소 확인 후 승인)", cancelled: "취소됨" };
+export const REFUND_TEXT = N_("완성본(Word·PDF)을 내려받은 뒤에는 디지털 콘텐츠 특성상 환불되지 않습니다. 입금 후 완성본을 내려받기 전이라면 사무소로 연락 주시면 환불해 드립니다.");
+/** 화면에 띄울 때는 t(REFUND_CONFIRM) */ // i18n-ignore
+export const REFUND_CONFIRM = N_("내려받으면 환불되지 않습니다.\n\n완성본(Word·PDF)을 내려받은 뒤에는 디지털 콘텐츠 특성상 이 부수는 환불되지 않습니다. 내려받을까요?");
+const STATUS_KO: Record<string, string> = { pending: N_("입금 확인 중"), paid: N_("결제 완료 — 이용권 사용 가능"), review: N_("입금 내용 확인 중(사무소 확인 후 승인)"), cancelled: N_("취소됨") };
 
 export function usePay() {
   const [cfg, setCfg] = useState<PayCfg | null>(null);
@@ -22,7 +24,7 @@ export function usePay() {
     const keep: PayRef[] = [];
     for (const r of refs) {
       try { const j = await payApi<{ order: PubOrder }>("status", { orderId: r.id, p4: r.p4 }); out.push({ ...j.order, p4: r.p4 }); keep.push(r); }
-      catch (e) { if ((e as { code?: string }).code !== "not_found") keep.push(r); /* 만료·삭제된 주문은 이 기기 목록에서 뺀다 */ }
+      catch (e) { if ((e as { code?: string }).code !== "not_found") keep.push(r); /* 만료·삭제된 주문은 이 기기 목록에서 뺀다 */ } // i18n-ignore
     }
     if (keep.length !== refs.length) savePayRefs(keep);
     setOrders(out); setLoaded(true);
@@ -36,8 +38,8 @@ export function usePay() {
   // 입금 확인 중이면 20초마다 자동 확인(화면이 보일 때만)
   useEffect(() => {
     if (!summary.waiting.length) return;
-    const t = setInterval(() => { if (document.visibilityState === "visible") void refresh(); }, 20_000);
-    return () => clearInterval(t);
+    const timer = setInterval(() => { if (document.visibilityState === "visible") void refresh(); }, 20_000);
+    return () => clearInterval(timer);
   }, [summary.waiting.length, refresh]);
   const add = (r: PayRef) => { const refs = loadPayRefs().filter((x) => x.id !== r.id); savePayRefs([...refs, r]); return refresh(); };
   const forget = (id: string) => { savePayRefs(loadPayRefs().filter((x) => x.id !== id)); return refresh(); };
@@ -45,28 +47,28 @@ export function usePay() {
 }
 export type PayState = ReturnType<typeof usePay>;
 
-/** 사업자 정보·환불·개인정보 안내(결제 화면 공용) */
+/** 사업자 정보·환불·개인정보 안내(결제 화면 공용) */ // i18n-ignore
 export function PayNotices({ keepYears = 5, pendingDays = 14 }: { keepYears?: number; pendingDays?: number }) {
   return (
     <>
       <div className="rp-banner warn" data-rp="refund" role="note">
-        <b>환불 안내(결제 전 꼭 읽어 주세요)</b>
-        <p style={{ margin: "6px 0 0" }}>{REFUND_TEXT}</p>
-        <p className="rp-small" style={{ margin: "6px 0 0" }}>부수별로 따집니다 — 아직 쓰지 않은(완성본을 내려받기 전) 부수는 연락 주시면 환불해 드리고, 내려받은 부수는 환불되지 않습니다.</p>
+        <b>{t("환불 안내(결제 전 꼭 읽어 주세요)")}</b>
+        <p style={{ margin: "6px 0 0" }}>{t(REFUND_TEXT)}</p>
+        <p className="rp-small" style={{ margin: "6px 0 0" }}>{t("부수별로 따집니다 — 아직 쓰지 않은(완성본을 내려받기 전) 부수는 연락 주시면 환불해 드리고, 내려받은 부수는 환불되지 않습니다.")}</p>
       </div>
       <details className="rp-card" data-rp="privacy" open>
-        <summary><b>개인정보 수집·이용 안내</b></summary>
+        <summary><b>{t("개인정보 수집·이용 안내")}</b></summary>
         <ul style={{ paddingLeft: 20, margin: "6px 0" }}>
-          <li>수집 항목: 전화번호, 입금자명</li>
-          <li>이용 목적: 입금 확인과 현금영수증(계산서) 발행</li>
-          <li>보관 기간: 결제 완료 건은 세무 증빙을 위해 {keepYears}년, 입금하지 않은 주문은 {pendingDays}일 뒤 자동 삭제</li>
-          <li>반성문·탄원서 내용은 서버에 저장하지 않습니다(문서는 이 기기에서 만듭니다).</li>
+          <li>{t("수집 항목: 전화번호, 입금자명")}</li>
+          <li>{t("이용 목적: 입금 확인과 현금영수증(계산서) 발행")}</li>
+          <li>{t("보관 기간: 결제 완료 건은 세무 증빙을 위해 {y}년, 입금하지 않은 주문은 {d}일 뒤 자동 삭제", { y: keepYears, d: pendingDays })}</li>
+          <li>{t("반성문·탄원서 내용은 서버에 저장하지 않습니다(문서는 이 기기에서 만듭니다).")}</li>
         </ul>
-        <p className="rp-small" style={{ margin: 0 }}>주문하면 위 목적으로 전화번호와 입금자명을 보관합니다. 동의하지 않으면 주문하지 않으셔도 됩니다(필요서류 확인은 무료).</p>
+        <p className="rp-small" style={{ margin: 0 }}>{t("주문하면 위 목적으로 전화번호와 입금자명을 보관합니다. 동의하지 않으면 주문하지 않으셔도 됩니다(필요서류 확인은 무료).")}</p>
       </details>
       <div className="rp-small" data-rp="biz-info">
-        상호 {COMPANY.nameKo} · 대표 {COMPANY.representative} · 사업자등록번호 {COMPANY.bizRegNo}<br />
-        주소 {COMPANY.addressKo} · 전화 {COMPANY.phone}
+        {t("상호")} {COMPANY.nameKo} · {t("대표")} {COMPANY.representative} · {t("사업자등록번호")} {COMPANY.bizRegNo}<br />
+        {t("주소")} {COMPANY.addressKo} · {t("전화")} {COMPANY.phone}
       </div>
     </>
   );
@@ -76,8 +78,8 @@ function CopyBtn({ text, label }: { text: string; label: string }) {
   const [ok, setOk] = useState(false);
   return (
     <button type="button" className="rp-btn sub" style={{ minHeight: 40, padding: "4px 12px" }} data-rp="copy-account"
-      onClick={async () => { try { await navigator.clipboard.writeText(text); setOk(true); setTimeout(() => setOk(false), 2500); } catch { prompt("길게 눌러 복사하세요", text); } }}>
-      {ok ? "복사됨" : label}
+      onClick={async () => { try { await navigator.clipboard.writeText(text); setOk(true); setTimeout(() => setOk(false), 2500); } catch { prompt(t("길게 눌러 복사하세요"), text); } }}>
+      {ok ? t("복사됨") : label}
     </button>
   );
 }
@@ -87,24 +89,24 @@ function OrderCard({ o, cfg, onCheck, busy }: { o: PayOrder; cfg: PayCfg | null;
   const acct = b?.account || "";
   return (
     <div className="rp-card rp-order" data-rp="order" data-order-status={o.status}>
-      <div className="rp-order-h"><b>주문번호 {o.orderId}</b> <span className={`rp-chip ${o.status === "paid" ? "ok" : ""}`} data-rp="order-status">{STATUS_KO[o.status]}</span></div>
+      <div className="rp-order-h"><b>{t("주문번호")} {o.orderId}</b> <span className={`rp-chip ${o.status === "paid" ? "ok" : ""}`} data-rp="order-status">{t(STATUS_KO[o.status])}</span></div>
       <dl>
-        <dt>부수</dt><dd>{[o.stmt ? `반성문 ${o.stmt}부` : "", o.pet ? `탄원서 ${o.pet}부` : ""].filter(Boolean).join(" + ")}</dd>
-        <dt>입금액</dt><dd data-rp="order-amount"><b>{won(o.amount)}</b> (부가세 포함)</dd>
+        <dt>{t("부수")}</dt><dd>{[o.stmt ? t("반성문 {n}부", { n: o.stmt }) : "", o.pet ? t("탄원서 {n}부", { n: o.pet }) : ""].filter(Boolean).join(" + ")}</dd>
+        <dt>{t("입금액")}</dt><dd data-rp="order-amount"><b>{won(o.amount)}</b> {t("(부가세 포함)")}</dd>
         {o.status !== "paid" && o.status !== "cancelled" && (
           <>
-            <dt>입금 계좌</dt>
-            <dd data-rp="bank">{b?.name} {acct} (예금주 {b?.holder}) {acct && <CopyBtn text={acct.replace(/-/g, "")} label="계좌번호 복사" />}</dd>
-            <dt>입금자명</dt>
-            <dd><b data-rp="depositor">{o.name}{o.code4}</b> <span className="rp-small">— 이름 뒤에 숫자 4자리 <b>{o.code4}</b>를 꼭 붙여 주세요(자동 확인에 씁니다).</span></dd>
+            <dt>{t("입금 계좌")}</dt>
+            <dd data-rp="bank">{b?.name} {acct} ({t("예금주")} {b?.holder}) {acct && <CopyBtn text={acct.replace(/-/g, "")} label={t("계좌번호 복사")} />}</dd>
+            <dt>{t("입금자명")}</dt>
+            <dd><b data-rp="depositor">{o.name}{o.code4}</b> <span className="rp-small">— {t("이름 뒤에 숫자 4자리")} <b>{o.code4}</b>{t("를 꼭 붙여 주세요(자동 확인에 씁니다).")}</span></dd>
           </>
         )}
-        {o.status === "paid" && (<><dt>이용권</dt><dd>{o.stmt ? `반성문 ${o.stmtUsed ? "완성본 받음" : "사용 가능"}` : ""}{o.stmt && o.pet ? " · " : ""}{o.pet ? `탄원서 ${o.pet}부 중 ${o.petIssued}부 링크 발급` : ""}</dd></>)}
+        {o.status === "paid" && (<><dt>{t("이용권")}</dt><dd>{o.stmt ? (o.stmtUsed ? t("반성문 완성본 받음") : t("반성문 사용 가능")) : ""}{o.stmt && o.pet ? " · " : ""}{o.pet ? t("탄원서 {n}부 중 {k}부 링크 발급", { n: o.pet, k: o.petIssued }) : ""}</dd></>)}
       </dl>
       {(o.status === "pending" || o.status === "review") && (
         <div className="rp-btns" style={{ marginTop: 6 }}>
-          <button type="button" className="rp-btn" onClick={onCheck} disabled={busy} data-rp="pay-check">{busy ? "확인 중…" : "입금 확인"}</button>
-          <span className="rp-small" style={{ alignSelf: "center" }}>입금 확인이 되면 이 화면에서 자동으로 열립니다(20초마다 확인). 다른 기기에서는 주문번호와 전화번호 뒷4자리로 불러올 수 있습니다.</span>
+          <button type="button" className="rp-btn" onClick={onCheck} disabled={busy} data-rp="pay-check">{busy ? t("확인 중…") : t("입금 확인")}</button>
+          <span className="rp-small" style={{ alignSelf: "center" }}>{t("입금 확인이 되면 이 화면에서 자동으로 열립니다(20초마다 확인). 다른 기기에서는 주문번호와 전화번호 뒷4자리로 불러올 수 있습니다.")}</span>
         </div>
       )}
     </div>
@@ -112,8 +114,8 @@ function OrderCard({ o, cfg, onCheck, busy }: { o: PayOrder; cfg: PayCfg | null;
 }
 
 /**
- * need: 이 화면에서 필요한 이용권 — "stmt"(반성문) | "pet"(탄원서)
- * pending: 형사절차가 아직 진행 중(수사·재판 중) — 결제·완성본 잠금 해제 불가(보스 8764 3)
+ * need: 이 화면에서 필요한 이용권 — "stmt"(반성문) | "pet"(탄원서) // i18n-ignore
+ * pending: 형사절차가 아직 진행 중(수사·재판 중) — 결제·완성본 잠금 해제 불가(보스 8764 3) // i18n-ignore
  */
 export function PayPanel({ pay, need, pending, defaultPet = 0, id = "rp-pay" }: { pay: PayState; need: "stmt" | "pet"; pending: boolean; defaultPet?: number; id?: string }) {
   const { cfg, summary, orders } = pay;
@@ -134,9 +136,9 @@ export function PayPanel({ pay, need, pending, defaultPet = 0, id = "rp-pay" }: 
 
   async function order() {
     setErr("");
-    if (qty < 1) { setErr("반성문이나 탄원서를 1부 이상 골라 주세요."); return; }
-    if (!phoneOk) { setErr("전화번호를 010-1234-5678 형식으로 적어 주세요(현금영수증 발행에 필요합니다)."); return; }
-    if (!name.trim() || /\d/.test(name)) { setErr("입금자명(이름)을 숫자 없이 적어 주세요."); return; }
+    if (qty < 1) { setErr(t("반성문이나 탄원서를 1부 이상 골라 주세요.")); return; }
+    if (!phoneOk) { setErr(t("전화번호를 010-1234-5678 형식으로 적어 주세요(현금영수증 발행에 필요합니다).")); return; }
+    if (!name.trim() || /\d/.test(name)) { setErr(t("입금자명(이름)을 숫자 없이 적어 주세요.")); return; }
     setBusy("order");
     try {
       const j = await payApi<{ order: PubOrder }>("create", { stmt, pet, phone: phone.trim(), name: name.trim() });
@@ -144,76 +146,77 @@ export function PayPanel({ pay, need, pending, defaultPet = 0, id = "rp-pay" }: 
       setOpen(false);
     } catch (e) {
       const c = (e as { code?: string }).code;
-      setErr(c === "bad_phone" ? "전화번호 형식을 확인해 주세요." : c === "too_many" ? "주문이 너무 많습니다. 잠시 뒤 다시 시도해 주세요." : c === "unavailable" ? "지금은 결제 기능을 쓸 수 없습니다(검수용 미리보기에서만 동작)." : "주문을 만들지 못했습니다. 잠시 뒤 다시 시도해 주세요.");
+      setErr(c === "bad_phone" ? t("전화번호 형식을 확인해 주세요.") : c === "too_many" ? t("주문이 너무 많습니다. 잠시 뒤 다시 시도해 주세요.") : c === "unavailable" ? t("지금은 결제 기능을 쓸 수 없습니다(검수용 미리보기에서만 동작).") : t("주문을 만들지 못했습니다. 잠시 뒤 다시 시도해 주세요."));
     }
     setBusy("");
   }
   async function restore() {
     setErr("");
     const id = rId.trim().toUpperCase();
-    if (!/^RP-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(id) || !/^\d{4}$/.test(rP4)) { setErr("주문번호(RP-XXXX-XXXX)와 전화번호 뒷4자리를 적어 주세요."); return; }
+    if (!/^RP-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(id) || !/^\d{4}$/.test(rP4)) { setErr(t("주문번호(RP-XXXX-XXXX)와 전화번호 뒷4자리를 적어 주세요.")); return; }
     setBusy("restore");
     try { await payApi("status", { orderId: id, p4: rP4 }); await pay.add({ id, p4: rP4 }); setRId(""); setRP4(""); }
-    catch { setErr("주문을 찾지 못했습니다. 주문번호와 전화번호 뒷4자리를 확인해 주세요."); }
+    catch { setErr(t("주문을 찾지 못했습니다. 주문번호와 전화번호 뒷4자리를 확인해 주세요.")); }
     setBusy("");
   }
   async function check() { setBusy("check"); await pay.refresh(); setBusy(""); }
 
-  if (cfg && !cfg.available) return <p className="rp-banner warn" data-rp="pay-unavailable" id={id}>이 환경에서는 결제 기능이 꺼져 있습니다(검수용 미리보기에서만 동작).</p>;
+  if (cfg && !cfg.available) return <p className="rp-banner warn" data-rp="pay-unavailable" id={id}>{t("이 환경에서는 결제 기능이 꺼져 있습니다(검수용 미리보기에서만 동작).")}</p>;
   return (
     <section className="rp-card rp-pay" id={id} data-rp="pay" data-pay-has={has ? "1" : "0"}>
-      <h2 style={{ marginTop: 0 }}>완성본 이용권</h2>
+      <h2 style={{ marginTop: 0 }}>{t("완성본 이용권")}</h2>
       {pending ? (
-        <p className="rp-banner info" data-rp="pay-pending">사범심사는 수사·재판 등 형사절차가 모두 끝난 뒤 진행됩니다. 지금은 질문 미리 보기와 <b>미리 준비 초안</b>만 볼 수 있고, 결제·완성본은 처분이 나온 뒤에 할 수 있습니다.</p>
+        <p className="rp-banner info" data-rp="pay-pending">{t("사범심사는 수사·재판 등 형사절차가 모두 끝난 뒤 진행됩니다. 지금은 질문 미리 보기와")} <b>{t("미리 준비 초안")}</b>{t("만 볼 수 있고, 결제·완성본은 처분이 나온 뒤에 할 수 있습니다.")}</p>
       ) : (
-        <p className="rp-help" style={{ marginTop: 0 }}>필요서류 확인은 무료입니다. 반성문·탄원서 <b>완성본(Word·PDF, 초안 표시 없음)</b>과 <b>AI 작성본</b>은 부수를 먼저 정해 결제한 뒤 쓸 수 있습니다. 결제 전에도 질문과 기본 서식 초안(‘초안 — 결제 후 완성본’ 표시)은 볼 수 있습니다.</p>
+        <p className="rp-help" style={{ marginTop: 0 }}>{t("필요서류 확인은 무료입니다. 반성문·탄원서")} <b>{t("완성본(Word·PDF, 초안 표시 없음)")}</b>{t("과")} <b>{t("AI 작성본")}</b>{t("은 부수를 먼저 정해 결제한 뒤 쓸 수 있습니다. 결제 전에도 질문과 기본 서식 초안(‘초안 — 결제 후 완성본’ 표시)은 볼 수 있습니다.")}</p>
       )}
-      {!pending && <p data-rp="price"><b>1부 {won(unit)}</b>(부가세 포함) — 반성문 1장 = 1부, 탄원서는 작성자 1명당 1부. 번역본은 따로 받지 않습니다(무료 동봉). 결제는 계좌이체만 됩니다.</p>}
+      {!pending && <p data-rp="price"><b>{t("1부 {price}", { price: won(unit) })}</b>{t("(부가세 포함) — 반성문 1장 = 1부, 탄원서는 작성자 1명당 1부. 번역본은 따로 받지 않습니다(무료 동봉). 결제는 계좌이체만 됩니다.")}</p>}
+      {!pending && getLang() !== "ko" && <p className="rp-small" data-rp="price-lang-note">{t("가격과 장수는 한국어 제출본 기준입니다. 다른 언어로 쓰면 같은 내용의 확인용 번역본을 무료로 함께 드립니다.")}</p>}
 
       {orders.filter((o) => o.status !== "cancelled").map((o) => <OrderCard key={o.orderId} o={o} cfg={cfg} onCheck={check} busy={busy === "check"} />)}
 
       {has && !pending && (
         <p className="rp-banner ok" data-rp="pass">
-          {need === "stmt" ? "반성문 이용권이 있습니다 — AI 작성본과 완성본 내려받기를 쓸 수 있습니다." : `탄원서 이용권 ${summary.petTotal}부 중 ${summary.petUsed}부 사용 · 남은 ${summary.petLeft}부`}
+          {need === "stmt" ? t("반성문 이용권이 있습니다 — AI 작성본과 완성본 내려받기를 쓸 수 있습니다.") : t("탄원서 이용권 {total}부 중 {used}부 사용 · 남은 {left}부", { total: summary.petTotal, used: summary.petUsed, left: summary.petLeft })}
         </p>
       )}
       {!pending && (has || summary.waiting.length > 0) && !open && (
-        <button type="button" className="rp-btn sub" onClick={() => { setOpen(true); setStmt(need === "stmt" && !summary.stmt ? 1 : 0); setPet(need === "pet" ? 1 : 0); }} data-rp="pay-more">{need === "pet" ? "탄원서 부수 추가 구매" : "부수 추가 구매"}</button>
+        <button type="button" className="rp-btn sub" onClick={() => { setOpen(true); setStmt(need === "stmt" && !summary.stmt ? 1 : 0); setPet(need === "pet" ? 1 : 0); }} data-rp="pay-more">{need === "pet" ? t("탄원서 부수 추가 구매") : t("부수 추가 구매")}</button>
       )}
 
       {showForm && (
         <div data-rp="pay-form">
-          <h3>몇 부 작성할지 고르기</h3>
-          <label className="rp-opt"><input type="checkbox" data-rp="pay-stmt" checked={stmt === 1} onChange={(e) => setStmt(e.target.checked ? 1 : 0)} /><span>본인 반성문 1부</span></label>
+          <h3>{t("몇 부 작성할지 고르기")}</h3>
+          <label className="rp-opt"><input type="checkbox" data-rp="pay-stmt" checked={stmt === 1} onChange={(e) => setStmt(e.target.checked ? 1 : 0)} /><span>{t("본인 반성문 1부")}</span></label>
           <div className="rp-q" style={{ marginTop: 10 }}>
-            <label htmlFor={`${id}-pet`}>탄원서 부수(탄원서를 써 줄 사람 수)</label>
+            <label htmlFor={`${id}-pet`}>{t("탄원서 부수(탄원서를 써 줄 사람 수)")}</label>
             <div className="rp-stepper">
-              <button type="button" className="rp-btn sub" aria-label="탄원서 한 부 빼기" onClick={() => setPet((n) => Math.max(0, n - 1))}>−</button>
+              <button type="button" className="rp-btn sub" aria-label={t("탄원서 한 부 빼기")} onClick={() => setPet((n) => Math.max(0, n - 1))}>−</button>
               <input id={`${id}-pet`} data-rp="pay-pet" type="number" inputMode="numeric" min={0} max={cfg?.maxPet || 12} value={pet} onChange={(e) => setPet(Math.max(0, Math.min(cfg?.maxPet || 12, Number(e.target.value) || 0)))} />
-              <button type="button" className="rp-btn sub" aria-label="탄원서 한 부 더하기" onClick={() => setPet((n) => Math.min(cfg?.maxPet || 12, n + 1))}>+</button>
+              <button type="button" className="rp-btn sub" aria-label={t("탄원서 한 부 더하기")} onClick={() => setPet((n) => Math.min(cfg?.maxPet || 12, n + 1))}>+</button>
             </div>
-            <p className="rp-help">탄원 링크는 산 부수만큼만 만들 수 있습니다. 모자라면 나중에 추가로 살 수 있습니다.</p>
+            <p className="rp-help">{t("탄원 링크는 산 부수만큼만 만들 수 있습니다. 모자라면 나중에 추가로 살 수 있습니다.")}</p>
           </div>
-          <p className="rp-total" data-rp="pay-total">합계 <b>{won(qty * unit)}</b> <span className="rp-small">({won(unit)} × {qty}부, 부가세 포함)</span></p>
-          <div className="rp-q"><label htmlFor={`${id}-phone`}>전화번호(필수)</label><p className="rp-help">현금영수증(계산서) 발행과 다른 기기에서 불러오기에 씁니다.</p><input id={`${id}-phone`} data-rp="pay-phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="010-1234-5678" value={phone} onChange={(e) => setPhone(e.target.value)} aria-invalid={!!phone && !phoneOk} />{phone && !phoneOk && <p className="rp-help" style={{ color: "#b00020" }}>010-1234-5678 형식으로 적어 주세요.</p>}</div>
-          <div className="rp-q"><label htmlFor={`${id}-name`}>입금자명(필수)</label><p className="rp-help">통장에 찍힐 이름입니다. 주문하면 이름 뒤에 붙일 숫자 4자리를 알려 드립니다.</p><input id={`${id}-name`} data-rp="pay-name" type="text" autoComplete="name" maxLength={20} value={name} onChange={(e) => setName(e.target.value)} /></div>
+          <p className="rp-total" data-rp="pay-total">{t("합계")} <b>{won(qty * unit)}</b> <span className="rp-small">{t("({price} × {n}부, 부가세 포함)", { price: won(unit), n: qty })}</span></p>
+          <div className="rp-q"><label htmlFor={`${id}-phone`}>{t("전화번호(필수)")}</label><p className="rp-help">{t("현금영수증(계산서) 발행과 다른 기기에서 불러오기에 씁니다.")}</p><input id={`${id}-phone`} data-rp="pay-phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="010-1234-5678" value={phone} onChange={(e) => setPhone(e.target.value)} aria-invalid={!!phone && !phoneOk} />{phone && !phoneOk && <p className="rp-help" style={{ color: "#b00020" }}>{t("010-1234-5678 형식으로 적어 주세요.")}</p>}</div>
+          <div className="rp-q"><label htmlFor={`${id}-name`}>{t("입금자명(필수)")}</label><p className="rp-help">{t("통장에 찍힐 이름입니다. 주문하면 이름 뒤에 붙일 숫자 4자리를 알려 드립니다.")}</p><input id={`${id}-name`} data-rp="pay-name" type="text" autoComplete="name" maxLength={20} value={name} onChange={(e) => setName(e.target.value)} /></div>
           <PayNotices keepYears={cfg?.keepYears} pendingDays={cfg?.pendingDays} />
           <div className="rp-btns">
-            <button type="button" className="rp-btn" onClick={order} disabled={!!busy || qty < 1} data-rp="pay-order">{busy === "order" ? "주문하는 중…" : `주문하고 입금 안내 받기(${won(qty * unit)})`}</button>
-            {open && <button type="button" className="rp-btn sub" onClick={() => setOpen(false)}>닫기</button>}
+            <button type="button" className="rp-btn" onClick={order} disabled={!!busy || qty < 1} data-rp="pay-order">{busy === "order" ? t("주문하는 중…") : t("주문하고 입금 안내 받기({price})", { price: won(qty * unit) })}</button>
+            {open && <button type="button" className="rp-btn sub" onClick={() => setOpen(false)}>{t("닫기")}</button>}
           </div>
         </div>
       )}
-      {!showForm && !pending && <details style={{ marginTop: 10 }}><summary className="rp-small">환불·개인정보·사업자 정보</summary><PayNotices keepYears={cfg?.keepYears} pendingDays={cfg?.pendingDays} /></details>}
+      {!showForm && !pending && <details style={{ marginTop: 10 }}><summary className="rp-small">{t("환불·개인정보·사업자 정보")}</summary><PayNotices keepYears={cfg?.keepYears} pendingDays={cfg?.pendingDays} /></details>}
 
       {!pending && (
         <details className="rp-restore" data-rp="pay-restore-box" style={{ marginTop: 10 }}>
-          <summary className="rp-small">다른 기기에서 결제했나요? 주문번호로 불러오기</summary>
+          <summary className="rp-small">{t("다른 기기에서 결제했나요? 주문번호로 불러오기")}</summary>
           <div className="rp-two" style={{ marginTop: 8 }}>
-            <div className="rp-q"><label htmlFor={`${id}-rid`}>주문번호</label><input id={`${id}-rid`} data-rp="pay-rid" type="text" placeholder="RP-XXXX-XXXX" value={rId} onChange={(e) => setRId(e.target.value)} /></div>
-            <div className="rp-q"><label htmlFor={`${id}-rp4`}>전화번호 뒷4자리</label><input id={`${id}-rp4`} data-rp="pay-rp4" type="text" inputMode="numeric" maxLength={4} value={rP4} onChange={(e) => setRP4(e.target.value.replace(/\D/g, ""))} /></div>
+            <div className="rp-q"><label htmlFor={`${id}-rid`}>{t("주문번호")}</label><input id={`${id}-rid`} data-rp="pay-rid" type="text" placeholder="RP-XXXX-XXXX" value={rId} onChange={(e) => setRId(e.target.value)} /></div>
+            <div className="rp-q"><label htmlFor={`${id}-rp4`}>{t("전화번호 뒷4자리")}</label><input id={`${id}-rp4`} data-rp="pay-rp4" type="text" inputMode="numeric" maxLength={4} value={rP4} onChange={(e) => setRP4(e.target.value.replace(/\D/g, ""))} /></div>
           </div>
-          <button type="button" className="rp-btn sub" onClick={restore} disabled={!!busy} data-rp="pay-restore">{busy === "restore" ? "불러오는 중…" : "불러오기"}</button>
+          <button type="button" className="rp-btn sub" onClick={restore} disabled={!!busy} data-rp="pay-restore">{busy === "restore" ? t("불러오는 중…") : t("불러오기")}</button>
         </details>
       )}
       {err && <p className="rp-banner warn" role="alert" data-rp="pay-err">{err}</p>}

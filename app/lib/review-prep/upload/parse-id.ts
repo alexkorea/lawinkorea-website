@@ -1,3 +1,4 @@
+import { N_ } from "../i18n";
 // LAW-UPLOAD-1201 — 여권(MRZ)·외국인등록증 앞면 글자에서 본인 정보 후보를 뽑는다(브라우저 안).
 //  여권은 MRZ 두 줄(TD3, 44자)을 먼저 읽고 검사 숫자로 확인한다. 등록증은 앞면 글자 표지로 찾는다.
 //  결과는 후보일 뿐 — 확인표에서 사용자가 맞음/고침을 고른 값만 문서에 들어간다. 서버로 보내지 않는다.
@@ -5,8 +6,8 @@
 export type IdKey = "nameEn" | "nameKo" | "nationality" | "birth" | "sex" | "arcNo" | "passportNo" | "stayStatus" | "stayPeriod";
 export type IdCandidate = { key: IdKey; label: string; value: string; note?: string };
 export const ID_LABEL: Record<IdKey, string> = {
-  nameEn: "성명(영문)", nameKo: "성명(한글)", nationality: "국적", birth: "생년월일", sex: "성별",
-  arcNo: "외국인등록번호", passportNo: "여권번호", stayStatus: "체류자격", stayPeriod: "체류기간",
+  nameEn: N_("성명(영문)"), nameKo: N_("성명(한글)"), nationality: N_("국적"), birth: N_("생년월일"), sex: N_("성별"),
+  arcNo: N_("외국인등록번호"), passportNo: N_("여권번호"), stayStatus: N_("체류자격"), stayPeriod: N_("체류기간"),
 };
 
 // ICAO 3자리 → 한국어 국명 / 영문 국명(등록증 표기)
@@ -139,21 +140,21 @@ export function idCandidates(text: string): { list: IdCandidate[]; kind: "passpo
   const out: IdCandidate[] = [];
   const add = (key: IdKey, value?: string, note?: string) => { if (value) out.push({ key, label: ID_LABEL[key], value, note }); };
   if (mrz) {
-    add("nameEn", mrz.nameEn, "여권 MRZ");
+    add("nameEn", mrz.nameEn, N_("여권 MRZ"));
     add("nationality", mrz.nationality, `여권 MRZ(${mrz.natCode})`);
-    add("birth", mrz.birth, mrz.checks.birth ? "MRZ 검사 숫자 맞음" : "MRZ 검사 숫자 안 맞음 — 꼭 확인");
-    add("sex", mrz.sex, "여권 MRZ");
-    add("passportNo", mrz.passportNo, mrz.checks.doc ? "MRZ 검사 숫자 맞음" : "MRZ 검사 숫자 안 맞음 — 꼭 확인");
+    add("birth", mrz.birth, mrz.checks.birth ? N_("MRZ 검사 숫자 맞음") : N_("MRZ 검사 숫자 안 맞음 — 꼭 확인"));
+    add("sex", mrz.sex, N_("여권 MRZ"));
+    add("passportNo", mrz.passportNo, mrz.checks.doc ? N_("MRZ 검사 숫자 맞음") : N_("MRZ 검사 숫자 안 맞음 — 꼭 확인"));
   }
   if (!mrz || arc.arcNo) {
-    add("nameEn", mrz ? "" : arc.nameEn, "등록증 글자");
-    add("nameKo", arc.nameKo, "등록증 글자");
-    add("nationality", mrz ? "" : arc.nationality, "등록증 글자");
-    add("birth", mrz ? "" : arc.birth, "등록번호 앞 6자리에서 계산");
-    add("sex", mrz ? "" : arc.sex, "등록번호 7번째 자리에서 계산");
-    add("arcNo", arc.arcNo, "등록증 글자 — 카드와 한 자리씩 대조");
+    add("nameEn", mrz ? "" : arc.nameEn, N_("등록증 글자"));
+    add("nameKo", arc.nameKo, N_("등록증 글자"));
+    add("nationality", mrz ? "" : arc.nationality, N_("등록증 글자"));
+    add("birth", mrz ? "" : arc.birth, N_("등록번호 앞 6자리에서 계산"));
+    add("sex", mrz ? "" : arc.sex, N_("등록번호 7번째 자리에서 계산"));
+    add("arcNo", arc.arcNo, N_("등록증 글자 — 카드와 한 자리씩 대조"));
   }
-  add("stayStatus", arc.stayStatus, "등록증 글자");
-  add("stayPeriod", arc.stayPeriod, "등록증 글자");
+  add("stayStatus", arc.stayStatus, N_("등록증 글자"));
+  add("stayPeriod", arc.stayPeriod, N_("등록증 글자"));
   return { list: out, kind };
 }

@@ -1,4 +1,5 @@
 // 문서 모델 — 미리보기·Word·PDF 가 같은 블록을 쓴다.
+import type { Lang } from "./i18n";
 export type Block =
   | { t: "title"; text: string }
   | { t: "to"; text: string }
@@ -7,7 +8,9 @@ export type Block =
   | { t: "kv"; k: string; v: string }
   | { t: "note"; text: string }
   | { t: "sign"; lines: string[] };
-export type Doc = { kind: "checklist" | "statement" | "petition"; title: string; draft: boolean; blocks: Block[]; fileBase: string; /** LAW-PAY-1201: 결제 전·수사 중 초안 — 미리보기·파일 모든 쪽에 표시 */ watermark?: string };
+export type Doc = { kind: "checklist" | "statement" | "petition"; title: string; draft: boolean; blocks: Block[]; fileBase: string; /** LAW-PAY-1201: 결제 전·수사 중 초안 — 미리보기·파일 모든 쪽에 표시 */ watermark?: string;
+  /** LAW-I18N-1201: 문서 언어(없으면 한국어 제출본). 번역본은 글꼴 묶음이 달라진다 */ lang?: Lang;
+  /** LAW-I18N-1201: 확인용 번역본 표시 — 첫 쪽 맨 위와 모든 쪽 머리글에 빨간 글씨 */ banner?: string };
 
 export const NEEDS_WRITER = "〔작성자가 직접 적어 주세요〕";
 export const NEEDS_TRANSLATION = "〔번역 필요〕";

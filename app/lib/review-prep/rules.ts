@@ -1,6 +1,7 @@
 // LAW-SABEOM-1201 — 규칙 엔진(질문 분기·필요서류 추천). AI 없이 규칙만으로 동작한다.
 // 데이터 원고: content/review-prep/rules.yaml · petition.yaml → 생성물 app/data/review-prep-rules.generated.json
 import DATA from "../../data/review-prep-rules.generated.json";
+import { _registerRulesSwitch, t, N_, type Lang } from "./i18n";
 
 export type Opt = { v: string; label: string; when?: Cond };
 export type Question = { label: string; type: "single" | "multi" | "text" | "longtext" | "date" | "status" | "yesno" | "facts"; help?: string; ph?: string; options?: Opt[]; when?: Cond };
@@ -34,8 +35,33 @@ type Rules = {
 export type PetLink = { role: string; when: Cond; ask: string; stmt: string };
 type Petition = { source_options: Opt[]; common: PetQ[]; writer_common: PetQ[]; writer: Record<string, PetQ[]>; roles: PetRole[]; victim_warning: string; victim_hide_roles: Record<string, string[]>; victim_hidden_note: string; links: PetLink[] };
 
-export const RULES = (DATA as unknown as { rules: Rules }).rules;
-export const PETITION = (DATA as unknown as { petition: Petition }).petition;
+// LAW-I18N-1201: RULES·PETITION 은 화면 언어에 맞춰 바꿔 끼운다(ES 모듈 live binding — import 한 쪽에서도 바뀐 값이 보인다).
+//  제출용 한국어 문서는 withLang("ko", …) 안에서 만들어 언제나 한국어 규칙을 쓴다.
+export const RULES_KO = (DATA as unknown as { rules: Rules }).rules;
+export const PETITION_KO = (DATA as unknown as { petition: Petition }).petition;
+export let RULES: Rules = RULES_KO;
+export let PETITION: Petition = PETITION_KO;
+/** 번역 대상이 아닌 칸(값·조건·참조 id) */
+const NO_TR = new Set(["v", "id", "type", "when", "q", "in", "doc", "tier", "status_q", "use_q", "kind", "kinds", "offenses", "groups", "extra_q", "category", "no", "w", "c", "need", "situation", "max", "cert", "required", "per_child", "role", "stay_need_questions"]);
+function localize<T>(v: T, d: Record<string, string>, path: string[] = []): T {
+  if (typeof v === "string") {
+    const tr = d[v];
+    if (!tr) return v;
+    // 서류 이름·교육 과정 이름은 한국어 공식 명칭을 함께 적는다(보스 8758 1)
+    const n = path.length;
+    if (path[n - 1] === "name" && (path[n - 3] === "docs" || path[n - 3] === "programs")) return `${tr} (${v})` as unknown as T;
+    return tr as unknown as T;
+  }
+  if (Array.isArray(v)) return v.map((x, i) => localize(x, d, [...path, String(i)])) as unknown as T;
+  if (v && typeof v === "object") {
+    const o: Record<string, unknown> = {};
+    for (const [k, x] of Object.entries(v)) o[k] = NO_TR.has(k) ? x : localize(x, d, [...path, k]);
+    return o as T;
+  }
+  return v;
+}
+const cache: Partial<Record<Lang, { r: Rules; p: Petition }>> = {};
+
 
 export type Answers = Record<string, unknown>;
 export type PrepState = {
@@ -55,7 +81,7 @@ export type PrepState = {
 
 export const emptyPrep = (): PrepState => ({ v: 1, answers: {}, offenses: [], immig: [], needs: [], needAnswers: {}, children: [], docStatus: {} });
 
-export const STATUS_LABEL: Record<string, string> = Object.fromEntries(RULES.status_options.map((o) => [o.v, o.label]));
+export let STATUS_LABEL: Record<string, string> = Object.fromEntries(RULES_KO.status_options.map((o) => [o.v, o.label]));
 export const caseById = (id: string): CaseDef | undefined => RULES.offenses.find((o) => o.id === id) || RULES.immigration_violations.find((o) => o.id === id);
 
 function asList(v: unknown): string[] {
@@ -160,7 +186,8 @@ export type Row = {
 };
 export type Section = { id: string; title: string; rows: Row[] };
 
-const DEFAULT_STATUS = "준비 필요";
+const DEFAULT_STATUS_KO = N_("준비 필요");
+const DS = () => t(DEFAULT_STATUS_KO);
 
 function makeRow(r: DocRule, s: PrepState, scope: string): Row | null {
   const d = RULES.docs[r.doc];
@@ -171,11 +198,11 @@ function makeRow(r: DocRule, s: PrepState, scope: string): Row | null {
     const a = s.answers[r.status_q];
     if (typeof a === "string" && STATUS_LABEL[a]) statusV = a;
   }
-  let status = statusV ? STATUS_LABEL[statusV] || statusV : DEFAULT_STATUS;
-  if (!statusV && r.pending) status = `예정 — ${r.pending}`;
+  let status = statusV ? STATUS_LABEL[statusV] || statusV : DS();
+  if (!statusV && r.pending) status = t("예정 — {x}", { x: r.pending });
   // 1단계에서 올린 서류는 '보유(올림)' — 사용자가 상태를 직접 고르면 그 값이 우선
   const held = (s as PrepState & { intake?: { held?: Record<string, string> } }).intake?.held?.[r.doc];
-  if (held && !s.docStatus[key]) return { key, doc: r.doc, name: d.name, proves: d.proves, how: d.how, alt: d.alt || "", tier: r.tier, status: `보유(올림) — ${held}`, statusV: "held", use: r.use, missing: false, held };
+  if (held && !s.docStatus[key]) return { key, doc: r.doc, name: d.name, proves: d.proves, how: d.how, alt: d.alt || "", tier: r.tier, status: t("보유(올림) — {x}", { x: t(held) }), statusV: "held", use: r.use, missing: false, held };
   return { key, doc: r.doc, name: d.name, proves: d.proves, how: d.how, alt: d.alt || "", tier: r.tier, status, statusV, use: r.use, missing: statusV !== "done_ev" };
 }
 
@@ -189,11 +216,11 @@ export function buildChecklist(s: PrepState): Section[] {
   if (notice.length)
     out.push({
       id: "notice",
-      title: "통지서에서 요구한 자료",
+      title: t("통지서에서 요구한 자료"),
       rows: notice.map((n, i) => {
         const key = `notice:${i}`;
         const sv = s.docStatus[key];
-        return { key, doc: "notice", name: n, proves: "통지서에 적힌 요청 자료", how: "통지서에 적힌 방법·기한 그대로", alt: "", tier: "notice" as const, status: sv ? STATUS_LABEL[sv] : DEFAULT_STATUS, statusV: sv };
+        return { key, doc: "notice", name: n, proves: t("통지서에 적힌 요청 자료"), how: t("통지서에 적힌 방법·기한 그대로"), alt: "", tier: "notice" as const, status: sv ? STATUS_LABEL[sv] : DS(), statusV: sv };
       }),
     });
 
@@ -205,7 +232,7 @@ export function buildChecklist(s: PrepState): Section[] {
     const row = makeRow(r, s, "common");
     if (row && !seen.has(r.doc)) { seen.add(r.doc); (r.ref ? refRows : common).push(row); }
   }
-  out.push({ id: "common", title: "공통 서류", rows: sortTier(common) });
+  out.push({ id: "common", title: t("공통 서류"), rows: sortTier(common) });
 
   // 체류 사정(가족) — 상황별 서류 1번씩 + 자녀별 서류(자녀마다 따로)
   const fam: Row[] = [];
@@ -216,7 +243,7 @@ export function buildChecklist(s: PrepState): Section[] {
       if (famSeen.has(r.doc) || !evalCond(r.when, s)) continue;
       famSeen.add(r.doc);
       const row = makeRow(r, s, "family");
-      if (row) fam.push({ ...row, use: r.use || `체류 사정(${n.label.replace(/\(.*\)/, "")}) 소명` });
+      if (row) fam.push({ ...row, use: r.use || t("체류 사정({x}) 소명", { x: n.label.replace(/\(.*\)/, "") }) });
     }
   }
   const kids = childList(s);
@@ -224,9 +251,9 @@ export function buildChecklist(s: PrepState): Section[] {
     if (famSeen.has(r.doc) || !kids.some((k) => evalCond(r.when, s, k))) continue;
     famSeen.add(r.doc);
     const row = makeRow(r, s, "family");
-    if (row) fam.push({ ...row, use: r.use || "자녀 양육 소명" });
+    if (row) fam.push({ ...row, use: r.use || t("자녀 양육 소명") });
   }
-  if (fam.length) out.push({ id: "family", title: "체류 사정 — 가족", rows: sortTier(fam) });
+  if (fam.length) out.push({ id: "family", title: t("체류 사정 — 가족"), rows: sortTier(fam) });
   kids.forEach((k, i) => {
     const rows: Row[] = [];
     const seenK = new Set<string>();
@@ -236,7 +263,7 @@ export function buildChecklist(s: PrepState): Section[] {
       const row = makeRow(r, s, `child${i}`);
       if (row) rows.push(row);
     }
-    out.push({ id: `child${i}`, title: `체류 사정 — 자녀 ${childName(k, i)}`, rows: sortTier(rows) });
+    out.push({ id: `child${i}`, title: t("체류 사정 — 자녀 {x}", { x: childName(k, i) }), rows: sortTier(rows) });
   });
 
   for (const c of selectedCases(s)) {
@@ -251,14 +278,14 @@ export function buildChecklist(s: PrepState): Section[] {
       if (row && r.ref) { if (!refRows.some((x) => x.doc === r.doc)) refRows.push(row); }
       else if (row) rows.push(row);
     }
-    out.push({ id: c.id, title: c.no ? `사건별 — ${c.label}` : `출입국·체류 위반 — ${c.label}`, rows: sortTier(rows) });
+    out.push({ id: c.id, title: c.no ? t("사건별 — {x}", { x: c.label }) : t("출입국·체류 위반 — {x}", { x: c.label }), rows: sortTier(rows) });
   }
   // 수사·재판 중 서류 — 사범심사 제출 목록과 따로(보스 8764 3)
-  if (refRows.length) out.push({ id: "criminal_ref", title: "형사절차용 참고 — 사범심사 제출 서류 아님", rows: refRows });
+  if (refRows.length) out.push({ id: "criminal_ref", title: t("형사절차용 참고 — 사범심사 제출 서류 아님"), rows: refRows });
   if (s.offenses.includes("unknown_name"))
-    out.push({ id: "unknown_name", title: "사건 이름을 모르는 경우", rows: [{ key: "unknown_name:case_status_note", doc: "case_status_note", name: "받은 서류(출석요구서·통지서·문자) 전부", proves: "어떤 사건으로 조사·재판을 받는지", how: "받은 그대로 모아 상담 때 함께 확인", alt: "", tier: "core", status: DEFAULT_STATUS }] });
+    out.push({ id: "unknown_name", title: t("사건 이름을 모르는 경우"), rows: [{ key: "unknown_name:case_status_note", doc: "case_status_note", name: t("받은 서류(출석요구서·통지서·문자) 전부"), proves: t("어떤 사건으로 조사·재판을 받는지"), how: t("받은 그대로 모아 상담 때 함께 확인"), alt: "", tier: "core", status: DS() }] });
   if (s.offenses.includes("other") && (s.otherText || "").trim())
-    out.push({ id: "other", title: `그 밖의 사건 — ${s.otherText}`, rows: [{ key: "other:note", doc: "case_status_note", name: "사건 관련 받은 서류와 경위 메모", proves: "사건 내용과 진행 상황", how: "받은 서류를 모으고 날짜순으로 정리", alt: "", tier: "core", status: DEFAULT_STATUS }] });
+    out.push({ id: "other", title: t("그 밖의 사건 — {x}", { x: s.otherText }), rows: [{ key: "other:note", doc: "case_status_note", name: t("사건 관련 받은 서류와 경위 메모"), proves: t("사건 내용과 진행 상황"), how: t("받은 서류를 모으고 날짜순으로 정리"), alt: "", tier: "core", status: DS() }] });
   return out;
 }
 function sortTier(rows: Row[]): Row[] {
@@ -268,7 +295,7 @@ function sortTier(rows: Row[]): Row[] {
 // ── 자녀별 입력 ──────────────────────────────────────────────────────────────
 export const childList = (s: PrepState): Child[] => (s.needs.includes("child") ? (s.children || []).filter((k) => Object.values(k || {}).some(isSet)) : []);
 export function childName(k: Child, i: number): string {
-  const l = String(k.label || "").trim() || `${i + 1}번째 자녀`;
+  const l = String(k.label || "").trim() || t("{n}번째 자녀", { n: i + 1 });
   const a = String(k.age || "").trim();
   return a ? `${l}(${a})` : l;
 }
@@ -279,11 +306,11 @@ export function childOpt(key: string, v: unknown): string {
 }
 
 // ── 교육·명령 카드 (보스 8699 6절) ───────────────────────────────────────────
-export const EDU_Q = ["edu_src", "edu_basis", ...RULES.edu.kinds.flatMap((k) => ["name", "org", "date", "status"].map((f) => `edu_${k}_${f}`))];
-export const EDU_STATUS_LABEL: Record<string, string> = Object.fromEntries(RULES.edu_status_options.map((o) => [o.v, o.label]));
+export const EDU_Q = ["edu_src", "edu_basis", ...RULES_KO.edu.kinds.flatMap((k) => ["name", "org", "date", "status"].map((f) => `edu_${k}_${f}`))];
+export let EDU_STATUS_LABEL: Record<string, string> = Object.fromEntries(RULES_KO.edu_status_options.map((o) => [o.v, o.label]));
 export const isCriminal = (s: PrepState) => s.offenses.length > 0;
 export type EduCard = { key: string; kind: string; kindLabel: string; program: string; userName: string; target: string; where: string; userOrg: string; evidence: string; status: string; statusV: string; date: string; certNote: string; disputed: boolean };
-export const CERT_ASK = "참석·이행 확인서 발급 가능 여부를 기관에 문의";
+export const CERT_ASK = N_("참석·이행 확인서 발급 가능 여부를 기관에 문의");
 export function eduCards(s: PrepState): EduCard[] {
   const basis = asList(s.answers.edu_basis);
   const offs = selectedCases(s).map((c) => c.id);
@@ -302,7 +329,7 @@ export function eduCards(s: PrepState): EduCard[] {
     const userOrg = String(a[`edu_${kind}_org`] || "").trim();
     for (const p of picked.values()) {
       const certNote = p.cert && st !== "done_nocert" ? "" : CERT_ASK;
-      out.push({ key: `edu:${kind}:${p.id}`, kind, kindLabel: RULES.edu.kind_labels[kind] || kind, program: p.name, userName, target: p.target, where: p.where, userOrg, evidence: p.evidence, statusV: st, status: EDU_STATUS_LABEL[st] || "이행 상태 미입력", date: String(a[`edu_${kind}_date`] || ""), certNote, disputed });
+      out.push({ key: `edu:${kind}:${p.id}`, kind, kindLabel: RULES.edu.kind_labels[kind] || kind, program: p.name, userName, target: p.target, where: p.where, userOrg, evidence: p.evidence, statusV: st, status: EDU_STATUS_LABEL[st] || t("이행 상태 미입력"), date: String(a[`edu_${kind}_date`] || ""), certNote, disputed });
     }
   }
   return out;
@@ -326,7 +353,11 @@ export function petitionLinks(s: PrepState): PetLink[] {
   return (PETITION.links || []).filter((l) => !hide.includes(l.role) && evalCond(l.when, s));
 }
 
-export const TIER_LABEL = { notice: "통지서에서 요구한 자료", core: "사건 설명에 우선 준비", support: "해당 시 보강" } as const;
+export const TIER_LABEL = {
+  get notice() { return t("통지서에서 요구한 자료"); },
+  get core() { return t("사건 설명에 우선 준비"); },
+  get support() { return t("해당 시 보강"); },
+};
 
 export function optLabel(qid: string, v: unknown): string {
   const q = RULES.questions[qid];
@@ -335,3 +366,14 @@ export function optLabel(qid: string, v: unknown): string {
   if (q.options) return asList(v).map((x) => q.options!.find((o) => o.v === x)?.label || x).join(", ");
   return String(v ?? "");
 }
+
+// 맨 끝에서 등록(STATUS_LABEL 등 let 선언 뒤) — 이미 다른 언어가 골라져 있으면 바로 바꿔 끼운다
+_registerRulesSwitch((l, d) => {
+  if (l === "ko") { RULES = RULES_KO; PETITION = PETITION_KO; }
+  else {
+    if (!cache[l]) cache[l] = { r: localize(RULES_KO, d), p: localize(PETITION_KO, d) };
+    RULES = cache[l]!.r; PETITION = cache[l]!.p;
+  }
+  STATUS_LABEL = Object.fromEntries(RULES.status_options.map((o) => [o.v, o.label]));
+  EDU_STATUS_LABEL = Object.fromEntries(RULES.edu_status_options.map((o) => [o.v, o.label]));
+});

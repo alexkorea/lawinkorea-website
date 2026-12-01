@@ -2,6 +2,7 @@
 // 원칙: 입력하지 않은 날짜·가족관계·조치·처분 결과를 만들어 쓰지 않는다. 완료 문장은 조치 상태가 완료일 때만.
 import { RULES, PETITION, type PrepState, buildChecklist, selectedCases, TIER_LABEL, optLabel, isSet, eduCards, childList, childName, childOpt, contactRestricted, petitionLinks, hiddenRoles, isPending, noticeButPending, writerFields } from "./rules";
 import { officeById } from "./juris";
+import { t, withLang, getLang as getLangSafe, type Lang } from "./i18n";
 import { type Block, type Doc, NEEDS_WRITER, NEEDS_TRANSLATION, isForeign, todayKo, dateKo } from "./doc-model";
 
 const lines = (t: unknown) => String(t || "").split(/\n+/).map((x) => x.trim()).filter(Boolean);
@@ -206,6 +207,9 @@ export function needsFactMode(p: PrepState) {
 
 /** 필요서류 폼 입력을 반성문 칸으로 옮긴다(다시 묻지 않음 — 확인·수정만) */
 export function statementFromPrep(p: PrepState): StatementInput {
+  return withLang("ko", () => statementFromPrepKo(p));
+}
+function statementFromPrepKo(p: PrepState): StatementInput {
   const a = p.answers;
   const stay = p.needs
     .map((n) => {
@@ -242,6 +246,9 @@ export function statementFromPrep(p: PrepState): StatementInput {
 }
 
 export function composeStatement(p: PrepState, s: StatementInput, x: IdExtra = {}): Doc {
+  return withLang("ko", () => composeStatementKo(p, s, x));
+}
+function composeStatementKo(p: PrepState, s: StatementInput, x: IdExtra): Doc {
   const a = p.answers;
   const B: Block[] = [];
   const dispute = String(a.dispute || "none");
@@ -371,7 +378,8 @@ export function contribution(p: PrepState): Block[] {
 
 // ── 탄원서 ───────────────────────────────────────────────────────────────────
 export type Fact = { text: string; source: "seen" | "record" | "heard" };
-export type PetDraft = { writerName: string; writerPhone: string; office: string; writtenDate: string; answers: Record<string, unknown>; /** 탄원인이 고른 유형(링크 유형과 다르면) */ role?: string };
+export type PetDraft = { writerName: string; writerPhone: string; office: string; writtenDate: string; answers: Record<string, unknown>; /** 탄원인이 고른 유형(링크 유형과 다르면) */ role?: string;
+  /** LAW-I18N-1201: 문단별로 고친 한국어 문장(키 `${i}:${원래 문장}`) */ edits?: Record<string, string> };
 const REL_KEYS = ["life_together"];
 const FACT_KEYS = ["support", "living_freq", "hospital_freq", "care_freq", "care_support", "childcare_share", "measure_dates", "company_records"];
 const IMPACT_KEYS = ["alt_guardian", "daily_change", "living_cost", "alt_family", "work_impact", "ongoing_support"];
@@ -445,6 +453,9 @@ function josaOf(w: string, a: string, b: string) {
 }
 
 export function composePetition(role0: string, sharedName: string, d: PetDraft, final: boolean): Doc {
+  return withLang("ko", () => composePetitionKo(role0, sharedName, d, final));
+}
+function composePetitionKo(role0: string, sharedName: string, d: PetDraft, final: boolean): Doc {
   const role = d.role || role0;
   const R = PETITION.roles.find((r) => r.id === role);
   const qs = [...PETITION.common, ...(R?.questions || [])];
@@ -498,37 +509,42 @@ export function composePetition(role0: string, sharedName: string, d: PetDraft, 
 }
 
 // ── 필요서류 결과 ────────────────────────────────────────────────────────────
-export function composeChecklist(p: PrepState): Doc {
-  const B: Block[] = [{ t: "title", text: "사범심사 준비 서류 목록" }];
-  B.push({ t: "note", text: "관할 출입국이 요청한 서류를 우선 확인하세요. 이 목록은 입력한 내용으로 만든 준비 안내이며 결과를 약속하지 않습니다." });
+// LAW-I18N-1201: 필요서류 목록은 한국어(제출·상담용)와 화면 언어(확인용) 두 가지 — lang 으로 고른다(문구는 t, 규칙은 언어별 RULES)
+export function composeChecklist(p: PrepState, lang: Lang = "ko"): Doc {
+  return withLang(lang, () => composeChecklistIn(p));
+}
+const dateL = (iso?: unknown) => (getLangSafe() === "ko" ? dateKo(iso) : String(iso || ""));
+function composeChecklistIn(p: PrepState): Doc {
+  const B: Block[] = [{ t: "title", text: t("사범심사 준비 서류 목록") }];
+  B.push({ t: "note", text: t("관할 출입국이 요청한 서류를 우선 확인하세요. 이 목록은 입력한 내용으로 만든 준비 안내이며 결과를 약속하지 않습니다.") });
   const cases = selectedCases(p).map((c) => c.label);
-  if (cases.length) B.push({ t: "kv", k: "선택한 사건 유형", v: cases.join(", ") + " (공식 죄명이 아닐 수 있음)" });
+  if (cases.length) B.push({ t: "kv", k: t("선택한 사건 유형"), v: cases.join(", ") + " " + t("(공식 죄명이 아닐 수 있음)") });
   // LAW-JURIS-1201: 관할 출입국(1단계 서류·주소에서 고른 관서)
   const off = officeById((p as PrepState & { intake?: { officeId?: string } }).intake?.officeId);
-  if (off) B.push({ t: "kv", k: "관할 출입국·외국인관서", v: `${off.name} (${off.addr} · ${off.tel})` });
-  if (isPending(p)) B.push({ t: "note", text: PENDING_NOTE });
-  if (noticeButPending(p)) B.push({ t: "note", text: NOTICE_PENDING_NOTE });
-  if (isDisputed(p)) B.push({ t: "note", text: "혐의(사실관계)를 다투는 중 — 서류와 문서에는 확인된 사실만 적고, 인정하는 표현은 넣지 않습니다." });
+  if (off) B.push({ t: "kv", k: t("관할 출입국·외국인관서"), v: `${off.name} (${off.addr} · ${off.tel})` });
+  if (isPending(p)) B.push({ t: "note", text: t(PENDING_NOTE) });
+  if (noticeButPending(p)) B.push({ t: "note", text: t(NOTICE_PENDING_NOTE) });
+  if (isDisputed(p)) B.push({ t: "note", text: t("혐의(사실관계)를 다투는 중 — 서류와 문서에는 확인된 사실만 적고, 인정하는 표현은 넣지 않습니다.") });
   const secs = buildChecklist(p);
   const cards = eduCards(p);
   const put = (sec: (typeof secs)[number]) => {
     if (!sec.rows.length) return;
     B.push({ t: "h", text: sec.title });
     for (const r of sec.rows) {
-      const parts = [`${r.held ? "■" : "□"} ${r.name}  [${TIER_LABEL[r.tier]} · ${r.status}${r.tier !== "notice" && r.missing ? " · 증빙 미확보" : ""}]`, `입증할 사실: ${r.proves}`, `발급·확보 방법: ${r.how}`];
-      if (r.alt) parts.push(`대체자료: ${r.alt}`);
-      if (r.use) parts.push(`활용: ${r.use}`);
+      const parts = [`${r.held ? "■" : "□"} ${r.name}  [${TIER_LABEL[r.tier]} · ${r.status}${r.tier !== "notice" && r.missing ? " · " + t("증빙 미확보") : ""}]`, t("입증할 사실: {x}", { x: r.proves }), t("발급·확보 방법: {x}", { x: r.how })];
+      if (r.alt) parts.push(t("대체자료: {x}", { x: r.alt }));
+      if (r.use) parts.push(t("활용: {x}", { x: r.use }));
       B.push({ t: "p", text: parts.join("\n") });
     }
   };
   // 통지서에서 요구한 자료가 맨 위 → 교육·명령 카드 → 나머지
   secs.filter((x) => x.id === "notice").forEach(put);
   if (cards.length) {
-    B.push({ t: "h", text: "교육·명령 카드" });
+    B.push({ t: "h", text: t("교육·명령 카드") });
     for (const c of cards) {
-      const parts = [`■ ${c.userName || c.program} [${c.kindLabel}]`, `프로그램: ${c.program}`, `대상: ${c.target}`, `신청·확인처: ${c.userOrg ? `${c.userOrg} (안내: ${c.where})` : c.where}`, `확보할 증빙: ${c.evidence}`, `이행 상태: ${c.status}${c.date ? ` · ${dateKo(c.date)}` : ""}`];
-      if (c.certNote) parts.push(c.certNote);
-      if (c.disputed) parts.push("혐의를 다투는 중 — 참석 사실만 표시");
+      const parts = [`■ ${c.userName || c.program} [${c.kindLabel}]`, t("프로그램: {x}", { x: c.program }), t("대상: {x}", { x: c.target }), t("신청·확인처: {x}", { x: c.userOrg ? `${c.userOrg} (${t("안내: {x}", { x: c.where })})` : c.where }), t("확보할 증빙: {x}", { x: c.evidence }), t("이행 상태: {x}", { x: `${c.status}${c.date ? ` · ${dateL(c.date)}` : ""}` })];
+      if (c.certNote) parts.push(t(c.certNote));
+      if (c.disputed) parts.push(t("혐의를 다투는 중 — 참석 사실만 표시"));
       B.push({ t: "p", text: parts.join("\n") });
     }
   }
@@ -536,12 +552,12 @@ export function composeChecklist(p: PrepState): Doc {
   secs.filter((x) => x.id === "criminal_ref").forEach(put);
   const links = petitionLinks(p);
   if (links.length) {
-    B.push({ t: "h", text: "같은 답을 문서에 연결" });
-    for (const l of links) B.push({ t: "p", text: `${PETITION.roles.find((r) => r.id === l.role)?.label || l.role} 탄원서 — ${l.ask}` });
+    B.push({ t: "h", text: t("같은 답을 문서에 연결") });
+    for (const l of links) B.push({ t: "p", text: t("{role} 탄원서 — {ask}", { role: PETITION.roles.find((r) => r.id === l.role)?.label || l.role, ask: l.ask }) });
   }
   if (hiddenRoles(p).length) B.push({ t: "note", text: PETITION.victim_hidden_note });
   if (p.situation === "disposition") {
-    B.splice(2, 0, { t: "note", text: `처분서: ${optLabel("disp_name", p.answers.disp_name) || "(이름 미입력)"} · 받은 날 ${dateKo(p.answers.disp_received) || "(미입력)"} · 적힌 기한 ${dateKo(p.answers.disp_deadline) || "(미입력)"} — 입력한 값이므로 처분서 원본과 꼭 대조하세요.` });
+    B.splice(2, 0, { t: "note", text: t("처분서: {name} · 받은 날 {recv} · 적힌 기한 {due} — 입력한 값이므로 처분서 원본과 꼭 대조하세요.", { name: optLabel("disp_name", p.answers.disp_name) || t("(이름 미입력)"), recv: dateL(p.answers.disp_received) || t("(미입력)"), due: dateL(p.answers.disp_deadline) || t("(미입력)") }) });
   }
-  return { kind: "checklist", title: "사범심사 준비 서류 목록", draft: false, blocks: B, fileBase: "사범심사_준비서류" };
+  return { kind: "checklist", title: t("사범심사 준비 서류 목록"), draft: false, blocks: B, fileBase: getLangSafe() === "ko" ? "사범심사_준비서류" : "review-prep-checklist_" + getLangSafe() };
 }

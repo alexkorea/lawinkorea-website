@@ -57,7 +57,7 @@ export function clearApp() {
   untouch("app");
 }
 export function clearPet(inviteId: string) {
-  try { localStorage.removeItem(petDraftKey(inviteId)); localStorage.removeItem(petDraftKey(`${inviteId}.ai`)); } catch { /* */ }
+  try { localStorage.removeItem(petDraftKey(inviteId)); localStorage.removeItem(petDraftKey(`${inviteId}.ai`)); localStorage.removeItem(petDraftKey(`${inviteId}.tr`)); } catch { /* */ }
   untouch(petScope(inviteId));
 }
 

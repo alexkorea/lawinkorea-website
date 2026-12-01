@@ -1,0 +1,1953 @@
+ui:
+  문서 보기: View document
+  AI 작성본: AI-written version
+  기본 서식: Basic template
+  AI가 문장을 쓰는 중입니다(보통 10~40초). 끝날 때까지 아래에는 기본 서식을 보여 드립니다.: AI is writing the text (usually 10–40 seconds). Until it finishes, the basic template is shown below.
+  오늘 AI 작성 한도를 모두 썼습니다: Today's AI writing limit has been used up
+  AI 문장 작성에 실패했습니다: AI writing failed
+  아래 문서는: The document below is the
+  AI가 쓰지 않은 기본 서식: basic template, not written by AI
+  입니다.: .
+  AI 작성 다시 시도: Try AI writing again
+  오늘 고급 AI(Claude) 사용 한도를 넘어 무료 AI로 작성했습니다.: Today's limit for the advanced AI (Claude) was exceeded, so a free AI wrote this.
+  고급 AI(Claude) 연결이 되지 않아 무료 AI로 작성했습니다.: Could not connect to the advanced AI (Claude), so a free AI wrote this.
+  문장이 덜 자연스러울 수 있으니 꼼꼼히 읽어 주세요.: The sentences may sound less natural, so please read them carefully.
+  입력을 마치고 이 미리보기를 보면 AI가 자동으로 문장을 씁니다.: When you finish entering your answers and open this preview, AI writes the text automatically.
+  입력이 바뀌어 이전 AI 문장 대신 기본 서식을 보여 줍니다.: Your answers changed, so the basic template is shown instead of the earlier AI text.
+  입력이 바뀌어 이전 AI 문장 대신 새 AI 문장을 만들 때까지 기본 서식을 보여 줍니다.: Your answers changed, so the basic template is shown instead of the earlier AI text until new AI text is ready.
+  '기본 서식: 입력한 문장을 그대로 정리한 문서입니다. ‘AI 작성본’을 누르면 AI 문장으로 바뀝니다.': 'Basic template: a document that arranges the sentences you entered as they are. Tap ‘AI-written version’ to switch to AI text.'
+  AI가 입력한 사실만으로 쓴 문장입니다. 입력하지 않은 사실(날짜·금액·합의·완료 등)은 넣지 않으며, 맞지 않는 문장은 자동으로 기본 문장으로 바꾸고: This text was written by AI using only the facts you entered. It does not add facts you did not enter (dates, amounts, settlements, completion, etc.). Any sentence that does not match is automatically replaced with the basic sentence and marked
+  확인 필요: Needs checking
+  로 표시합니다. 이름·연락처는 보내지 않고, 보낸 내용은 서버에 저장하지 않습니다.: . Names and contact details are not sent, and what is sent is not stored on the server.
+  쓰는 중…: Writing…
+  AI로 전체 다시 쓰기: Rewrite everything with AI
+  다시 쓰는 중…: Rewriting…
+  ‘{title}’ 다시 쓰기: Rewrite ‘{title}’
+  확인 필요 문단 {n}개 — 입력과 맞지 않아 기본 문장으로 바꾼 곳입니다. 미리보기에서 직접 읽고 고쳐 주세요.: '{n} paragraph(s) need checking — these did not match your answers, so they were replaced with basic sentences. Read them in the preview and correct them yourself.'
+  AI 작성본 · 제출 전 모든 문장을 직접 읽어 사실과 같은지 확인하세요.: AI-written version · Before submitting, read every sentence yourself and check that it matches the facts.
+  파일이 너무 큽니다(25MB 까지).: The file is too large (25MB maximum).
+  PDF 또는 사진 파일(JPG·PNG 등)만 올릴 수 있습니다.: You can only upload PDF or photo files (JPG, PNG, etc.).
+  이 사진 형식을 열지 못했습니다. JPG·PNG 로 바꿔 올려 주세요(아이폰 HEIC 는 '호환성 우선'으로 찍거나 스크린샷).: This photo format could not be opened. Please convert it to JPG or PNG and upload again (for iPhone HEIC, take the photo with 'Most Compatible' setting or use a screenshot).
+  글자 인식 도구를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.: Could not load the text recognition tool. Please check your internet connection.
+  ? 외국인등록증(앞·뒷면)·여권, 판결문·약식명령·처분결과 통지서·불송치 결정 통지서, 출입국 출석요구서·보완요청서·처분서, 교육 이수증·예약 확인, 재직·사업자·재학증명서, 가족관계증명서·자녀 재학증명서, 자동차 매매계약서·등록원부, 보험금 지급 확인, 합의서, 자원봉사·기부 확인서
+  : Residence card (front and back), passport; court judgment, summary order, notice of disposition result, notice of decision not to refer the case; immigration summons to appear, request for additional documents, disposition notice; course completion certificate, booking confirmation; certificate of employment, business registration, certificate of enrollment; family relationship certificate, child's certificate of enrollment; car sales contract, vehicle registration record; insurance payment confirmation; settlement agreement; volunteer or donation certificate
+  성명(영문): Name (English)
+  성명(한글): Name (Korean)
+  국적: Nationality
+  생년월일: Date of birth
+  성별: Sex
+  외국인등록번호: Alien registration number
+  여권번호: Passport number
+  체류자격: Visa status
+  체류기간: Period of stay
+  한 번에 최대 {max}개까지 올릴 수 있습니다. {n}개는 올리지 않았습니다.: You can upload up to {max} files at a time. {n} file(s) were not uploaded.
+  '{name} 읽는 중': Reading {name}
+  신분증 사진은 최대 {n}장까지입니다. 이 장은 읽지 않았습니다.: You can upload up to {n} ID photos. This one was not read.
+  이 파일을 읽지 못했습니다. 다른 파일로 올리거나 직접 입력해 주세요.: This file could not be read. Please upload a different file or enter the information yourself.
+  다른 서류 값 '{v}' — 대조해 주세요: Another document says '{v}' — please compare
+  체류지(뒷면 가장 마지막 줄 — 시·도~구까지만): Place of stay (last line on the back — city/province down to district only)
+  체류지 {n}줄 중 가장 최근 것: The most recent of {n} place-of-stay lines
+  관할 출입국·외국인관서(제출처 후보): Immigration office (출입국·외국인관서) in charge (possible place to submit)
+  같은 이름의 시·군·구가 두 곳에 있습니다 — ‘고침’에서 고르세요: Two cities/districts have the same name — choose one under ‘Fix’
+  (체류지를 읽지 못함): (Could not read the place of stay)
+  외국인등록증·여권(합친 결과): Residence card and passport (combined result)
+  ({n}장을 올린 순서대로 합침): (Combined in the order the {n} images were uploaded)
+  판결이 인정한 사실입니다. 본인이 인정하는 사실과 따로 표시됩니다.: These are facts found by the court. They are shown separately from the facts you admit.
+  형사절차 결과(주문에서): Criminal case result (from the ruling)
+  판결 주문에 적힌 형: Sentence written in the ruling
+  벌금이 정해진 방식: How the fine was decided
+  판결이 나온 날(확정일 우선): Date of the judgment (date it became final, if available)
+  등록번호 {n}곳: '{n} registration number(s)'
+  이름 {n}명: '{n} name(s)'
+  주소 {n}곳: '{n} address(es)'
+  연락처 {n}곳: '{n} contact number(s)'
+  '자동으로 가린 것: {list}': 'Automatically hidden: {list}'
+  외국인등록증 뒷면 체류지: Place of stay on the back of the residence card
+  직접 입력한 주소: Address entered by you
+  확인한 {n}개 항목을 반영했습니다.: '{n} checked item(s) have been applied.'
+  1단계 — 갖고 있는 서류 먼저 올리기(선택): Step 1 — Upload the documents you have first (optional)
+  서류를 먼저 올리면 읽은 값으로 {what}를 미리 채우고, 빈칸만 입력하면 됩니다. 사진·PDF 를 한꺼번에 최대 {max}개까지 올릴 수 있습니다.: If you upload documents first, the values read from them are used to fill in {what} in advance, and you only need to fill in the blanks. You can upload up to {max} photos or PDFs at once.
+  제출처·본인 정보·판결 정보: where to submit, your details and the judgment details
+  신청인 이름과 판결 요지: the applicant's name and a summary of the judgment
+  상황·형사절차 결과·조치 상태와 관할 출입국: your situation, criminal case result, status of your actions and the immigration office in charge
+  '예: {list}': e.g. {list}
+  파일은 서버로 보내지 않습니다.: Files are not sent to the server.
+  이 기기의 브라우저 안에서만 글자를 읽고, 파일과 읽은 글자는 저장하지 않습니다. 새로고침하거나 [모두 지우기]를 누르면 바로 사라집니다.: The text is read only inside the browser on this device, and neither the files nor the text read are saved. They disappear as soon as you refresh or press [Clear all].
+  서류 고르기·찍기(여러 개): Choose or photograph documents (multiple)
+  모두 지우기: Clear all
+  서류 없이 직접 입력하기: Enter details yourself without documents
+  (사진·스캔은 기기에서 직접 읽어 1장에 1분 안팎 걸릴 수 있습니다): (Photos and scans are read directly on this device and may take about 1 minute per page)
+  지웠습니다. 올린 파일·미리보기·읽은 글자를 이 화면의 메모리에서 모두 지웠습니다(서버에는 처음부터 보내지 않았습니다).: Cleared. The uploaded files, previews and text read were all removed from this screen's memory (they were never sent to the server).
+  '{n}번째 파일 미리보기': Preview of file {n}
+  기다리는 중: Waiting
+  읽는 중: Reading
+  '{n}쪽': Page {n}
+  PDF 글자층: PDF text layer
+  글자 인식: Text recognition
+  문서 종류: Document type
+  — 종류를 골라 주세요 —: — Choose a type —
+  종류를 확실히 알 수 없습니다 — ‘{kind}’ 같습니다. 골라 주세요.: The type is not certain — it looks like ‘{kind}’. Please choose.
+  종류를 확실히 알 수 없습니다. 골라 주세요.: The type is not certain. Please choose.
+  '{n}번째 파일 위로': Move file {n} up
+  위로: Up
+  '{n}번째 파일 아래로': Move file {n} down
+  아래로: Down
+  지우기: Delete
+  종류를 고르지 않은 서류 {n}개는 확인표에 나오지 않습니다.: '{n} document(s) without a chosen type will not appear in the check table.'
+  읽은 내용 확인: Check what was read
+  자동으로 읽은: These are automatically read
+  후보: candidates
+  입니다. 항목마다: . For each item, choose
+  맞음·고침·버림: Correct · Fix · Discard
+  을 골라 주세요. 고르지 않은 항목과 ‘버림’은 반영되지 않습니다. 반영한 답에는 ‘서류에서 읽음’ 표시가 붙고, 다음 화면에서 한 번 더 확인합니다.: . Items you do not choose and items marked ‘Discard’ are not applied. Applied answers are labeled ‘Read from document’, and you check them once more on the next screen.
+  체류지 ‘{area}’: Place of stay ‘{area}’
+  미리 채울 값은 없습니다. 이 서류는 필요서류 목록에서 ‘보유(올림)’으로 표시됩니다.: There are no values to fill in. This document will be marked ‘Have it (uploaded)’ in the required documents list.
+  (찾지 못함): (Not found)
+  가리기: Hide
+  전체 보기: Show all
+  관할 관서 고르기: Choose the office in charge
+  — 관서 고르기 —: — Choose an office —
+  '{label} 고치기': Fix {label}
+  '{label} 확인': Check {label}
+  맞음: Correct
+  고침: Fix
+  버림: Discard
+  읽은 글자 보기(남의 개인정보는 가림 처리됨): View the text read (other people's personal information is hidden)
+  등록증 없이 주소로 관할 출입국 찾기(선택): Find the immigration office in charge by address, without a residence card (optional)
+  지금 사는 주소(체류지)를 시·군·구까지만 적어도 됩니다. 주소는 이 브라우저 안에서만 계산하고 서버로 보내거나 저장하지 않습니다.: You may write your current address (place of stay) down to the city/county/district only. The address is processed only inside this browser and is not sent to a server or saved.
+  주소: Address
+  '예: 경기도 안산시 단원구': e.g. 경기도 안산시 단원구 (Danwon-gu, Ansan-si, Gyeonggi-do — type the address in Korean)
+  '{area} 관할': Office in charge of {area}
+  이 관서를 제출처로 쓰기: Use this office as the place to submit
+  '같은 이름이 두 곳에 있습니다. 시·도까지 적어 주세요:': 'Two places have the same name. Please add the city/province:'
+  '시·도를 함께 적어 주세요(예: 경기도 안산시).': Please include the city/province, e.g. 경기도 안산시 (Ansan-si, Gyeonggi-do).
+  확인한 항목 반영하고 다음({n}개): Apply checked items and continue ({n})
+  '{done}/{all}개 확인함': '{done}/{all} checked'
+  PDF 또는 사진 파일(JPG·PNG 등)만 불러올 수 있습니다.: You can only open PDF or photo files (JPG, PNG, etc.).
+  이 사진 형식을 열지 못했습니다. JPG·PNG 로 바꿔 다시 올려 주세요(아이폰 HEIC 는 '호환성 우선'으로 찍거나 스크린샷을 올려 주세요).: This photo format could not be opened. Please convert it to JPG or PNG and upload again (for iPhone HEIC, take the photo with the 'Most Compatible' setting or upload a screenshot).
+  글자 인식 도구를 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.: Could not load the text recognition tool. Please check your internet connection and try again.
+  파일 여는 중: Opening file
+  글자를 거의 읽지 못했습니다. 밝은 곳에서 카드·여권 사진면이 화면 가득 들어오게 다시 찍어 주세요. 직접 입력해도 됩니다.: Almost no text could be read. In a bright place, take the photo again so the card or passport photo page fills the screen. You may also enter the details yourself.
+  글자를 거의 읽지 못했습니다. 더 선명한 스캔이나 PDF 원본을 올리거나, 아래 칸에 직접 적어 주세요.: Almost no text could be read. Upload a clearer scan or the original PDF, or write the details in the fields below.
+  파일을 읽지 못했습니다. 다른 파일로 다시 시도하거나 직접 입력해 주세요.: The file could not be read. Try again with a different file or enter the details yourself.
+  열기: Open
+  이 기기의 브라우저 안에서만 글자를 읽고, 파일과 읽은 글자는 저장하지 않습니다.: The text is read only inside the browser on this device, and neither the file nor the text read is saved.
+  화면을 닫거나 새로고침하면 사라지며, [파일 지우기]로 바로 지울 수도 있습니다.: It disappears when you close or refresh the screen, and you can also delete it right away with [Delete file].
+  사진 고르기·찍기: Choose or take a photo
+  파일 고르기(PDF·사진): Choose a file (PDF or photo)
+  (사진·스캔은 기기에서 직접 읽어 1분 안팎 걸릴 수 있습니다): (Photos and scans are read directly on this device and may take about 1 minute)
+  지웠습니다. 파일·미리보기·읽은 글자를 이 화면의 메모리에서 모두 지웠습니다(서버에는 처음부터 보내지 않았습니다).: Cleared. The file, preview and text read were all removed from this screen's memory (they were never sent to the server).
+  불러온 파일 첫 쪽 미리보기: Preview of the first page of the opened file
+  PDF 글자층에서 읽음: Read from the PDF text layer
+  사진에서 글자 인식(OCR): Text recognition from photo (OCR)
+  스캔 PDF 에서 글자 인식(OCR): Text recognition from scanned PDF (OCR)
+  PDF 글자층 + 스캔 쪽 글자 인식: PDF text layer + text recognition of scanned pages
+  파일 지우기: Delete file
+  불러온 내용 확인: Check what was opened
+  항목마다: For each item, choose
+  을 골라 주세요.: .
+  고르지 않은 항목과 ‘버림’은 문서에 들어가지 않습니다.: Items you do not choose and items marked ‘Discard’ are not put into the document.
+  번호는 화면에서 뒷자리를 가려 보여 줍니다.: Numbers are shown on screen with the last digits hidden.
+  확인한 항목 반영({n}개): Apply checked items ({n})
+  '{done}/{total}개 확인함': '{done}/{total} checked'
+  다 쓰셨으면 [파일 지우기]를 눌러 주세요.: When you are done, please press [Delete file].
+  판결문·약식명령·사건처분결과증명서·불송치 결정 통지서 불러오기(선택): Open a court judgment, summary order, case disposition result certificate or notice of decision not to refer the case (optional)
+  갖고 있는 판결문·약식명령·결정서·처분서(PDF 또는 사진)를 불러오면 사건번호·법원·선고일·죄명·주문·확정 표시와: If you open a court judgment, summary order, decision or disposition notice you have (PDF or photo), the tool finds the case number, court, sentencing date, offense name, ruling, finality mark and the
+  판결에서 인정된 사실: facts found by the court
+  을 찾아 칸 채우기를 돕습니다. 꼭 필요한 것은 아니며, 없으면 직접 적으면 됩니다.: ' to help you fill in the fields. This is not required; if you do not have it, just write the details yourself.'
+  메일 {n}곳: '{n} email address(es)'
+  '자동으로 가린 것: {list} (피해자·증인·다른 피고인 이름, 주민·외국인등록번호, 주소, 연락처 → ○○○·(가림))': 'Automatically hidden: {list} (names of victims, witnesses and other defendants, resident/alien registration numbers, addresses, contact details → ○○○ · (hidden))'
+  가릴 개인정보를 찾지 못했습니다. 사실 칸에 남의 이름·주소가 있으면 ‘고침’으로 지워 주세요.: No personal information to hide was found. If the facts field contains someone else's name or address, delete it with ‘Fix’.
+  외국인등록증·여권 사진 불러오기(선택): Open a photo of your residence card or passport (optional)
+  외국인등록증 앞면이나 여권 사진면을 찍어 올리면 이름·국적·생년월일 등을 찾아 ‘본인 정보’ 칸을 채웁니다.: If you photograph and upload the front of your residence card or the photo page of your passport, the tool finds your name, nationality, date of birth, etc. and fills in the ‘Your details’ fields.
+  꼭 필요한 것은 아닙니다: This is not required
+  직접 입력해도 됩니다. 번호는 AI 문장 다듬기에 보내지 않습니다.: you may enter the details yourself. Numbers are not sent to the AI for polishing the text.
+  여권: Passport
+  외국인등록증: Residence card
+  관할 출입국·외국인관서: Immigration office (출입국·외국인관서) in charge
+  '{src}에서 읽음': Read from {src}
+  아직 정하지 않았습니다. 주소(체류지)로 찾거나 직접 고르세요.: Not decided yet. Find it by your address (place of stay) or choose it yourself.
+  모르면: If you don't know,
+  다른 관서로 바꾸기: Change to another office
+  관할 찾기: Find the office in charge
+  주소로 찾기(시·군·구까지만 적어도 됨 — 저장·전송하지 않음): Find by address (city/county/district is enough — not saved or sent)
+  이 관서로: Use this office
+  '같은 이름이 두 곳에 있습니다 — 고르세요:': 'Two places have the same name — please choose:'
+  또는 직접 고르기: Or choose yourself
+  완성본(Word·PDF)을 내려받은 뒤에는 디지털 콘텐츠 특성상 환불되지 않습니다. 입금 후 완성본을 내려받기 전이라면 사무소로 연락 주시면 환불해 드립니다.: Once you download the final version (Word·PDF), it cannot be refunded because it is digital content. If you have paid but have not yet downloaded the final version, contact the office and we will refund you.
+  ? '내려받으면 환불되지 않습니다.
+
+
+    완성본(Word·PDF)을 내려받은 뒤에는 디지털 콘텐츠 특성상 이 부수는 환불되지 않습니다. 내려받을까요?'
+  : 'No refund after download.
+
+
+    Once you download the final version (Word·PDF), this copy cannot be refunded because it is digital content. Download now?'
+  입금 확인 중: Checking payment
+  결제 완료 — 이용권 사용 가능: Payment complete — pass ready to use
+  입금 내용 확인 중(사무소 확인 후 승인): Checking payment details (approved after the office checks)
+  취소됨: Cancelled
+  환불 안내(결제 전 꼭 읽어 주세요): Refund policy (please read before paying)
+  부수별로 따집니다 — 아직 쓰지 않은(완성본을 내려받기 전) 부수는 연락 주시면 환불해 드리고, 내려받은 부수는 환불되지 않습니다.: Refunds are counted per copy — copies not yet used (final version not yet downloaded) are refunded if you contact us; copies already downloaded are not refunded.
+  개인정보 수집·이용 안내: Collection and use of personal information
+  '수집 항목: 전화번호, 입금자명': 'Information collected: phone number, depositor name'
+  '이용 목적: 입금 확인과 현금영수증(계산서) 발행': 'Purpose: to confirm payment and issue a cash receipt (invoice)'
+  '보관 기간: 결제 완료 건은 세무 증빙을 위해 {y}년, 입금하지 않은 주문은 {d}일 뒤 자동 삭제': 'Retention: for completed payments, {y} year(s) for tax records; orders not paid are automatically deleted after {d} days'
+  반성문·탄원서 내용은 서버에 저장하지 않습니다(문서는 이 기기에서 만듭니다).: The contents of your personal statement and petition letters are not stored on the server (documents are created on this device).
+  주문하면 위 목적으로 전화번호와 입금자명을 보관합니다. 동의하지 않으면 주문하지 않으셔도 됩니다(필요서류 확인은 무료).: If you place an order, we keep your phone number and depositor name for the purposes above. If you do not agree, you do not have to order (checking required documents is free).
+  상호: Business name
+  대표: Representative
+  사업자등록번호: Business registration number
+  전화: Phone
+  길게 눌러 복사하세요: Press and hold to copy
+  복사됨: Copied
+  주문번호: Order number
+  부수: Copies
+  반성문 {n}부: Personal statement × {n}
+  탄원서 {n}부: Petition letter × {n}
+  입금액: Amount to pay
+  (부가세 포함): (VAT included)
+  입금 계좌: Bank account for payment
+  예금주: Account holder
+  계좌번호 복사: Copy account number
+  입금자명: Depositor name
+  이름 뒤에 숫자 4자리: Please be sure to add the 4 digits
+  를 꼭 붙여 주세요(자동 확인에 씁니다).: ' after your name (they are used for automatic checking).'
+  이용권: Pass
+  반성문 완성본 받음: Personal statement final version received
+  반성문 사용 가능: Personal statement available
+  탄원서 {n}부 중 {k}부 링크 발급: Links issued for {k} of {n} petition letters
+  확인 중…: Checking…
+  입금 확인: Check payment
+  입금 확인이 되면 이 화면에서 자동으로 열립니다(20초마다 확인). 다른 기기에서는 주문번호와 전화번호 뒷4자리로 불러올 수 있습니다.: Once payment is confirmed, it opens automatically on this screen (checked every 20 seconds). On another device, you can load it with your order number and the last 4 digits of your phone number.
+  반성문이나 탄원서를 1부 이상 골라 주세요.: Please choose at least 1 personal statement or petition letter.
+  전화번호를 010-1234-5678 형식으로 적어 주세요(현금영수증 발행에 필요합니다).: Please write your phone number in the format 010-1234-5678 (needed to issue a cash receipt).
+  입금자명(이름)을 숫자 없이 적어 주세요.: Please write the depositor name (your name) without numbers.
+  전화번호 형식을 확인해 주세요.: Please check the phone number format.
+  주문이 너무 많습니다. 잠시 뒤 다시 시도해 주세요.: Too many orders. Please try again in a moment.
+  지금은 결제 기능을 쓸 수 없습니다(검수용 미리보기에서만 동작).: Payment is not available right now (works only in the review preview).
+  주문을 만들지 못했습니다. 잠시 뒤 다시 시도해 주세요.: The order could not be created. Please try again in a moment.
+  주문번호(RP-XXXX-XXXX)와 전화번호 뒷4자리를 적어 주세요.: Please enter the order number (RP-XXXX-XXXX) and the last 4 digits of your phone number.
+  주문을 찾지 못했습니다. 주문번호와 전화번호 뒷4자리를 확인해 주세요.: The order was not found. Please check the order number and the last 4 digits of your phone number.
+  이 환경에서는 결제 기능이 꺼져 있습니다(검수용 미리보기에서만 동작).: Payment is turned off in this environment (works only in the review preview).
+  완성본 이용권: Final version pass
+  사범심사는 수사·재판 등 형사절차가 모두 끝난 뒤 진행됩니다. 지금은 질문 미리 보기와: The immigration offense review takes place after all criminal procedures, such as investigation and trial, are finished. For now you can only preview the questions and see the
+  미리 준비 초안: early preparation draft
+  만 볼 수 있고, 결제·완성본은 처분이 나온 뒤에 할 수 있습니다.: ; payment and the final version are available after the disposition is issued.
+  필요서류 확인은 무료입니다. 반성문·탄원서: Checking required documents is free. For the personal statement and petition letters, the
+  완성본(Word·PDF, 초안 표시 없음): final version (Word·PDF, no draft mark)
+  과: ' and the'
+  은 부수를 먼저 정해 결제한 뒤 쓸 수 있습니다. 결제 전에도 질문과 기본 서식 초안(‘초안 — 결제 후 완성본’ 표시)은 볼 수 있습니다.: ' can be used after you choose the number of copies and pay. Even before paying, you can see the questions and the basic template draft (marked ‘Draft — final version after payment’).'
+  1부 {price}: '{price} per copy'
+  (부가세 포함) — 반성문 1장 = 1부, 탄원서는 작성자 1명당 1부. 번역본은 따로 받지 않습니다(무료 동봉). 결제는 계좌이체만 됩니다.: ' (VAT included) — 1 personal statement = 1 copy; petition letters are 1 copy per writer. Translations are not charged separately (included free). Payment is by bank transfer only.'
+  가격과 장수는 한국어 제출본 기준입니다. 다른 언어로 쓰면 같은 내용의 확인용 번역본을 무료로 함께 드립니다.: Prices and page counts are based on the Korean submission copy. If you write in another language, you also get a translation for your reference with the same content, free of charge.
+  반성문 이용권이 있습니다 — AI 작성본과 완성본 내려받기를 쓸 수 있습니다.: You have a personal statement pass — you can use the AI-written version and download the final version.
+  탄원서 이용권 {total}부 중 {used}부 사용 · 남은 {left}부: 'Petition letter pass: {used} of {total} used · {left} left'
+  탄원서 부수 추가 구매: Buy more petition letter copies
+  부수 추가 구매: Buy more copies
+  몇 부 작성할지 고르기: Choose how many to write
+  본인 반성문 1부: 1 personal statement (yours)
+  탄원서 부수(탄원서를 써 줄 사람 수): Number of petition letters (number of people who will write one)
+  탄원서 한 부 빼기: Remove one petition letter
+  탄원서 한 부 더하기: Add one petition letter
+  탄원 링크는 산 부수만큼만 만들 수 있습니다. 모자라면 나중에 추가로 살 수 있습니다.: You can create only as many petition links as the copies you bought. If you need more, you can buy more later.
+  합계: Total
+  ({price} × {n}부, 부가세 포함): ({price} × {n} copies, VAT included)
+  전화번호(필수): Phone number (required)
+  현금영수증(계산서) 발행과 다른 기기에서 불러오기에 씁니다.: Used to issue a cash receipt (invoice) and to load your order on another device.
+  010-1234-5678 형식으로 적어 주세요.: Please write it in the format 010-1234-5678.
+  입금자명(필수): Depositor name (required)
+  통장에 찍힐 이름입니다. 주문하면 이름 뒤에 붙일 숫자 4자리를 알려 드립니다.: This is the name that will appear on the bank transfer. After you order, we will tell you the 4 digits to add after your name.
+  주문하는 중…: Placing order…
+  주문하고 입금 안내 받기({price}): Order and get payment instructions ({price})
+  닫기: Close
+  환불·개인정보·사업자 정보: Refunds · personal information · business information
+  다른 기기에서 결제했나요? 주문번호로 불러오기: Paid on another device? Load with your order number
+  전화번호 뒷4자리: Last 4 digits of phone number
+  불러오는 중…: Loading…
+  불러오기: Load
+  필요서류 확인: Check required documents
+  저장된 요청 기록이 만료되었거나 지워졌습니다. 새로 링크를 만들어 주세요.: The saved request record has expired or been deleted. Please create a new link.
+  목록을 불러오지 못했습니다.: Could not load the list.
+  탄원인에게 보여 줄 신청인 이름을 적어 주세요.: Please write the applicant's name to show to the petitioner (letter writer).
+  탄원서 이용권이 없습니다. 위에서 탄원서 부수를 결제한 뒤 링크를 만들 수 있습니다.: You do not have a petition letter pass. You can create links after paying for petition letter copies above.
+  링크는 12개까지 만들 수 있습니다.: You can create up to 12 links.
+  지금은 탄원 링크 기능을 쓸 수 없습니다.: The petition link feature is not available right now.
+  남은 탄원서 이용권이 없습니다. [탄원서 부수 추가 구매]로 부수를 늘려 주세요.: You have no petition letter passes left. Please add copies with [Buy more petition letter copies].
+  링크를 만들지 못했습니다. 잠시 뒤 다시 시도해 주세요.: The link could not be created. Please try again in a moment.
+  서버에 있는 이 탄원서 사본을 지금 지울까요? 내려받은 파일은 그대로 남고, 링크는 더 이상 열리지 않습니다.: Delete the copy of this petition letter on the server now? Downloaded files will stay, and the link will no longer open.
+  이 링크를 폐기할까요? 폐기하면 작성자가 더 이상 열 수 없고, 서버에 있는 작성 내용도 바로 지워집니다.: Cancel this link? Once cancelled, the writer can no longer open it, and the content written on the server is deleted immediately.
+  링크를 폐기하고 서버에 있던 작성 내용을 지웠습니다. 작성 전 링크였다면 탄원서 이용권 1부가 돌아왔습니다.: The link was cancelled and the content on the server was deleted. If the link was cancelled before anything was written, 1 petition letter pass has been returned.
+  지우지 못했습니다. 잠시 뒤 다시 눌러 주세요.: Could not delete. Please press again in a moment.
+  공유된 문서를 불러오지 못했습니다.: Could not load the shared document.
+  지금 모두 삭제할까요? 만든 링크와 서버에 저장된 탄원서·작성 중인 답변이 바로 지워지고 되돌릴 수 없습니다.: Delete everything now? The links you created and the petition letters and in-progress answers stored on the server will be deleted immediately and cannot be restored.
+  서버에서 지우지 못했습니다. 잠시 뒤 다시 눌러 주세요.: Could not delete from the server. Please press again in a moment.
+  모두 삭제했습니다. 서버에 이 사건의 링크·탄원서·답변이 남아 있지 않습니다.: Everything has been deleted. No links, petition letters or answers for this case remain on the server.
+  링크를 길게 눌러 복사하세요: Press and hold the link to copy it
+  가족·지인에게 탄원서 부탁하기: Ask family or friends for petition letters
+  홈: Home
+  사범심사 준비 도구: Immigration Offense Review Preparation Tool
+  탄원서 요청: Petition letter requests
+  탄원인 유형을 고르면 작성자별 링크가 만들어집니다. 링크를 복사해 직접 보내 주세요. 작성자가 직접 쓰고 확인한 탄원서만 여기서 내려받을 수 있습니다.: Choose the type of petitioner, and a link is created for each writer. Copy the link and send it yourself. You can download here only petition letters that the writer has written and confirmed personally.
+  '이미 채운 신청인 이름: {name}. 더 올릴 서류가 없으면 아래 ‘서류 없이 직접 입력하기’를 누르세요.': 'Applicant name already filled in: {name}. If you have no more documents to upload, press ‘Enter details yourself without documents’ below.'
+  서류에서 읽은 값을 채웠습니다: Filled in the values read from the documents
+  (신청인 이름): ' (applicant name)'
+  ' · 판결 요지는 아래 ‘판결 요지 한 줄’에서 넣을 수 있습니다(기본은 넣지 않음)': ' · You can add the judgment summary in ‘One-line judgment summary’ below (not added by default)'
+  국적·생년월일·번호는 이 화면 메모리에만 있습니다.: Nationality, date of birth and numbers are kept only in this screen's memory.
+  1단계 서류 올리기: 'Step 1: Upload documents'
+  — 등록증을 올리면 신청인 이름이 채워집니다: — Upload your residence card to fill in the applicant name
+  서류 올리기: Upload documents
+  탄원서는 처분이 나온 뒤 이용권을 결제하고 요청할 수 있습니다.: You can request petition letters after the disposition is issued and you pay for a pass.
+  긴급 상담 안내: Urgent help contacts
+  탄원인에게는 아래에 적은: Petitioners can see only the
+  이름과 짧은 요약만: name and short summary
+  보입니다. 반성문이나 다른 탄원인의 답변은 보이지 않습니다. 링크와 작성 내용은: written below. They cannot see your personal statement or other petitioners' answers. Links and written content are deleted automatically after
+  14일: 14 days
+  뒤 자동으로 지워지며, 아래: and can be deleted right away at any time with
+  '[지금 모두 삭제]': '[Delete all now]'
+  로 언제든 바로 지울 수 있습니다. 탄원서를 내려받았으면 서버 사본을 바로 지우세요.: ' below. If you have downloaded the petition letters, delete the server copy right away.'
+  이 화면의 입력과 링크 관리 기록은 이 기기(브라우저)에만 저장되며 마지막 수정 후 {n}일이 지나면 자동으로 지워집니다.: The entries and link records on this screen are stored only on this device (browser) and are deleted automatically {n} days after the last change.
+  이 환경에서는 탄원 링크 기능이 꺼져 있습니다(검수용 미리보기에서만 동작).: The petition link feature is turned off in this environment (works only in the review preview).
+  탄원인에게 보여 줄 정보: Information shown to the petitioner
+  신청인 이름(탄원인이 알아볼 이름): Applicant name (a name the petitioner will recognize)
+  탄원인이 알아볼 이름인지 확인해 주세요.: Please check that the petitioner will recognize this name.
+  맞아요: Yes, that's right
+  짧은 요약(최소한만): Short summary (minimum only)
+  사건 내용을 자세히 적지 마세요. 탄원인이 알아야 할 최소한만 적습니다.: Do not describe the case in detail. Write only the minimum the petitioner needs to know.
+  요약에 판결 요지 한 줄 넣기(선택 — 기본은 넣지 않음): Add a one-line judgment summary to the summary (optional — not added by default)
+  '넣을 문장:': 'Sentence to add:'
+  — 탄원인에게 그대로 보입니다. 꼭 필요할 때만 넣으세요.: — The petitioner will see this exactly as written. Add it only when really needed.
+  반성문 화면에서 판결문을 불러와 죄명·주문을 확인하면 쓸 수 있습니다.: Available after you open the court judgment on the personal statement screen and confirm the offense name and ruling.
+  탄원서에 넣을 신청인 정보(이 화면에만 있음): Applicant details for the petition letter (kept only on this screen)
+  '국적:': 'Nationality:'
+  '생년월일:': 'Date of birth:'
+  '외국인등록번호:': 'Alien registration number:'
+  '여권번호:': 'Passport number:'
+  화면에서 번호 뒷자리 가리기: Hide the last digits of numbers on screen
+  내려받는 문서에서도 번호 뒷자리 가리기: Also hide the last digits of numbers in downloaded documents
+  불러온 정보 지우기: Clear loaded information
+  링크 만들기: Create link
+  탄원인 유형: Petitioner type
+  필요서류에 적은 내용과 연결 — 이 탄원인에게 확인 부탁 한 줄 넣기: Link to what you wrote in the required documents — add one line asking this petitioner to confirm
+  — 직접 보거나 기록으로 확인한 것만 적어 달라는 뜻입니다.: — This asks them to write only what they saw themselves or confirmed from records.
+  '구분 이름(선택, 신청인만 봄 — 예: 어머니, 김 반장)': Label (optional, only you see it — e.g. Mother, Team leader Kim)
+  남은 탄원서 이용권 {n}부 — 링크 1개에 1부를 씁니다. 작성 전 링크를 폐기하면 1부가 돌아옵니다.: '{n} petition letter pass(es) left — each link uses 1. If you cancel a link before it is written, 1 is returned.'
+  형사절차가 끝난 뒤 탄원서 이용권을 결제하면 링크를 만들 수 있습니다.: You can create links after the criminal procedure is finished and you pay for a petition letter pass.
+  탄원서 이용권이 없습니다. 위 ‘완성본 이용권’에서 탄원서 부수를 결제하면 링크를 만들 수 있습니다.: You do not have a petition letter pass. You can create links after paying for petition letter copies under ‘Final version pass’ above.
+  만드는 중…: Creating…
+  보낸 링크: Sent links
+  상태 새로고침: Refresh status
+  ' (작성자가 다시 고치는 중 — 아래는 마지막으로 확인한 문안)': ' (the writer is editing again — below is the last confirmed text)'
+  이 기기에서 만든 링크가 아니어서 주소를 다시 보여 줄 수 없습니다.: This link was not created on this device, so its address cannot be shown again.
+  링크 복사: Copy link
+  폐기(서버에서 삭제): Cancel (delete from server)
+  공유된 탄원서 보기: View shared petition letter
+  형사절차가 끝난 뒤 완성본을 내려받을 수 있습니다(지금은 미리 준비 초안).: You can download the final version after the criminal procedure is finished (for now it is an early preparation draft).
+  완성본(Word·PDF)을 내려받으면 디지털 콘텐츠 특성상 이 탄원서 1부는 환불되지 않습니다.: Once you download the final version (Word·PDF), this petition letter copy cannot be refunded because it is digital content.
+  문안은 작성자가 확인한 그대로입니다. 고쳐야 하면 작성자에게 다시 확인을 부탁하세요.: The text is exactly as the writer confirmed it. If it needs changes, ask the writer to confirm it again.
+  필요서류 확인·반성문 입력과 이 기기의 탄원 링크 관리 기록이 지워집니다(서버의 탄원서 사본은 [서버 사본 바로 지우기]·[지금 모두 삭제]로 따로 지웁니다).: Your required-documents check, personal statement entries and this device's petition link records will be deleted (the petition letter copies on the server are deleted separately with [Delete server copy now] or [Delete all now]).
+  내려받기가 끝났습니다. 서버에 있는 사본은 더 필요 없으면 바로 지우세요.: Download finished. If you no longer need the copy on the server, delete it right away.
+  서버 사본을 지웠습니다. 내려받은 파일은 이 기기에만 있습니다.: The server copy has been deleted. The downloaded file is only on this device.
+  서버 사본 바로 지우기: Delete server copy now
+  서버에 저장된 내용 지우기: Delete content stored on the server
+  이 사건으로 만든 모든 링크, 탄원인이 작성·공유한 탄원서를 서버에서 바로 지웁니다. 지우지 않아도 14일 뒤 자동으로 지워집니다.: Immediately deletes from the server all links created for this case and the petition letters written and shared by petitioners. Even if you do not delete them, they are deleted automatically after 14 days.
+  지금 모두 삭제: Delete all now
+  상황: Situation
+  처분서 확인: Check disposition notice
+  기본 정보: Basic information
+  사건 유형: Type of case
+  사건별 질문: Case-specific questions
+  사실·조치: Facts · actions
+  체류 사정: Stay circumstances
+  결과: Result
+  교육 서류: Course documents
+  서류에서 읽은 답입니다 — 맞는지 확인해 주세요.: This answer was read from a document — please check that it is correct.
+  사범심사 안내: About the immigration offense review
+  준비 도구: Preparation tool
+  사범심사 준비 도구 — 필요서류 확인: Immigration Offense Review Preparation Tool — Check required documents
+  내 상황을 고르면 준비할 서류를 정리해 드립니다. 이어서 본인 반성문과 가족·지인 탄원서도 만들 수 있습니다.: Choose your situation and we will list the documents to prepare. You can then also create your own personal statement and petition letters from family and friends.
+  ① 필요서류 확인: ① Check required documents
+  상황·사건 유형별 준비 서류: Documents to prepare by situation and case type
+  ② 반성문 쓰기: ② Write a personal statement
+  입력한 사실로 한국어 문서 만들기: Create a Korean document from the facts you entered
+  ③ 탄원서 요청: ③ Request petition letters
+  작성자별 링크 보내기: Send a link to each writer
+  입력한 내용은 이 기기(브라우저)에만 저장되고 서버로 보내지 않습니다. 마지막 수정 후 {n}일이 지나면 자동으로 지워집니다. 올린 서류 파일·원문과 여권번호·외국인등록번호는 저장하지 않습니다.: What you enter is stored only on this device (browser) and is not sent to the server. It is deleted automatically {n} days after the last change. Uploaded document files and their text, passport numbers and alien registration numbers are not saved.
+  이 기기에 저장된 입력을 모두 지울까요?: Delete all entries saved on this device?
+  이 기기에서 지우기: Delete from this device
+  진행 단계: Progress
+  지금 어떤 상황인가요?: What is your situation now?
+  처분서에 적힌 내용부터 확인합니다: First, check what is written on the disposition notice
+  처분서를 받았다면 서류 준비보다: If you have received a disposition notice, before preparing documents, first check the
+  처분 이름과 기한: name of the disposition and the deadline
+  을 먼저 확인하고 상담을 받으세요.: ' and get advice.'
+  아래 값은 처분서에 적힌 그대로 옮겨 적어 주세요(모르면 비워 두세요).: Copy the values below exactly as written on the disposition notice (leave them blank if you don't know).
+  통지·체류·형사절차 결과: Notice · stay · criminal case result
+  사범심사는 경찰 조사·검사 처분·법원 판결 등 형사절차가 모두 끝난 뒤 진행됩니다. 형사절차 결과는 받은 처분·판결 서류를 보고 골라 주세요.: The immigration offense review takes place after all criminal procedures, such as the police investigation, the prosecutor's decision and the court judgment, are finished. Choose the criminal case result by looking at the disposition or judgment documents you received.
+  어떤 일과 관련되어 있나요? (여러 개 선택): What is it related to? (choose all that apply)
+  아래 이름은 상황을 고르기 위한 분류이며 공식 죄명과 다를 수 있습니다.: The names below are categories for choosing your situation and may differ from the official offense names.
+  출입국·체류 위반 (함께 선택 가능): Immigration and stay violations (can be chosen together)
+  그 밖에: Other
+  죄명을 모르겠어요: I don't know the offense name
+  기타: Other
+  기타 — 어떤 일인지 짧게: Other — briefly, what happened
+  사건별 추가 질문: Additional questions for each case
+  사건 유형을 고르지 않았습니다. 앞 단계에서 고르거나 '죄명을 모르겠어요'를 선택해 주세요.: You have not chosen a case type. Go back and choose one, or choose 'I don't know the offense name'.
+  교육·명령 — 먼저 판결문·통지서를 확인하세요: Courses and orders — check the court judgment or notice first
+  교육을 먼저 고르지 마세요. 판결문·처분통지서·면허 처분 통지서에 교육이나 명령이 적혀 있는지부터 확인하고, 적힌 근거대로 고릅니다. 예약만 한 것과 이수한 것은 다른 상태로 고릅니다.: Do not choose a course first. First check whether a course or order is written in the court judgment, disposition notice or driver's license disposition notice, and choose based on what is written. Having only booked a course and having completed it are chosen as different statuses.
+  판결문의 '주문', 공소청(옛 검찰청) 처분통지의 '조건', 면허 처분 통지서를 먼저 확인한 뒤 아래를 고르는 것이 정확합니다. 모르면 '모름'을 고르세요.: It is more accurate to check the 'ruling (주문)' in the court judgment, the 'conditions' in the Public Prosecution Service (공소청, formerly the Prosecutors' Office) disposition notice, and the driver's license disposition notice before choosing below. If you don't know, choose 'Don't know'.
+  앞에서 답한 질문 {n}개는 다시 묻지 않습니다.: '{n} question(s) you already answered will not be asked again.'
+  앞 사건에서 같은 질문에 모두 답했습니다.: You already answered all the same questions for the previous case.
+  사실관계와 이미 한 조치: Facts and actions already taken
+  이미 한 일과 앞으로 할 일을 나눠 적어 주세요. 하지 않은 일을 한 것처럼 적으면 오히려 불리할 수 있습니다.: Write what you have already done and what you will do separately. Writing something you have not done as if you had done it can actually work against you.
+  사회 기여 자료: Social contribution records
+  해당 시 보강: Supporting, if applicable
+  실제로 한 활동만 적어 주세요. 사건 이후 시작했다면 그 사실 그대로 적힙니다. 금액은 문서에만 입력한 그대로 들어갑니다.: Write only activities you actually did. If you started after the case, that is written as it is. Amounts go into the document only as you entered them.
+  봉사·기부는 피해 회복을 대신하지 않습니다. 피해 회복(배상·합의 등)은 위 칸에 따로 적어 주세요.: Volunteering and donations do not replace making up for the harm. Write about making up for the harm (compensation, settlement, etc.) separately in the field above.
+  한국에 계속 있어야 하는 구체적인 사정: Specific reasons you need to stay in Korea
+  체류 경력과 생활 근거지: Stay history and where your life is based
+  ? 한국에서 얼마나 오래 살았는지, 가족이 어디에 있는지, 본국에 돌아갈 생활 근거지가 있는지를 적습니다. 입력한 내용만 반성문 ‘체류 유지 요청’에 들어갑니다. 출입국 기록은 출입국에서 직접 확인하므로 따로 발급할 필요가 없습니다.
+  : Write how long you have lived in Korea, where your family is, and whether you have a place to live and make a living in your home country. Only what you enter goes into the ‘Request to continue staying’ part of the personal statement. Immigration checks your entry and exit records directly, so you do not need to obtain them separately.
+  '''자녀가 있다''에서 끝내지 말고, 누가 어떤 도움에 기대고 있는지, 출국하면 무엇이 바뀌는지 적어 주세요.': Do not stop at 'I have children'. Write who depends on you for what kind of help, and what would change if you left Korea.
+  서류에서 읽은 답 {n}개를 확인해 주세요(‘맞아요’를 누르거나 직접 고치면 됩니다).: Please check the {n} answer(s) read from documents (press ‘Yes, that's right’ or correct them yourself).
+  이전: Back
+  결과 보기: See results
+  다음: Next
+  자녀별로 적어 주세요: Please write for each child
+  자녀마다 따로 — 한국에서 학교·어린이집에 다니는지 → 누구와 사는지 → 내가 맡는 돌봄 → 내가 출국하면 생기는 변화. 재학증명서·돌봄 자료가 자녀별로 나옵니다.: For each child separately — whether they attend school or daycare in Korea → who they live with → what care you provide → what would change if you left Korea. Certificates of enrollment and care records are listed for each child.
+  자녀 {n}: Child {n}
+  자녀 {n} 지우기: Remove child {n}
+  자녀 추가: Add a child
+  '교육·명령: {list}': 'Courses and orders: {list}'
+  '회사차: 배차 제외·열쇠 반환·직무 변경 확인서': 'Company car: confirmation of removal from driving assignments, return of keys and change of duties'
+  '본인 차: 이전등록·인도 완료 자료': 'Own car: proof that the ownership transfer registration and handover are complete'
+  '본인 차: 매각 진행 중(이전등록 전)': 'Own car: sale in progress (before ownership transfer registration)'
+  운전 대신 쓰는 출퇴근 수단 기록: Records of how you commute instead of driving
+  '자녀 {name}: {info}': 'Child {name}: {info}'
+  내가 맡는 돌봄 {care}: 'Care I provide: {care}'
+  입력 필요: Input needed
+  한눈에 보기 — 사건 이후 달라진 것 + 출국하면 생기는 영향: At a glance — what has changed since the case + the impact if you leave Korea
+  출입국 담당자가 확인하는 것은 사건 이후 무엇이 실제로 달라졌는지, 그리고 출국하면 누구에게 어떤 영향이 생기는지입니다.: What the immigration officer checks is what has actually changed since the case, and who would be affected and how if you leave Korea.
+  사건 이후 달라진 것: What has changed since the case
+  아래 사건별 서류에서 실제로 한 조치를 확인하세요: Check the actions you actually took in the case-specific documents below
+  출국하면 생기는 영향: Impact if you leave Korea
+  체류 사정을 입력하지 않았습니다: You have not entered your stay circumstances
+  보유(올림): Have it (uploaded)
+  준비할 것: To prepare
+  입증할 사실: Fact to prove
+  발급·확보 방법: How to get it
+  대체자료: Alternative documents
+  활용: Use
+  상태: Status
+  증빙 미확보: No proof yet
+  올린 파일은 저장하지 않았으니 원본·사본을 따로 챙기세요: Uploaded files were not saved, so keep the originals and copies separately
+  상태 바꾸기: Change status
+  아래 목록과 문서는 ‘미리 준비 초안’입니다.: The list and documents below are an ‘early preparation draft’.
+  준비할 서류: Documents to prepare
+  올린 서류로: Your uploaded documents marked
+  보유(올림) {n}개: '{n} item(s) as Have it (uploaded)'
+  를 체크했습니다.: .
+  나머지: 'What is left:'
+  준비할 것 {n}개: '{n} item(s) to prepare'
+  만 준비하면 됩니다(원본은 따로 챙기세요).: ' (keep the originals separately).'
+  관할 출입국이 요청한 서류를 우선 확인하세요.: First check the documents requested by the immigration office in charge.
+  아래 목록은 입력한 내용으로 정리한 준비 안내이며, 서류를 낸다고 결과가 정해지지는 않습니다.: The list below is a preparation guide based on what you entered. Submitting documents does not decide the result.
+  혐의(사실관계)를 다투는 중입니다 — 서류와 문서에는 확인된 사실만 적고, 인정하는 표현은 자동으로 넣지 않습니다. 교육·상담은 참석 사실만 표시합니다.: You are disputing the charge (the facts) — only confirmed facts are written in the documents, and no wording admitting the charge is added automatically. For courses and counseling, only the fact of attendance is shown.
+  교육·명령 카드: Course and order cards
+  프로그램명: Program name
+  '(입력: {name})': '(Entered: {name})'
+  대상: Who it is for
+  신청·확인처: Where to apply or confirm
+  '안내: {where}': 'Information: {where}'
+  확보할 증빙: Proof to get
+  이행 상태: Completion status
+  참석 사실만 표시: Shows attendance only
+  미확보: Not yet obtained
+  '우선순위:': 'Priority:'
+  아직 증빙이 없는 자료: Records with no proof yet
+  아래는 지금 진행 중인 수사·재판에서 쓰는 서류입니다.: Below are documents used in the investigation or trial currently in progress.
+  사범심사 제출 서류 목록이 아닙니다.: This is not a list of documents to submit for the immigration offense review.
+  같은 답을 문서에 연결: Linking the same answers to documents
+  차량 이전등록·인도 완료: Vehicle ownership transfer and handover complete
+  본인 반성문: Your personal statement
+  '''재발방지 조치''': '''Measures to prevent it happening again'''
+  '{role} 탄원서': Petition letter from {role}
+  목록 내려받기: Download list
+  다음 단계: Next steps
+  반성문 쓰기: Write a personal statement
+  지금 입력한 사실을 가져와 확인·수정합니다: Bring in the facts you just entered to check and edit them
+  판결문으로 이어 쓰기(선택): Continue with your court judgment (optional)
+  판결문·약식명령·처분결과 서류가 있으면 반성문 화면에서 불러와 칸 채우기를 도울 수 있습니다. 없어도 됩니다 — 파일은 서버로 보내지 않습니다: If you have a court judgment, summary order or disposition result document, you can open it on the personal statement screen to help fill in the fields. It is fine if you don't — files are not sent to the server
+  '{roles}에게 링크 보내기': Send links to {roles}
+  마지막 수정 후 {n}일이 지나 이 기기에 저장돼 있던 입력을 자동으로 지웠습니다.: '{n} days passed since the last change, so the entries saved on this device were deleted automatically.'
+  이전에 쓰던 내용이 이 기기에 있습니다: Your earlier work is on this device
+  '마지막 수정: {at}. 이어서 쓰거나, 이 기기에 저장된 내용을 지우고 새로 시작할 수 있습니다. 마지막 수정 후 {n}일이 지나면 자동으로 지워집니다.': 'Last change: {at}. You can continue, or delete what is saved on this device and start over. It is deleted automatically {n} days after the last change.'
+  ? 새로 시작하면 이 기기에 있던 탄원 링크 관리 기록도 지워져 이 기기에서 링크 목록을 다시 볼 수 없습니다. 서버에 있는 링크·탄원서는 14일 뒤 자동으로 지워집니다. 지금 바로 지우려면 [이어서 쓰기]를 누른 뒤 탄원서 요청 화면에서 [지금 모두 삭제]를 눌러 주세요.
+  : If you start over, the petition link records on this device are also deleted, so you can no longer see the link list on this device. Links and petition letters on the server are deleted automatically after 14 days. To delete them right now, press [Continue writing] and then press [Delete all now] on the petition letter request screen.
+  이전에 쓰던 내용 이어서 쓰기: Continue writing
+  새로 시작(이 기기 저장분 지움): Start over (delete what is saved on this device)
+  1) 내가 인정하거나 직접 확인한 사실: 1) Facts I admit or confirmed myself
+  한두 줄이면 됩니다. 직접 확인한 것만.: One or two lines are enough. Only what you confirmed yourself.
+  '예: 2026-10-03 밤 회식 뒤 제 차를 운전, 단속에 걸림': e.g. On 2026-10-03, after a company dinner at night, I drove my car and was stopped at a checkpoint
+  2) 이 일로 생긴 피해나 위험을 어떻게 생각하나요: 2) How do you see the harm or risk caused by this?
+  한두 줄이면 됩니다.: One or two lines are enough.
+  '예: 사고가 났다면 다른 사람이 크게 다칠 수 있었음': e.g. If there had been an accident, someone could have been seriously injured
+  3) 피해를 회복하거나 바로잡기 위해 언제 무엇을 했나요: 3) What did you do, and when, to make up for the harm or set things right?
+  이미 한 일만, 한두 줄.: Only what you have already done, in one or two lines.
+  '예: 11-20 피해 금액 반환': e.g. 11-20 returned the money lost by the victim
+  4) 다시 일어나지 않도록 실제로 바꾼 것: 4) What you have actually changed so it does not happen again
+  '예: 통근버스로 출퇴근, 차 열쇠는 아내가 보관': e.g. I commute by commuter bus; my wife keeps the car keys
+  5) 앞으로 할 조치와 기한: 5) Actions you will take and by when
+  '예: 12월 안에 교통안전교육 받을 예정': e.g. I plan to take a traffic safety course by December
+  6) 한국에서 가족 돌봄·치료·직장·학업 등 구체적인 사정: 6) Specific circumstances in Korea, such as family care, medical treatment, work or study
+  '예: 초등학생 딸 둘 양육, 아내 혼자 돌보기 어려움': e.g. I am raising two daughters in elementary school; it is hard for my wife to care for them alone
+  AI 작성본은 형사절차가 끝난 뒤 반성문 이용권을 결제하면 만들어집니다. 지금은 기본 서식 미리 준비 초안만 볼 수 있습니다.: The AI-written version is created after the criminal procedure is finished and you pay for a personal statement pass. For now you can only see the basic template early preparation draft.
+  AI 작성본은 반성문 이용권 결제 후 자동으로 만들어집니다. 지금은 기본 서식 초안만 볼 수 있습니다(위 ‘완성본 이용권’).: The AI-written version is created automatically after you pay for a personal statement pass. For now you can only see the basic template draft (see ‘Final version pass’ above).
+  본인 반성문 쓰기: Write your personal statement
+  외국인등록증 뒷면: Back of residence card
+  판결문: Court judgment
+  서류에서 읽은 값 {n}곳을 채웠습니다. 노란 표시가 붙은 칸을 확인해 주세요.: '{n} field(s) were filled in with values read from documents. Please check the fields marked in yellow.'
+  맞는지 확인해 주세요.: Please check that it is correct.
+  반성문: Personal statement
+  필요서류 확인에서 입력한 사실을 가져와 확인·수정한 뒤 한국어 반성문을 만듭니다. 입력하지 않은 사실은 문서에 들어가지 않습니다.: Brings in the facts you entered in Check required documents so you can check and edit them, then creates a personal statement in Korean. Facts you did not enter are not put into the document.
+  필요서류 확인에서 올린 서류로 이미 채운 값이 있습니다: Some values were already filled in from documents uploaded in Check required documents
+  ' — 제출처: {v}': ' — Submit to: {v}'
+  ' · 이름: {v}': ' · Name: {v}'
+  더 올릴 서류가 없으면 아래 ‘서류 없이 직접 입력하기’를 누르세요.: If you have no more documents to upload, press ‘Enter details yourself without documents’ below.
+  — 등록증·판결문 등을 올리면 아래 칸이 채워집니다: — Upload your residence card, court judgment, etc. to fill in the fields below
+  2단계 — 서류에서 읽어 채운 칸 {n}곳을 확인해 주세요(‘맞아요’ 또는 직접 고치기). 확인 전에는 완성본을 내려받을 수 없습니다.: Step 2 — Please check the {n} field(s) filled in from documents (‘Yes, that's right’ or correct them yourself). You cannot download the final version until you check them.
+  관할 출입국이 요청한 서류를 우선 확인하세요. 반성문은 사정을 설명하는 서류이며 결과를 정하지 않습니다.: First check the documents requested by the immigration office in charge. The personal statement is a document that explains your circumstances; it does not decide the result.
+  입력은 이 기기(브라우저)에만 저장되며 마지막 수정 후 {n}일이 지나면 자동으로 지워집니다.: Your entries are stored only on this device (browser) and are deleted automatically {n} days after the last change.
+  처분서 원본으로 처분 이름·기한을 확인했고, 상담 안내를 보았습니다.: I have checked the name of the disposition and the deadline on the original disposition notice, and I have read the advice information.
+  처분서 기한 확인을 먼저 해 주세요. 확인하면 반성문 작성 화면이 열립니다.: Please check the deadline on the disposition notice first. Once you check it, the personal statement screen opens.
+  문서는 ‘미리 준비 초안’으로만 만들 수 있습니다.: The document can only be created as an ‘early preparation draft’.
+  가져온 내용 확인: Check the imported information
+  필요서류 확인에서 입력한 내용이 없습니다.: There is nothing entered in Check required documents.
+  을 먼저 하면 칸이 자동으로 채워집니다.: ' first, and the fields will be filled in automatically.'
+  '사건 유형:': 'Case type:'
+  '형사절차 결과:': 'Criminal case result:'
+  '사실관계:': 'Facts:'
+  '확인된 조치:': 'Confirmed actions:'
+  '예정:': 'Planned:'
+  조치 문장은 필요서류 확인에서 고른 상태(완료·진행 중·예정)대로만 들어갑니다. 바꾸려면: Action sentences are included only according to the status you chose in Check required documents (done · ongoing · planned). To change it, go to
+  에서 고쳐 주세요.: ' and correct it there.'
+  반영한 판결·처분 정보: Judgment and disposition details applied
+  사건번호: Case number
+  법원·기관: Court or agency
+  선고(결정·처분)일: Date of sentence (decision or disposition)
+  죄명: Offense name
+  주문: Ruling
+  확정 여부: Final or not
+  필요서류 확인의 형사절차 결과를 아직 고르지 않았거나 ‘진행 중’으로 골랐습니다. 판결·처분이 나왔다면: You have not yet chosen the criminal case result in Check required documents, or you chose ‘Ongoing’. If a judgment or disposition has been issued, please correct the
+  형사절차 결과: criminal case result
+  를 고쳐 주세요. 판결 사실은 ‘판결에서 인정된 사실’로만 따로 적히고, 본인이 인정한 문장으로 바뀌지 않습니다.: . Facts found by the court are written separately only as ‘Facts found by the court’ and are not turned into sentences that you admit.
+  판결 정보 빼기: Remove judgment details
+  형사절차가 아직 진행 중입니다 — 작성 방식 고르기: The criminal procedure is still ongoing — choose how to write
+  수사·재판 중에는 혐의를 인정하는 문장을 자동으로 넣지 않고, 문서는 ‘미리 준비 초안’으로만 만듭니다. 작성 방식을 골라 주세요.: During an investigation or trial, sentences admitting the charge are not added automatically, and the document can only be created as an ‘early preparation draft’. Please choose how to write.
+  본인이 확인한 사실만 작성: Write only facts I have confirmed
+  사실관계 정리 후 검토(초안만): Organize the facts and review (draft only)
+  제출처와 본인 정보: Where to submit and your details
+  '제출처(예: ○○출입국·외국인사무소장)': Submit to (e.g. Head of ○○ Immigration Office)
+  비우면 '관할 출입국·외국인관서장'으로 적힙니다. 위에서 관서를 고르면 자동으로 채워집니다.: If left blank, it is written as 'Head of the immigration office (출입국·외국인관서) in charge'. If you choose an office above, it is filled in automatically.
+  이름: Name
+  연락처(선택): Contact (optional)
+  신분증에서 불러온 값(이 화면에만 있음): Values loaded from ID (kept only on this screen)
+  '성별:': 'Sex:'
+  '체류기간:': 'Period of stay:'
+  화면 미리보기에서 번호 뒷자리 가리기: Hide the last digits of numbers in the screen preview
+  내려받는 문서에서도 번호 뒷자리 가리기(출력 뒤 직접 적기): Also hide the last digits of numbers in downloaded documents (write them in yourself after printing)
+  번호는 저장하지 않으므로 새로고침하거나 화면을 닫으면 사라집니다. 번호는 필수가 아닙니다.: Numbers are not saved, so they disappear when you refresh or close the screen. Numbers are not required.
+  불러온 번호 지우기: Clear loaded numbers
+  외국인등록번호는 넣지 않아도 됩니다. 비워 두면 출력한 뒤 직접 적는 칸으로 나옵니다(1단계에서 등록증을 올리면 이 화면에서만 쓰고 저장하지 않습니다).: You do not have to enter your alien registration number. If left blank, it appears as a field you fill in yourself after printing (if you upload your residence card in Step 1, it is used only on this screen and not saved).
+  반성문 질문: Personal statement questions
+  입력한 언어: Language you are writing in
+  한국어: Korean
+  그 밖의 언어(한국어 문장은 직접 옮겨야 함): Another language (you must translate it into Korean sentences yourself)
+  제출 문서는 한국어로 만들어집니다. 기본 서식에서는 한국어가 아닌 문장이 〔번역 필요〕로 표시되고, 미리보기의 ‘AI 작성본’은 한국어 문장으로 옮겨 씁니다(뜻이 같은지 꼭 확인).: The submission document is created in Korean. In the basic template, sentences not in Korean are marked 〔Translation needed〕, and the ‘AI-written version’ in the preview rewrites them into Korean sentences (be sure to check that the meaning is the same).
+  판결에서 인정된 사실(요약): Facts found by the court (summary)
+  판결(처분)서가 인정한 사실입니다. 문서에는 ‘판결(처분)서에서 인정된 사실’로 따로 적히고, 아래 1)의 ‘내가 인정하거나 직접 확인한 사실’과 구분됩니다. AI 문장 다듬기에는 보내지 않습니다.: These are the facts found in the judgment (disposition). In the document they are written separately as ‘Facts found in the judgment (disposition)’ and are kept apart from ‘Facts I admit or confirmed myself’ in 1) below. They are not sent to the AI for polishing the text.
+  작성일(비우면 오늘 날짜): Date written (if blank, today's date)
+  '예: 2026년 12월 1일': e.g. December 1, 2026
+  한국어가 아닌 문장이 있습니다({list}). 기본 서식에는 〔번역 필요〕로 표시됩니다. 미리보기의 ‘AI 작성본’이 한국어 문장으로 옮겨 쓰며, 직접 옮겨도 됩니다.: Some sentences are not in Korean ({list}). In the basic template they are marked 〔Translation needed〕. The ‘AI-written version’ in the preview rewrites them into Korean sentences, or you may translate them yourself.
+  미리보기: Preview
+  (초안): (Draft)
+  (최종본): (Final)
+  고치기 끝: Done editing
+  문장 직접 고치기: Edit sentences yourself
+  고친 문장 되돌리기: Undo edited sentences
+  문단 {i}: Paragraph {i}
+  서류에서 읽어 채운 칸 {n}곳을 위에서 확인하면 완성본을 내려받을 수 있습니다.: You can download the final version after you check the {n} field(s) filled in from documents above.
+  내용을 직접 읽고 사실과 같음을 확인했습니다(최종본으로 내려받기): I have read the content myself and confirmed that it matches the facts (download as final)
+  ' — ''사실관계 정리 후 검토''는 초안만 가능합니다': ' — ''Organize the facts and review'' allows a draft only'
+  완성본(Word·PDF)을 내려받으면 디지털 콘텐츠 특성상 반성문 이용권은 환불되지 않습니다.: Once you download the final version (Word·PDF), the personal statement pass cannot be refunded because it is digital content.
+  서명은 출력한 뒤 본인이 직접 합니다. 이 도구는 출입국에 자동으로 제출하지 않습니다.: You sign it yourself after printing. This tool does not submit anything to immigration automatically.
+  필요서류 확인·반성문·탄원 요청 기록이 함께 지워집니다.: Your required-documents check, personal statement and petition request records will all be deleted.
+  이용권을 확인하지 못했습니다. 잠시 뒤 다시 눌러 주세요.: Could not check your pass. Please press again in a moment.
+  형사절차가 끝난 뒤 완성본을 받을 수 있습니다: You can get the final version after the criminal procedure is finished
+  완성본(Word·PDF) 받기: Get the final version (Word·PDF)
+  지금은 위 미리보기(미리 준비 초안)만 볼 수 있습니다. 처분·판결이 나오면 필요서류 확인에서 형사절차 결과를 고친 뒤 이용권을 결제하세요.: For now you can only see the preview above (early preparation draft). When the disposition or judgment is issued, correct the criminal case result in Check required documents and then pay for a pass.
+  지금 보이는 것은 ‘초안 — 결제 후 완성본’ 미리보기입니다. 반성문 이용권을 결제하면 AI 작성본과 초안 표시 없는 완성본을 내려받을 수 있습니다.: What you see now is a ‘Draft — final version after payment’ preview. If you pay for a personal statement pass, you can download the AI-written version and a final version without the draft mark.
+  완성본 받기 — 이용권 결제: Get the final version — pay for a pass
+  '다음: 탄원서 요청': 'Next: Request petition letters'
+  서버에 임시 저장한 답변이 있으면 그 내용은 그대로 남습니다(지우려면 아래 [내 답변 지금 삭제]).: If there are answers temporarily saved on the server, they remain as they are (to delete them, use [Delete my answers now] below).
+  링크가 올바르지 않습니다. 받은 링크 전체를 그대로 열어 주세요.: The link is not valid. Please open the whole link exactly as you received it.
+  이 링크는 만료되었거나 폐기되었습니다. 요청한 분에게 새 링크를 받아 주세요.: This link has expired or been cancelled. Please ask the person who asked you for a new link.
+  지금은 열 수 없습니다. 잠시 뒤 다시 시도해 주세요.: It cannot be opened right now. Please try again in a moment.
+  탄원서 작성: Write a petition letter
+  탄원서 작성 — {role}: Write a petition letter — {role}
+  이름과 생년월일을 적고 확인란에 표시해 주세요.: Please write your name and date of birth and tick the confirmation box.
+  신청인에게 보냈습니다. 내용을 바꾸면 다시 확인·공유해야 신청인에게 반영됩니다.: Sent to the applicant. If you change the content, you must confirm and share it again for the change to reach the applicant.
+  임시 저장했습니다. 신청인에게는 다시 확인·공유하기 전까지 이전 문안이 보입니다.: Saved temporarily. The applicant will see the earlier text until you confirm and share again.
+  임시 저장했습니다.: Saved temporarily.
+  저장하지 못했습니다. 작성 내용은 이 기기에 남아 있으니 잠시 뒤 다시 눌러 주세요.: Could not save. Your writing is still on this device, so please press again in a moment.
+  내 답변을 지금 삭제할까요? 서버에 임시 저장·공유된 내 탄원서와 이 기기에 남은 작성 내용이 바로 지워집니다.: Delete your answers now? Your petition letter temporarily saved or shared on the server and the writing left on this device will be deleted immediately.
+  내 답변을 삭제했습니다. 서버와 이 기기에 내 작성 내용이 남아 있지 않습니다.: Your answers have been deleted. None of your writing remains on the server or this device.
+  님이 탄원서를 부탁했습니다.: has asked you to write a petition letter.
+  작성 중인 답변은 이 기기(브라우저)에도 저장되며 마지막 수정 후 {n}일이 지나면 이 기기에서 자동으로 지워집니다.: Answers you are writing are also stored on this device (browser) and are deleted automatically from this device {n} days after the last change.
+  직접 보거나 기록으로 확인한 사실과 전해 들은 사실을 나눠 적어 주세요. 이 화면에서는 신청인의 반성문이나 다른 사람의 답변을 볼 수 없습니다. 서명은 출력 뒤 직접 합니다.: Please write separately the facts you saw yourself or confirmed from records, and the facts you heard from others. On this screen you cannot see the applicant's personal statement or other people's answers. You sign it yourself after printing.
+  작성자 정보: Writer information
+  나는 신청인의: I am the applicant's
+  요청받은 유형이 맞지 않으면 바꿀 수 있습니다. 바꾸면 아래 질문도 바뀝니다.: If the requested type is not right, you can change it. If you change it, the questions below also change.
+  성명: Full name
+  이름·생년월일·연락처는 AI 문장 작성에 보내지 않습니다. 신분증 번호는 적지 않습니다.: Your name, date of birth and contact details are not sent to the AI writing tool. Do not write ID numbers.
+  질문: Questions
+  임시 저장: Save temporarily
+  직접 읽고 사실과 같음을 확인했습니다. 이 문안을 신청인에게 보냅니다.: I have read it myself and confirmed that it matches the facts. Send this text to the applicant.
+  신청인에게 보내기: Send to the applicant
+  신청인에게 보냄 — 출력·서명은 신청인이 문서를 받아 안내합니다.: Sent to the applicant — the applicant receives the document and will guide you on printing and signing.
+  보낸 뒤 이 기기에 남은 작성 내용이 필요 없으면 지워도 됩니다.: After sending, you may delete the writing left on this device if you no longer need it.
+  이 기기에 남은 내 작성 내용을 지웠습니다(신청인에게 보낸 문안은 그대로).: Your writing left on this device has been deleted (the text sent to the applicant stays as it is).
+  내 답변 지우기: Delete my answers
+  서버에 임시 저장·공유한 내 탄원서는 14일 뒤 자동으로 지워집니다. 지금 바로 지울 수도 있습니다(신청인에게 공유한 문안도 함께 지워집니다).: Your petition letter temporarily saved or shared on the server is deleted automatically after 14 days. You can also delete it right now (the text shared with the applicant is deleted too).
+  내 답변 지금 삭제: Delete my answers now
+  사실 하나씩 적고, 어떻게 알게 되었는지 골라 주세요.: Write one fact at a time and choose how you came to know it.
+  어떻게 알았나요: How did you know?
+  빼기: Remove
+  사실 추가: Add a fact
+  ' (필수)': ' (required)'
+  한국어가 아닌 글은 기본 서식에 〔번역 필요〕로 표시됩니다. 미리보기의 ‘AI 작성본’은 한국어로 옮겨 씁니다.: Text not in Korean is marked 〔Translation needed〕 in the basic template. The ‘AI-written version’ in the preview rewrites it in Korean.
+  준비 필요: Preparation needed
+  처분서를 받으셨다면 기한부터 확인하세요: If you received a disposition notice, check the deadline first
+  '처분 이름:': 'Disposition name:'
+  입력 안 함: Not entered
+  '받은 날:': 'Date received:'
+  '처분서에 적힌 기한:': 'Deadline written on the disposition notice:'
+  위 값은 직접 입력한 내용입니다. 실제 기한·처분 내용은 처분서 원본으로 꼭 다시 확인하세요. 기한이 지나면 할 수 있는 일이 줄어들 수 있습니다.: The values above are what you entered yourself. Be sure to check the actual deadline and disposition again on the original disposition notice. If the deadline passes, there may be fewer things you can do.
+  【초안】 제출 전 내용을 확인하세요.: 【Draft】 Check the content before submitting.
+  '확인 필요:': 'Needs checking:'
+  글꼴을 받지 못해 글꼴 없이 만들었습니다(한글은 컴퓨터 기본 글꼴로 보입니다).: The font could not be downloaded, so the file was created without it (Korean text will appear in the computer's default font).
+  Word 파일을 만들지 못했습니다. 작성 내용은 그대로 남아 있으니 다시 눌러 주세요.: Could not create the Word file. Your writing is still there, so please press again.
+  PDF 를 만들지 못했습니다. 작성 내용은 그대로 남아 있으니 다시 누르거나 Word 로 내려받아 주세요.: Could not create the PDF. Your writing is still there, so press again or download it as Word.
+  Word 내려받기: Download Word
+  PDF 내려받기: Download PDF
+  이 기기에 저장된 입력을 지울까요?: Delete the entries saved on this device?
+  내려받은 파일은 그대로 남습니다. 다른 사람과 함께 쓰는 기기라면 지우는 것이 안전합니다.: Downloaded files stay as they are. If you share this device with other people, deleting is safer.
+  나중에: Later
+  이 기기에 저장된 입력을 지웠습니다. 지금 화면의 내용은 새로고침하거나 닫으면 사라지며, 이 화면에서 더 고쳐도 기기에 저장하지 않습니다.: The entries saved on this device have been deleted. What is on the screen now disappears when you refresh or close it, and further edits on this screen are not saved to the device.
+  오늘 AI 문장 작성 한도를 넘었습니다.: Today's AI writing limit has been exceeded.
+  AI 작성본은 이용권 결제 후 쓸 수 있습니다.: The AI-written version is available after you pay for a pass.
+  지금은 AI 문장 작성을 쓸 수 없습니다.: AI writing is not available right now.
+  문장 정리를 하지 못했습니다(시험용 실패).: Could not arrange the text (test failure).
+  '{err} 입력한 내용으로 기본 서식을 채웠습니다. 작성한 내용은 그대로 남아 있습니다.': '{err} The basic template was filled in with what you entered. Your writing is still there.'
+  문장 정리를 하지 못했습니다.: Could not arrange the text.
+  사범심사 준비 서류 목록: Document list for immigration offense review preparation
+  관할 출입국이 요청한 서류를 우선 확인하세요. 이 목록은 입력한 내용으로 만든 준비 안내이며 결과를 약속하지 않습니다.: First check the documents requested by the immigration office in charge. This list is a preparation guide made from what you entered and does not promise any result.
+  선택한 사건 유형: Case type chosen
+  (공식 죄명이 아닐 수 있음): (may not be the official offense name)
+  혐의(사실관계)를 다투는 중 — 서류와 문서에는 확인된 사실만 적고, 인정하는 표현은 넣지 않습니다.: Disputing the charge (the facts) — only confirmed facts are written in the documents, and no wording admitting the charge is added.
+  '입증할 사실: {x}': 'Fact to prove: {x}'
+  '발급·확보 방법: {x}': 'How to get it: {x}'
+  '대체자료: {x}': 'Alternative documents: {x}'
+  '활용: {x}': 'Use: {x}'
+  '프로그램: {x}': 'Program: {x}'
+  '대상: {x}': 'Who it is for: {x}'
+  '신청·확인처: {x}': 'Where to apply or confirm: {x}'
+  '안내: {x}': 'Information: {x}'
+  '확보할 증빙: {x}': 'Proof to get: {x}'
+  '이행 상태: {x}': 'Completion status: {x}'
+  혐의를 다투는 중 — 참석 사실만 표시: Disputing the charge — shows attendance only
+  '{role} 탄원서 — {ask}': Petition letter from {role} — {ask}
+  '처분서: {name} · 받은 날 {recv} · 적힌 기한 {due} — 입력한 값이므로 처분서 원본과 꼭 대조하세요.': 'Disposition notice: {name} · received {recv} · deadline written {due} — these are values you entered, so be sure to compare them with the original disposition notice.'
+  (이름 미입력): (name not entered)
+  (미입력): (not entered)
+  한국어 문장: Korean sentence
+  올린 서류: Uploaded documents
+  예정 — {x}: Planned — {x}
+  보유(올림) — {x}: Have it (uploaded) — {x}
+  통지서에서 요구한 자료: Records requested in the notice
+  통지서에 적힌 요청 자료: Records requested as written in the notice
+  통지서에 적힌 방법·기한 그대로: Exactly as the method and deadline written in the notice
+  공통 서류: Common documents
+  체류 사정({x}) 소명: Explaining stay circumstances ({x})
+  자녀 양육 소명: Explaining child care
+  체류 사정 — 가족: Stay circumstances — family
+  체류 사정 — 자녀 {x}: Stay circumstances — child {x}
+  사건별 — {x}: By case — {x}
+  출입국·체류 위반 — {x}: Immigration and stay violation — {x}
+  형사절차용 참고 — 사범심사 제출 서류 아님: Reference for the criminal procedure — not documents for the immigration offense review
+  사건 이름을 모르는 경우: If you don't know the name of the case
+  받은 서류(출석요구서·통지서·문자) 전부: All documents received (summons to appear, notices, text messages)
+  어떤 사건으로 조사·재판을 받는지: What case you are being investigated or tried for
+  받은 그대로 모아 상담 때 함께 확인: Collect them as received and check them together during a consultation
+  그 밖의 사건 — {x}: Other case — {x}
+  사건 관련 받은 서류와 경위 메모: Documents received about the case and a note on what happened
+  사건 내용과 진행 상황: Details and progress of the case
+  받은 서류를 모으고 날짜순으로 정리: Collect the documents received and arrange them by date
+  '{n}번째 자녀': Child {n}
+  참석·이행 확인서 발급 가능 여부를 기관에 문의: Ask the organization whether it can issue a certificate of attendance or completion
+  이행 상태 미입력: Completion status not entered
+  사건 설명에 우선 준비: Prepare first to explain the case
+  외국인등록증(앞면): Residence card (front)
+  외국인등록증(뒷면 — 체류지): Residence card (back — place of stay)
+  약식명령: Summary order (약식명령)
+  처분결과 통지서·증명서(공소청·옛 검찰청): Disposition result notice or certificate (Public Prosecution Service, formerly the Prosecutors' Office)
+  불송치 결정 통지서(수사결과 통지): Notice of decision not to refer the case (불송치) (notice of investigation result)
+  즉결심판 서류: Summary trial (즉결심판) documents
+  벌금 납부 영수증: Fine payment receipt
+  출입국 출석요구서: Immigration summons to appear
+  출입국 보완(추가 서류) 요청서: Immigration request for additional documents
+  출입국 처분서(결정서): Immigration disposition notice (decision)
+  교육 이수 확인서·이수증: Course completion certificate
+  교육 예약·신청 확인: Course booking or application confirmation
+  재직증명서: Certificate of employment
+  사업자등록증명: Certificate of business registration
+  본인 재학증명서: Your certificate of enrollment
+  가족관계증명서: Family relationship certificate
+  자녀 재학(원)증명서: Child's certificate of enrollment (school or kindergarten)
+  자동차 매매계약서: Car sales contract
+  자동차등록원부: Vehicle registration record
+  보험금 지급 확인: Insurance payment confirmation
+  합의서: Settlement agreement
+  자원봉사 확인서: Volunteer work certificate
+  기부금 영수증·기부 확인서: Donation receipt or donation certificate
+  그 밖의 서류: Other documents
+  처분결과 서류에 적힌 처분: Disposition written in the disposition result document
+  불기소 이유: Reason for non-indictment
+  교육이수조건부 여부: Whether it is conditional on completing a course
+  조건 문구가 있을 때만: Only if there is condition wording
+  처분일: Date of disposition
+  불송치 결정 통지: Notice of decision not to refer the case
+  경찰 단계 종결 방식: How the case was closed at the police stage
+  결정일: Date of decision
+  즉결심판: Summary trial (즉결심판)
+  선고일: Date of sentence
+  약식명령일(확정일을 알면 고침): Date of summary order (correct it if you know the date it became final)
+  지금 상황: Current situation
+  출석요구서: Summons to appear
+  통지서 제목: Title of the notice
+  출석하라고 적힌 날: Date you are told to appear
+  통지서 날짜(받은 날과 다르면 고침): Date of the notice (correct it if different from the date you received it)
+  통지서를 보낸 관서(제출처 후보): Office that sent the notice (possible place to submit)
+  보완 요청서: Request for additional documents
+  서류 보완 기한: Deadline for additional documents
+  처분서: Disposition notice
+  처분 이름: Name of the disposition
+  처분서를 보낸 관서(제출처 후보): Office that sent the disposition notice (possible place to submit)
+  처분서에 적힌 기한: Deadline written on the disposition notice
+  처분서 제목: Title of the disposition notice
+  교육 이행 상태: Course completion status
+  이수증·확인서 — '이수함 · 확인서 있음': Completion certificate — 'Completed · have certificate'
+  과정명: Course name
+  이수일: Date completed
+  예약·신청 확인 — 이수한 것이 아님: Booking or application confirmation — this is not completion
+  예약일: Booking date
+  재학증명서(본인): Certificate of enrollment (yours)
+  가족관계증명서 — 배우자가 아니면 버림: Family relationship certificate — discard if not about your spouse
+  본인 차 처리 상태: Status of your own car
+  매매계약서만으로는 이전 완료가 아닙니다: A sales contract alone does not mean the transfer is complete
+  인도·이전등록 예정일: Planned date of handover and ownership transfer registration
+  등록원부에 적힌 기록 그대로: Exactly as recorded in the vehicle registration record
+  보험 접수: Insurance claim filed
+  보험금 지급: Insurance payment
+  지급 완료 문구가 있을 때만: Only if there is wording that payment is complete
+  피해자와 합의: Settlement with the victim
+  합의서 작성 — 합의금 이행은 따로 확인: Settlement agreement signed — payment of the settlement money is checked separately
+  자원봉사 경력: Volunteer work history
+  봉사 기관: Volunteer organization
+  기부 기록: Donation records
+  기부처: Recipient of the donation
+  무혐의·불기소: No charge · non-indictment (불기소)
+  기소유예: Suspended indictment (기소유예)
+  벌금(약식명령 포함): Fine (including summary order (약식명령))
+  선고유예: Suspended pronouncement of sentence (선고유예)
+  집행유예: Suspended sentence (집행유예)
+  실형: Prison sentence (실형)
+  경찰 단계에서 끝남: Ended at the police stage
+  혐의없음: No charge — insufficient evidence (혐의없음)
+  죄가안됨: No crime established (죄가안됨)
+  공소권없음: No right to prosecute (공소권없음)
+  교육이수조건부 기소유예: Suspended indictment conditional on completing a course (교육이수조건부 기소유예)
+  불송치 결정: Decision not to refer the case (불송치)
+  정식재판 판결: Judgment in a formal trial
+  출석 요구(출석 통지)를 받음: Received a summons to appear (notice to appear)
+  추가 서류 제출 요청을 받음: Received a request to submit additional documents
+  처분서(결정서)를 받음: Received a disposition notice (decision)
+  출국명령: Departure order (출국명령)
+  강제퇴거명령: Deportation order (강제퇴거명령)
+  출국권고: Departure recommendation (출국권고)
+  체류기간 연장 불허가: Extension of stay denied (체류기간 연장 불허가)
+  체류허가 취소: Stay permit cancelled (체류허가 취소)
+  통고처분(범칙금): Notice of fine (통고처분) (penalty)
+  이수함 · 이수증·확인서 있음: Completed · have completion certificate
+  예약·신청만 함(아직 안 받음): Only booked or applied (not taken yet)
+  직장: Job
+  사업: Business
+  학업: Study
+  자녀 양육: Raising children
+  배우자: Spouse
+  매매계약만 함(이전·인도 전): Only signed a sales contract (before transfer and handover)
+  이전등록·인도까지 끝남: Ownership transfer registration and handover are done
+  폐차하고 말소등록함: Scrapped and deregistered
+  접수함: Filed
+  지급 끝남: Payment done
+  합의서를 작성함: Signed a settlement agreement
+  있음: 'Yes'
+  글자 읽는 중: Reading text
+  글자 인식 도구 준비 중: Preparing the text recognition tool
+  준비 중: Preparing
+  사진 여는 중: Opening photo
+  글자 읽는 중 ({i}/{n}쪽): Reading text (page {i}/{n})
+  숫자 확인 중 ({i}/{n}쪽): Checking numbers (page {i}/{n})
+  숫자 확인 중: Checking numbers
+  PDF 여는 중: Opening PDF
+  PDF 글자 읽는 중 ({i}/{n}쪽): Reading PDF text (page {i}/{n})
+  여권 MRZ: Passport MRZ
+  MRZ 검사 숫자 맞음: MRZ check digits match
+  MRZ 검사 숫자 안 맞음 — 꼭 확인: MRZ check digits do not match — be sure to check
+  등록증 글자: Card text
+  등록번호 앞 6자리에서 계산: Calculated from the first 6 digits of the registration number
+  등록번호 7번째 자리에서 계산: Calculated from the 7th digit of the registration number
+  등록증 글자 — 카드와 한 자리씩 대조: Card text — compare with the card one digit at a time
+  죄명(공소사실 요지): Offense name (summary of the charges)
+  주문(형량·처분): Ruling (sentence or disposition)
+  확정 여부 표시: Finality mark
+  글자 인식이 숫자를 잘못 읽었을 수 있습니다(연도 자릿수·월·일 범위) — 원본과 대조해 ‘고침’으로 바로잡아 주세요: Text recognition may have misread numbers (number of digits in the year, month or day range) — compare with the original and correct it with ‘Fix’
+  찾지 못함: Not found
+  사건 연도가 맞지 않습니다 — 원본과 대조해 고쳐 주세요: The case year does not match — compare with the original and correct it
+  확정 표시를 찾지 못함 — 확정증명원으로 확인하세요: Finality mark not found — check with a certificate of finality
+  번역 중…: Translating…
+  한국어 제출본 문단 {n} 고치기: Edit paragraph {n} of the Korean submission copy
+  번역본 문단 {n} 고치기: Edit paragraph {n} of the translation
+  한국어로 옮기는 중…: Converting to Korean…
+  저장하고 한국어 제출본에 반영: Save and apply to the Korean submission copy
+  저장: Save
+  고친 문장은 AI가 한국어 제출본 문장으로 옮깁니다. 저장한 뒤 한국어 쪽 문장을 꼭 확인하세요.: AI will turn the sentence you edited into a sentence in the Korean submission copy. After saving, be sure to check the Korean sentence.
+  저장하면 이 문단의 번역도 자동으로 다시 만듭니다.: When you save, the translation of this paragraph is also made again automatically.
+  문단 {n} 고치기: Edit paragraph {n}
+  고치기: Edit
+  문서 고르기: Choose document
+  한국어 제출본: Korean submission copy
+  '{lang} 확인용': '{lang} for your reference'
+  한국어 제출본 — 출입국에 내는 문서: Korean submission copy — the document you submit to immigration
+  '{lang} 확인용 번역 — 제출용 아님': '{lang} translation for your reference — not for submission'
+  확인용 번역을 만드는 중입니다(보통 10~30초).: Making the translation for your reference (usually 10–30 seconds).
+  번역을 만들지 못했습니다: The translation could not be made
+  일부 문단이 번역되지 않았습니다. 다시 시도해 주세요.: Some paragraphs were not translated. Please try again.
+  한국어 제출본은 그대로 쓸 수 있습니다.: You can still use the Korean submission copy as it is.
+  번역 다시 시도: Try translating again
+  고급 AI(Claude)를 쓸 수 없어 무료 AI로 번역했습니다. 번역이 덜 정확할 수 있습니다.: The advanced AI (Claude) was not available, so a free AI translated this. The translation may be less accurate.
+  확인용 번역은 한국어 제출본이 정해지면 자동으로 만들어집니다.: The translation for your reference is made automatically once the Korean submission copy is set.
+  '번역 AI 사용: {calls}회 · 토큰 입력 {input} / 출력 {output}': 'Translation AI use: {calls} time(s) · tokens in {input} / out {output}'
+  ① 한국어 제출본(출입국에 내는 문서)과 ② 작성자 언어 확인용 번역본(제출용 아님, 무료 동봉)을 받을 수 있습니다.: You can receive ① the Korean submission copy (the document you submit to immigration) and ② a translation for your reference in the writer's language (not for submission, included free).
+  확인용 번역 — 서류를 낼 때는 한국어 목록을 쓰세요: Translation for your reference — use the Korean list when submitting documents
+  ① 한국어 목록 — 상담·서류 발급 때 보여 주는 용: ① Korean list — to show during consultations and when getting documents issued
+  한국어 목록: Korean list
+  ② {lang} 목록 — 확인용: ② {lang} list — for your reference
+  '{lang} 목록': '{lang} list'
+  AI가 한국어 제출본을 다 쓰면 확인용 번역을 바로 만듭니다.: As soon as AI finishes writing the Korean submission copy, it makes the translation for your reference.
+  '{lang}로 편하게 적으세요. AI가 한국어 제출본을 쓰고, 같은 내용을 {lang} 확인용 번역본으로 함께 드립니다(번역본은 제출용이 아닙니다).': Feel free to write in {lang}. AI writes the Korean submission copy, and you also get the same content as a {lang} translation for your reference (the translation is not for submission).
+  확인용 번역본은 형사절차가 끝나고 반성문 이용권을 결제하면 완성본과 함께 만들어집니다.: The translation for your reference is made together with the final version after the criminal procedure is finished and you pay for a personal statement pass.
+  확인용 번역본은 반성문 이용권 결제 후 AI 작성본과 함께 만들어집니다(무료 동봉).: The translation for your reference is made together with the AI-written version after you pay for a personal statement pass (included free).
+  ① 한국어 제출본 — 출입국에 내는 문서: ① Korean submission copy — the document you submit to immigration
+  ② {lang} 확인용 번역본 — 제출용 아님(무료 동봉): ② {lang} translation for your reference — not for submission (included free)
+  내용을 이해하고 확인하는 용도입니다. 출입국에는 한국어 제출본만 내세요.: This is for understanding and checking the content. Submit only the Korean submission copy to immigration.
+  번역이 끝나면 여기에서 내려받을 수 있습니다.: When the translation is finished, you can download it here.
+  작성 언어: Writing language
+  다른 언어로 쓰려면 언어를 고르세요. 한국어 제출본과 그 언어 확인용 번역본이 함께 만들어집니다.: To write in another language, choose the language. A Korean submission copy and a translation for your reference in that language are made together.
+  '{lang}로 적으면 AI가 한국어 제출본을 쓰고, 같은 내용을 {lang} 확인용 번역본으로 보여 줍니다(번역본은 제출용이 아닙니다).': If you write in {lang}, AI writes the Korean submission copy and shows the same content as a {lang} translation for your reference (the translation is not for submission).
+  확인용 번역이 끝난 뒤 보내면 신청인도 번역본을 함께 받습니다.: If you send it after the translation for your reference is finished, the applicant also receives the translation.
+  탄원서: Petition letter
+  확인한 사건 경과: What happened, as confirmed
+  피해·위험에 대한 인식: How I see the harm and risk
+  피해 회복·시정을 위해 한 일: What I did to make up for the harm and set things right
+  실제로 시행한 재발방지 조치: Measures actually taken to prevent it happening again
+  앞으로의 계획: Future plans
+  체류 유지 요청: Request to continue staying
+  본인 정보: Your details
+  탄원인 정보: Petitioner details
+  판결·처분 정보: Judgment and disposition details
+  1. 신청인과의 관계: 1. Relationship to the applicant
+  2. 제가 직접 확인한 사실: 2. Facts I confirmed myself
+  3. 신청인이 출국하면 생기는 영향: 3. Impact if the applicant leaves Korea
+  4. 출입국에 드리는 부탁: 4. My request to immigration
+  연락처: Contact
+  신청인: Applicant
+  탄원인: Petitioner
+  신청인과의 관계: Relationship to the applicant
+  신청인 국적: Applicant's nationality
+  신청인 생년월일: Applicant's date of birth
+  신청인 여권번호: Applicant's passport number
+  신청인 외국인등록번호: Applicant's alien registration number
+  작성일: Date written
+  작성자: Writer
+  (서명): (Signature)
+  제출용 아님 — 확인용 번역: Not for submission — translation for your reference
+  번역 안 됨: Not translated
+  이름 자리 빠짐: Name placeholder missing
+  〔작성자가 직접 적어 주세요〕: 〔to be filled in by the writer〕
+  (제출 전 직접 기입): (write in by hand before submitting)
+rules:
+  완료 · 증빙 있음: Done · have proof
+  완료 · 증빙 아직 없음: Done · no proof yet
+  일부만 함: Partly done
+  진행 중: Ongoing
+  예정: Planned
+  해당 없음: Not applicable
+  신청 전: Not applied yet
+  받는 중: Taking it now
+  이수함 · 확인서 아직 없음: Completed · no certificate yet
+  출입국에서 아직 연락이 없어요: Immigration has not contacted me yet
+  출석 요구(출석 통지)를 받았어요: I received a summons to appear (notice to appear)
+  추가 서류 제출 요청을 받았어요: I received a request to submit additional documents
+  처분서(결정서)를 받았어요: I received a disposition notice (decision)
+  잘 모르겠어요: I'm not sure
+  교통: Traffic
+  폭력·대인: Violence · against a person
+  재산·금융·문서: Property · finance · documents
+  성범죄·성매매: Sex crimes · prostitution
+  마약·도박: Drugs · gambling
+  출입국·체류 위반: Immigration and stay violations
+  받은 통지서·처분서의 제목: Title of the notice or disposition notice you received
+  통지서 맨 위 제목을 그대로 적어 주세요. 모르면 비워 두세요.: Write the title at the top of the notice exactly as it is. If you don't know, leave it blank.
+  통지서를 받은 날: Date you received the notice
+  통지서에서 내라고 한 서류(적힌 대로): Documents the notice asks you to submit (as written)
+  한 줄에 하나씩. 결과표 맨 위에 그대로 나옵니다.: One per line. They appear exactly as written at the top of the results.
+  처분서에 적힌 처분 이름: Name of the disposition written on the disposition notice
+  그 밖의 처분: Other disposition
+  처분서를 받은 날: Date you received the disposition notice
+  처분서에 적힌 기한(출국 기한 등): Deadline written on the disposition notice (departure deadline, etc.)
+  '지금 체류자격(예: E-9, F-6)': Current visa status (e.g. E-9, F-6)
+  체류기간 만료일: Expiry date of your period of stay
+  형사절차 결과는 어떻게 되었나요?: What was the result of the criminal procedure?
+  사범심사는 수사·재판 등 형사절차가 모두 끝난 뒤 진행됩니다. 받은 처분·판결 서류에 적힌 결과를 고르세요. 항소·상고 중이면 '아직 재판 중'을 고르세요.: The immigration offense review takes place after all criminal procedures, such as investigation and trial, are finished. Choose the result written on the disposition or judgment documents you received. If an appeal is in progress, choose 'Still on trial'.
+  무혐의·불기소(혐의없음·죄가안됨·공소권없음): No charge · non-indictment (혐의없음 · 죄가안됨 · 공소권없음)
+  기소유예(교육이수조건부 포함): Suspended indictment (기소유예) (including one conditional on completing a course)
+  경찰 단계에서 끝남(불송치·즉결심판·훈방 등): Ended at the police stage (case not referred to prosecutors (불송치), summary trial (즉결심판), warning and release (훈방), etc.)
+  아직 수사 중: Still under investigation
+  아직 재판 중(항소·상고 포함): Still on trial (including appeals)
+  잘 모르겠음: I'm not sure
+  불기소 이유(통지서에 적힌 대로): Reason for non-indictment (as written in the notice)
+  모름: Don't know
+  기소유예에 교육 이수 조건이 붙었나요?: Was the suspended indictment conditional on completing a course?
+  조건 없음: No condition
+  벌금은 어떻게 정해졌나요?: How was the fine decided?
+  약식명령(법원에 가지 않고 서류로 받음): Summary order (약식명령) (received by document without going to court)
+  경찰 단계에서 어떻게 끝났나요?: How did it end at the police stage?
+  불송치 결정(통지서를 받음): Decision not to refer the case (불송치) (received a notice)
+  훈방·그 밖의 종결: Warning and release (훈방) or other closure
+  처분·판결이 나온 날(확정일을 알면 확정일): Date the disposition or judgment was issued (the date it became final, if you know it)
+  예전에도 같은 종류의 사건이 있었나요?: Have you had the same kind of case before?
+  없음: 'No'
+  예전에 출입국 처분(범칙금·출국명령 등)을 받은 적이 있나요?: Have you ever received an immigration disposition before (fine, departure order (출국명령), etc.)?
+  예전 사건·처분을 간단히(언제, 무엇): Briefly, the earlier case or disposition (when, what)
+  '예: 2023년 음주운전 벌금': e.g. 2023 fine for drunk driving
+  사실관계를 다투는 부분이 있나요?: Is there any part of the facts you are disputing?
+  없음 — 사실을 인정해요: No — I admit the facts
+  일부 다퉈요(역할·정도 등): I dispute part of it (my role, degree, etc.)
+  혐의 자체를 다퉈요: I dispute the charge itself
+  본인이 인정하거나 직접 확인한 사실: Facts you admit or confirmed yourself
+  언제·어디서·무엇을 — 직접 확인한 것만 적어 주세요.: When, where, what — write only what you confirmed yourself.
+  '예: 10-03 밤 회식 뒤 제 차 운전, 단속됨': e.g. 10-03 at night, drove my car after a company dinner, stopped at a checkpoint
+  다투는 사실(본인 기억과 다른 부분): Facts you dispute (parts different from what you remember)
+  '예: 혈중알코올 수치가 기억과 다름': e.g. The blood alcohol level is different from what I remember
+  판결·처분서에 적힌 사실이 본인 기억과 다르면 적어 주세요: If facts written in the judgment or disposition differ from what you remember, write them
+  피해를 입은 사람(또는 재산)이 있나요?: Was anyone (or any property) harmed?
+  사람이 다쳤거나 피해를 입음: Someone was injured or harmed
+  재산 피해만: Property damage only
+  피해자 없음: No victim
+  피해 회복(배상·사과·반환 등) 상태: Status of making up for the harm (compensation, apology, return, etc.)
+  피해 회복을 위해 언제 무엇을 했나요: What did you do, and when, to make up for the harm?
+  잘못된 상태를 바로잡은 일(시정): What you did to correct the situation
+  '예: 신고를 다시 했다, 일을 그만두었다': e.g. I filed the report again; I quit the job
+  '예: 11-05 체류지 변경 신고': e.g. 11-05 reported change of place of stay
+  다시 일어나지 않도록 실제로 바꾼 것: What you have actually changed so it does not happen again
+  이미 한 일만 적어 주세요. 계획은 다음 칸에.: Write only what you have already done. Plans go in the next field.
+  '예: 통근버스로 출퇴근': e.g. I commute by commuter bus
+  앞으로 할 조치와 기한: Actions you will take and by when
+  '예: 12월 교통안전교육 예정': e.g. Traffic safety course planned for December
+  처음 한국에 온 해: Year you first came to Korea
+  '예: 2009': e.g. 2009
+  숫자 4자리. 문서에는 입력한 그대로 적힙니다.: 4 digits. It is written in the document exactly as entered.
+  한국에서 지낸 기간(모두 합쳐 약 몇 년): Time spent in Korea (about how many years in total)
+  '예: 15': e.g. 15
+  숫자만. 문서에는 '약 ○년'으로 입력한 그대로 적힙니다.: Numbers only. It is written in the document as 'about ○ years', exactly as entered.
+  그동안 출국하거나 해외에 오래 머문 적이 있나요?: During that time, have you left Korea or stayed abroad for a long time?
+  거의 출국하지 않음: Hardly ever left
+  짧게 다녀온 적만 있음: Only short trips
+  해외에 오래 머문 적이 있음: Have stayed abroad for a long time
+  오래 머문 기간과 사유: Length of and reason for the long stay
+  '예: 2018년 6개월, 부친 병간호': e.g. 6 months in 2018, caring for my sick father
+  한국에 살고 있는 가족(해당 모두): Family living in Korea (all that apply)
+  자녀: Children
+  부모: Parents
+  형제자매: Brothers and sisters
+  한국에 가족 없음: No family in Korea
+  본국에 남아 있는 가족이 있나요?: Do you have family remaining in your home country?
+  없음 — 가족이 모두 한국에 있음: No — all my family is in Korea
+  본국에 남은 가족(관계만): Family remaining in home country (relationship only)
+  '예: 큰아버지': e.g. Uncle (father's older brother)
+  본국에 집·직장·재산 같은 생활 근거지가 있나요?: Do you have a base for living in your home country, such as a home, job or property?
+  '''없음''은 문서에 본인 진술로 적힙니다. 확인할 수 있는 자료가 있으면 함께 준비하세요.': '''No'' is written in the document as your own statement. If you have records that can confirm it, prepare them too.'
+  생활 근거지가 없다는 사정(아는 것만): Why you have no base for living there (only what you know)
+  '예: 본국 집은 2015년에 팔았음': e.g. I sold my house in my home country in 2015
+  공인된 기관에서 자원봉사한 경력이 있나요?: Have you volunteered at a recognized organization?
+  봉사한 기관(선택): Organization where you volunteered (optional)
+  '예: ○○구 자원봉사센터': e.g. ○○-gu Volunteer Center
+  봉사 기간(선택): Volunteering period (optional)
+  '예: 2025년 3월부터': e.g. since March 2025
+  횟수·시간(선택): Number of times or hours (optional)
+  '예: 월 2회': e.g. twice a month
+  언제 시작했나요?: When did you start?
+  사건 전부터 지금까지 하고 있음: Since before the case, and still doing it
+  사건 이후 시작해 하고 있음: Started after the case, and still doing it
+  예전에 했음(지금은 하지 않음): Did it in the past (not now)
+  기부한 기록이 있나요?: Do you have records of donations?
+  기부처(선택): Recipient of the donation (optional)
+  '예: 사회복지공동모금회': e.g. Community Chest of Korea
+  기부 기간·횟수(선택): Donation period and frequency (optional)
+  '예: 2024년부터 매달': e.g. every month since 2024
+  기부 금액(선택 — 문서에만 그대로 적힘): Donation amount (optional — written only in the document, exactly as entered)
+  피해 정도: Degree of harm
+  가벼운 부상: Minor injury
+  중한 부상: Serious injury
+  사망: Death
+  물건 피해만: Damage to property only
+  보험 접수를 했나요?: Did you file an insurance claim?
+  안 함: 'No'
+  보험 없음: No insurance
+  보험금이 실제로 지급되었나요?: Was the insurance money actually paid?
+  일부 지급: Partly paid
+  아직 지급 전: Not yet paid
+  보험으로 해결되지 않은 손해: Losses not covered by insurance
+  '예: 위로금, 휴업 손해 — 아는 것만': e.g. consolation money, lost income from being unable to work — only what you know
+  '예: 휴업 손해 일부': e.g. part of the lost income from being unable to work
+  합의서를 쓴 것과 합의한 내용을 실제로 이행한 것은 다음 질문에서 따로 묻습니다.: Signing a settlement agreement and actually carrying out what was agreed are asked separately in the next question.
+  말로 합의함(서류 없음): Agreed verbally (no document)
+  협의 중: Negotiating
+  합의 못 함: Could not reach a settlement
+  합의한 내용(합의금 지급 등)을 실제로 이행했나요?: Have you actually carried out what was agreed (payment of settlement money, etc.)?
+  모두 이행함: Carried out in full
+  일부 이행함(나눠 지급 중 등): Partly carried out (paying in installments, etc.)
+  아직 이행 전: Not yet carried out
+  치료비·수리비를 직접 지급했나요?: Did you pay medical or repair costs yourself?
+  보험과 별도로 본인이 낸 것만 고르세요.: Choose only what you paid yourself, separately from insurance.
+  합의를 못 한 경우 법원 공탁을 했나요?: If you could not reach a settlement, did you make a court deposit (공탁)?
+  사고 직후 신고·구호를 어떻게 했나요(시간 순서): Right after the accident, how did you report it and help the injured (in time order)?
+  그 경위를 보여 줄 자료: Records that show what happened
+  신고 통화 기록: Call record of the report
+  블랙박스·CCTV: Dashcam · CCTV
+  목격자: Witness
+  병원 이송 기록: Record of transport to hospital
+  사건 때 운전한 차는 누구 명의인가요?: In whose name is the car you drove at the time of the incident?
+  본인: Mine
+  가족: Family member
+  회사: Company
+  렌터카·공유차: Rental car · car sharing
+  리스 차량: Leased vehicle
+  그 밖의 사람: Someone else
+  본인 차를 처분했나요?: Have you disposed of your own car?
+  그대로 가지고 있음: Still have it
+  팔 예정(계약 전): Plan to sell (before a contract)
+  매매대금을 받았나요?: Have you received the sale price?
+  전부 받음: Received in full
+  일부 받음: Received part
+  아직: Not yet
+  리스·렌터카 계약을 끝내고 차를 반납했나요?: Have you ended the lease or rental contract and returned the car?
+  그 차의 보험을 변경·해지했나요?: Have you changed or cancelled the insurance for that car?
+  지금 운전할 수 있는 차가 주변에 있나요?: Is there a car around you that you can drive now?
+  회사차: Company car
+  가족차: Family car
+  회사차 배차에서 빠졌나요?: Have you been removed from company car assignments?
+  회사차 열쇠를 반납했나요?: Have you returned the company car keys?
+  운전하지 않는 업무로 바뀌었나요?: Have you been moved to work that does not involve driving?
+  회사 조치(배차 제외 등)를 확인해 줄 사람: Person who can confirm the company's measures (removal from driving assignments, etc.)
+  인사담당자·대표가 확인해 주면 고용주 탄원서에 시행일을 넣을 수 있습니다.: If an HR manager or the company head confirms it, the start date can be put in the employer's petition letter.
+  인사담당자·대표가 확인해 줄 수 있음: An HR manager or the company head can confirm it
+  현장 관리자만 알고 있음: Only the on-site manager knows
+  확인해 줄 사람이 없음: No one can confirm it
+  그 가족차는 지금 누가 쓰나요: Who uses that family car now?
+  '예: 아내가 출퇴근용으로 씀': e.g. My wife uses it to commute
+  가족차를 쓰지 않도록 한 조치(열쇠 보관 등): Measures so you do not use the family car (keeping the keys away, etc.)
+  '예: 가족차 열쇠는 아내가 보관': e.g. My wife keeps the family car keys
+  운전하지 않고 출퇴근하기 시작한 날: Date you started commuting without driving
+  교통카드 등은 이날 이후 사용내역을 준비합니다.: For transit cards etc., prepare the usage history from this date on.
+  지금 출퇴근하는 모습을 직접 본 동료가 있나요?: Is there a coworker who has seen how you commute now?
+  있음(같이 타거나 매일 봄): Yes (rides with me or sees me every day)
+  업무상 운전을 그만두었나요?: Have you stopped driving for work?
+  지금 출퇴근은 어떻게 하나요?: How do you commute now?
+  통근버스: Commuter bus
+  대중교통(교통카드): Public transport (transit card)
+  택시: Taxi
+  동료 차 동승: Ride in a coworker's car
+  걷기·자전거: Walking · bicycle
+  그 밖의 방법: Other way
+  운전면허 상태: Driver's license status
+  취소: Revoked
+  정지: Suspended
+  유효: Valid
+  원래 면허 없음: Never had a license
+  음주 문제로 상담·치료를 받았나요?: Have you received counseling or treatment for a drinking problem?
+  예전 사건 때 한 조치: Measures taken at the time of the earlier case
+  다시 운전하게 된 경위: How you came to drive again
+  이번에 새로 한 조치와 그 유지 기록: New measures taken this time and records of keeping them up
+  '예: 차 매각, 매일 통근버스': e.g. sold the car, commuter bus every day
+  분노조절 등 상담(교육은 위 '교육·명령'에서): Counseling such as anger management (courses go under 'Courses and orders' above)
+  피해자(또는 보호 대상자)는 신청인과 어떤 관계인가요?: What is the victim's (or protected person's) relationship to the applicant?
+  가족·직장동료가 피해자라면 그 사람에게 탄원서를 부탁하는 안내는 나오지 않습니다.: If the victim is a family member or coworker, the tool will not suggest asking that person for a petition letter.
+  배우자·연인: Spouse · partner
+  그 밖의 가족·친척: Other family member or relative
+  직장동료: Coworker
+  직장 상사·고용주: Boss · employer
+  아는 사람(친구·이웃 등): Acquaintance (friend, neighbor, etc.)
+  모르는 사람: Stranger
+  근무조·근무지를 바꾸는 등 상대방과 접촉을 줄이는 조치를 했나요?: Have you taken measures to reduce contact with the other person, such as changing shifts or workplace?
+  같은 갈등이 반복되던 환경을 실제로 바꿨나요?: Have you actually changed the environment where the same conflict kept happening?
+  '예: 숙소·근무지 변경, 술자리 중단': e.g. changed housing or workplace, stopped going drinking
+  무엇을 어떻게 바꿨나요: What did you change, and how?
+  '예: 숙소를 옮김': e.g. moved to a different home
+  문제 된 글·게시물을 비공개·삭제하거나 정정했나요?: Have you made the posts or writing in question private, deleted them or corrected them?
+  수사·재판에 필요한 사건 자료(원본·캡처)는 지우지 말고 보존하세요.: Do not delete case materials needed for the investigation or trial (originals, screenshots) — keep them.
+  반복 게시를 막도록 계정 관리 방식을 바꿨나요?: Have you changed how you manage your account to prevent repeated posting?
+  업무 피해(영업 손실 등)에 대한 배상: Compensation for damage to business (lost sales, etc.)
+  받은 명령·조치(해당 모두): Orders or measures received (all that apply)
+  임시조치(접근·연락 금지 등): Temporary measures (임시조치) (ban on approaching or contacting, etc.)
+  잠정조치: Provisional measures (잠정조치)
+  보호처분: Protective disposition (보호처분)
+  수강·이수명령: Order to attend a course or complete a program (수강·이수명령)
+  보호관찰: Probation (보호관찰)
+  사회봉사명령: Community service order (사회봉사명령)
+  치료명령: Treatment order (치료명령)
+  그 명령을 지키고 있나요?: Are you following that order?
+  피해자와 분리: Separation from the victim
+  따로 살고 연락하지 않음: Living apart and not in contact
+  같이 살고 있음: Living together
+  주소·근무지·동선을 실제로 바꿨나요?: Have you actually changed your address, workplace or daily routes?
+  접근·연락 제한을 지키기 위해 바꾼 것만.: Only changes made to follow a ban on approaching or contacting.
+  수사기관이 보존하라고 한 자료를 그대로 보존하고 있나요?: Are you keeping, unchanged, the materials the investigators told you to keep?
+  보존하고 있음: Keeping them
+  보존 지시를 받은 적 없음: Never told to keep anything
+  사건 관련 자료는 스스로 지우지 마세요.: Do not delete case-related materials on your own.
+  적법한 절차로 진행된 유포 차단·게시물 삭제의 공식 확인자료가 있나요?: Do you have official proof that spreading was blocked or posts were deleted through lawful procedures?
+  있음(기관·플랫폼 확인서 등): Yes (confirmation from an agency or platform, etc.)
+  요청해 진행 중: Requested and in progress
+  반환·변제: Return · repayment
+  물건을 돌려주고 받았다는 확인을 받았나요?: Did you get confirmation that the items were returned and received?
+  수령 확인 받음: Got confirmation of receipt
+  돌려줬지만 확인서 없음: Returned, but no confirmation
+  아직 못 돌려줌: Not returned yet
+  물건 아님(돈): Not items (money)
+  아직 갚지 못한 금액이 있나요?: Is there an amount you have not yet repaid?
+  남아 있음: Some remains
+  남은 금액 상환 계획(직접 적기): Plan to repay the remaining amount (write it yourself)
+  '예: 12월부터 매달 나눠 갚기': e.g. paying back in monthly installments from December
+  업무상 돈·물건·시스템 접근 권한이 회수되었나요?: Has your access to money, items or systems at work been taken away?
+  문제 된 계좌·카드·계정 사용을 중단했나요?: Have you stopped using the account, card or online account in question?
+  금융기관의 지급정지·계좌·카드 조치가 있었나요?: Did the financial institution stop payments or take action on the account or card?
+  있음(확인 가능): Yes (can be confirmed)
+  잘못된 서류를 바로잡았나요?(정정·재제출): Have you corrected the wrong documents? (correction or resubmission)
+  영업·알선을 그만두었나요?: Have you stopped the business or brokering?
+  치료(병원·치료보호기관): Treatment (hospital or treatment and protection facility)
+  교육·상담 프로그램은 위 '교육·명령'에서 고릅니다.: Course and counseling programs are chosen under 'Courses and orders' above.
+  어디서 언제부터 받았나요: Where, and since when?
+  '예: 10월부터 중독관리센터 주 1회': e.g. Addiction management center once a week since October
+  사건과 관련된 사람·장소·앱과의 연락·이용을 정리했나요?: Have you cut off contact with or use of people, places or apps related to the case?
+  무엇을 바꿨고 어떻게 유지하나요: What did you change, and how do you keep it up?
+  '예: 관련 앱 삭제, 연락처 정리': e.g. deleted related apps, cleared contacts
+  본인의 사용(투약) 여부가 확인되었나요?: Has your own use (taking drugs) been confirmed?
+  확인된 경우에만 중독 상담·치료 자료를 안내합니다.: Addiction counseling and treatment records are suggested only if use was confirmed.
+  사용이 확인됨: Use was confirmed
+  사용하지 않음: Did not use
+  다투는 중: Disputing it
+  전문기관에서 받은 검사 결과가 있나요?: Do you have test results from a specialized institution?
+  검사일과 검사 범위(기관이 적은 그대로): Test date and test scope (exactly as written by the institution)
+  '예: 2026-11-10 소변 검사': e.g. 2026-11-10 urine test
+  도박 계정 이용 중단·금전관리(가족 관리 등) 조치를 했나요?: Have you stopped using gambling accounts and arranged money management (family managing your money, etc.)?
+  유지 기록(검사 결과·상담 기록 등): Records of keeping it up (test results, counseling records, etc.)
+  도박장·사이트 운영을 멈췄나요?: Have you stopped running the gambling place or website?
+  운영·정산 권한(계정·서버·계좌)을 끝냈나요?: Have you given up operating and settlement access (accounts, servers, bank accounts)?
+  먼저 받은 판결문·처분통지서·통지서에 교육·명령이 적혀 있는지 확인했나요?: Have you first checked whether a course or order is written in the court judgment, disposition notice or other notice you received?
+  판결문의 '주문', 공소청(옛 검찰청) 처분통지의 '조건', 면허 처분 통지서를 보면 알 수 있습니다.: You can find out by looking at the 'ruling (주문)' in the court judgment, the 'conditions' in the Public Prosecution Service (공소청, formerly the Prosecutors' Office) disposition notice, or the driver's license disposition notice.
+  확인함 — 교육·명령이 적혀 있음: Checked — a course or order is written
+  확인함 — 적혀 있지 않음: Checked — nothing is written
+  아직 판결문·통지서를 받지 못함: Have not received the court judgment or notice yet
+  아직 확인하지 않음: Have not checked yet
+  교육·상담은 어떤 근거로 받나요(해당 모두): On what basis are you taking the course or counseling? (all that apply)
+  법원 명령(수강·이수·치료명령): Court order (order to attend a course, complete a program or receive treatment)
+  공소청(옛 검찰청) 처분 조건(조건부 기소유예 등): Condition of a Public Prosecution Service (공소청, formerly the Prosecutors' Office) disposition (conditional suspended indictment (기소유예), etc.)
+  면허 관련 교육 대상(특별교통안전교육): Required license-related course (special traffic safety education)
+  스스로 참여함(자발적): Took part on my own (voluntary)
+  '[법원 명령] 과정명(적힌 그대로)': '[Court order] Course name (exactly as written)'
+  모르면 비워 두세요. 실제 과정 이름만 적습니다.: If you don't know, leave it blank. Write only the actual course name.
+  '[법원 명령] 교육·집행 기관': '[Court order] Course provider or enforcing agency'
+  '[법원 명령] 날짜(예약일 또는 이수일)': '[Court order] Date (booking date or completion date)'
+  '[법원 명령] 이행 상태': '[Court order] Completion status'
+  '[공소청(옛 검찰청) 처분 조건] 과정명(적힌 그대로)': '[Public Prosecution Service (공소청, formerly the Prosecutors'' Office) disposition condition] Course name (exactly as written)'
+  '[공소청(옛 검찰청) 처분 조건] 교육·집행 기관': '[Public Prosecution Service (공소청, formerly the Prosecutors'' Office) disposition condition] Course provider or enforcing agency'
+  '[공소청(옛 검찰청) 처분 조건] 날짜(예약일 또는 이수일)': '[Public Prosecution Service (공소청, formerly the Prosecutors'' Office) disposition condition] Date (booking date or completion date)'
+  '[공소청(옛 검찰청) 처분 조건] 이행 상태': '[Public Prosecution Service (공소청, formerly the Prosecutors'' Office) disposition condition] Completion status'
+  '[면허 관련 교육] 과정명(적힌 그대로)': '[License-related course] Course name (exactly as written)'
+  '[면허 관련 교육] 교육·집행 기관': '[License-related course] Course provider or enforcing agency'
+  '[면허 관련 교육] 날짜(예약일 또는 이수일)': '[License-related course] Date (booking date or completion date)'
+  '[면허 관련 교육] 이행 상태': '[License-related course] Completion status'
+  '[자발적 참여] 과정명(적힌 그대로)': '[Voluntary] Course name (exactly as written)'
+  '[자발적 참여] 교육·집행 기관': '[Voluntary] Course provider or enforcing agency'
+  '[자발적 참여] 날짜(예약일 또는 이수일)': '[Voluntary] Date (booking date or completion date)'
+  '[자발적 참여] 이행 상태': '[Voluntary] Completion status'
+  위반이 시작된 날(대략): Date the violation started (approximate)
+  위반이 끝난 날(계속 중이면 비워 두세요): Date the violation ended (leave blank if it is still continuing)
+  가지고 있는 기록: Records you have
+  근로계약서: Employment contract
+  급여 내역: Pay records
+  신고·신청 접수증: Receipt of report or application
+  위반을 멈추거나 바로잡았나요?: Have you stopped or corrected the violation?
+  늦어진 이유(신고·출국 등): Reason for the delay (in reporting, leaving Korea, etc.)
+  '예: 입원 치료로 기한을 넘김': e.g. missed the deadline because I was hospitalized for treatment
+  그동안 한 신청·예약·문의: Applications, bookings and inquiries made in the meantime
+  신청·접수: Application · filing
+  방문 예약: Visit booking
+  전화·방문 문의: Phone or in-person inquiry
+  현재 체류 상태: Current stay status
+  체류기간 안: Within the period of stay
+  체류기간 지남: Period of stay has passed
+  출국 기한을 받음: Received a departure deadline
+  출입국 통지서·처분서: Immigration notice or disposition notice
+  무엇을 언제까지 요청받았는지: What you were asked to provide, and by when
+  받은 서류를 그대로 보관(사본 준비): Keep the documents received as they are (prepare copies)
+  문자·우편 봉투 사진: Photos of text messages or mail envelopes
+  여권·외국인등록증: Passport and residence card
+  본인·체류자격 확인: Confirms your identity and visa status
+  출석할 때 원본 지참: Bring the originals when you appear
+  사건 진행 상황 메모(사건 번호·담당 기관): Note on case progress (case number, agency in charge)
+  형사절차가 어디까지 왔는지(형사절차용 — 사범심사 제출 서류 아님): How far the criminal procedure has gone (for the criminal procedure — not a document to submit for the immigration offense review)
+  받은 문자·출석요구서를 보고 본인이 정리: Write it yourself based on the text messages and summons to appear you received
+  판결문(판결등본): Court judgment (certified copy)
+  법원이 선고한 판결 내용: The content of the judgment pronounced by the court
+  선고한 법원 민원실에 판결등본 교부 신청(받은 판결문이 있으면 그 사본): Apply for a certified copy of the judgment (판결등본) at the civil service desk of the court that pronounced it (or a copy of the judgment you received, if you have one)
+  판결확정증명원: Certificate of finality of judgment
+  판결이 확정된 사실: That the judgment has become final
+  형사사법포털(kics.go.kr) 제증명 신청의 '형사재판 확정증명' 또는 판결한 법원 민원실에서 확인: Check through 'Certificate of finality of criminal judgment (형사재판 확정증명)' under certificate applications on the Korea Information System of Criminal-Justice Services (kics.go.kr), or at the civil service desk of the court that gave the judgment
+  형사재판 확정증명(형사사법포털): Certificate of finality of criminal judgment (형사재판 확정증명) (KICS portal)
+  약식명령등본(확정 여부 확인): Certified copy of the summary order (check whether it is final)
+  약식명령으로 정해진 벌금과 확정 여부: The fine set by the summary order (약식명령) and whether it is final
+  받은 약식명령 원본 보관 또는 법원 민원실에 등본 신청 — 확정되었는지도 함께 확인: Keep the original summary order you received, or apply for a certified copy at the court's civil service desk — also check whether it has become final
+  벌금을 낸 사실: That you paid the fine
+  납부 때 받은 영수증 보관(없으면 공소청(옛 검찰청) 징수 담당에 확인): Keep the receipt you got when paying (if you don't have it, check with the fine collection staff at the Public Prosecution Service (공소청, formerly the Prosecutors' Office))
+  계좌이체 내역: Bank transfer record
+  즉결심판 결과 서류: Summary trial result documents
+  즉결심판으로 정해진 결과: The result decided at the summary trial (즉결심판)
+  받은 즉결심판 서류 보관(없으면 즉결심판을 청구한 경찰서에 확인): Keep the summary trial documents you received (if you don't have them, check with the police station that requested the summary trial)
+  공소청(옛 검찰청)의 불기소·기소유예 처분결과 통지서 또는 처분결과 증명서: Public Prosecution Service notice or certificate of the non-indictment or suspended indictment disposition
+  불기소·기소유예 처분 결과: Result of the non-indictment (불기소) or suspended indictment (기소유예) disposition
+  받은 처분결과 통지서 보관. 증명서는 형사사법포털(kics.go.kr) 제증명 신청의 '사건처분결과 증명'으로 신청해 가까운 공소청에서 받거나 공소청 민원실에서 발급: Keep the disposition result notice you received. For the certificate, apply for 'Certificate of case disposition result (사건처분결과 증명)' under certificate applications on the Korea Information System of Criminal-Justice Services (kics.go.kr) and receive it at a nearby Public Prosecution Service (공소청, formerly the Prosecutors' Office) office, or have it issued at the Public Prosecution Service's civil service desk
+  처분결과 통지서: Disposition result notice (처분결과 통지서)
+  교육 이수 확인서(교육이수조건부 기소유예): Course completion certificate (suspended indictment conditional on completing a course)
+  기소유예 조건인 교육을 마친 사실: That you completed the course required as a condition of the suspended indictment (기소유예)
+  교육을 실시한 기관에서 발급: Issued by the organization that ran the course
+  교육 출석 기록: Course attendance record
+  불송치 결정 통지서(수사결과 통지서 — 불송치): Notice of decision not to refer the case (notice of investigation result — not referred)
+  경찰이 사건을 송치하지 않기로 결정한 사실: That the police decided not to refer the case to prosecutors (불송치)
+  받은 통지서 보관(없으면 담당 경찰서에 문의): Keep the notice you received (if you don't have it, ask the police station in charge)
+  형사사법포털(kics.go.kr) 통지서 조회 화면: Notice lookup screen on the Korea Information System of Criminal-Justice Services (kics.go.kr)
+  경찰 단계 종결 경위 메모(담당 경찰서·날짜): Note on how the case was closed at the police stage (police station in charge, date)
+  경찰 단계에서 사건이 어떻게 끝났는지: How the case ended at the police stage
+  받은 문자·서류를 보고 본인이 정리: Write it yourself based on the text messages and documents you received
+  받은 형사절차 서류(통지서·판결문·문자) 전부: All criminal procedure documents received (notices, court judgment, text messages)
+  형사절차가 어떤 결과로 끝났는지: What result the criminal procedure ended with
+  받은 서류를 모아 결과(불기소·기소유예·벌금·판결 등)를 확인 — 모르면 상담 때 함께 확인: Collect the documents you received and check the result (non-indictment, suspended indictment, fine, judgment, etc.) — if you don't know, check together during a consultation
+  공소장·재판 진행 자료: Indictment and trial progress materials
+  재판에서 다투는 내용과 진행 상황: What is being disputed at trial and how it is progressing
+  법원에서 받은 서류 보관: Keep the documents received from the court
+  사건 진행 메모: Case progress note
+  본인 반성문(이 도구로 작성): Your personal statement (written with this tool)
+  사건 경위·회복·재발방지·체류 사정: What happened, how you made up for it, how you will prevent it happening again, and your stay circumstances
+  이 도구 '반성문 쓰기'에서 작성 후 직접 서명: Write it in 'Write a personal statement' in this tool, then sign it yourself
+  가족·지인 탄원서(이 도구로 요청): Petition letters from family and friends (requested with this tool)
+  주변 사람이 직접 본 변화와 출국 시 영향: Changes that people around you have seen themselves, and the impact if you leave Korea
+  이 도구 '탄원서 요청'에서 링크를 보내 작성자가 직접 확인·서명: Send links from 'Request petition letters' in this tool; each writer checks and signs it themselves
+  피해자와 합의한 사실: That you reached a settlement with the victim
+  합의 때 작성한 원본(사본 준비): The original signed at the time of settlement (prepare a copy)
+  합의 내용이 담긴 문자·이체 내역: Text messages or transfer records showing the settlement terms
+  공탁서: Court deposit certificate
+  합의를 못 했지만 피해 회복을 위해 공탁한 사실: That you could not reach a settlement but made a court deposit (공탁) to make up for the harm
+  법원 공탁소에서 공탁 후 받은 공탁서(형사공탁은 피해자 인적사항 없이 가능): The deposit certificate received after making the deposit at the court deposit office (a criminal deposit can be made without the victim's personal details)
+  배상·변제 이체 내역: Bank transfer records of compensation or repayment
+  실제로 돈을 건넨 날과 대상: The date money was actually handed over and to whom
+  은행 앱·창구에서 거래내역 발급: Get a transaction history from your banking app or at a bank counter
+  영수증·확인서: Receipt or confirmation
+  남은 금액 상환 계획서: Repayment plan for the remaining amount
+  남은 손해를 어떻게 갚을지: How you will pay back the remaining loss
+  본인이 작성(상환 날짜·방법): Written by you (repayment dates and method)
+  보험 사고 접수·보험금 지급 확인: Insurance accident claim and insurance payment confirmation
+  보험 처리와 실제 지급 여부: Insurance handling and whether payment was actually made
+  가입한 보험사 고객센터·앱에서 발급: Issued through your insurance company's customer center or app
+  보험사 안내 문자: Text messages from the insurance company
+  보험 밖 손해 정리 메모: Note on losses not covered by insurance
+  보험으로 해결되지 않은 손해와 처리 계획: Losses not covered by insurance and the plan for dealing with them
+  본인이 작성: Written by you
+  신고·구호 경위 자료: Records of reporting and helping the injured
+  사고 직후 신고·구호를 한 시점: When you reported the accident and helped the injured right after it
+  통신사 통화 기록, 블랙박스·CCTV 사본, 병원 이송 기록: Call records from your phone carrier, copies of dashcam or CCTV footage, records of transport to hospital
+  목격자 확인서: Witness statement
+  차를 팔기로 계약한 사실: That you signed a contract to sell the car
+  계약 때 받은 원본(매매업자·상대방): The original received at the time of the contract (from the car dealer or buyer)
+  계약 문자·이체 내역: Contract text messages or transfer records
+  이전등록 확인 자료(자동차등록원부 등): Proof of ownership transfer registration (vehicle registration record, etc.)
+  차가 다른 사람 명의로 넘어간 사실: That the car has been transferred to someone else's name
+  정부24 또는 시·군·구청 차량등록 담당에서 자동차등록원부 발급: Get the vehicle registration record (자동차등록원부) from Government24 (정부24) or the vehicle registration office of the city/county/district office
+  새 소유자 명의 자동차등록증 사본: Copy of the vehicle registration certificate in the new owner's name
+  매매대금 받은 내역: Record of receiving the sale price
+  차값을 실제로 받은 사실: That you actually received the price of the car
+  은행 거래내역: Bank transaction history
+  영수증: Receipt
+  차량·열쇠 인도 확인(인수증 등): Confirmation of handover of the vehicle and keys (receipt of delivery, etc.)
+  차를 실제로 넘겨준 사실: That you actually handed over the car
+  인도 때 받은 인수증, 매매업자 확인: Receipt of delivery received at handover, confirmation from the car dealer
+  인도 장면 사진·문자: Photos or text messages of the handover
+  운전업무 제외·직무 변경 확인서(회사): Confirmation of removal from driving duties or change of duties (from company)
+  회사가 실제로 한 조치와 시행일: The measures the company actually took and the date they started
+  회사(대표자·인사담당자)가 작성·날인: Written and stamped by the company (head of company or HR manager)
+  사내 공지·배차표: Internal company notice or driving assignment schedule
+  면허처분 통지서·운전경력증명서: License disposition notice and driving record certificate
+  면허 상태(취소·정지 등)와 지금 운전할 수 없는 사실: License status (revoked, suspended, etc.) and the fact that you cannot drive now
+  받은 통지서 보관, 운전경력증명서는 경찰서 민원실·정부24에서 발급: Keep the notice you received; the driving record certificate (운전경력증명서) is issued at a police station civil service desk or on Government24 (정부24)
+  이전 사건 이후 조치와 새 조치의 유지 기록: Records of measures after the earlier case and of keeping up the new measures
+  이번에는 무엇이 다르고 어떻게 유지하는지: What is different this time and how you keep it up
+  본인이 날짜별로 정리 + 관련 증빙: Your own record by date + related proof
+  피해 정도 정리(진단 기간 등, 수사 서류로 알게 된 범위): Summary of the degree of harm (length of diagnosis, etc., to the extent known from investigation documents)
+  받은 수사·재판 서류에 적힌 내용으로 정리: Summarize from what is written in the investigation and trial documents you received
+  상담·교육 이수 확인: Proof of completing counseling or a course
+  분노조절·상담·교육을 받은 사실: That you received anger management, counseling or a course
+  상담 기관에서 발급: Issued by the counseling organization
+  예약·출석 문자: Booking and attendance text messages
+  환경 변화 증빙(숙소 이전·근무지 변경 등): Proof of change in environment (moving housing, changing workplace, etc.)
+  갈등이 반복되던 환경을 실제로 바꾼 사실: That you actually changed the environment where the conflict kept happening
+  임대차계약서, 회사 확인서 등: Lease agreement, company confirmation, etc.
+  게시물 비공개·삭제 또는 정정 확인: Confirmation that posts were made private, deleted or corrected
+  문제 된 글을 비공개·삭제·정정한 사실: That the writing in question was made private, deleted or corrected
+  조치 후 화면 캡처(날짜 보이게) — 사건 자료 원본은 보존: Screenshots after the action (with the date visible) — keep the original case materials
+  법원·수사기관 명령 결정문(임시조치·잠정조치·보호처분 등): Court or investigating agency order decision (temporary measures, provisional measures, protective disposition, etc.)
+  받은 명령의 내용과 기간: The content and period of the order received
+  받은 결정문 보관: Keep the decision you received
+  명령 이행 자료: Records of complying with the order
+  명령을 지키고 있다는 사실: That you are complying with the order
+  보호관찰소·상담소 이수 확인, 거주지 분리 자료(임대차계약서 등): Completion confirmation from the probation office or counseling center, records of living separately (lease agreement, etc.)
+  업무 권한 회수 확인(회사): Confirmation that work access was taken away (from company)
+  돈·물건·시스템에 다시 접근할 수 없게 된 사실: That you can no longer access the money, items or systems
+  회사 확인서: Company confirmation
+  계좌·카드 해지 또는 사용 중단 확인: Confirmation that the account or card was closed or is no longer used
+  문제 된 수단을 더 쓰지 않는 사실: That you no longer use the means in question
+  은행·카드사에서 해지 확인서 발급: Get a closure confirmation from the bank or card company
+  앱 화면 캡처: Screenshot of the app
+  영업 중단 자료(폐업 사실증명 등): Records of stopping the business (certificate of business closure, etc.)
+  알선·영업을 그만둔 사실: That you stopped the brokering or business
+  홈택스·세무서 폐업사실증명: Certificate of business closure (폐업사실증명) from Hometax (홈택스) or the tax office
+  치료·상담 이수 자료: Records of completing treatment or counseling
+  치료·상담·교육을 받고 있다는 사실: That you are receiving treatment, counseling or a course
+  치료보호기관·상담 기관(한국마약퇴치운동본부, 한국도박문제예방치유원 등)에서 발급: Issued by a treatment and protection facility or counseling organization (Korean Association Against Drug Abuse (한국마약퇴치운동본부), Korea Center on Gambling Problems (한국도박문제예방치유원), etc.)
+  예약·출석 기록: Booking and attendance records
+  유지 기록(검사 결과·상담 기록): Records of keeping it up (test results, counseling records)
+  다시 하지 않고 있다는 사실이 이어진다는 점: That you are continuing not to do it again
+  치료·상담 기관 기록: Records from the treatment or counseling organization
+  환경 변화 자료(연락처 정리·앱 이용 중단·이사 등): Records of change in environment (clearing contacts, stopping app use, moving, etc.)
+  사건과 관련된 사람·장소·앱과의 연결을 정리한 사실: That you have cut ties with people, places or apps related to the case
+  본인 정리 + 관련 증빙: Your own summary + related proof
+  운영 중단 자료: Records of stopping operations
+  도박장·사이트 운영을 멈춘 사실: That you stopped running the gambling place or website
+  폐업사실증명, 서버·도메인 해지 자료: Certificate of business closure, records of cancelling servers or domains
+  근로계약서·급여 내역: Employment contract and pay records
+  실제로 일한 곳과 기간: Where and for how long you actually worked
+  회사에서 받은 계약서, 은행 급여 입금 내역: Contract received from the company, bank records of salary deposits
+  근로소득 원천징수영수증(홈택스): Earned income withholding tax receipt (근로소득 원천징수영수증) (Hometax)
+  허가·신고 접수 자료: Records of permit applications or reports filed
+  어떤 허가·신고를 했고 무엇이 빠졌는지: What permits or reports you filed and what was missing
+  하이코리아 신청 내역, 출입국 접수증: Application history on HiKorea (hikorea.go.kr), immigration receipts
+  시정 신고·신청 접수증: Receipt for the corrective report or application
+  위반을 바로잡은 날짜: The date you corrected the violation
+  출입국·외국인관서 또는 하이코리아 접수 내역: Filing records at the immigration office (출입국·외국인관서) or on HiKorea
+  일을 그만둔 자료(퇴사 확인 등): Records of quitting the job (confirmation of resignation, etc.)
+  허가 없는 근무를 멈춘 날짜: The date you stopped working without permission
+  회사 퇴사 확인서, 마지막 급여 내역: Company confirmation of resignation, last pay record
+  초청·제출 서류 사본과 경위 정리: Copies of invitation or submitted documents and an account of what happened
+  어떤 서류가 어떻게 제출되었는지: What documents were submitted and how
+  보관 사본 + 본인 경위서: Copies you kept + your own written account
+  가족들의 외국인등록사실증명 또는 체류 자료(가족관계 확인서류와 함께): Family members' certificate of alien registration or stay records (with documents confirming family relationship)
+  가족이 한국에 함께 살고 있는 사실: That your family lives with you in Korea
+  외국 국적 가족은 외국인등록사실증명 등 체류 자료, 한국 국적 가족은 주민등록등본 — 가족관계는 가족관계증명서 또는 본국 발급 서류(번역): For family members with foreign nationality, stay records such as a certificate of alien registration (외국인등록사실증명); for family members with Korean nationality, a resident registration certificate (주민등록등본) — for the family relationship, a family relationship certificate (가족관계증명서) or a document issued by your home country (translated)
+  본국 생활 근거지에 관한 본인 진술과 확인 가능한 자료: Your own statement about your base for living in your home country and records that can confirm it
+  본국에 집·직장·재산 같은 생활 근거지가 없다는 사정: That you have no base for living in your home country, such as a home, job or property
+  '본인이 사정을 적어 서명(반성문 ''체류 유지 요청''에 함께 적힘) + 확인할 수 있는 자료가 있으면 함께(예: 본국 집 매각 서류). 확인되지 않는 사실은 단정하지 않습니다': Write your circumstances yourself and sign (they are also written in the ‘Request to continue staying’ part of the personal statement) + records that can confirm them, if any (e.g. documents of selling your home in your home country). Facts that cannot be confirmed are not stated as certain
+  자원봉사 활동 확인서: Volunteer activity certificate
+  공인된 기관에서 실제로 봉사한 기간·횟수: The period and number of times you actually volunteered at a recognized organization
+  1365 자원봉사포털 '자원봉사 실적확인서 발급' 또는 사회복지자원봉사인증관리(VMS) '실적인증서 발급'에서 출력: Print it from 'Issue volunteer record certificate (자원봉사 실적확인서 발급)' on the 1365 Volunteer Portal, or from 'Issue record certificate (실적인증서 발급)' on the Social Welfare Volunteer Management System (VMS)
+  봉사한 기관의 확인서: Confirmation from the organization where you volunteered
+  기부금 영수증 또는 기부처가 발급한 기부 확인서: Donation receipt or donation certificate issued by the recipient
+  실제로 기부한 사실과 기간: That you actually donated, and over what period
+  기부한 단체에 발급 요청: Ask the organization you donated to for it
+  홈택스 연말정산 간소화 기부금 내역(기부단체가 전자기부금영수증을 발급했거나 자료를 낸 경우에만 조회됨): Donation records in Hometax (홈택스) year-end tax settlement simplified service (shown only if the organization issued an electronic donation receipt or submitted the data)
+  가족관계 서류: Family relationship documents
+  한국에 있는 가족과의 관계: Your relationship with family in Korea
+  한국 국적 가족은 가족관계증명서·혼인관계증명서(대법원 전자가족관계등록시스템·주민센터), 외국 국적 가족은 본국 발급 서류+번역: For family members with Korean nationality, a family relationship certificate (가족관계증명서) or marriage relationship certificate (혼인관계증명서) (Supreme Court electronic family registration system or community service center); for family members with foreign nationality, documents issued by the home country + translation
+  외국인등록 사실증명(가족): Certificate of alien registration (외국인등록 사실증명) (family)
+  병원 동행·돌봄·간병 기록: Records of hospital visits with them, care or nursing
+  누가 얼마나 자주 돌보는지: Who provides care, and how often
+  병원 동행 기록, 간병 일지: Records of hospital visits, care diary
+  본인 치료 진료확인서: Medical treatment certificate for yourself
+  본인이 한국에서 치료를 받고 있는 사실: That you are receiving medical treatment in Korea
+  진료 병원에서 발급: Issued by the hospital where you are treated
+  재직증명서·근로소득 원천징수영수증: Certificate of employment and earned income withholding tax receipt
+  직장과 근무 기간, 소득: Your workplace, period of employment and income
+  회사 발급, 원천징수영수증은 홈택스에서도 발급: Issued by the company; the withholding tax receipt can also be issued on Hometax (홈택스)
+  급여 입금 내역: Salary deposit records
+  사업자등록증명·납세증명서: Certificate of business registration and tax payment certificate
+  사업을 실제로 하고 세금을 낸 사실: That you actually run a business and have paid taxes
+  홈택스 또는 세무서에서 발급: Issued on Hometax (홈택스) or at the tax office
+  부가가치세 신고 자료: VAT return records
+  재학증명서·성적증명서: Certificate of enrollment and academic transcript
+  한국에서 학업 중인 사실: That you are studying in Korea
+  학교에서 발급: Issued by the school
+  판결문·명령서 중 수강·이수·치료명령 부분: Part of the court judgment or order showing the order to attend a course, complete a program or receive treatment
+  법원이 부과한 교육·치료의 종류와 시간: The type and hours of course or treatment imposed by the court
+  받은 판결문(약식명령)에서 해당 부분 표시: Mark the relevant part in the court judgment (summary order) you received
+  약식명령등본·판결등본: Certified copy of the summary order (약식명령등본) or of the judgment (판결등본)
+  공소청(옛 검찰청) 처분통지 또는 조건 안내 문서: Public Prosecution Service disposition notice or document explaining the conditions
+  기소유예에 붙은 교육 조건과 기한: The course condition attached to the suspended indictment (기소유예) and its deadline
+  받은 처분통지서·안내문 보관(없으면 담당 공소청(옛 검찰청)에 문의): Keep the disposition notice or information letter you received (if you don't have it, ask the Public Prosecution Service (공소청, formerly the Prosecutors' Office) office in charge)
+  집행기관의 이행 확인자료(보호관찰소 등): Proof of completion from the enforcing agency (probation office, etc.)
+  명령받은 교육·치료를 실제로 이행한 날짜와 시간: The dates and hours you actually completed the ordered course or treatment
+  관할 보호관찰소 또는 명령서에 적힌 집행기관에 이행 확인 요청: Ask the probation office in charge, or the enforcing agency written in the order, to confirm completion
+  출석 안내 문자·일정표: Attendance notice text messages or schedule
+  교육 이수증·참석 확인서: Course completion certificate or attendance certificate
+  교육을 실제로 받은 사실과 날짜: That you actually took the course, and the dates
+  교육 기관에서 발급(발급 여부는 기관에 확인): Issued by the course provider (check with the provider whether it issues one)
+  예약·출석 문자, 수강 영수증: Booking and attendance text messages, course fee receipt
+  교육 예약·신청 내역: Course booking or application record
+  교육을 신청했고 받을 날짜가 정해진 사실(아직 이수 전): That you applied for the course and the date to take it is set (not yet completed)
+  예약 화면 캡처·신청 확인 문자: Screenshot of the booking screen or application confirmation text message
+  보호관찰·사회봉사 이행자료: Records of completing probation or community service
+  보호관찰 준수·사회봉사 시간 이행: Compliance with probation and completion of community service hours
+  관할 보호관찰소에서 확인: Check with the probation office in charge
+  폐차인수증명서와 말소등록 확인자료: Certificate of vehicle scrapping and proof of deregistration
+  차를 폐차해 더 이상 운전할 수 없는 사실: That the car was scrapped and you can no longer drive it
+  폐차장에서 받은 폐차인수증명서, 말소 사실은 자동차등록원부로 확인: Certificate of vehicle scrapping (폐차인수증명서) from the scrapyard; deregistration is confirmed with the vehicle registration record (자동차등록원부)
+  리스·렌터카 계약 종료 및 차량 반납 확인서: Confirmation of lease or rental contract ending and vehicle return
+  빌린 차를 반납해 쓰지 않는 사실: That you returned the rented car and do not use it
+  리스·렌터카 회사에서 발급: Issued by the leasing or rental company
+  반납 확인 문자·정산 내역: Return confirmation text message or settlement statement
+  해당 차량 보험 변경·해지 자료: Records of changing or cancelling the insurance for that vehicle
+  그 차 보험에서 빠진 사실: That you were removed from that car's insurance
+  가입한 보험사 고객센터·앱: Your insurance company's customer center or app
+  배차권한 해제·열쇠 반환 기록: Record of removal of driving assignment rights and return of keys
+  회사차를 더 이상 쓸 수 없게 된 날짜: The date you could no longer use the company car
+  회사 배차 담당·차량 관리대장: The company's vehicle dispatch staff or vehicle management log
+  사내 메일·공지: Internal company email or notice
+  변경된 근무표: Changed work schedule
+  운전 없는 업무·근무로 바뀐 사실: That you were moved to work or duties without driving
+  회사 근무표 사본: Copy of the company work schedule
+  회사 통근버스 이용 확인: Confirmation of using the company commuter bus
+  통근버스로 출퇴근하는 사실: That you commute by commuter bus
+  회사(총무·인사)에서 확인서 발급: Confirmation issued by the company (general affairs or HR)
+  통근버스 탑승 명단: Commuter bus passenger list
+  동료 동승 확인: Confirmation of riding with a coworker
+  동료 차에 같이 타고 출퇴근하는 사실: That you commute riding in a coworker's car
+  동승하는 동료의 확인서: Confirmation from the coworker you ride with
+  교통카드·택시 이용내역(바뀐 날 이후): Transit card and taxi usage history (from the date of the change)
+  운전 대신 대중교통·택시를 쓰는 사실: That you use public transport or taxis instead of driving
+  카드사·교통카드 앱, 택시 앱 결제 내역 — 운전을 그만둔 날 이후 기간으로: Payment history from your card company, transit card app or taxi app — for the period after the date you stopped driving
+  근무시간 조정자료: Records of adjusted working hours
+  대중교통·통근버스에 맞춰 근무시간을 바꾼 사실: That your working hours were changed to fit public transport or the commuter bus
+  회사 확인서·근무표: Company confirmation or work schedule
+  가족차 현재 사용자·열쇠 관리 확인: Confirmation of who currently uses the family car and who keeps the keys
+  가족차를 누가 쓰고 열쇠를 누가 관리하는지: Who uses the family car and who keeps the keys
+  가족 확인서, 보험 운전자 범위 변경 자료(바뀐 경우): Confirmation from family, records of changing the insured drivers (if changed)
+  사고 기록(교통사고 사실확인원 등): Accident record (traffic accident fact confirmation, etc.)
+  사고 일시·장소와 처리 내용: Date, time and place of the accident and how it was handled
+  사고를 처리한 경찰서 민원실: Civil service desk of the police station that handled the accident
+  보험사 사고 접수 내역: Insurance company accident claim record
+  치료비·수리비 지급증빙: Proof of paying medical or repair costs
+  보험 외에 본인이 실제로 낸 치료비·수리비: Medical or repair costs you actually paid yourself, apart from insurance
+  이체 내역·영수증: Transfer records or receipts
+  합의 이행자료(합의금 지급 내역 등): Records of carrying out the settlement (payment of settlement money, etc.)
+  합의서에 적은 내용을 실제로 이행한 사실: That you actually carried out what was written in the settlement agreement
+  이체 내역·수령 확인: Transfer records or confirmation of receipt
+  음주 문제 상담·치료 참석·치료 확인자료: Proof of attending counseling or treatment for a drinking problem
+  음주 문제로 상담·치료를 받은 사실: That you received counseling or treatment for a drinking problem
+  상담·치료 기관에서 발급: Issued by the counseling or treatment organization
+  출석요구서·사건 진행 자료: Summons to appear and case progress materials
+  수사가 어디까지 왔는지: How far the investigation has gone
+  받은 출석요구서·문자 보관: Keep the summons to appear and text messages you received
+  쟁점 관련 자료(처방전·투약기록 등): Materials about the disputed issue (prescriptions, medication records, etc.)
+  다투는 부분과 관련된 사실: Facts related to the part you dispute
+  병원·약국에서 발급(있는 경우만): Issued by the hospital or pharmacy (only if you have them)
+  전문기관 검사 결과(검사일·검사 범위 표시): Test results from a specialized institution (with test date and test scope)
+  전문기관이 실시한 검사 결과: Results of a test done by a specialized institution
+  검사한 기관에서 발급 — 제출에 적절한지 먼저 상담: Issued by the institution that did the test — get advice first on whether it is suitable to submit
+  상담·재활 참여 확인자료(초기상담·출석·프로그램): Proof of taking part in counseling or rehabilitation (initial counseling, attendance, program)
+  상담·재활에 실제로 참여한 사실과 이후 참여 기록: That you actually took part in counseling or rehabilitation, and records of later participation
+  이용한 기관(함께한걸음센터 등)에 어떤 문서를 발급하는지 확인 후 요청: Check with the organization you used (such as Hamkke Hangeoleum Center (함께한걸음센터)) what documents it issues, then request them
+  치료·재활 계획과 이행자료: Treatment or rehabilitation plan and records of carrying it out
+  앞으로의 치료 일정과 지금까지 이행한 내용: Your future treatment schedule and what you have done so far
+  치료·재활 기관 발급: Issued by the treatment or rehabilitation organization
+  본인의 역할을 확인할 사건자료: Case materials confirming your role
+  사건에서 본인이 맡은 역할(다투는 경우): The role you played in the case (if you dispute it)
+  받은 사건 서류에서 확인: Check in the case documents you received
+  거주·근무 동선 변경 자료: Records of changes to where you live, work and travel
+  접근 제한을 지키려고 주소·근무지·동선을 바꾼 사실: That you changed your address, workplace or daily routes to follow the restriction on approaching
+  임대차계약서, 전입 신고, 회사 확인서: Lease agreement, move-in report (전입 신고), company confirmation
+  수사기관 지시에 따른 자료 보존 메모: Note on keeping materials as instructed by the investigators
+  사건 자료를 지우지 않고 보존하고 있는 사실: That you are keeping the case materials without deleting them
+  수사기관 지시 내용과 보존 방법을 본인이 정리: Write down yourself what the investigators instructed and how you are keeping the materials
+  적법한 유포 차단·게시물 삭제의 공식 확인자료: Official proof that spreading was blocked or posts were deleted lawfully
+  적법한 절차로 유포가 차단·삭제된 사실: That spreading was blocked or content deleted through lawful procedures
+  삭제·차단을 처리한 기관·플랫폼의 확인서: Confirmation from the agency or platform that handled the deletion or blocking
+  관련 업무·공간·계정 권한 종료 증빙: Proof of ending access to related work, premises and accounts
+  알선·운영에 쓰인 업무·공간·계정을 정리한 사실: That you closed the work, premises and accounts used for brokering or operating
+  폐업사실증명, 임대차 해지, 계정 해지 확인: Certificate of business closure, lease termination, account closure confirmation
+  물건 반환·수령확인: Return of items and confirmation of receipt
+  가져간 물건을 돌려준 사실: That you returned the items you took
+  받은 사람의 수령 확인서: Confirmation of receipt from the person who received them
+  반환 문자: Text messages about the return
+  분할 지급계획과 실제 입금내역: Installment payment plan and records of actual deposits
+  남은 금액을 계획대로 갚고 있는 사실: That you are paying back the remaining amount as planned
+  계획서 + 은행 이체 내역: The plan + bank transfer records
+  피해자별 확인된 피해액과 지급내역: Confirmed loss for each victim and payment records
+  피해자마다 확인된 피해와 실제로 갚은 내용: The confirmed loss for each victim and what you actually paid back
+  피해자별로 이체 내역 정리: Organize transfer records by victim
+  금융기관의 지급정지·계좌·카드 조치 확인: Confirmation of payment suspension or account/card measures by the financial institution
+  문제 된 계좌·카드에 취해진 조치: Measures taken on the account or card in question
+  해당 은행·카드사에서 확인서 발급: Get a confirmation from the bank or card company concerned
+  기존 메시지와 거래 기록: Existing messages and transaction records
+  사건 당시 주고받은 메시지와 거래 흐름: Messages exchanged at the time of the case and the flow of transactions
+  메시지 캡처·거래내역(지우지 말고 보존): Message screenshots and transaction history (keep them — do not delete)
+  기존 제출본과 실제 발급기관 확인자료: Copies of what was submitted and confirmation from the actual issuing agency
+  어떤 서류가 제출됐고 진짜 서류는 무엇인지: Which documents were submitted and what the genuine documents are
+  보관 사본 + 실제 발급기관 확인: Copies you kept + confirmation from the actual issuing agency
+  작성·전달 경위 정리: Account of how documents were made and delivered
+  서류가 어떻게 만들어지고 전달됐는지: How the documents were made and delivered
+  본인이 날짜순으로 정리: Write it yourself in date order
+  사용 중단·정정·철회 접수자료와 정당한 대체서류: Records of stopping use, correcting or withdrawing documents, and legitimate replacement documents
+  잘못된 서류를 거둬들이고 바른 서류로 바꾼 사실: That you withdrew the wrong documents and replaced them with correct ones
+  접수 기관의 접수증, 다시 발급받은 서류: Receipt from the receiving agency, newly issued documents
+  도박문제 상담·치유 프로그램 참여 확인자료: Proof of taking part in gambling problem counseling or recovery programs
+  도박문제 상담·치유 프로그램에 실제로 참여한 사실: That you actually took part in a gambling problem counseling or recovery program
+  한국도박문제예방치유원(헬프라인 1336) 등 이용 기관에 발급 가능 여부 확인: Check with the organization you use, such as the Korea Center on Gambling Problems (한국도박문제예방치유원) (helpline 1336), whether it can issue one
+  도박 계정 이용 중단·채무·금전관리 조치 자료: Records of stopping gambling accounts and measures on debts and money management
+  도박 계정을 끊고 돈 관리를 바꾼 사실: That you cut off gambling accounts and changed how your money is managed
+  계정 해지 화면, 가족 금전관리 확인, 채무 정리 계획: Account closure screen, confirmation that family manages your money, debt repayment plan
+  운영·정산 권한 종료 자료: Records of ending operating and settlement access
+  운영을 멈춘 날과 권한을 끝낸 사실: The date you stopped operating and that your access has ended
+  서버·도메인·계좌 해지 자료: Records of cancelling servers, domains and bank accounts
+  영업·업무 피해 회복 자료: Records of making up for damage to business
+  업무방해 등으로 생긴 피해를 회복한 사실: That you made up for damage caused by obstruction of business, etc.
+  배상 이체 내역, 피해자 확인: Compensation transfer records, confirmation from the victim
+  달라진 생활·근무 기록: Records of changed life and work
+  사건 환경과 관련해 생활·근무가 바뀐 사실: That your life or work changed in relation to the circumstances of the case
+  근무표, 회사 확인서, 이사 자료: Work schedule, company confirmation, moving records
+  계정 관리 방식 변경 자료: Records of changing how you manage your account
+  반복 게시를 막도록 계정 관리를 바꾼 사실: That you changed how you manage your account to prevent repeated posting
+  계정 설정 화면 캡처(사건 자료는 보존): Screenshot of account settings (keep the case materials)
+  상대방과 업무상 접촉을 줄인 조치 자료: Records of measures to reduce work contact with the other person
+  근무조·근무지 변경 등 실제 시행한 조치: Measures actually carried out, such as changing shifts or workplace
+  최초·최종 근무일 자료: Records of first and last working days
+  허가 없이 일한 기간: The period you worked without permission
+  근로계약서·급여·출퇴근 기록: Employment contract, pay and attendance records
+  이후 적법한 근무허가 관련 자료: Records of lawful work permission obtained afterwards
+  지금은 허가 범위 안에서 일하거나 일하지 않는 사실: That you now work within the permitted scope, or do not work
+  하이코리아 허가 내역, 새 근로계약서: Permission history on HiKorea (hikorea.go.kr), new employment contract
+  기존 신청·예약·문의 내역: Records of earlier applications, bookings and inquiries
+  기한 안에 하려고 했던 신청·문의: Applications or inquiries you tried to make within the deadline
+  하이코리아 신청 내역, 방문 예약 화면, 통화 기록: Application history on HiKorea, visit booking screen, call records
+  실제 이사·입퇴사일 자료: Records of the actual moving date or start/end dates of employment
+  신고해야 했던 일이 생긴 날: The date the event that had to be reported happened
+  임대차계약서, 입·퇴사 확인서: Lease agreement, confirmation of joining or leaving the company
+  지연 사유에 관한 자료: Records about the reason for the delay
+  기한을 넘긴 이유: Why you missed the deadline
+  진단서·입원 기록 등 사유에 맞는 자료: Records that fit the reason, such as a medical certificate or hospitalization record
+  재학증명서(초·중·고·대학): Certificate of enrollment (elementary, middle, high school, university)
+  자녀가 한국 학교에 다니는 사실: That your child attends a school in Korea
+  다니는 학교에서 발급(정부24 온라인 발급 가능 여부는 학교·정부24에서 확인): Issued by the child's school (check with the school or Government24 (정부24) whether it can be issued online on Government24)
+  유치원 재학증명서: Kindergarten certificate of enrollment
+  자녀가 한국 유치원에 다니는 사실: That your child attends a kindergarten in Korea
+  유치원에서 발급: Issued by the kindergarten
+  어린이집 재원확인서: Daycare center attendance confirmation
+  자녀가 어린이집에 다니는 사실: That your child attends a daycare center
+  어린이집에서 발급: Issued by the daycare center
+  가족관계증명서 또는 출생증명서: Family relationship certificate or birth certificate
+  신청인과 자녀의 부모·자녀 관계: The parent–child relationship between the applicant and the child
+  한국 국적 자녀는 가족관계증명서, 외국 국적 자녀는 출생증명서(번역): For a child with Korean nationality, a family relationship certificate (가족관계증명서); for a child with foreign nationality, a birth certificate (translated)
+  실제 함께 사는 주소 자료: Proof of the address where you actually live together
+  자녀와 같은 집에 사는 사실: That you live in the same home as your child
+  외국인등록 사실증명(체류지), 주민등록등본(한국 국적 가족): Certificate of alien registration (외국인등록 사실증명) (place of stay), resident registration certificate (주민등록등본) (family members with Korean nationality)
+  임대차계약서: Lease agreement
+  전학·졸업·시험 일정 확인자료: Confirmation of school transfer, graduation or exam schedules
+  곧 있을 전학·졸업·시험 일정: Upcoming school transfer, graduation or exam schedule
+  학교 안내문·학사 일정: School notices or academic calendar
+  등하원 기록: Drop-off and pick-up records
+  신청인이 실제로 등하원을 맡는 사실: That the applicant actually handles drop-off and pick-up
+  어린이집·유치원 등하원 기록, 앱 알림 캡처: Drop-off and pick-up records from the daycare center or kindergarten, screenshots of app notifications
+  보호자 등록 확인: Confirmation of guardian registration
+  신청인이 보호자로 등록된 사실: That the applicant is registered as the guardian
+  어린이집·유치원·학교에 확인 요청: Ask the daycare center, kindergarten or school to confirm
+  학교·어린이집 연락내역: Records of contact with the school or daycare center
+  학교·어린이집과 주로 연락하는 사람이 신청인인 사실: That the applicant is the main person in contact with the school or daycare center
+  알림장·문자·앱 캡처: Screenshots of notice books, text messages or apps
+  양육 일정표: Childcare schedule
+  하루·한 주 돌봄을 누가 맡는지: Who handles care during the day and the week
+  병원 동행 기록: Records of taking them to hospital
+  신청인이 병원에 데려가는 사실: That the applicant takes the child to hospital
+  진료 영수증·진료확인서(보호자 표시): Medical receipts or treatment certificates (showing the guardian)
+  배우자의 근무시간 자료: Records of your spouse's working hours
+  배우자가 낮에 돌보기 어려운 사정: Why it is hard for your spouse to provide care during the day
+  배우자 재직증명서·근무표: Spouse's certificate of employment or work schedule
+  실제 역할을 설명하는 배우자·보호자 확인서: Confirmation from spouse or guardian explaining actual roles
+  집에서 누가 무엇을 맡는지: Who handles what at home
+  배우자·보호자가 작성(탄원서로 대신 가능): Written by the spouse or guardian (a petition letter can be used instead)
+  친권·양육권·면접교섭 판결·조정조서: Court judgment or mediation record on parental authority, custody or visitation
+  법원이 정한 양육·만남 관계: The custody and visitation arrangement set by the court
+  받은 판결문·조정조서(있는 경우): The court judgment or mediation record you received (if any)
+  양육비 지급내역: Child support payment records
+  양육비를 실제로 보내는 사실: That you actually send child support
+  이체 내역: Transfer records
+  실제 만남·돌봄 기록: Records of actual meetings and care
+  따로 사는 자녀를 실제로 만나고 돌보는 사실: That you actually meet and care for a child who lives separately
+  사진·메시지·일정 기록: Photos, messages, schedule records
+  현재 함께 사는 사람과 대체 보호자 유무 정리: Summary of who lives with the child now and whether there is another caregiver
+  신청인이 없으면 누가 돌볼 수 있는지: Who could provide care if the applicant were not there
+  본인 작성: Written by you
+  자녀 진단서·의료진 소견(필요한 범위): Child's medical certificate or doctor's opinion (only as needed)
+  치료나 특별한 돌봄이 필요한 상태: A condition that needs treatment or special care
+  치료·재활 일정: Treatment or rehabilitation schedule
+  정기적인 치료·재활 일정: Regular treatment or rehabilitation schedule
+  병원·치료기관 일정표: Schedule from the hospital or treatment facility
+  임신확인서·출산예정일·진료 일정: Pregnancy confirmation, due date and medical appointment schedule
+  배우자의 임신과 출산 예정: Your spouse's pregnancy and expected birth
+  산부인과에서 발급: Issued by the obstetrics and gynecology clinic
+  출산 전후 돌봄 계획: Care plan for before and after the birth
+  출산 전후 신청인이 맡을 돌봄: The care the applicant will provide before and after the birth
+  진단서·간병 필요 소견: Medical certificate or opinion that nursing care is needed
+  간병이 필요한 가족의 상태: The condition of the family member who needs nursing care
+  진료 병원에서 발급(가족 동의 필요): Issued by the hospital providing treatment (family member's consent needed)
+  장애인증명서: Certificate of disability (장애인증명서)
+  치료·수술 일정: Treatment or surgery schedule
+  앞으로 있을 치료·수술: Upcoming treatment or surgery
+  병원 예약 안내: Hospital appointment notice
+  다른 가족·간병인을 구하기 어려운 사정 정리: Explanation of why it is hard to find another family member or caregiver
+  신청인 대신 간병할 사람이 없는 이유: Why there is no one else to provide nursing care instead of the applicant
+  본인 작성 + 관련 자료: Written by you + related records
+  소득금액증명·급여명세: Income certificate and pay statements
+  신청인이 버는 소득: The income the applicant earns
+  홈택스·세무서(소득금액증명), 회사(급여명세): Hometax (홈택스) or tax office (income certificate (소득금액증명)), company (pay statements)
+  생활비·교육비·의료비 지급내역: Records of paying living, education and medical expenses
+  가족 생활비를 실제로 내는 사실: That you actually pay the family's living expenses
+  이체·카드 내역: Transfer or card records
+  정기 송금내역: Regular remittance records
+  가족에게 정기적으로 돈을 보내는 사실: That you regularly send money to your family
+  은행·송금업체 내역: Records from the bank or remittance company
+  부양가족 확인서: Confirmation from dependents
+  부양가족이 실제로 받는 지원: The support your dependents actually receive
+  부양가족이 작성(탄원서로 대신 가능): Written by the dependent (a petition letter can be used instead)
+  2026년 10월 2일 공소청 출범 전에 옛 검찰청에서 받은 처분 서류도 같은 서류로 냅니다: Disposition documents received from the former Prosecutors' Office before the Public Prosecution Service (공소청) was launched on October 2, 2026 are submitted as the same documents
+  실제로 한 활동만 — 사건 이후 시작했다면 그 사실 그대로: Only activities you actually did — if you started after the case, that is stated as it is
+  아직 이수 전 — 이수하면 이수증·확인서로 보완: Not yet completed — add the completion certificate once you complete it
+  자녀 양육(자녀별로 입력): Raising children (enter for each child)
+  배우자 임신·출산 예정: Spouse's pregnancy · expected birth
+  별거·이혼·한부모 가정: Separated · divorced · single-parent family
+  부모·배우자 간병: Nursing care for parent or spouse
+  부모 부양: Supporting parents
+  가족 생계 부담: Burden of supporting the family
+  본인 치료: Your own medical treatment
+  그 밖의 사정: Other circumstances
+  자녀 구분: Which child
+  '예: 첫째 딸': e.g. eldest daughter
+  나이: Age
+  '예: 9세': e.g. 9 years old
+  한국에서 학교·어린이집에 다니나요: Does the child attend school or daycare in Korea?
+  초·중·고: Elementary · middle · high school
+  대학: University
+  유치원: Kindergarten
+  어린이집: Daycare center
+  다니지 않음(집에서 돌봄): Does not attend (cared for at home)
+  외국에 삶: Lives abroad
+  전학·졸업·시험을 앞두고 있나요: Is a school transfer, graduation or exam coming up?
+  누구와 함께 사나요: Who does the child live with?
+  본인·배우자와 함께: With me and my spouse
+  본인과(배우자 없이): With me (no spouse)
+  배우자와(본인은 따로 삶): With my spouse (I live separately)
+  다른 부모와(이혼·별거): With the other parent (divorced or separated)
+  그 밖의 사람과: With someone else
+  이 아이를 주로 돌보는 사람: Who mainly cares for this child?
+  둘이 나눠서: We share it
+  본인이 맡는 돌봄(해당 모두): Care I provide (all that apply)
+  등하원·등하교: Drop-off and pick-up (daycare or school)
+  식사·숙제·재우기: Meals · homework · bedtime
+  병원 동행: Taking them to hospital
+  학교·어린이집 연락: Contact with school or daycare
+  양육비·생활비: Child support · living expenses
+  정해진 날 만나 돌봄(면접교섭): Meeting and caring on set days (visitation)
+  치료·재활 동행: Going with them to treatment or rehabilitation
+  치료나 특별한 돌봄이 필요한가요: Does the child need treatment or special care?
+  필요함: Yes, needed
+  아님: 'No'
+  내가 출국하면 이 아이에게 생기는 변화: What would change for this child if I left Korea
+  '예: 등원시킬 사람이 없어 배우자가 일을 줄여야 함': e.g. no one to take them to daycare, so my spouse would have to work less
+  본인이 주로 아이를 돌보는 사정: Why you are the main caregiver
+  판결·조정조서가 있는 경우만: Only if there is a court judgment or mediation record
+  법원 명령: Court order
+  공소청(옛 검찰청) 처분 조건: Public Prosecution Service (공소청, formerly the Prosecutors' Office) disposition condition
+  면허 관련 교육: License-related course
+  자발적 참여: Voluntary participation
+  특별교통안전교육: Special traffic safety education
+  운전면허 정지·취소 처분을 받은 사람, 벌점이 있는 운전자: People whose driver's license was suspended or revoked, and drivers with penalty points
+  한국도로교통공단 안전운전 통합민원(safedriving.or.kr) · 고객센터 1577-1120: Korea Road Traffic Authority Safe Driving Integrated Civil Service (safedriving.or.kr) · customer center 1577-1120
+  교육 이수 확인서(공단 안전운전 통합민원에서 발급 방법 확인). 아직 교육 전이면 예약 내역·참석 예정일: Course completion certificate (check how to get it on the Authority's Safe Driving Integrated Civil Service). If you have not taken the course yet, the booking record and the planned attendance date
+  판결문에 적힌 수강명령(음주운전 등): Order to attend a course written in the court judgment (drunk driving, etc.)
+  판결·약식명령에서 수강명령을 받은 사람: People who received an order to attend a course in a judgment or summary order
+  판결문에 적힌 집행기관(보통 관할 보호관찰소): The enforcing agency written in the court judgment (usually the probation office in charge)
+  판결문 해당 부분 + 집행기관의 이행 확인자료: The relevant part of the court judgment + proof of completion from the enforcing agency
+  성폭력 재범예방 수강명령 또는 성폭력 치료프로그램 이수명령: Order to attend a sexual violence reoffending prevention course or to complete a sexual violence treatment program
+  판결에서 수강·이수명령을 받은 사람: People who received an order to attend a course or complete a program in a judgment
+  판결문 해당 부분 + 집행기관 이행 확인자료: The relevant part of the court judgment + proof of completion from the enforcing agency
+  스토킹 재범예방 수강명령 또는 스토킹 치료프로그램 이수명령: Order to attend a stalking reoffending prevention course or to complete a stalking treatment program
+  가정폭력 재범예방 수강명령: Order to attend a domestic violence reoffending prevention course
+  판결·보호처분에서 수강명령을 받은 사람: People who received an order to attend a course in a judgment or protective disposition (보호처분)
+  결정문·판결문에 적힌 집행기관: The enforcing agency written in the decision or court judgment
+  결정문·판결문 해당 부분 + 집행기관 이행 확인자료: The relevant part of the decision or court judgment + proof of completion from the enforcing agency
+  판결문에 적힌 수강·이수·치료명령(마약류): Order to attend a course, complete a program or receive treatment written in the court judgment (drugs)
+  판결에서 수강·이수·치료명령이나 보호관찰을 받은 사람: People who received an order to attend a course, complete a program or receive treatment, or probation, in a judgment
+  판결문·명령서에 적힌 집행기관: The enforcing agency written in the court judgment or order
+  판결문·명령서, 교육·치료 일정과 출석·완료 확인자료, 해당 시 보호관찰 이행자료: The court judgment or order, course or treatment schedule and proof of attendance and completion, and probation completion records if applicable
+  판결문에 적힌 수강·이수명령: Order to attend a course or complete a program written in the court judgment
+  판결에서 교육 명령을 받은 사람: People who received a course order in a judgment
+  교육이수조건부 기소유예 재활교육: Rehabilitation education for a suspended indictment conditional on completing a course
+  검사가 교육 이수를 조건으로 기소유예한 사람: People whose indictment was suspended by the prosecutor on condition of completing a course
+  처분통지에 적힌 실시기관 — 함께한걸음센터 등 · 전화상담 1342(용기한걸음센터): The provider written in the disposition notice — such as Hamkke Hangeoleum Center (함께한걸음센터) · phone counseling 1342 (용기한걸음센터)
+  공소청(옛 검찰청) 처분통지·조건 안내 문서, 지정 재활교육 이행 확인자료, 완료일과 교육기관: Public Prosecution Service (공소청, formerly the Prosecutors' Office) disposition notice or document explaining the conditions, proof of completing the designated rehabilitation education, completion date and course provider
+  조건부 기소유예 교육(성매매 재범방지교육): Course for a conditional suspended indictment (prostitution reoffending prevention course)
+  교육 이수를 조건으로 기소유예된 사람: People whose indictment was suspended on condition of completing a course
+  처분통지에 적힌 실시기관: The provider written in the disposition notice
+  처분통지 문서 + 교육 이행 확인자료: Disposition notice + proof of completing the course
+  공소청(옛 검찰청) 처분에 붙은 교육 조건: Course condition attached to a Public Prosecution Service disposition
+  처분통지에 교육 조건이 적힌 사람: People whose disposition notice includes a course condition
+  처분통지·조건 안내 문서 + 이행 확인자료: Disposition notice or document explaining the conditions + proof of completion
+  마약류 초기상담·개별상담·재활 프로그램: Drug initial counseling, individual counseling and rehabilitation programs
+  스스로 상담·재활을 시작한 사람과 가족: People who started counseling or rehabilitation on their own, and their families
+  실제 이용 기관 — 함께한걸음센터 등 · 전화상담 1342(용기한걸음센터): The organization actually used — such as Hamkke Hangeoleum Center (함께한걸음센터) · phone counseling 1342 (용기한걸음센터)
+  초기상담·출석·프로그램 참여 확인자료, 치료·재활 계획, 후속 참여 기록: Proof of initial counseling, attendance and program participation, treatment or rehabilitation plan, records of follow-up participation
+  도박문제 상담·치유 프로그램: Gambling problem counseling and recovery programs
+  도박 문제로 상담·치유를 받으려는 사람과 가족: People who want counseling or recovery help for a gambling problem, and their families
+  한국도박문제예방치유원(kcgp.or.kr) · 헬프라인 국번없이 1336: Korea Center on Gambling Problems (한국도박문제예방치유원) (kcgp.or.kr) · helpline 1336 (no area code)
+  실제 참여한 상담·치유 프로그램 확인자료: Proof of the counseling or recovery program you actually took part in
+  스스로 받은 예방교육·상담(실제 과정명 그대로): Prevention course or counseling taken on your own (exact actual course name)
+  스스로 교육·상담에 참여한 사람: People who took part in a course or counseling on their own
+  실제로 다닌 기관(회사 정기 교육·민간 온라인 교육이면 그 이름 그대로): The organization you actually attended (for regular company training or private online courses, write the name exactly as it is)
+  과정명·기관·일자·참석자료: Course name, organization, dates, attendance records
+  스스로 받은 교육·상담(실제 과정명 그대로): Course or counseling taken on your own (exact actual course name)
+  실제로 다닌 기관: The organization you actually attended
+  매매계약만 한 경우 '매각 진행 중'으로 보고, 이전등록이 끝나면 등록자료로 보완: If only a sales contract was signed, it is treated as 'sale in progress'; once the ownership transfer registration is complete, add the registration records
+  자동차등록원부로 이전등록 확인 — 반성문 '재발방지 조치'에 연결: Confirm the ownership transfer registration with the vehicle registration record (자동차등록원부) — linked to 'Measures to prevent it happening again' in the personal statement
+  이전등록이 끝나면 발급해 보완: Get it and add it once the ownership transfer registration is complete
+  매각 진행 중 — 이전 완료 후 준비할 자료: Sale in progress — records to prepare after the transfer is complete
+  인도 후 준비: Prepare after handover
+  운전업무 제외·직무 변경을 실제로 시행한 날짜가 적혀야 함 — 인사담당자가 확인하면 고용주 탄원서에 연결: Must show the date the removal from driving duties or change of duties actually took effect — if an HR manager confirms it, linked to the employer's petition letter
+  직접 본 동료가 있으면 동료 탄원서에 연결: If a coworker has seen it themselves, linked to the coworker's petition letter
+  보험 접수와 실제 보험금 지급을 나눠 표시: Show the insurance claim and the actual insurance payment separately
+  합의서 작성 — 이행 여부는 아래 '합의 이행자료'로 따로: Settlement agreement signed — whether it was carried out is shown separately under 'Records of carrying out the settlement' below
+  합의 내용을 이행한 뒤 이체 내역으로 보완: After carrying out the settlement terms, add the transfer records
+  접근·연락 제한 준수 — 피해자에게 직접·다른 사람을 통해 연락하지 않음: Following the restriction on approaching or contacting — no contact with the victim, directly or through other people
+  받은 사람에게 수령 확인을 받아 보완: Add a confirmation of receipt from the person who received them
+  지우지 말고 보존: Keep them — do not delete
+  다투는 부분과 관련된 자료만: Only materials related to the part you dispute
+  검사일과 검사 범위를 함께 표시: Show the test date and test scope together
+  본인 역할과 판단이 확정됐는지: Whether your role and the decision have been finalized
+  사용·의존이 확인된 경우에만: Only if use or dependence was confirmed
+  실제로 참여한 경우 — 아래 교육 카드와 같은 자료: If you actually took part — the same records as the course card below
+  실제 운영 중단일이 보이게: With the actual date operations stopped visible
+  판결이나 명령 이행 내역: Records of complying with the judgment or order
+  확인된 피해의 회복: Making up for the confirmed harm
+  체류기간 초과: Overstaying the period of stay
+  허가 없이 일함(무허가 취업): Working without permission (unauthorized employment)
+  허가 범위 밖 근무(근무처·업무): Working outside the permitted scope (workplace or type of work)
+  변경 신고를 하지 않음: Did not report a change
+  허위초청·허위자료 제출: False invitation or submitting false documents
+  직접 봤어요: I saw it myself
+  기록으로 확인했어요: I confirmed it from records
+  전해 들었어요: I heard it from others
+  신분증 번호는 적지 않습니다.: Do not write ID numbers.
+  '예: 중국': e.g. China
+  신청인의 어머니인가요, 아버지인가요: Are you the applicant's mother or father?
+  어머니: Mother
+  아버지: Father
+  신청인과 함께 사나요: Do you live with the applicant?
+  함께 삶: Live together
+  따로 삶: Live separately
+  사는 곳(시·도): Where you live (city/province)
+  '예: 경기도': e.g. Gyeonggi-do
+  한국에 살고 있나요: Do you live in Korea?
+  한국에 삶: Live in Korea
+  한국 밖에 삶: Live outside Korea
+  체류자격(아는 대로): Visa status (as far as you know)
+  '예: F-1': e.g. F-1
+  신청인이 나를 부양하나요: Does the applicant support you?
+  부양함: Supports me
+  일부 부양함: Partly supports me
+  혼인한 시기: When you married
+  '예: 2015년 5월': e.g. May 2015
+  자녀 수(숫자): Number of children (number)
+  '예: 2': e.g. 2
+  나의 직업: My job
+  '예: 식당 조리': e.g. restaurant cook
+  신청인과의 정확한 관계: Exact relationship to the applicant
+  아들: Son
+  딸: Daughter
+  형·오빠: Older brother
+  누나·언니: Older sister
+  동생: Younger brother or sister
+  그 밖의 가족(직접 입력): Other family member (enter yourself)
+  관계(직접 입력): Relationship (enter yourself)
+  '예: 사촌 형': e.g. older male cousin
+  직장 이름: Workplace name
+  '예: ○○산업': e.g. ○○ Industries
+  나의 부서·직책: My department and position
+  '예: 생산1팀 반장': e.g. team leader, Production Team 1
+  함께 근무하기 시작한 때(연월): When you started working together (year and month)
+  '예: 2022년 3월': e.g. March 2022
+  함께 일하는 형태: How you work together
+  같은 팀: Same team
+  같은 교대조: Same shift
+  같은 현장·건물: Same site or building
+  그 밖의 형태: Other
+  회사 이름: Company name
+  사업자 등록: Business registration
+  법인: Corporation
+  개인사업자: Sole proprietorship
+  사업자 등록 없음: No business registration
+  업종: Type of business
+  '예: 자동차 부품 제조': e.g. auto parts manufacturing
+  나의 직책: My position
+  인사담당자: HR manager
+  현장 관리자: On-site manager
+  그 밖의 직책: Other position
+  신청인 채용일: Date the applicant was hired
+  신청인이 맡은 업무: The applicant's duties
+  '예: 생산라인 검사': e.g. production line inspection
+  신청인의 고용 형태: The applicant's type of employment
+  정규직: Permanent employee
+  계약직: Contract employee
+  일용직: Day laborer
+  회사에 확인할 수 있는 기록(인사·근태 등)이 있나요: Does the company have records that can confirm it (HR, attendance, etc.)?
+  어떻게 아는 사이인가요(해당 모두): How do you know each other? (all that apply)
+  동향 친구: Friend from the same hometown
+  교회·종교단체: Church or religious group
+  동호회: Club
+  이웃: Neighbor
+  학교: School
+  직접 입력: Enter yourself
+  '예: 같은 고향 모임': e.g. hometown association
+  알고 지낸 기간: How long you have known each other
+  '예: 2019년부터 약 6년': e.g. about 6 years, since 2019
+  얼마나 자주 만나거나 함께 일하나요: How often do you meet or work together?
+  '예: 같은 집에서 매일': e.g. every day in the same home
+  사건 이후 달라진 행동 — 직접 보거나 기록으로 확인한 것: Changes in behavior since the case — what you saw yourself or confirmed from records
+  '예: 사건 뒤 매일 통근버스를 탐': e.g. Since the case, takes the commuter bus every day
+  신청인이 출국하면 누구에게 어떤 영향이 있나요(구체적으로): If the applicant leaves Korea, who would be affected, and how? (be specific)
+  '예: 제 병원 동행을 해 줄 사람이 없음': e.g. There would be no one to go to the hospital with me
+  출입국에 바라는 점: What you would like to ask of immigration
+  결과를 단정하는 표현 대신 사정을 살펴 달라는 부탁으로 적어 주세요.: Instead of wording that states a result as certain, write it as a request to consider the circumstances.
+  '예: 가족 사정을 살펴 주시기 바람': e.g. I ask that you consider the family's circumstances
+  신청인에게서 받는 부양(집안일·장보기 등): Support you receive from the applicant (housework, grocery shopping, etc.)
+  '예: 장보기, 집안일': e.g. grocery shopping, housework
+  실제로 받는 생활비 — 얼마나 자주, 어디에 쓰나요: Living expenses you actually receive — how often, and what are they used for?
+  금액보다 빈도와 쓰임을 적어 주세요.: Write how often and what it is used for, rather than the amount.
+  '예: 매달 1번, 월세와 약값': e.g. once a month, for rent and medicine
+  병원 동행 — 얼마나 자주, 어떤 진료인가요: Going with you to the hospital — how often, and for what treatment?
+  '예: 한 달에 두 번, 무릎 치료': e.g. twice a month, knee treatment
+  간병·돌봄 — 얼마나 자주, 무엇을 도와주나요: Nursing care · care — how often, and what does the applicant help with?
+  '예: 주 3번, 목욕과 식사 준비': e.g. 3 times a week, bathing and preparing meals
+  신청인 대신 돌봐 줄 사람이 있나요: Is there someone who could care for you instead of the applicant?
+  '예: 다른 자녀는 외국에 삶': e.g. My other children live abroad
+  함께 생활하는 모습(주거·일과): How you live together (home, daily routine)
+  '예: 같은 집, 맞벌이': e.g. same home, both working
+  자녀 양육을 어떻게 나눠 하나요: How do you share raising the children?
+  '예: 아이 등하원은 남편 담당': e.g. My husband handles the children's drop-off and pick-up
+  생활비는 어떻게 마련하나요: How do you cover living expenses?
+  '예: 둘이 같이 벎': e.g. We both earn money
+  신청인이 출국하면 바뀌는 일상: Daily life that would change if the applicant left Korea
+  '예: 아이 등하원할 사람이 없음': e.g. There would be no one to take the children to and from daycare
+  성인 자녀·그 밖의 가족: Adult child or other family member
+  신청인이 실제로 하는 돌봄·생계 지원: Care and financial support the applicant actually provides
+  '예: 아버지 투석 병원 동행': e.g. going with father to the hospital for dialysis
+  대신할 가족이 있나요(없다면 이유): Is there another family member who could do it instead? (if not, why)
+  '예: 형제 없음': e.g. No brothers or sisters
+  직접 본 변화(통근 수단 변경·운전 업무 중단 등): Changes you saw yourself (change in commuting, stopping driving for work, etc.)
+  '예: 매일 회사 셔틀로 출근하는 것을 봄': e.g. I see the applicant go to work by company shuttle every day
+  고용주·인사담당자: Employer · HR manager
+  직무 변경·배차 제외를 시행한 날짜: Date the change of duties or removal from driving assignments took effect
+  실제로 시행한 날짜만 적어 주세요.: Write only the date it actually took effect.
+  '예: 2026-10-10 배차 제외': e.g. 2026-10-10 removed from driving assignments
+  확인할 수 있는 회사 기록(배차표·인사발령 등): Company records that can confirm it (driving assignment schedule, HR order, etc.)
+  '예: 배차표, 인사발령 공문': e.g. driving assignment schedule, official HR order
+  체류가 끊기면 업무에 생기는 영향: Impact on the work if the applicant can no longer stay
+  '예: 숙련 검사자 1명 공백': e.g. one skilled inspector missing
+  친구·지인: Friend · acquaintance
+  실제로 함께하거나 확인한 조치: Measures you actually did together or confirmed
+  '예: 상담센터에 같이 감': e.g. went to the counseling center together
+  앞으로 계속 도울 수 있는 일: What you can keep helping with
+  '예: 출퇴근 차량 동승': e.g. giving rides to and from work
+  피해자(보호 대상자)와 같은 관계의 탄원인 유형은 목록에서 뺐습니다. 그 사람에게 직접 또는 다른 사람을 통해 탄원서·합의를 부탁하지 마세요.: Petitioner types with the same relationship as the victim (protected person) have been removed from the list. Do not ask that person for a petition letter or a settlement, directly or through other people.
+  회사차 배차 제외·열쇠 반납·직무 변경을 시행한 날짜(인사 기록으로 확인되는 것만): Date the removal from company car assignments, return of keys or change of duties took effect (only what can be confirmed with HR records)
+  배차 제외: Removal from driving assignments
+  신청인이 통근버스·동승으로 출퇴근하는 모습(직접 본 것만): How the applicant commutes by commuter bus or riding with others (only what you saw yourself)
+  통근 방식: Way of commuting
+  신청인에게서 실제로 받는 생활비·병원 동행·간병의 빈도와 내용: How often and what living expenses, hospital visits and nursing care you actually receive from the applicant
+  부양·간병: Support · nursing care
+  신청인이 한국에서 생활한 기간과 가족이 한국에 함께 사는 사정(아는 것만): How long the applicant has lived in Korea and that the family lives together in Korea (only what you know)
+  체류 경력·가족: Stay history · family
+  신청인의 자원봉사 활동(직접 보거나 기록으로 확인한 것만): The applicant's volunteer activities (only what you saw yourself or confirmed from records)
+  자원봉사: Volunteering
+  자녀별로 신청인이 맡는 돌봄(등하원·병원 동행 등)과 신청인이 출국하면 바뀌는 일: For each child, the care the applicant provides (drop-off and pick-up, hospital visits, etc.) and what would change if the applicant left Korea
+  자녀 돌봄: Childcare
+  피해자에게 탄원서를 부탁하거나 직접 연락하지 마세요. 접근·연락 제한 명령이 있으면 반드시 지켜야 합니다.: Do not ask the victim for a petition letter or contact them directly. If there is an order restricting approach or contact, you must follow it.
+  서울출입국·외국인청: Seoul Immigration Service (서울출입국·외국인청)
+  부산출입국·외국인청: Busan Immigration Service (부산출입국·외국인청)
+  인천출입국·외국인청: Incheon Immigration Service (인천출입국·외국인청)
+  수원출입국·외국인청: Suwon Immigration Service (수원출입국·외국인청)
+  제주출입국·외국인청: Jeju Immigration Service (제주출입국·외국인청)
+  서울남부출입국·외국인사무소: Seoul Southern Immigration Office (서울남부출입국·외국인사무소)
+  안산출입국·외국인사무소: Ansan Immigration Office (안산출입국·외국인사무소)
+  대구출입국·외국인사무소: Daegu Immigration Office (대구출입국·외국인사무소)
+  대전출입국·외국인사무소: Daejeon Immigration Office (대전출입국·외국인사무소)
+  여수출입국·외국인사무소: Yeosu Immigration Office (여수출입국·외국인사무소)
+  양주출입국·외국인사무소: Yangju Immigration Office (양주출입국·외국인사무소)
+  울산출입국·외국인사무소: Ulsan Immigration Office (울산출입국·외국인사무소)
+  광주출입국·외국인사무소: Gwangju Immigration Office (광주출입국·외국인사무소)
+  창원출입국·외국인사무소: Changwon Immigration Office (창원출입국·외국인사무소)
+  전주출입국·외국인사무소: Jeonju Immigration Office (전주출입국·외국인사무소)
+  춘천출입국·외국인사무소: Chuncheon Immigration Office (춘천출입국·외국인사무소)
+  청주출입국·외국인사무소: Cheongju Immigration Office (청주출입국·외국인사무소)
+  서울출입국·외국인청 세종로출장소: Sejongno Branch Office, Seoul Immigration Service (서울출입국·외국인청 세종로출장소)
+  부산출입국·외국인청 김해출장소: Gimhae Branch Office, Busan Immigration Service (부산출입국·외국인청 김해출장소)
+  수원출입국·외국인청 평택출장소: Pyeongtaek Branch Office, Suwon Immigration Service (수원출입국·외국인청 평택출장소)
+  대구출입국·외국인사무소 구미출장소: Gumi Branch Office, Daegu Immigration Office (대구출입국·외국인사무소 구미출장소)
+  대구출입국·외국인사무소 포항출장소: Pohang Branch Office, Daegu Immigration Office (대구출입국·외국인사무소 포항출장소)
+  대전출입국·외국인사무소 서산출장소: Seosan Branch Office, Daejeon Immigration Office (대전출입국·외국인사무소 서산출장소)
+  대전출입국·외국인사무소 천안출장소: Cheonan Branch Office, Daejeon Immigration Office (대전출입국·외국인사무소 천안출장소)
+  대전출입국·외국인사무소 당진출장소: Dangjin Branch Office, Daejeon Immigration Office (대전출입국·외국인사무소 당진출장소)
+  여수출입국·외국인사무소 광양출장소: Gwangyang Branch Office, Yeosu Immigration Office (여수출입국·외국인사무소 광양출장소)
+  양주출입국·외국인사무소 고양출장소: Goyang Branch Office, Yangju Immigration Office (양주출입국·외국인사무소 고양출장소)
+  광주출입국·외국인사무소 목포출장소: Mokpo Branch Office, Gwangju Immigration Office (광주출입국·외국인사무소 목포출장소)
+  창원출입국·외국인사무소 통영출장소: Tongyeong Branch Office, Changwon Immigration Office (창원출입국·외국인사무소 통영출장소)
+  창원출입국·외국인사무소 사천출장소: Sacheon Branch Office, Changwon Immigration Office (창원출입국·외국인사무소 사천출장소)
+  창원출입국·외국인사무소 거제출장소: Geoje Branch Office, Changwon Immigration Office (창원출입국·외국인사무소 거제출장소)
+  전주출입국·외국인사무소 군산출장소: Gunsan Branch Office, Jeonju Immigration Office (전주출입국·외국인사무소 군산출장소)
+  춘천출입국·외국인사무소 동해출장소: Donghae Branch Office, Chuncheon Immigration Office (춘천출입국·외국인사무소 동해출장소)
+  춘천출입국·외국인사무소 속초출장소: Sokcho Branch Office, Chuncheon Immigration Office (춘천출입국·외국인사무소 속초출장소)
+  관할 확인 필요 — 하이코리아(hikorea.go.kr) 기관 안내에서 주소지 관할 관서를 확인해 주세요.: The office in charge needs to be checked — please check the office in charge of your address in the agency guide on HiKorea (hikorea.go.kr).

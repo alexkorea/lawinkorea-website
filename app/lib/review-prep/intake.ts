@@ -5,6 +5,7 @@
 import type { PrepState } from "./rules";
 import type { DocKind } from "./upload/classify";
 import { KIND_DOCS, KIND_LABEL } from "./upload/classify";
+import { N_ } from "./i18n";
 
 export type IntakeOut = {
   kinds: DocKind[];
@@ -46,7 +47,7 @@ export function applyIntakeToPrep(p0: PrepState, o: IntakeOut): PrepState {
   if (o.kinds.includes("car_register")) { if (o.answers.veh_sale === "scrapped") held.car_scrap_proof = KIND_LABEL.car_register; else if (o.answers.veh_sale === "transferred") held.car_transfer_proof = KIND_LABEL.car_register; }
   const setA = (id: string, v: string, src: string) => { if (!v) return; answers[id] = v; fromDoc[id] = src; };
   for (const [k, v] of Object.entries(o.answers)) {
-    const src = o.src[k] || "올린 서류";
+    const src = o.src[k] || N_("올린 서류");
     if (k === "_situation") { p.situation = v; fromDoc._situation = src; continue; }
     if (k === "_need") { if (!p.needs.includes(v)) p.needs = [...p.needs, v]; if (v === "child" && !(p.children || []).length) p.children = [{}]; fromDoc[`_need:${v}`] = src; continue; }
     if (k === "_edu" || k === "_edu_name" || k === "_edu_date") continue;
@@ -61,17 +62,17 @@ export function applyIntakeToPrep(p0: PrepState, o: IntakeOut): PrepState {
     if (EDU_KINDS.includes(basis)) {
       const cur = String(answers[`edu_${basis}_status`] || "");
       // 예약 확인은 이미 '이수'로 고른 답을 덮지 않는다
-      if (!(o.answers._edu === "reserved" && cur.startsWith("done"))) setA(`edu_${basis}_status`, o.answers._edu, it.edu.src || "교육 서류");
-      if (o.answers._edu_name) setA(`edu_${basis}_name`, o.answers._edu_name, it.edu.src || "교육 서류");
-      if (o.answers._edu_date) setA(`edu_${basis}_date`, o.answers._edu_date, it.edu.src || "교육 서류");
+      if (!(o.answers._edu === "reserved" && cur.startsWith("done"))) setA(`edu_${basis}_status`, o.answers._edu, it.edu.src || N_("교육 서류"));
+      if (o.answers._edu_name) setA(`edu_${basis}_name`, o.answers._edu_name, it.edu.src || N_("교육 서류"));
+      if (o.answers._edu_date) setA(`edu_${basis}_date`, o.answers._edu_date, it.edu.src || N_("교육 서류"));
     }
   }
   const id = o.id;
   const name = id.nameKo && id.nameEn ? `${id.nameKo}(${id.nameEn})` : id.nameKo || id.nameEn;
   if (name || id.nationality || id.birth || id.stayStatus) it.profile = { ...(it.profile || {}), ...(name ? { name } : {}), ...(id.nationality ? { nationality: id.nationality } : {}), ...(id.birth ? { birth: id.birth } : {}), ...(id.stayStatus ? { stayStatus: id.stayStatus } : {}) };
-  if (id.stayStatus) setA("stay_status", id.stayStatus, "외국인등록증");
-  if (id.stayPeriod) { const end = isoFromKo(id.stayPeriod.split("~").pop() || ""); if (end) setA("stay_expiry", end, "외국인등록증"); }
-  if (o.officeId) { it.officeId = o.officeId; it.area = o.area; fromDoc._office = o.src._office || "외국인등록증 뒷면"; }
+  if (id.stayStatus) setA("stay_status", id.stayStatus, N_("외국인등록증"));
+  if (id.stayPeriod) { const end = isoFromKo(id.stayPeriod.split("~").pop() || ""); if (end) setA("stay_expiry", end, N_("외국인등록증")); }
+  if (o.officeId) { it.officeId = o.officeId; it.area = o.area; fromDoc._office = o.src._office || N_("외국인등록증 뒷면"); }
   if (Object.keys(o.judgment).length) {
     const { facts, ...meta } = o.judgment;
     it.jMeta = { ...(it.jMeta || {}), ...meta };
