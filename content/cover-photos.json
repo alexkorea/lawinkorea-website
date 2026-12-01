@@ -123,5 +123,7 @@
   "cruise-shore-leave-permit-violation-penalty": { "pexels_id": 21832848, "author": "Miguel Cuenca",
     "alt": { "ko": "항구에 정박한 대형 크루즈선", "en": "Large cruise ship docked in port", "zh": "停靠在港口的大型邮轮", "ja": "港に停泊する大型クルーズ船", "vi": "Tàu du lịch lớn neo đậu tại cảng" } },
   "police-case-referral-immigration-offense": { "pexels_id": 7715198, "author": "Kindel Media",
-    "alt": { "ko": "수첩에 내용을 적는 경찰관", "en": "Police officer writing notes on a notepad", "zh": "在记事本上记录的警察", "ja": "メモ帳に書き込む警察官", "vi": "Cảnh sát viên ghi chép vào sổ tay" } }
+    "alt": { "ko": "수첩에 내용을 적는 경찰관", "en": "Police officer writing notes on a notepad", "zh": "在记事本上记录的警察", "ja": "メモ帳に書き込む警察官", "vi": "Cảnh sát viên ghi chép vào sổ tay" } },
+  "nationality-loss-stay-status-grant-60-days": { "pexels_id": 41303886, "author": "Ivan B",
+    "alt": { "ko": "해 질 무렵 산과 고층 건물이 보이는 서울 도심 풍경", "en": "Seoul skyline with mountains and high-rise buildings at sunset", "zh": "日落时分群山与高楼环绕的首尔市景", "ja": "夕暮れの山並みと高層ビルが見えるソウルの街並み", "vi": "Toàn cảnh Seoul với núi và nhà cao tầng lúc hoàng hôn" } }
 }
