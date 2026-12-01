@@ -60,6 +60,7 @@ export function StatusSelect({ value, onChange, label }: { value?: string; onCha
       <span className="rp-small">{label} </span>
       <select value={value || ""} onChange={(e) => onChange(e.target.value)} aria-label={label}>
         <option value="">준비 필요</option>
+        {value === "held" && <option value="held">보유(올림)</option>}
         {RULES.status_options.map((o) => <option key={o.v} value={o.v}>{o.label}</option>)}
       </select>
     </label>

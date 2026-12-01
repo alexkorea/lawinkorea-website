@@ -155,6 +155,8 @@ export type Row = {
   use?: string;
   /** 증빙 미확보(완료·증빙 있음이 아닌 것) — 결과에 '미확보'로 표시 */
   missing?: boolean;
+  /** LAW-JURIS-1201 C3: 1단계에서 올린 서류(보유) — 올린 서류 종류 이름 */
+  held?: string;
 };
 export type Section = { id: string; title: string; rows: Row[] };
 
@@ -171,6 +173,9 @@ function makeRow(r: DocRule, s: PrepState, scope: string): Row | null {
   }
   let status = statusV ? STATUS_LABEL[statusV] || statusV : DEFAULT_STATUS;
   if (!statusV && r.pending) status = `예정 — ${r.pending}`;
+  // 1단계에서 올린 서류는 '보유(올림)' — 사용자가 상태를 직접 고르면 그 값이 우선
+  const held = (s as PrepState & { intake?: { held?: Record<string, string> } }).intake?.held?.[r.doc];
+  if (held && !s.docStatus[key]) return { key, doc: r.doc, name: d.name, proves: d.proves, how: d.how, alt: d.alt || "", tier: r.tier, status: `보유(올림) — ${held}`, statusV: "held", use: r.use, missing: false, held };
   return { key, doc: r.doc, name: d.name, proves: d.proves, how: d.how, alt: d.alt || "", tier: r.tier, status, statusV, use: r.use, missing: statusV !== "done_ev" };
 }
 

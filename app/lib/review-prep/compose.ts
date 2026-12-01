@@ -1,6 +1,7 @@
 // LAW-SABEOM-1201 — 반성문·탄원서·서류목록 조립(규칙 + 기본 서식). AI 문장 정리는 없다(ai-hook.ts 자리만).
 // 원칙: 입력하지 않은 날짜·가족관계·조치·처분 결과를 만들어 쓰지 않는다. 완료 문장은 조치 상태가 완료일 때만.
 import { RULES, PETITION, type PrepState, buildChecklist, selectedCases, TIER_LABEL, optLabel, isSet, eduCards, childList, childName, childOpt, contactRestricted, petitionLinks, hiddenRoles, isPending, noticeButPending, writerFields } from "./rules";
+import { officeById } from "./juris";
 import { type Block, type Doc, NEEDS_WRITER, NEEDS_TRANSLATION, isForeign, todayKo, dateKo } from "./doc-model";
 
 const lines = (t: unknown) => String(t || "").split(/\n+/).map((x) => x.trim()).filter(Boolean);
@@ -502,6 +503,9 @@ export function composeChecklist(p: PrepState): Doc {
   B.push({ t: "note", text: "관할 출입국이 요청한 서류를 우선 확인하세요. 이 목록은 입력한 내용으로 만든 준비 안내이며 결과를 약속하지 않습니다." });
   const cases = selectedCases(p).map((c) => c.label);
   if (cases.length) B.push({ t: "kv", k: "선택한 사건 유형", v: cases.join(", ") + " (공식 죄명이 아닐 수 있음)" });
+  // LAW-JURIS-1201: 관할 출입국(1단계 서류·주소에서 고른 관서)
+  const off = officeById((p as PrepState & { intake?: { officeId?: string } }).intake?.officeId);
+  if (off) B.push({ t: "kv", k: "관할 출입국·외국인관서", v: `${off.name} (${off.addr} · ${off.tel})` });
   if (isPending(p)) B.push({ t: "note", text: PENDING_NOTE });
   if (noticeButPending(p)) B.push({ t: "note", text: NOTICE_PENDING_NOTE });
   if (isDisputed(p)) B.push({ t: "note", text: "혐의(사실관계)를 다투는 중 — 서류와 문서에는 확인된 사실만 적고, 인정하는 표현은 넣지 않습니다." });
@@ -511,7 +515,7 @@ export function composeChecklist(p: PrepState): Doc {
     if (!sec.rows.length) return;
     B.push({ t: "h", text: sec.title });
     for (const r of sec.rows) {
-      const parts = [`□ ${r.name}  [${TIER_LABEL[r.tier]} · ${r.status}${r.tier !== "notice" && r.missing ? " · 증빙 미확보" : ""}]`, `입증할 사실: ${r.proves}`, `발급·확보 방법: ${r.how}`];
+      const parts = [`${r.held ? "■" : "□"} ${r.name}  [${TIER_LABEL[r.tier]} · ${r.status}${r.tier !== "notice" && r.missing ? " · 증빙 미확보" : ""}]`, `입증할 사실: ${r.proves}`, `발급·확보 방법: ${r.how}`];
       if (r.alt) parts.push(`대체자료: ${r.alt}`);
       if (r.use) parts.push(`활용: ${r.use}`);
       B.push({ t: "p", text: parts.join("\n") });

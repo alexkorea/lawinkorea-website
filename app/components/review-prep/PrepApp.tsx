@@ -2,7 +2,10 @@
 import "./rp.css";
 import { useEffect, useMemo, useState } from "react";
 import { RULES, evalCond, caseQuestionPlan, buildChecklist, needsVictimWarning, PETITION, TIER_LABEL, type PrepState, type Question, type Child, emptyPrep, EDU_Q, isCriminal, eduCards, childList, childName, childOpt, hiddenRoles, petitionLinks, selectedCases, isPending, noticeButPending } from "../../lib/review-prep/rules";
-import { loadPrep, savePrep, clearAll, clearApp, appSavedAt, pauseSaving, KEEP_DAYS } from "../../lib/review-prep/store";
+import { loadPrep, savePrep, clearAll, clearApp, appSavedAt, pauseSaving, KEEP_DAYS, sessionChosen, markChosen } from "../../lib/review-prep/store";
+import { DocIntake } from "./DocIntake";
+import { JurisPicker } from "./JurisPicker";
+import { applyIntakeToPrep, intakeOf, confirmFromDoc } from "../../lib/review-prep/intake";
 import { useResume } from "./Resume";
 import { composeChecklist, isDisputed, PENDING_NOTE, NOTICE_PENDING_NOTE } from "../../lib/review-prep/compose";
 import { Field, UrgentPanel, Downloads, StatusSelect } from "./ui";
@@ -14,33 +17,67 @@ const CONTRIB = ["volunteer", "volunteer_org", "volunteer_period", "volunteer_co
 const FACTS = ["dispute", "facts_admitted", "facts_disputed", "facts_judgment", "victim_exists", "recovery_status", "recovery_detail", "correction_detail", "prevention_detail", "plan_detail"];
 const DISP = ["disp_name", "disp_received", "disp_deadline", "notice_requested"];
 
-type Step = "situation" | "urgent" | "basic" | "cases" | "caseq" | "facts" | "stay" | "result";
-const LABEL: Record<Step, string> = { situation: "상황", urgent: "처분서 확인", basic: "기본 정보", cases: "사건 유형", caseq: "사건별 질문", facts: "사실·조치", stay: "체류 사정", result: "결과" };
+type Step = "upload" | "situation" | "urgent" | "basic" | "cases" | "caseq" | "facts" | "stay" | "result";
+const LABEL: Record<Step, string> = { upload: "서류 올리기", situation: "상황", urgent: "처분서 확인", basic: "기본 정보", cases: "사건 유형", caseq: "사건별 질문", facts: "사실·조치", stay: "체류 사정", result: "결과" };
 
 export default function PrepApp() {
   const [p, setP] = useState<PrepState>(emptyPrep());
   const [ready, setReady] = useState(false);
-  const [step, setStep] = useState<Step>("situation");
+  const [step, setStep] = useState<Step>("upload");
   const resume = useResume("app", appSavedAt, clearApp);
   useEffect(() => {
     const s = loadPrep();
     setP(s);
     setReady(true);
     const want = new URLSearchParams(location.search).get("step") as Step | null;
+    // LAW-JURIS-1201 D: 1단계 = 서류 올리기. 이 탭에서 이미 지나갔으면(올렸거나 '직접 입력') 상황부터
     if (want && LABEL[want]) setStep(want);
+    else if (sessionChosen("intake.prep")) setStep("situation");
   }, []);
   useEffect(() => { if (ready) savePrep(p); }, [p, ready]);
 
-  const steps: Step[] = useMemo(() => ["situation", ...(p.situation === "disposition" ? (["urgent"] as Step[]) : []), "basic", "cases", "caseq", "facts", "stay", "result"], [p.situation]);
+  const steps: Step[] = useMemo(() => ["upload", "situation", ...(p.situation === "disposition" ? (["urgent"] as Step[]) : []), "basic", "cases", "caseq", "facts", "stay", "result"], [p.situation]);
   const idx = steps.indexOf(step);
   const go = (d: number) => { const n = steps[Math.min(steps.length - 1, Math.max(0, idx + d))]; setStep(n); requestAnimationFrame(() => document.getElementById("rp-top")?.scrollIntoView({ block: "start" })); };
-  const setA = (id: string, v: unknown) => setP((s) => ({ ...s, answers: { ...s.answers, [id]: v } }));
+  const intake = intakeOf(p);
+  const fromDoc = intake.fromDoc || {};
+  // 답을 고치면 '서류에서 읽음' 표시를 지운다(확인한 것으로 본다). 교육 근거를 고르면 올린 교육 서류의 상태로 빈칸을 채운다.
+  const setA = (id: string, v: unknown) => setP((s) => {
+    let n: PrepState = confirmFromDoc({ ...s, answers: { ...s.answers, [id]: v } }, [id]);
+    const ed = intakeOf(n).edu;
+    if (id === "edu_basis" && ed && typeof v === "string" && ["court", "pros", "license", "voluntary"].includes(v)) {
+      const a = { ...n.answers };
+      const fd = { ...(intakeOf(n).fromDoc || {}) };
+      const put = (k: string, x?: string) => { if (x && !a[k]) { a[k] = x; fd[k] = ed.src || "교육 서류"; } };
+      put(`edu_${v}_status`, ed.status); put(`edu_${v}_name`, ed.name); put(`edu_${v}_date`, ed.date);
+      n = { ...n, answers: a, intake: { ...intakeOf(n), fromDoc: fd } } as PrepState;
+    }
+    return n;
+  });
+  const okDoc = (ids: string[]) => setP((s) => confirmFromDoc(s, ids));
+  const Mark = ({ id }: { id: string }) => (fromDoc[id] ? (
+    <p className="rp-fromdoc" data-rp="from-doc" data-id={id}>
+      <span className="rp-chip">{fromDoc[id]}에서 읽음</span> 서류에서 읽은 답입니다 — 맞는지 확인해 주세요.
+      <button type="button" className="rp-btn sub" style={{ minHeight: 40, padding: "2px 12px", marginLeft: 6 }} onClick={() => okDoc([id])} data-rp="from-doc-ok">맞아요</button>
+    </p>
+  ) : null);
   // 선택지에도 조건(when)이 붙을 수 있다 — 예: '면허 관련 교육'은 교통 사건에서만
   const withOpts = (q: Question): Question => (q.options ? { ...q, options: q.options.filter((o) => evalCond(o.when, p)) } : q);
-  const qs = (ids: string[]) => ids.filter((id) => RULES.questions[id] && evalCond(RULES.questions[id].when, p)).map((id) => <Field key={id} id={id} q={withOpts(RULES.questions[id])} value={p.answers[id]} onChange={(v) => setA(id, v)} />);
+  const vis = (ids: string[]) => ids.filter((id) => RULES.questions[id] && evalCond(RULES.questions[id].when, p));
+  const qs = (ids: string[]) => vis(ids).map((id) => (fromDoc[id]
+    ? <div key={id} className="rp-fromdoc-wrap" data-from-doc={id}><Mark id={id} /><Field id={id} q={withOpts(RULES.questions[id])} value={p.answers[id]} onChange={(v) => setA(id, v)} /></div>
+    : <Field key={id} id={id} q={withOpts(RULES.questions[id])} value={p.answers[id]} onChange={(v) => setA(id, v)} />));
   const toggle = (key: "offenses" | "immig" | "needs", id: string, on: boolean) =>
     setP((s) => ({ ...s, [key]: on ? [...new Set([...s[key], id])] : s[key].filter((x) => x !== id), ...(key === "needs" && id === "child" && on && !(s.children || []).length ? { children: [{}] } : {}) }));
   const nCases = p.offenses.length + p.immig.length;
+  // 이 단계에 보이는, 아직 확인하지 않은 '서류에서 읽음' 답 — 확인해야 다음으로
+  const stepIds: Partial<Record<Step, string[]>> = {
+    situation: ["_situation"], urgent: vis(DISP), basic: vis(BASIC), facts: vis([...FACTS, ...CONTRIB]),
+    caseq: vis([...(isCriminal(p) ? EDU_Q : []), ...caseQuestionPlan(p).flatMap((x) => x.ids)]),
+    stay: [...vis(STAYH), ...p.needs.map((n) => `_need:${n}`)],
+  };
+  const unconfirmed = (stepIds[step] || []).filter((id) => fromDoc[id]);
+  const afterIntake = (next: PrepState | null) => { markChosen("intake.prep"); if (next) setP(next); setStep("situation"); requestAnimationFrame(() => document.getElementById("rp-top")?.scrollIntoView({ block: "start" })); };
 
   return (
     <div className="rp" id="rp-top" data-ready={ready ? "1" : "0"}>
@@ -52,20 +89,27 @@ export default function PrepApp() {
         <a className="rp-tool" href="/ko/review-prep/statement"><b>② 반성문 쓰기</b>입력한 사실로 한국어 문서 만들기</a>
         <a className="rp-tool" href="/ko/review-prep/petition"><b>③ 탄원서 요청</b>작성자별 링크 보내기</a>
       </div>
-      <p className="rp-banner info">입력한 내용은 이 기기(브라우저)에만 저장되고 서버로 보내지 않습니다. 마지막 수정 후 {KEEP_DAYS}일이 지나면 자동으로 지워집니다. 여권번호·외국인등록번호나 판결문·진료기록 원본은 넣지 마세요. <button type="button" className="rp-btn sub" style={{ minHeight: 40, padding: "4px 12px", marginLeft: 6 }} onClick={() => { if (confirm("이 기기에 저장된 입력을 모두 지울까요?")) { clearAll(); setP(emptyPrep()); setStep("situation"); } }}>이 기기에서 지우기</button></p>
+      <p className="rp-banner info">입력한 내용은 이 기기(브라우저)에만 저장되고 서버로 보내지 않습니다. 마지막 수정 후 {KEEP_DAYS}일이 지나면 자동으로 지워집니다. 올린 서류 파일·원문과 여권번호·외국인등록번호는 저장하지 않습니다. <button type="button" className="rp-btn sub" style={{ minHeight: 40, padding: "4px 12px", marginLeft: 6 }} onClick={() => { if (confirm("이 기기에 저장된 입력을 모두 지울까요?")) { clearAll(); setP(emptyPrep()); setStep("situation"); } }}>이 기기에서 지우기</button></p>
 
       {resume.note}
       {resume.gate}
       {!resume.gate && <>
       <ol className="rp-steps" aria-label="진행 단계">{steps.map((s) => <li key={s} className={s === step ? "on" : ""}>{LABEL[s]}</li>)}</ol>
-      {step !== "situation" && step !== "urgent" && <UrgentPanel p={p} />}
+      {step !== "upload" && step !== "situation" && step !== "urgent" && <UrgentPanel p={p} />}
+
+      {step === "upload" && (
+        <div data-step="upload">
+          <DocIntake page="prep" onApply={(o) => { afterIntake(applyIntakeToPrep(p, o)); }} onSkip={() => afterIntake(null)} />
+        </div>
+      )}
 
       {step === "situation" && (
         <section className="rp-card" data-step="situation">
           <h2>지금 어떤 상황인가요?</h2>
+          <Mark id="_situation" />
           <div className="rp-opts">
             {RULES.situations.map((o) => (
-              <label key={o.v} className="rp-opt"><input type="radio" name="rp-situation" value={o.v} checked={p.situation === o.v} onChange={() => setP((s) => ({ ...s, situation: o.v }))} /><span>{o.label}</span></label>
+              <label key={o.v} className="rp-opt"><input type="radio" name="rp-situation" value={o.v} checked={p.situation === o.v} onChange={() => setP((s) => confirmFromDoc({ ...s, situation: o.v }, ["_situation"]))} /><span>{o.label}</span></label>
             ))}
           </div>
         </section>
@@ -170,6 +214,7 @@ export default function PrepApp() {
           <div className="rp-opts">
             {RULES.stay_needs.map((n) => <label key={n.id} className="rp-opt"><input type="checkbox" data-need={n.id} checked={p.needs.includes(n.id)} onChange={(e) => toggle("needs", n.id, e.target.checked)} /><span>{n.label}</span></label>)}
           </div>
+          {p.needs.filter((n) => fromDoc[`_need:${n}`]).map((n) => <Mark key={n} id={`_need:${n}`} />)}
           {p.needs.includes("child") && <Children p={p} setP={setP} />}
           {p.needs.filter((nid) => !RULES.stay_needs.find((x) => x.id === nid)?.per_child).map((nid) => {
             const n = RULES.stay_needs.find((x) => x.id === nid);
@@ -190,10 +235,13 @@ export default function PrepApp() {
 
       {step === "result" && <Result p={p} setP={setP} />}
 
+      {unconfirmed.length > 0 && <p className="rp-banner warn" data-rp="from-doc-pending">서류에서 읽은 답 {unconfirmed.length}개를 확인해 주세요(‘맞아요’를 누르거나 직접 고치면 됩니다).</p>}
+      {step !== "upload" && (
       <div className="rp-btns rp-sticky">
         {idx > 0 && <button type="button" className="rp-btn sub" onClick={() => go(-1)} data-rp="prev">이전</button>}
-        {step !== "result" && <button type="button" className="rp-btn" onClick={() => go(1)} disabled={step === "situation" && !p.situation} data-rp="next">{steps[idx + 1] === "result" ? "결과 보기" : "다음"}</button>}
+        {step !== "result" && <button type="button" className="rp-btn" onClick={() => go(1)} disabled={(step === "situation" && !p.situation) || unconfirmed.length > 0} data-rp="next">{steps[idx + 1] === "result" ? "결과 보기" : "다음"}</button>}
       </div>
+      )}
       </>}
     </div>
   );
@@ -275,18 +323,21 @@ function Result({ p, setP }: { p: PrepState; setP: SetP }) {
   const notice = secs.filter((s) => s.id === "notice");
   const rest = secs.filter((s) => s.id !== "notice" && s.id !== "criminal_ref");
   const refSec = secs.filter((s) => s.id === "criminal_ref");
+  const allRows = secs.filter((s) => s.id !== "criminal_ref").flatMap((s) => s.rows);
+  const heldN = allRows.filter((r) => r.held).length;
+  const todoN = allRows.length - heldN;
   const Sec = (s: (typeof secs)[number]) => s.rows.length > 0 && (
         <div key={s.id} className="rp-sec" data-sec={s.id}>
           <h3>{s.title}</h3>
           {s.rows.map((r) => (
-            <div key={r.key} className="rp-row" data-doc={r.doc} data-tier={r.tier}>
-              <div className="nm"><span className={`rp-tier ${r.tier}`}>{TIER_LABEL[r.tier]}</span>{r.name}</div>
+            <div key={r.key} className="rp-row" data-doc={r.doc} data-tier={r.tier} data-held={r.held ? "1" : undefined}>
+              <div className="nm"><span className={`rp-tier ${r.tier}`}>{TIER_LABEL[r.tier]}</span>{r.name}{r.held ? <span className="rp-chip held" data-rp="held">보유(올림)</span> : <span className="rp-chip todo" data-rp="todo">준비할 것</span>}</div>
               <dl>
                 <dt>입증할 사실</dt><dd>{r.proves}</dd>
                 <dt>발급·확보 방법</dt><dd>{r.how}</dd>
                 {r.alt && (<><dt>대체자료</dt><dd>{r.alt}</dd></>)}
                 {r.use && (<><dt>활용</dt><dd>{r.use}</dd></>)}
-                <dt>상태</dt><dd data-rp="status">{r.status}{r.tier !== "notice" && r.missing ? <span className="rp-chip" data-rp="missing">증빙 미확보</span> : null}</dd>
+                <dt>상태</dt><dd data-rp="status">{r.status}{r.tier !== "notice" && r.missing ? <span className="rp-chip" data-rp="missing">증빙 미확보</span> : null}{r.held ? <span className="rp-small"> — 올린 파일은 저장하지 않았으니 원본·사본을 따로 챙기세요</span> : null}</dd>
               </dl>
               <StatusSelect label="상태 바꾸기" value={r.statusV} onChange={(v) => setP((st) => ({ ...st, docStatus: { ...st.docStatus, [r.key]: v } }))} />
             </div>
@@ -298,6 +349,8 @@ function Result({ p, setP }: { p: PrepState; setP: SetP }) {
       {isPending(p) && <p className="rp-banner warn" data-rp="pending-note"><b>{PENDING_NOTE}</b> 아래 목록과 문서는 ‘미리 준비 초안’입니다.</p>}
       {noticeButPending(p) && <NoticePending />}
       <h2>준비할 서류</h2>
+      <JurisPicker officeId={intakeOf(p).officeId} src={intakeOf(p).fromDoc?._office} compact onPick={(id, area) => setP((s) => { const it = intakeOf(s); const fd = { ...(it.fromDoc || {}) }; delete fd._office; return { ...s, intake: { ...it, officeId: id, area: area || it.area, fromDoc: fd } } as PrepState; })} />
+      {heldN > 0 && <p className="rp-banner ok" data-rp="held-summary">올린 서류로 <b>보유(올림) {heldN}개</b>를 체크했습니다. 나머지 <b>준비할 것 {todoN}개</b>만 준비하면 됩니다(원본은 따로 챙기세요).</p>}
       <p className="rp-banner info"><b>관할 출입국이 요청한 서류를 우선 확인하세요.</b> 아래 목록은 입력한 내용으로 정리한 준비 안내이며, 서류를 낸다고 결과가 정해지지는 않습니다.</p>
       {notice.map(Sec)}
       {isDisputed(p) && <p className="rp-banner warn" data-rp="disputed">혐의(사실관계)를 다투는 중입니다 — 서류와 문서에는 확인된 사실만 적고, 인정하는 표현은 자동으로 넣지 않습니다. 교육·상담은 참석 사실만 표시합니다.</p>}

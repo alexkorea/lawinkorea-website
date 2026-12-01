@@ -2,10 +2,13 @@
 import "./rp.css";
 import { useEffect, useMemo, useState } from "react";
 import { emptyPrep, selectedCases, optLabel, isPending, isFinalOutcome, noticeButPending, type PrepState } from "../../lib/review-prep/rules";
-import { loadPrep, loadStmt, saveStmt, clearApp, appSavedAt, pauseSaving, KEEP_DAYS } from "../../lib/review-prep/store";
+import { loadPrep, savePrep, loadStmt, saveStmt, clearApp, appSavedAt, pauseSaving, KEEP_DAYS, sessionChosen, markChosen } from "../../lib/review-prep/store";
+import { DocIntake } from "./DocIntake";
+import { JurisPicker } from "./JurisPicker";
+import { applyIntakeToPrep, intakeOf, type IntakeOut } from "../../lib/review-prep/intake";
+import { officeById, officeTo, OFFICES } from "../../lib/review-prep/juris";
 import { useResume } from "./Resume";
 import { composeStatement, statementFromPrep, needsFactMode, autoMeasures, hasJMeta, type StatementInput, type IdExtra, type JMeta } from "../../lib/review-prep/compose";
-import { JudgmentImport, IdImport } from "./Imports";
 import { maskSensitive, maskTail } from "../../lib/review-prep/upload/mask";
 import { useAiPolish, type AiState } from "./AiPolish";
 import { STAGE_LABEL, PENDING_NOTE, NOTICE_PENDING_NOTE, WM_UNPAID, WM_PENDING } from "../../lib/review-prep/compose";
@@ -16,7 +19,8 @@ import type { Block, Doc } from "../../lib/review-prep/doc-model";
 import { isForeign } from "../../lib/review-prep/doc-model";
 import { UrgentPanel, DocView, Downloads } from "./ui";
 
-type Saved = { input: StatementInput; edits: Record<string, string>; lang: string; ack: boolean; ai?: AiState | null };
+// fromDoc: 서류에서 읽어 채운 칸(확인 전) — 칸 이름 → 서류 이름. officeId: 제출처로 고른 관할 관서
+type Saved = { input: StatementInput; edits: Record<string, string>; lang: string; ack: boolean; ai?: AiState | null; fromDoc?: Record<string, string>; officeId?: string };
 // 짧게 적어도 된다 — 문장은 AI 작성본이 자동으로 만든다(입력에 없는 사실은 넣지 않음)
 const Q6: [keyof StatementInput, string, string, string][] = [
   ["s1", "1) 내가 인정하거나 직접 확인한 사실", "한두 줄이면 됩니다. 직접 확인한 것만.", "예: 2026-10-03 밤 회식 뒤 제 차를 운전, 단속에 걸림"],
@@ -35,28 +39,43 @@ export default function StatementApp() {
   const [idX, setIdX] = useState<IdExtra & { aliases?: string[] }>({});
   const [maskPreview, setMaskPreview] = useState(true);
   const [maskDoc, setMaskDoc] = useState(false);
-  const [importOpen, setImportOpen] = useState(false);
+  // LAW-JURIS-1201 D: 1단계 = 서류 올리기 → 2단계 채운 값 확인 → 3단계 빈칸
+  const [phase, setPhase] = useState<"intake" | "form">("intake");
+  const [doneMsg, setDoneMsg] = useState("");
   const resume = useResume("app", appSavedAt, clearApp);
   // LAW-PAY-1201 선결제: 반성문 이용권이 있어야 AI 작성본·완성본(초안 표시 없음) 내려받기
   const pay = usePay();
   const paid = pay.summary.stmt;
   const pending = isPending(p);
   useEffect(() => { setPolishAuth(paid ? { "x-rp-pay": payHeader(paid) } : {}); }, [paid]);
-  useEffect(() => { if (location.hash === "#import") { setImportOpen(true); setTimeout(() => document.getElementById("rp-import")?.scrollIntoView(), 50); } }, []);
+  useEffect(() => { if (location.hash !== "#import" && sessionChosen("intake.stmt")) setPhase("form"); }, []);
 
   useEffect(() => {
     const prep = loadPrep();
     setP(prep);
     const saved = loadStmt<Saved>();
     const base = statementFromPrep(prep);
+    // 필요서류 확인 1단계에서 올린 서류로 확인한 값(본인 정보·관할·판결 요지)
+    const it = intakeOf(prep);
+    const pf = it.profile || {};
+    const off = officeById(it.officeId);
+    const fd0: Record<string, string> = {};
+    const fill = (k: "name" | "nationality" | "birth" | "stayStatus" | "office", v?: string, src = "외국인등록증") => { if (v && !base[k]) { base[k] = v; fd0[k] = src; } };
+    fill("name", pf.name); fill("nationality", pf.nationality); fill("birth", pf.birth); fill("stayStatus", pf.stayStatus);
+    if (off) fill("office", officeTo(off), it.fromDoc?._office || "필요서류 확인");
+    if (it.jMeta && !base.jMeta) base.jMeta = it.jMeta as JMeta;
+    if (it.jFacts && !base.jFacts) base.jFacts = it.jFacts;
     if (saved) {
       // 필요서류 폼에서 새로 적은 내용은 빈 칸에만 채운다(직접 고친 칸은 덮어쓰지 않음)
       const merged = { ...base, ...saved.input } as StatementInput;
-      for (const k of ["s1", "s3", "s4", "s5", "s6", "stayStatus"] as const) if (!merged[k] && base[k]) merged[k] = base[k];
+      for (const k of ["s1", "s3", "s4", "s5", "s6", "stayStatus", "name", "nationality", "birth", "office", "jFacts"] as const) if (!merged[k] && base[k]) merged[k] = base[k];
+      if (!merged.jMeta && base.jMeta) merged.jMeta = base.jMeta;
+      const fd = { ...(saved.fromDoc || {}) };
+      for (const [k, v] of Object.entries(fd0)) if (!saved.input[k as keyof StatementInput]) fd[k] = v;
       if (!needsFactMode(prep) && merged.mode !== "normal") merged.mode = "normal";
       if (needsFactMode(prep) && merged.mode === "normal") merged.mode = "facts_only";
-      setSt({ ...saved, input: merged });
-    } else setSt({ input: base, edits: {}, lang: "ko", ack: false });
+      setSt({ ...saved, input: merged, fromDoc: fd, officeId: saved.officeId || (fd0.office ? it.officeId : undefined) });
+    } else setSt({ input: base, edits: {}, lang: "ko", ack: false, fromDoc: fd0, officeId: off?.id });
   }, []);
   useEffect(() => { if (st) saveStmt(st); }, [st]);
 
@@ -91,7 +110,43 @@ export default function StatementApp() {
   if (resume.gate) return <div className="rp" id="rp-top"><h1>본인 반성문 쓰기</h1>{resume.note}{resume.gate}</div>;
   if (!st) return <div className="rp"><p>불러오는 중…</p></div>;
   const I = st.input;
-  const set = (k: keyof StatementInput, v: unknown) => setSt((s) => (s ? { ...s, input: { ...s.input, [k]: v } } : s));
+  const set = (k: keyof StatementInput, v: unknown) => setSt((s) => { if (!s) return s; const fd = { ...(s.fromDoc || {}) }; delete fd[k]; return { ...s, input: { ...s.input, [k]: v }, fromDoc: fd }; });
+  const fromDoc = st.fromDoc || {};
+  const okDoc = (k: string) => setSt((s) => { if (!s) return s; const fd = { ...(s.fromDoc || {}) }; delete fd[k]; return { ...s, fromDoc: fd }; });
+  const unconfirmed = Object.keys(fromDoc);
+  /** 1단계 결과 반영: 필요서류 답(이 기기 저장)과 반성문 칸 모두 */
+  function applyIntake(o: IntakeOut) {
+    const np = applyIntakeToPrep(p, o);
+    savePrep(np); setP(np);
+    const fd: Record<string, string> = {};
+    const v: Partial<StatementInput> = {};
+    const id = o.id;
+    const name = id.nameKo && id.nameEn ? `${id.nameKo}(${id.nameEn})` : id.nameKo || id.nameEn;
+    const idSrc = o.kinds.includes("passport") && !o.kinds.includes("arc") ? "여권" : "외국인등록증";
+    if (name) { v.name = name; fd.name = idSrc; }
+    if (id.nationality) { v.nationality = id.nationality; fd.nationality = idSrc; }
+    if (id.birth) { v.birth = id.birth; fd.birth = idSrc; }
+    if (id.stayStatus) { v.stayStatus = id.stayStatus; fd.stayStatus = idSrc; }
+    const off = officeById(o.officeId);
+    if (off) { v.office = officeTo(off); fd.office = o.src._office || "외국인등록증 뒷면"; }
+    const j = o.judgment;
+    let jm: JMeta | undefined;
+    if (Object.keys(j).length) {
+      jm = { ...(I.jMeta || {}) };
+      for (const k of ["docType", "caseNo", "court", "date", "charge", "order", "final"] as const) if (j[k] !== undefined) jm[k] = j[k];
+      if (j.facts !== undefined) { v.jFacts = j.facts; fd.jFacts = "판결문"; }
+    }
+    setSt((s) => (s ? { ...s, input: { ...s.input, ...v, ...(jm ? { jMeta: jm } : {}) }, fromDoc: { ...(s.fromDoc || {}), ...fd }, officeId: off ? off.id : s.officeId } : s));
+    setIdX((x) => ({ ...x, ...(id.arcNo ? { arcNo: id.arcNo } : {}), ...(id.passportNo ? { passportNo: id.passportNo } : {}), ...(id.sex ? { sex: id.sex } : {}), ...(id.stayPeriod ? { stayPeriod: id.stayPeriod } : {}), aliases: [id.nameEn, id.nameKo, name].filter((n): n is string => !!n && n !== name) }));
+    const n = Object.keys(fd).length + (jm ? 1 : 0);
+    setDoneMsg(`서류에서 읽은 값 ${n}곳을 채웠습니다. 노란 표시가 붙은 칸을 확인해 주세요.`);
+    markChosen("intake.stmt"); setPhase("form");
+    requestAnimationFrame(() => document.getElementById("rp-top")?.scrollIntoView({ block: "start" }));
+  }
+  const Mark = ({ k }: { k: string }) => (fromDoc[k] ? (
+    <p className="rp-fromdoc" data-rp="from-doc" data-id={k}><span className="rp-chip">{fromDoc[k]}에서 읽음</span> 맞는지 확인해 주세요.
+      <button type="button" className="rp-btn sub" style={{ minHeight: 40, padding: "2px 12px", marginLeft: 6 }} onClick={() => okDoc(k)} data-rp="from-doc-ok">맞아요</button></p>
+  ) : null);
   const disp = p.situation === "disposition";
   const factMode = needsFactMode(p);
   const cases = selectedCases(p);
@@ -104,25 +159,22 @@ export default function StatementApp() {
   const maskNos = (d: Doc | null, on: boolean): Doc | null => (!d || !on ? d : { ...d, blocks: d.blocks.map((b) => (b.t === "kv" && idX.arcNo && b.k === "외국인등록번호" ? { ...b, v: maskTail(b.v, "arc") } : b.t === "kv" && idX.passportNo && b.k === "여권번호" ? { ...b, v: maskTail(b.v, "passport") } : b)) });
   const previewDoc = maskNos(doc, maskPreview);
   const dlDoc = maskNos(doc, maskDoc);
-  function applyJudgment(v: Record<string, string>) {
-    const meta: JMeta = { ...(I.jMeta || {}) };
-    for (const k of ["docType", "caseNo", "court", "date", "charge", "order", "final"] as const) if (v[k] !== undefined) meta[k] = v[k];
-    setSt((s) => (s ? { ...s, input: { ...s.input, jMeta: meta, jFacts: v.facts !== undefined ? v.facts : s.input.jFacts } } : s));
-    return `확인한 ${Object.keys(v).length}개 항목을 반성문에 반영했습니다(‘판결·처분 정보’${v.facts !== undefined ? "·‘판결에서 인정된 사실’" : ""}).`;
-  }
-  function applyId(v: Record<string, string>) {
-    const name = v.nameKo && v.nameEn ? `${v.nameKo}(${v.nameEn})` : v.nameKo || v.nameEn;
-    setSt((s) => (s ? { ...s, input: { ...s.input, ...(name ? { name } : {}), ...(v.nationality ? { nationality: v.nationality } : {}), ...(v.birth ? { birth: v.birth } : {}), ...(v.stayStatus ? { stayStatus: v.stayStatus } : {}) } } : s));
-    setIdX((x) => ({ ...x, ...(v.arcNo ? { arcNo: v.arcNo } : {}), ...(v.passportNo ? { passportNo: v.passportNo } : {}), ...(v.sex ? { sex: v.sex } : {}), ...(v.stayPeriod ? { stayPeriod: v.stayPeriod } : {}), aliases: [v.nameEn, v.nameKo, name].filter((n): n is string => !!n && n !== name) }));
-    return `확인한 ${Object.keys(v).length}개 항목을 ‘본인 정보’와 서명란에 반영했습니다.`;
-  }
-
   return (
     <div className="rp" id="rp-top">
       <nav className="rp-crumb"><a href="/ko">홈</a> &gt; <a href="/ko/review-prep">사범심사 준비 도구</a> &gt; 반성문</nav>
       <h1>본인 반성문 쓰기</h1>
       <p className="rp-lead">필요서류 확인에서 입력한 사실을 가져와 확인·수정한 뒤 한국어 반성문을 만듭니다. 입력하지 않은 사실은 문서에 들어가지 않습니다.</p>
       {resume.note}
+      {phase === "intake" ? (
+        <DocIntake page="stmt" selfName={I.name} onApply={(o) => { applyIntake(o); }} onSkip={() => { markChosen("intake.stmt"); setPhase("form"); }}
+          already={(I.name || I.office) ? <p className="rp-banner ok" data-rp="intake-already">필요서류 확인에서 올린 서류로 이미 채운 값이 있습니다{I.office ? ` — 제출처: ${I.office}` : ""}{I.name ? ` · 이름: ${I.name}` : ""}. 더 올릴 서류가 없으면 아래 ‘서류 없이 직접 입력하기’를 누르세요.</p> : undefined} />
+      ) : <>
+      <div className="rp-card rp-intake-bar" data-rp="intake-bar">
+        <span><b>1단계 서류 올리기</b> <span className="rp-small">— 등록증·판결문 등을 올리면 아래 칸이 채워집니다</span></span>
+        <button type="button" className="rp-btn sub" style={{ minHeight: 40, padding: "4px 12px" }} onClick={() => { setDoneMsg(""); setPhase("intake"); }} data-rp="intake-reopen">서류 올리기</button>
+      </div>
+      {doneMsg && <p className="rp-banner ok" role="status" data-rp="intake-done">{doneMsg}</p>}
+      {unconfirmed.length > 0 && <p className="rp-banner warn" data-rp="from-doc-pending">2단계 — 서류에서 읽어 채운 칸 {unconfirmed.length}곳을 확인해 주세요(‘맞아요’ 또는 직접 고치기). 확인 전에는 완성본을 내려받을 수 없습니다.</p>}
       <p className="rp-banner info">관할 출입국이 요청한 서류를 우선 확인하세요. 반성문은 사정을 설명하는 서류이며 결과를 정하지 않습니다.</p>
       <p className="rp-small" data-rp="store-note">입력은 이 기기(브라우저)에만 저장되며 마지막 수정 후 {KEEP_DAYS}일이 지나면 자동으로 지워집니다. <button type="button" className="rp-btn sub" style={{ minHeight: 40, padding: "4px 12px" }} data-rp="clear-device" onClick={() => { if (confirm("이 기기에 저장된 입력을 모두 지울까요?")) { clearApp(); location.reload(); } }}>이 기기에서 지우기</button></p>
 
@@ -153,7 +205,6 @@ export default function StatementApp() {
             <p className="rp-small">조치 문장은 필요서류 확인에서 고른 상태(완료·진행 중·예정)대로만 들어갑니다. 바꾸려면 <a href="/ko/review-prep?step=caseq">사건별 질문</a>에서 고쳐 주세요.</p>
           </section>
 
-          <JudgmentImport selfName={I.name} onApply={applyJudgment} defaultOpen={importOpen} />
           {hasJ && (
             <section className="rp-card" data-rp="jmeta">
               <h2>반영한 판결·처분 정보</h2>
@@ -178,10 +229,10 @@ export default function StatementApp() {
 
           <section className="rp-card">
             <h2>제출처와 본인 정보</h2>
-            {([["office", "제출처(예: ○○출입국·외국인사무소장)", "비우면 '관할 출입국·외국인관서장'으로 적힙니다."], ["name", "이름", ""], ["nationality", "국적", ""], ["birth", "생년월일", ""], ["stayStatus", "체류자격", ""], ["phone", "연락처(선택)", ""]] as const).map(([k, l, h]) => (
-              <div key={k} className="rp-q"><label htmlFor={`rp-s-${k}`}>{l}</label>{h && <p className="rp-help">{h}</p>}<input id={`rp-s-${k}`} type="text" value={String(I[k] || "")} onChange={(e) => set(k, e.target.value)} /></div>
+            <JurisPicker compact officeId={st.officeId} src={fromDoc.office} onPick={(id) => { const o = OFFICES.find((x) => x.id === id); if (o) setSt((s) => { if (!s) return s; const fd = { ...(s.fromDoc || {}) }; delete fd.office; return { ...s, officeId: id, input: { ...s.input, office: officeTo(o) }, fromDoc: fd }; }); }} />
+            {([["office", "제출처(예: ○○출입국·외국인사무소장)", "비우면 '관할 출입국·외국인관서장'으로 적힙니다. 위에서 관서를 고르면 자동으로 채워집니다."], ["name", "이름", ""], ["nationality", "국적", ""], ["birth", "생년월일", ""], ["stayStatus", "체류자격", ""], ["phone", "연락처(선택)", ""]] as const).map(([k, l, h]) => (
+              <div key={k} className={"rp-q" + (fromDoc[k] ? " rp-fromdoc-wrap" : "")} data-from-doc={fromDoc[k] ? k : undefined}><label htmlFor={`rp-s-${k}`}>{l}</label>{h && <p className="rp-help">{h}</p>}<input id={`rp-s-${k}`} type="text" value={String(I[k] || "")} onChange={(e) => set(k, e.target.value)} /><Mark k={k} /></div>
             ))}
-            <IdImport onApply={applyId} />
             {(idX.arcNo || idX.passportNo || idX.sex || idX.stayPeriod) ? (
               <div className="rp-card" data-rp="id-mem" style={{ background: "#f8f9fa" }}>
                 <b>신분증에서 불러온 값(이 화면에만 있음)</b>
@@ -196,7 +247,7 @@ export default function StatementApp() {
                 <p className="rp-small">번호는 저장하지 않으므로 새로고침하거나 화면을 닫으면 사라집니다. 번호는 필수가 아닙니다.</p>
                 <button type="button" className="rp-btn warn" onClick={() => setIdX({})} data-rp="id-mem-clear">불러온 번호 지우기</button>
               </div>
-            ) : <p className="rp-help">외국인등록번호는 넣지 않아도 됩니다. 비워 두면 출력한 뒤 직접 적는 칸으로 나옵니다.</p>}
+            ) : <p className="rp-help">외국인등록번호는 넣지 않아도 됩니다. 비워 두면 출력한 뒤 직접 적는 칸으로 나옵니다(1단계에서 등록증을 올리면 이 화면에서만 쓰고 저장하지 않습니다).</p>}
           </section>
 
           <section className="rp-card">
@@ -210,7 +261,7 @@ export default function StatementApp() {
               <p className="rp-help">제출 문서는 한국어로 만들어집니다. 기본 서식에서는 한국어가 아닌 문장이 〔번역 필요〕로 표시되고, 미리보기의 ‘AI 작성본’은 한국어 문장으로 옮겨 씁니다(뜻이 같은지 꼭 확인).</p>
             </div>
             {(isFinalOutcome(p) || hasJ || !!I.jFacts) && I.mode !== "review_later" && (
-              <div className="rp-q"><label htmlFor="rp-s-jFacts">판결에서 인정된 사실(요약)</label><p className="rp-help">판결(처분)서가 인정한 사실입니다. 문서에는 ‘판결(처분)서에서 인정된 사실’로 따로 적히고, 아래 1)의 ‘내가 인정하거나 직접 확인한 사실’과 구분됩니다. AI 문장 다듬기에는 보내지 않습니다.</p><textarea id="rp-s-jFacts" value={I.jFacts} onChange={(e) => set("jFacts", e.target.value)} /></div>
+              <div className="rp-q"><label htmlFor="rp-s-jFacts">판결에서 인정된 사실(요약)</label><p className="rp-help">판결(처분)서가 인정한 사실입니다. 문서에는 ‘판결(처분)서에서 인정된 사실’로 따로 적히고, 아래 1)의 ‘내가 인정하거나 직접 확인한 사실’과 구분됩니다. AI 문장 다듬기에는 보내지 않습니다.</p><textarea id="rp-s-jFacts" value={I.jFacts} onChange={(e) => set("jFacts", e.target.value)} /><Mark k="jFacts" /></div>
             )}
             {Q6.map(([k, l, h, ph]) => (I.mode === "review_later" && (k === "s1" || k === "s2") ? null : (
               <div key={k} className="rp-q"><label htmlFor={`rp-s-${k}`}>{l}</label>{h && <p className="rp-help">{h}</p>}<textarea id={`rp-s-${k}`} rows={2} style={{ minHeight: 64 }} placeholder={ph} value={String(I[k] || "")} onChange={(e) => set(k, e.target.value)} /></div>
@@ -233,7 +284,9 @@ export default function StatementApp() {
                 ) : b.t === "h" ? <h3 key={i}>{b.text}</h3> : null))}
               </div>
             ) : previewDoc && <DocView doc={previewDoc} />}
-            {paid && !pending ? (
+            {paid && !pending && unconfirmed.length > 0 ? (
+              <p className="rp-banner warn" data-rp="dl-wait-confirm">서류에서 읽어 채운 칸 {unconfirmed.length}곳을 위에서 확인하면 완성본을 내려받을 수 있습니다.</p>
+            ) : paid && !pending ? (
               <>
                 <label className="rp-opt" style={{ margin: "14px 0" }}>
                   <input type="checkbox" data-rp="final" disabled={I.mode === "review_later"} checked={I.final && I.mode !== "review_later"} onChange={(e) => set("final", e.target.checked)} />
@@ -258,6 +311,7 @@ export default function StatementApp() {
           <p><a className="rp-btn sub" href="/ko/review-prep/petition">다음: 탄원서 요청</a></p>
         </>
       )}
+      </>}
     </div>
   );
 }

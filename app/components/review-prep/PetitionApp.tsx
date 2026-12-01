@@ -5,10 +5,11 @@ import { PETITION, emptyPrep, needsVictimWarning, hiddenRoles, petitionLinks, is
 import { PENDING_NOTE, NOTICE_PENDING_NOTE, WM_PENDING } from "../../lib/review-prep/compose";
 import { payApi, payHeader } from "../../lib/review-prep/pay";
 import { usePay, PayPanel, REFUND_CONFIRM } from "./PayPanel";
-import { loadPrep, loadOwner, saveOwner, loadStmt, clearApp, appSavedAt, pauseSaving, KEEP_DAYS, type OwnerRef } from "../../lib/review-prep/store";
+import { loadPrep, savePrep, loadOwner, saveOwner, loadStmt, clearApp, appSavedAt, pauseSaving, KEEP_DAYS, sessionChosen, markChosen, type OwnerRef } from "../../lib/review-prep/store";
+import { DocIntake } from "./DocIntake";
+import { applyIntakeToPrep, intakeOf } from "../../lib/review-prep/intake";
 import { useResume } from "./Resume";
 import type { JMeta } from "../../lib/review-prep/compose";
-import { IdImport } from "./Imports";
 import { maskSensitive, maskTail } from "../../lib/review-prep/upload/mask";
 import { rp, ROLE_LABEL, STATUS_KO } from "../../lib/review-prep/api";
 import type { Block, Doc } from "../../lib/review-prep/doc-model";
@@ -40,6 +41,10 @@ export default function PetitionApp() {
   const [done, setDone] = useState("");
   // LAW-DOCS-1201: 필요서류 답과 연결된 '확인 부탁' 한 줄(기본 넣음, 끌 수 있음)
   const [useAsk, setUseAsk] = useState(true);
+  // LAW-JURIS-1201 D: 1단계 = 서류 올리기(등록증 → 신청인 이름, 판결문 → 판결 요지)
+  const [phase, setPhase] = useState<"intake" | "form">("intake");
+  const [nameSrc, setNameSrc] = useState("");
+  const [doneMsg, setDoneMsg] = useState("");
   const hide = hiddenRoles(p);
   const roles = PETITION.roles.filter((r) => !hide.includes(r.id));
   // 같은 유형에 연결된 확인 부탁이 여러 개면 한 줄로 합친다
@@ -53,11 +58,16 @@ export default function PetitionApp() {
 
   const resume = useResume("app", appSavedAt, clearApp);
   useEffect(() => {
-    setP(loadPrep());
-    const sv = loadStmt<{ input?: { jMeta?: JMeta } }>();
+    const prep = loadPrep();
+    setP(prep);
+    if (sessionChosen("intake.pet")) setPhase("form");
+    const sv = loadStmt<{ input?: { jMeta?: JMeta; name?: string } }>();
+    const ij = intakeOf(prep).jMeta as JMeta | undefined;
     if (sv?.input?.jMeta && (sv.input.jMeta.charge || sv.input.jMeta.order)) setJm(sv.input.jMeta);
+    else if (ij && (ij.charge || ij.order)) setJm(ij);
     const o = loadOwner() as Owner | null;
     if (o) { setOwn(o); setName(o.sharedName || ""); if (o.summary) setSummary(o.summary); }
+    else { const pn = intakeOf(prep).profile?.name || sv?.input?.name; if (pn) { setName(pn.slice(0, 40)); setNameSrc("필요서류 확인"); } }
     fetch("/api/review-prep", { cache: "no-store" }).then((r) => r.json()).then((j) => setAvail(!!j.available)).catch(() => setAvail(false));
   }, []);
   const auth = own ? `${own.caseId}.${own.ownerKey}` : "";
@@ -143,6 +153,26 @@ export default function PetitionApp() {
       <nav className="rp-crumb"><a href="/ko">홈</a> &gt; <a href="/ko/review-prep">사범심사 준비 도구</a> &gt; 탄원서 요청</nav>
       <h1>가족·지인에게 탄원서 부탁하기</h1>
       <p className="rp-lead">탄원인 유형을 고르면 작성자별 링크가 만들어집니다. 링크를 복사해 직접 보내 주세요. 작성자가 직접 쓰고 확인한 탄원서만 여기서 내려받을 수 있습니다.</p>
+      {phase === "intake" ? (
+        <DocIntake page="pet" selfName={name} onSkip={() => { markChosen("intake.pet"); setPhase("form"); }}
+          already={name ? <p className="rp-banner ok" data-rp="intake-already">이미 채운 신청인 이름: {name}. 더 올릴 서류가 없으면 아래 ‘서류 없이 직접 입력하기’를 누르세요.</p> : undefined}
+          onApply={(o) => {
+            const np = applyIntakeToPrep(p, o); savePrep(np); setP(np);
+            const nm = o.id.nameKo || o.id.nameEn;
+            if (nm) { setName(nm.slice(0, 40)); setNameSrc(o.kinds.includes("arc") ? "외국인등록증" : "여권"); }
+            if (o.id.nationality || o.id.birth || o.id.arcNo || o.id.passportNo) setIdv({ nationality: o.id.nationality, birth: o.id.birth, arcNo: o.id.arcNo, passportNo: o.id.passportNo });
+            const j = o.judgment;
+            if (j.charge || j.order) setJm({ ...(jm || {}), ...j } as JMeta);
+            setDoneMsg(`서류에서 읽은 값을 채웠습니다${nm ? "(신청인 이름)" : ""}${j.charge || j.order ? " · 판결 요지는 아래 ‘판결 요지 한 줄’에서 넣을 수 있습니다(기본은 넣지 않음)" : ""}. 국적·생년월일·번호는 이 화면 메모리에만 있습니다.`);
+            markChosen("intake.pet"); setPhase("form");
+            return "";
+          }} />
+      ) : <>
+      <div className="rp-card rp-intake-bar" data-rp="intake-bar">
+        <span><b>1단계 서류 올리기</b> <span className="rp-small">— 등록증을 올리면 신청인 이름이 채워집니다</span></span>
+        <button type="button" className="rp-btn sub" style={{ minHeight: 40, padding: "4px 12px" }} onClick={() => { setDoneMsg(""); setPhase("intake"); }} data-rp="intake-reopen">서류 올리기</button>
+      </div>
+      {doneMsg && <p className="rp-banner ok" role="status" data-rp="intake-done">{doneMsg}</p>}
       <UrgentPanel p={p} />
       {pending && <p className="rp-banner warn" data-rp="pending-note">{PENDING_NOTE} 탄원서는 처분이 나온 뒤 이용권을 결제하고 요청할 수 있습니다.</p>}
       {noticeButPending(p) && <div className="rp-banner urgent" data-rp="notice-pending"><p style={{ margin: 0 }}><b>{NOTICE_PENDING_NOTE}</b></p><div className="rp-btns" style={{ margin: "8px 0 0" }}><a className="rp-btn" href="/ko/urgent-consultation">긴급 상담 안내</a></div></div>}
@@ -156,21 +186,13 @@ export default function PetitionApp() {
 
       <section className="rp-card">
         <h2>탄원인에게 보여 줄 정보</h2>
-        <div className="rp-q"><label htmlFor="rp-pn">신청인 이름(탄원인이 알아볼 이름)</label><input id="rp-pn" type="text" value={name} maxLength={40} onChange={(e) => setName(e.target.value)} /></div>
+        <div className="rp-q"><label htmlFor="rp-pn">신청인 이름(탄원인이 알아볼 이름)</label><input id="rp-pn" type="text" value={name} maxLength={40} onChange={(e) => { setName(e.target.value); setNameSrc(""); }} />
+          {nameSrc && <p className="rp-fromdoc" data-rp="from-doc" data-id="name"><span className="rp-chip">{nameSrc}에서 읽음</span> 탄원인이 알아볼 이름인지 확인해 주세요.<button type="button" className="rp-btn sub" style={{ minHeight: 40, padding: "2px 12px", marginLeft: 6 }} onClick={() => setNameSrc("")} data-rp="from-doc-ok">맞아요</button></p>}</div>
         <div className="rp-q"><label htmlFor="rp-ps">짧은 요약(최소한만)</label><p className="rp-help">사건 내용을 자세히 적지 마세요. 탄원인이 알아야 할 최소한만 적습니다.</p><textarea id="rp-ps" maxLength={400} value={summary} onChange={(e) => setSummary(e.target.value)} /></div>
         <div className="rp-q" data-rp="jline">
           <label className="rp-opt"><input type="checkbox" data-rp="add-jline" disabled={!jLine} checked={addJ && !!jLine} onChange={(e) => setAddJ(e.target.checked)} /><span>요약에 판결 요지 한 줄 넣기(선택 — 기본은 넣지 않음)</span></label>
           {jLine ? <p className="rp-help" style={{ marginTop: 6 }}>넣을 문장: <q data-rp="jline-text">{jLine}</q> — 탄원인에게 그대로 보입니다. 꼭 필요할 때만 넣으세요.</p> : <p className="rp-help" style={{ marginTop: 6 }}>반성문 화면에서 판결문을 불러와 죄명·주문을 확인하면 쓸 수 있습니다.</p>}
         </div>
-        <IdImport
-          intro={<>외국인등록증·여권 사진에서 신청인 이름을 읽어 위 칸을 채울 수 있습니다(선택). 국적·생년월일·번호는 <b>서버로 보내지 않고</b>, 공유받은 탄원서를 이 화면에서 내려받을 때만 브라우저에서 ‘신청인’ 줄 아래에 넣습니다.</>}
-          onApply={(v) => {
-            const nm = v.nameKo || v.nameEn;
-            if (nm) setName(nm.slice(0, 40));
-            setIdv({ nationality: v.nationality, birth: v.birth, arcNo: v.arcNo, passportNo: v.passportNo });
-            return `확인한 ${Object.keys(v).length}개 항목을 반영했습니다${nm ? "(이름 칸)" : ""}. 국적·생년월일·번호는 이 화면 메모리에만 있습니다.`;
-          }}
-        />
         {(idv.nationality || idv.birth || idv.arcNo || idv.passportNo) && (
           <div className="rp-card" data-rp="id-mem" style={{ background: "#f8f9fa" }}>
             <b>탄원서에 넣을 신청인 정보(이 화면에만 있음)</b>
@@ -201,7 +223,7 @@ export default function PetitionApp() {
         )}
         <div className="rp-q"><label htmlFor="rp-pl">구분 이름(선택, 신청인만 봄 — 예: 어머니, 김 반장)</label><input id="rp-pl" type="text" maxLength={30} value={label} onChange={(e) => setLabel(e.target.value)} /></div>
         <p className={credit > 0 ? "rp-small" : "rp-banner warn"} data-rp="credit">{credit > 0 ? `남은 탄원서 이용권 ${credit}부 — 링크 1개에 1부를 씁니다. 작성 전 링크를 폐기하면 1부가 돌아옵니다.` : pending ? "형사절차가 끝난 뒤 탄원서 이용권을 결제하면 링크를 만들 수 있습니다." : "탄원서 이용권이 없습니다. 위 ‘완성본 이용권’에서 탄원서 부수를 결제하면 링크를 만들 수 있습니다."}</p>
-        <button type="button" className="rp-btn" onClick={create} disabled={busy || avail === false || credit < 1 || pending} data-rp="create-link">{busy ? "만드는 중…" : "링크 만들기"}</button>
+        <button type="button" className="rp-btn" onClick={create} disabled={busy || avail === false || credit < 1 || pending || !!nameSrc} data-rp="create-link">{busy ? "만드는 중…" : "링크 만들기"}</button>
         {credit < 1 && !pending && pay.summary.petTotal > 0 && <a className="rp-btn sub" href="#rp-pay" data-rp="buy-more">탄원서 부수 추가 구매</a>}
         {err && <p className="rp-banner warn" role="alert">{err}</p>}
       </section>
@@ -253,6 +275,7 @@ export default function PetitionApp() {
           <button type="button" className="rp-btn warn" onClick={wipe} data-rp="wipe">지금 모두 삭제</button>
         </section>
       )}
+      </>}
     </div>
   );
 }

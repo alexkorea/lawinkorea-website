@@ -92,6 +92,21 @@ function gray(c: HTMLCanvasElement) {
   ctx.putImageData(im, 0, 0);
   im.data.fill(0);
 }
+/** LAW-JURIS-1201: 표 테두리(긴 가로·세로 선)를 흰색으로 지운다 — 테두리 있는 표 칸의 글자를 OCR 이 통째로 놓치는 문제 */
+function removeLines(c: HTMLCanvasElement) {
+  const ctx = c.getContext("2d")!;
+  const W = c.width, H = c.height;
+  const im = ctx.getImageData(0, 0, W, H);
+  const d = im.data;
+  const dark = (x: number, y: number) => d[(y * W + x) * 4] < 140;
+  const kill: [number, number, number, number][] = [];
+  const minH = Math.max(60, W * 0.12), minV = Math.max(40, H * 0.05);
+  for (let y = 0; y < H; y++) { let run = 0; for (let x = 0; x <= W; x++) { if (x < W && dark(x, y)) run++; else { if (run >= minH) kill.push([x - run, y, run, 1]); run = 0; } } }
+  for (let x = 0; x < W; x++) { let run = 0; for (let y = 0; y <= H; y++) { if (y < H && dark(x, y)) run++; else { if (run >= minV) kill.push([x, y - run, 1, run]); run = 0; } } }
+  for (const [x0, y0, w, h] of kill) for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) { const i = (y * W + x) * 4; d[i] = d[i + 1] = d[i + 2] = 255; }
+  if (kill.length) ctx.putImageData(im, 0, 0);
+  im.data.fill(0);
+}
 const wipeCanvas = (c?: HTMLCanvasElement | null) => { if (c) { c.width = 0; c.height = 0; } };
 
 function itemsToText(items: PdfTextItem[]): string {
@@ -120,6 +135,7 @@ export async function extractFile(file: File, mode: "judgment" | "id", onP?: Pro
   const c = canvasFrom(bmp, bmp.width, bmp.height);
   bmp.close();
   gray(c);
+  removeLines(c);
   const preview = thumb(c);
   try { return { text: await ocrCanvas([c], mode, onP, signal), method: "image-ocr", pages: 1, preview }; }
   finally { wipeCanvas(c); }
@@ -196,7 +212,7 @@ async function extractPdf(file: File, mode: "judgment" | "id", onP?: Progress, s
         ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
         await pg.render({ canvasContext: ctx, viewport: vp }).promise;
         if (i === 1) preview = thumb(c);
-        if (need) { gray(c); canv.push(c); scanPages.push(i - 1); } else wipeCanvas(c);
+        if (need) { gray(c); removeLines(c); canv.push(c); scanPages.push(i - 1); } else wipeCanvas(c);
       }
       pg.cleanup();
     }

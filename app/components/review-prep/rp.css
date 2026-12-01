@@ -133,3 +133,20 @@
 .rp-admin-wrap { overflow-x: auto; }
 @media (max-width: 600px) { .rp-order dl { grid-template-columns: 1fr; } .rp-order dt { margin-top: 4px; } }
 .rp-order-h .rp-chip { min-height: 0; padding: 2px 8px; cursor: default; }
+/* LAW-JURIS-1201 — 1단계 서류 올리기·서류에서 읽음 표시·보유 체크 */
+.rp-intake-list { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 10px; }
+.rp-intake-file { display: flex; gap: 12px; align-items: flex-start; border: 1px solid #e3e6ec; border-radius: 10px; padding: 10px; background: #fff; }
+.rp-intake-file[data-status="error"] { border-color: #f1b7a8; background: #fff7f5; }
+.rp-intake-file .rp-imp-thumb { width: 84px; max-height: 112px; flex: none; }
+.rp-intake-ph { width: 84px; height: 84px; flex: none; display: flex; align-items: center; justify-content: center; border: 1px dashed #c9cfd8; border-radius: 6px; color: #8a94a6; font-size: 22px; }
+.rp-intake-meta { min-width: 0; flex: 1; }
+.rp-intake-meta b { overflow-wrap: anywhere; }
+.rp-intake-meta select { max-width: 100%; min-height: 40px; font-size: 16px; }
+.rp-intake-acts { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; }
+.rp-intake-acts .rp-linkbtn { min-height: 40px; }
+.rp-fromdoc { margin: 10px 0 0; padding: 8px 10px; border-radius: 8px; background: #fff8e6; border: 1px solid #f3d48a; font-size: 15px; }
+.rp-fromdoc-wrap { border-left: 3px solid #f3c14b; padding-left: 10px; margin: 8px 0; }
+.rp-chip.held { background: #e7f6ec; color: #17663a; border-color: #9fd4ae; margin-left: 6px; }
+.rp-chip.todo { background: #fff3e8; color: #9a3412; border-color: #f7c79b; margin-left: 6px; }
+.rp-intake-bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+@media (max-width: 560px) { .rp-intake-file .rp-imp-thumb, .rp-intake-ph { width: 64px; } }

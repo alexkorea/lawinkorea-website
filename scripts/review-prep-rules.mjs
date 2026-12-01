@@ -149,7 +149,35 @@ for (const [rel, roles] of Object.entries(pet.victim_hide_roles || {})) {
 for (const [rel, want] of [['spouse', 'spouse'], ['coworker', 'coworker'], ['acquaintance', 'friend']]) if (!(pet.victim_hide_roles?.[rel] || []).includes(want)) bad.push(`victim_hide_roles: ${rel} 이 피해자면 ${want} 탄원 안내를 숨겨야 함`)
 ;(pet.links || []).forEach((l, i) => { if (!roleIds.has(l.role)) bad.push(`links[${i}]: 없는 탄원인 유형 ${l.role}`); condRefs(l.when, `links[${i}]`) })
 
-const out = { rules: strip(rules), petition: strip(pet) }
+// LAW-JURIS-1201 관할표(jurisdiction.yaml) — 시·군·구 하나가 관서 하나에만 걸리는지, 시·도별 시·군·구 수가 맞는지 검사
+const JUR = path.join(ROOT, 'content/review-prep/jurisdiction.yaml')
+const jur = yaml.safeLoad(fs.readFileSync(JUR, 'utf8'))
+{
+  const seen = new Map()
+  const SIDO = Object.keys(jur.sido_alias || {})
+  // 시·도별 시·군·구 수(전부 열거한 시·도만). 2026-07-01 전남광주통합특별시 = 옛 광주 5구 + 전남 22시군
+  const COUNT = { 서울특별시: 25, 경기도: 31, 강원특별자치도: 18, 충청북도: 11, 충청남도: 15, 전북특별자치도: 14, 경상북도: 22, 경상남도: 18, 전남광주통합특별시: 27 }
+  const per = {}
+  for (const o of jur.offices || []) {
+    for (const k of ['id', 'name', 'kind', 'addr', 'tel']) if (!o[k]) bad.push(`jurisdiction ${o.id || '?'}: ${k} 없음`)
+    if (!/출입국·외국인(청|사무소)/.test(o.name)) bad.push(`jurisdiction ${o.id}: 관서명 형식 "${o.name}"`)
+    for (const [sido, list] of Object.entries(o.areas || {})) {
+      if (!SIDO.includes(sido)) bad.push(`jurisdiction ${o.id}: 모르는 시·도 ${sido}`)
+      for (const sg of list) {
+        const key = `${sido} ${sg}`
+        if (seen.has(key)) bad.push(`jurisdiction: ${key} 가 ${seen.get(key)}·${o.id} 두 곳에 걸림`)
+        seen.set(key, o.id)
+        if (sg === '*' && list.length > 1) bad.push(`jurisdiction ${o.id}: ${sido} 에 * 와 개별 이름이 섞임`)
+        if (sg !== '*') (per[sido] = per[sido] || new Set()).add(sg)
+      }
+    }
+  }
+  for (const [sido] of seen.entries()) { const [sd, sg] = sido.split(' '); if (sg === '*' && per[sd]) bad.push(`jurisdiction: ${sd} 는 * 와 개별 이름이 다른 관서에 섞임`) }
+  for (const [sido, n] of Object.entries(COUNT)) if ((per[sido]?.size || 0) !== n) bad.push(`jurisdiction: ${sido} 시·군·구 ${per[sido]?.size || 0}개(기대 ${n})`)
+  if (/목동동로|문정동 493/.test(JSON.stringify(jur.offices))) bad.push('jurisdiction: 서울청 옛 주소(목동동로·문정동 493) 금지')
+  if (!jur.unknown_note || !/하이코리아/.test(jur.unknown_note)) bad.push('jurisdiction: unknown_note(하이코리아 기관 안내) 없음')
+}
+const out = { rules: strip(rules), petition: strip(pet), jurisdiction: (({ basis: _b, checked: _c, ...r }) => r)(jur) }
 scanText(out, 'rules')
 
 // ── 피해자 연락 금지 규칙 (보스 8698 4절) ───────────────────────────────────
