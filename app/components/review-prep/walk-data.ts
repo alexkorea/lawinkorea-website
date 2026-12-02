@@ -1,0 +1,512 @@
+// LAW-WALK-1202(보스 msg 9105·9108·9110·9114) — 사범심사 도구 '신청 방법(따라하기)' 16단계 원고(5개 언어).
+//  · 이 쪽(/{lang}/review-prep/samples)은 신청 방법 사용 설명서: 손님이 실제로 누르고 적는 동작 단위로 순서를 보여 준다.
+//  · 화면 그림: public/review-prep/samples/walk-<언어>-<이름>.webp — 실제 도구를 가상 견본 데이터로 끝까지 진행하며 찍은 390px 모바일 화면
+//    (누를 곳 빨간 테두리·화살표, 위쪽 '견본 화면 · SAMPLE' 띠, 가상 이름은 ○○○). 찍는 도구 ~/work/law-walk-1202/qa/cap.cjs
+//  · 완성 문서 그림은 samples-data.ts 의 견본(반성문·탄원서·필요서류 목록) — 12·15·16단계 안에서만 보여 준다.
+//  · 서버 렌더 쪽에서 쓴다 — i18n.ts 를 import 하지 않는다.
+import type { SLang, SampleId } from "./samples-data";
+
+type L5 = Record<SLang, string>;
+export const WALK_W = 780, WALK_H = 1616; // 그림 크기(390px 화면 2배 + 위 띠)
+export type WalkImg = { shot: string; alt: L5 } | { doc: SampleId; page?: number };
+export type WalkStep = { id: string; title: L5; desc: L5; tip: L5; imgs: WalkImg[] };
+export const walkSrc = (shot: string, l: SLang) => `/review-prep/samples/walk-${l}-${shot}.webp`;
+
+export const WU: Record<string, L5> = {
+  h1: { ko: "사범심사 반성문·탄원서 신청 방법(따라하기)", en: "How to apply: statement and petition letters for the immigration offense review (step by step)", zh: "违法审查 反省书·请愿书 申请方法（跟着做）", ja: "違反審査 反省文・嘆願書の申込み方法（手順どおりに）", vi: "Cách đăng ký: bản tường trình và đơn thỉnh nguyện cho thẩm tra vi phạm (làm theo từng bước)" },
+  lead: {
+    ko: "처음 오신 분도 그대로 따라 할 수 있게, 실제 화면을 순서대로 보여 드립니다. 빨간 표시가 누를 곳입니다. 화면을 아래로 내리면 다음 단계가 이어집니다.",
+    en: "Real screens, in order, so you can follow along even on your first visit. The red marks show where to tap. Scroll down for the next step.",
+    zh: "按顺序展示真实画面，第一次使用也能照着做。红色标记是要点击的地方。向下滚动即可看到下一步。",
+    ja: "初めての方もそのまま真似できるよう、実際の画面を順番にお見せします。赤い印が押す場所です。下にスクロールすると次の手順が続きます。",
+    vi: "Màn hình thật theo đúng thứ tự để bạn làm theo ngay cả khi mới dùng lần đầu. Dấu đỏ là chỗ cần bấm. Kéo xuống để xem bước tiếp theo.",
+  },
+  sample: {
+    ko: "모든 화면은 가상의 사례(이름 ○○○)로 만든 견본입니다. 실제 사람·사건이 아니며, 결과를 약속하지 않습니다.",
+    en: "Every screen is a sample made with a fictional case (name ○○○). They are not real people or cases and do not promise any result.",
+    zh: "所有画面均为用虚构案例（姓名○○○）制作的样本，并非真实人物或案件，也不保证任何结果。",
+    ja: "すべての画面は架空の事例（氏名○○○）で作った見本です。実在の人物・事件ではなく、結果を約束するものではありません。",
+    vi: "Mọi màn hình đều là bản mẫu với tình huống giả định (tên ○○○), không phải người hay vụ việc thật và không hứa hẹn kết quả.",
+  },
+  toc: { ko: "전체 순서", en: "All steps", zh: "全部步骤", ja: "全体の流れ", vi: "Tất cả các bước" },
+  step: { ko: "{n}단계", en: "Step {n}", zh: "第{n}步", ja: "ステップ{n}", vi: "Bước {n}" },
+  tip: { ko: "여기서 막히면", en: "If you get stuck", zh: "卡住了怎么办", ja: "つまずいたら", vi: "Nếu bị vướng" },
+  next: { ko: "다음", en: "Next", zh: "下一步", ja: "次へ", vi: "Tiếp" },
+  start: { ko: "지금 시작하기 — 1단계 서류 올리기", en: "Start now — step 1: upload documents", zh: "现在开始 — 第1步 上传文件", ja: "今すぐ始める — ステップ1 書類のアップロード", vi: "Bắt đầu ngay — bước 1: tải giấy tờ lên" },
+  stmt: { ko: "반성문 쓰기", en: "Write a statement", zh: "撰写反省书", ja: "反省文を書く", vi: "Viết bản tường trình" },
+  pet: { ko: "탄원서 요청", en: "Request petition letters", zh: "请求请愿书", ja: "嘆願書を依頼する", vi: "Nhờ viết đơn thỉnh nguyện" },
+  docsH: { ko: "견본 문서 모아 보기", en: "All sample documents", zh: "样本文件汇总", ja: "見本文書まとめ", vi: "Tất cả văn bản mẫu" },
+  docsLead: {
+    ko: "도구로 끝까지 작성하면 받는 완성 문서의 견본입니다. 반성문 2종, 탄원서 2종, 필요서류 목록 1종(첫 쪽).",
+    en: "Samples of the finished documents you receive: two statements, two petition letters and a document checklist (page 1).",
+    zh: "填写完成后收到的文件样本：反省书2种、请愿书2种、所需材料清单1种（第1页）。",
+    ja: "最後まで作成すると受け取れる完成文書の見本です。反省文2種、嘆願書2種、必要書類リスト1種（1ページ目）。",
+    vi: "Mẫu các văn bản hoàn chỉnh bạn nhận được: 2 bản tường trình, 2 đơn thỉnh nguyện và danh sách giấy tờ (trang 1).",
+  },
+  shotMark: { ko: "실제 화면(견본)", en: "Real screen (sample)", zh: "真实画面（样本）", ja: "実際の画面（見本）", vi: "Màn hình thật (mẫu)" },
+};
+export const wu = (k: keyof typeof WU, l: SLang, n?: number) => WU[k][l].replace("{n}", String(n ?? ""));
+
+export const WALK: WalkStep[] = [
+  {
+    id: "lang",
+    title: { ko: "화면 언어를 고르세요", en: "Choose your language", zh: "选择画面语言", ja: "画面の言語を選んでください", vi: "Chọn ngôn ngữ hiển thị" },
+    desc: {
+      ko: "화면 맨 위의 지구 모양 단추를 누르고 내 언어를 고릅니다. 한국어·English·中文·日本語·Tiếng Việt 중에서 고를 수 있습니다. 외국어로 써도 제출본은 한국어로 만들어지고, 내 언어로 된 확인용 번역본을 함께 받습니다.",
+      en: "Tap the globe button at the very top of the screen and choose your language: 한국어, English, 中文, 日本語 or Tiếng Việt. Even if you write in your language, the copy you submit is made in Korean, and you also get a copy in your language for checking.",
+      zh: "点击画面最上方的地球按钮，选择您的语言：한국어、English、中文、日本語、Tiếng Việt。即使用中文填写，提交版也会以韩文生成，同时提供中文确认用译本。",
+      ja: "画面いちばん上の地球マークのボタンを押して、言語を選びます（한국어・English・中文・日本語・Tiếng Việt）。日本語で書いても提出用は韓国語で作られ、確認用の日本語訳も一緒に受け取れます。",
+      vi: "Bấm nút hình quả địa cầu ở trên cùng màn hình và chọn ngôn ngữ: 한국어, English, 中文, 日本語, Tiếng Việt. Dù viết bằng tiếng Việt, bản nộp vẫn được làm bằng tiếng Hàn và bạn nhận kèm bản dịch tiếng Việt để kiểm tra.",
+    },
+    tip: {
+      ko: "단추가 안 보이면 화면을 맨 위로 올리세요.",
+      en: "If you can't see the button, scroll back to the top of the page.",
+      zh: "看不到按钮时，请把画面滚动到最上方。",
+      ja: "ボタンが見えないときは、画面をいちばん上まで戻してください。",
+      vi: "Nếu không thấy nút, hãy kéo màn hình lên trên cùng.",
+    },
+    imgs: [{ shot: "01-lang", alt: {
+      ko: "1단계 화면: 맨 위 지구 모양 언어 단추를 누르면 열리는 언어 목록(한국어·English·中文·日本語·Tiếng Việt)에 빨간 테두리",
+      en: "Step 1 screen: the language list (한국어, English, 中文, 日本語, Tiếng Việt) that opens from the globe button at the top, marked with a red frame",
+      zh: "第1步画面：点击顶部地球按钮后打开的语言列表（한국어·English·中文·日本語·Tiếng Việt），用红框标出",
+      ja: "ステップ1の画面：上部の地球マークのボタンで開く言語リスト（한국어・English・中文・日本語・Tiếng Việt）を赤枠で表示",
+      vi: "Màn hình bước 1: danh sách ngôn ngữ (한국어, English, 中文, 日本語, Tiếng Việt) mở ra từ nút quả địa cầu, có khung đỏ",
+    } }],
+  },
+  {
+    id: "upload",
+    title: { ko: "외국인등록증 앞·뒷면과 판결문 사진을 올리세요", en: "Upload photos of your residence card (front and back) and the judgment", zh: "上传外国人登录证正反面和判决书照片", ja: "外国人登録証の表・裏と判決文の写真をアップロードしてください", vi: "Tải lên ảnh thẻ người nước ngoài (mặt trước, mặt sau) và bản án" },
+    desc: {
+      ko: "[서류 고르기·찍기(여러 개)]를 누르고 사진이나 PDF를 한꺼번에 고릅니다. 외국인등록증 앞면·뒷면, 판결문(약식명령·처분결과 통지서)을 같이 올리면 아래에 목록으로 나오고 문서 종류가 자동으로 정해집니다. 파일은 서버로 보내지 않고 휴대폰 안에서만 글자를 읽습니다.",
+      en: "Tap [Choose or photograph documents (multiple)] and pick photos or PDFs all at once — the front and back of your residence card and the judgment (or summary order / disposition notice). They appear in a list below and the document type is set automatically. Files are not sent to a server; the text is read only inside your phone.",
+      zh: "点击［选择·拍摄文件（可多个）］，一次选好照片或PDF：外国人登录证正面·背面、判决书（略式命令·处分结果通知书）。上传后会在下方列出，并自动判断文件种类。文件不会发送到服务器，只在手机里识别文字。",
+      ja: "［書類を選ぶ・撮影する（複数可）］を押して、写真やPDFをまとめて選びます。外国人登録証の表面・裏面、判決文（略式命令・処分結果通知書）を一緒にアップロードすると下に一覧が出て、文書の種類が自動で決まります。ファイルはサーバーに送らず、スマートフォンの中だけで文字を読み取ります。",
+      vi: "Bấm [Chọn / chụp giấy tờ (nhiều tệp)] rồi chọn cùng lúc ảnh hoặc PDF: mặt trước, mặt sau thẻ người nước ngoài và bản án (lệnh tóm tắt, thông báo kết quả xử lý). Danh sách hiện ra bên dưới và loại giấy tờ được xác định tự động. Tệp không gửi lên máy chủ, chữ chỉ được đọc ngay trong điện thoại.",
+    },
+    tip: {
+      ko: "글자가 잘 보이게 밝은 곳에서 찍으세요. 사진 1장에 1분쯤 걸릴 수 있습니다. 서류가 없으면 [서류 없이 직접 입력하기]를 누르면 됩니다.",
+      en: "Take photos in a bright place so the text is clear. Each photo can take about a minute. If you have no documents, tap [Enter details yourself without documents].",
+      zh: "请在明亮处拍摄，让文字清楚。每张照片可能需要约1分钟。没有文件时，点击［不上传文件，直接输入］即可。",
+      ja: "文字がはっきり見えるよう明るい場所で撮ってください。写真1枚に1分ほどかかることがあります。書類がなければ［書類なしで直接入力する］を押します。",
+      vi: "Chụp ở nơi đủ sáng để chữ rõ. Mỗi ảnh có thể mất khoảng 1 phút. Nếu không có giấy tờ, bấm [Tự nhập, không dùng giấy tờ].",
+    },
+    imgs: [
+      { shot: "02a-upload-btn", alt: {
+        ko: "2단계 화면: '갖고 있는 서류 먼저 올리기' 안내와 빨간 테두리로 표시한 [서류 고르기·찍기(여러 개)] 단추",
+        en: "Step 2 screen: the 'upload documents first' section with the [Choose or photograph documents (multiple)] button marked in red",
+        zh: "第2步画面：“先上传已有文件”说明，红框标出［选择·拍摄文件（可多个）］按钮",
+        ja: "ステップ2の画面：「手元の書類を先にアップロード」の案内と、赤枠の［書類を選ぶ・撮影する（複数可）］ボタン",
+        vi: "Màn hình bước 2: phần 'tải giấy tờ lên trước' và nút [Chọn / chụp giấy tờ (nhiều tệp)] có khung đỏ",
+      } },
+      { shot: "02b-files", alt: {
+        ko: "2단계 화면: 올린 파일 3개 목록 — 외국인등록증 앞면, 외국인등록증 뒷면(체류지), 판결문으로 문서 종류가 자동으로 정해진 모습",
+        en: "Step 2 screen: list of three uploaded files, automatically identified as residence card front, residence card back (address) and judgment",
+        zh: "第2步画面：已上传的3个文件列表，自动识别为外国人登录证正面、背面（居住地）和判决书",
+        ja: "ステップ2の画面：アップロードした3つのファイルの一覧。外国人登録証の表面・裏面（居住地）・判決文と自動で種類が決まった様子",
+        vi: "Màn hình bước 2: danh sách 3 tệp đã tải, tự nhận là mặt trước thẻ, mặt sau thẻ (nơi cư trú) và bản án",
+      } },
+    ],
+  },
+  {
+    id: "confirm",
+    title: { ko: "읽은 값마다 '맞음'을 고르고 [반영]을 누르세요", en: "Mark each value 'Correct' and tap [Apply]", zh: "逐项选择“正确”，然后点击［反映］", ja: "読み取った値ごとに「正しい」を選び、［反映］を押してください", vi: "Chọn 'Đúng' cho từng giá trị rồi bấm [Áp dụng]" },
+    desc: {
+      ko: "이름·국적·체류자격·체류지·관할 출입국 같은 값이 자동으로 읽혀 나옵니다. 항목마다 맞음·고침·버림 중 하나를 고르고, 맨 아래 [확인한 항목 반영하고 다음]을 누르면 다음 화면의 칸이 미리 채워집니다.",
+      en: "Values such as name, nationality, status of stay, address and the competent immigration office are read automatically. For each item choose Correct, Fix or Discard, then tap [Apply checked items and continue] at the bottom; the next screens are filled in for you.",
+      zh: "姓名、国籍、滞留资格、居住地、管辖出入境机关等会自动读取出来。每项选择“正确·修改·舍弃”之一，再点最下方［反映已确认的项目并进入下一步］，后面画面的栏位就会预先填好。",
+      ja: "氏名・国籍・在留資格・居住地・管轄の出入国官署などが自動で読み取られます。項目ごとに「正しい・修正・破棄」のどれかを選び、いちばん下の［確認した項目を反映して次へ］を押すと、次の画面の欄が先に埋まります。",
+      vi: "Tên, quốc tịch, tư cách lưu trú, nơi cư trú, cơ quan xuất nhập cảnh có thẩm quyền… được đọc tự động. Với mỗi mục chọn Đúng, Sửa hoặc Bỏ, rồi bấm [Áp dụng các mục đã kiểm tra và tiếp tục] ở dưới cùng; các ô ở màn hình sau sẽ được điền sẵn.",
+    },
+    tip: {
+      ko: "틀린 값은 [고침]을 눌러 바로 고치세요. 아무것도 고르지 않은 항목은 반영되지 않습니다.",
+      en: "If a value is wrong, choose [Fix] and correct it. Items you don't choose are not applied.",
+      zh: "值不对时，选［修改］直接改正。没有选择的项目不会被反映。",
+      ja: "間違った値は［修正］を選んでその場で直してください。何も選ばなかった項目は反映されません。",
+      vi: "Nếu giá trị sai, chọn [Sửa] và sửa ngay. Mục nào không chọn sẽ không được áp dụng.",
+    },
+    imgs: [
+      { shot: "03a-confirm", alt: {
+        ko: "3단계 화면: 외국인등록증에서 읽은 성명·국적·체류자격 등의 값과, 항목마다 '맞음'을 고른 선택 칸에 빨간 테두리(이름은 ○○○로 가림)",
+        en: "Step 3 screen: values read from the residence card (name, nationality, status of stay) with 'Correct' chosen for each item, marked in red (name hidden as ○○○)",
+        zh: "第3步画面：从外国人登录证读取的姓名·国籍·滞留资格等值，每项都选了“正确”，红框标出（姓名以○○○遮挡）",
+        ja: "ステップ3の画面：外国人登録証から読み取った氏名・国籍・在留資格などの値と、項目ごとに「正しい」を選んだ欄を赤枠で表示（氏名は○○○で伏せ字）",
+        vi: "Màn hình bước 3: giá trị đọc từ thẻ (tên, quốc tịch, tư cách lưu trú) với ô 'Đúng' được chọn cho từng mục, có khung đỏ (tên che bằng ○○○)",
+      } },
+      { shot: "03b-apply", alt: {
+        ko: "3단계 화면: 맨 아래 [확인한 항목 반영하고 다음] 단추에 빨간 테두리와 화살표",
+        en: "Step 3 screen: the [Apply checked items and continue] button at the bottom, marked with a red frame and arrow",
+        zh: "第3步画面：最下方［反映已确认的项目并进入下一步］按钮，红框和箭头标出",
+        ja: "ステップ3の画面：いちばん下の［確認した項目を反映して次へ］ボタンに赤枠と矢印",
+        vi: "Màn hình bước 3: nút [Áp dụng các mục đã kiểm tra và tiếp tục] ở dưới cùng, có khung đỏ và mũi tên",
+      } },
+    ],
+  },
+  {
+    id: "situation",
+    title: { ko: "지금 상황을 고르세요", en: "Choose your current situation", zh: "选择现在的情况", ja: "今の状況を選んでください", vi: "Chọn tình huống hiện tại" },
+    desc: {
+      ko: "출입국에서 받은 연락에 맞는 것을 하나 고릅니다(예: '출석 요구(출석 통지)를 받았어요'). 고른 뒤 화면 아래 [다음]을 누릅니다.",
+      en: "Choose the one that matches what you received from immigration (for example, 'I received a summons to appear'). Then tap [Next] at the bottom.",
+      zh: "选择与出入境机关联系相符的一项（例如“我收到了出席要求（出席通知）”），然后点击下方［下一步］。",
+      ja: "出入国当局から受けた連絡に合うものを1つ選びます（例：「出頭要求（出頭通知）を受けました」）。選んだら画面下の［次へ］を押します。",
+      vi: "Chọn mục đúng với liên lạc bạn nhận từ cơ quan xuất nhập cảnh (ví dụ 'Tôi đã nhận yêu cầu có mặt'). Sau đó bấm [Tiếp] ở dưới.",
+    },
+    tip: {
+      ko: "잘 모르겠으면 '잘 모르겠어요'를 고르세요. 처분서(결정서)를 받았다면 기한부터 확인하고 바로 상담을 받으세요.",
+      en: "If you're not sure, choose 'I'm not sure'. If you received a disposition (decision), check the deadline first and get advice right away.",
+      zh: "不确定时请选“我不太清楚”。如果收到了处分书（决定书），请先确认期限并立即咨询。",
+      ja: "よく分からなければ「よくわかりません」を選んでください。処分書（決定書）を受けた場合は、まず期限を確認してすぐに相談してください。",
+      vi: "Nếu không chắc, chọn 'Tôi không rõ'. Nếu đã nhận quyết định xử lý, hãy xem hạn trước và tư vấn ngay.",
+    },
+    imgs: [{ shot: "04-situation", alt: {
+      ko: "4단계 화면: '지금 어떤 상황인가요?' 선택지 5개 중 '출석 요구(출석 통지)를 받았어요'를 고른 칸에 빨간 테두리",
+      en: "Step 4 screen: 'What is your situation now?' with five choices; 'I received a summons to appear' is selected and marked in red",
+      zh: "第4步画面：“现在是什么情况？”5个选项中选中“我收到了出席要求（出席通知）”，红框标出",
+      ja: "ステップ4の画面：「今どんな状況ですか？」の5つの選択肢のうち「出頭要求（出頭通知）を受けました」を選んだ欄に赤枠",
+      vi: "Màn hình bước 4: câu hỏi tình huống hiện tại với 5 lựa chọn, mục 'đã nhận yêu cầu có mặt' được chọn và có khung đỏ",
+    } }],
+  },
+  {
+    id: "cases",
+    title: { ko: "사건 유형을 고르세요", en: "Choose the type of case", zh: "选择案件类型", ja: "事件の種類を選んでください", vi: "Chọn loại vụ việc" },
+    desc: {
+      ko: "해당하는 사건을 모두 체크합니다(예: 음주운전). 여러 개를 고를 수 있고, 체류기간 초과 같은 출입국·체류 위반도 함께 고를 수 있습니다.",
+      en: "Tick every case type that applies (in this example, drunk driving — 음주운전). You can choose several, including immigration violations such as overstaying.",
+      zh: "勾选所有相符的案件（例如酒后驾驶“음주운전”）。可以多选，也可以同时选择超期滞留等出入境·滞留违反。",
+      ja: "当てはまる事件をすべてチェックします（例：飲酒運転「음주운전」）。複数選べ、在留期間超過などの出入国・在留違反も一緒に選べます。",
+      vi: "Đánh dấu tất cả loại vụ việc phù hợp (ví dụ lái xe khi say rượu — 음주운전). Có thể chọn nhiều mục, kể cả vi phạm xuất nhập cảnh như quá hạn lưu trú.",
+    },
+    tip: {
+      ko: "죄명을 모르면 '죄명을 모르겠어요'를 고르세요. 여기 이름은 고르기 위한 분류라 공식 죄명과 다를 수 있습니다.",
+      en: "If you don't know the offense name, choose 'I don't know the offense name'. These names are only categories and may differ from the official charge.",
+      zh: "不知道罪名时，选“我不知道罪名”。这里的名称只是分类，可能与正式罪名不同。",
+      ja: "罪名が分からなければ「罪名がわかりません」を選んでください。ここの名前は選ぶための分類で、正式な罪名と違うことがあります。",
+      vi: "Nếu không biết tên tội, chọn 'Tôi không biết tội danh'. Các tên ở đây chỉ là phân loại, có thể khác tên tội chính thức.",
+    },
+    imgs: [{ shot: "05-cases", alt: {
+      ko: "5단계 화면: 사건 유형 목록의 '교통' 분류에서 '음주운전'을 체크한 칸에 빨간 테두리",
+      en: "Step 5 screen: in the case type list, 'drunk driving' (음주운전) under traffic is ticked and marked in red",
+      zh: "第5步画面：案件类型列表“交通”类中勾选“酒后驾驶（음주운전）”，红框标出",
+      ja: "ステップ5の画面：事件の種類一覧の「交通」で「飲酒運転（음주운전）」にチェックした欄に赤枠",
+      vi: "Màn hình bước 5: trong danh sách loại vụ việc, mục 'lái xe khi say rượu' (음주운전) thuộc nhóm giao thông được đánh dấu, có khung đỏ",
+    } }],
+  },
+  {
+    id: "answers",
+    title: { ko: "서류에서 채운 답에 [맞아요]를 누르고 질문에 답하세요", en: "Tap [Yes, that's right] on answers filled from your documents, then answer the questions", zh: "对从文件中填入的答案点［是的］，然后回答问题", ja: "書類から埋めた答えに［はい、合っています］を押し、質問に答えてください", vi: "Bấm [Đúng vậy] ở câu trả lời được điền từ giấy tờ, rồi trả lời các câu hỏi" },
+    desc: {
+      ko: "서류에서 읽어 채운 답에는 '서류에서 읽음' 표시가 붙습니다. 맞으면 [맞아요], 틀리면 직접 고칩니다. 이어서 사건별 질문, 이미 한 조치, 한국에 계속 있어야 하는 사정을 차례로 답하고 [다음]을 누릅니다.",
+      en: "Answers filled from your documents carry a 'read from document' label. Tap [Yes, that's right] if correct, or change it yourself. Then answer the case questions, what you have already done, and why you need to stay in Korea, tapping [Next] each time.",
+      zh: "从文件读取并填入的答案带有“从文件读取”标记。正确就点［是的］，不对就直接修改。接着依次回答案件问题、已采取的措施、需要继续留在韩国的理由，并点［下一步］。",
+      ja: "書類から読み取って埋めた答えには「書類から読み取り」の印が付きます。合っていれば［はい、合っています］、違えば自分で直します。続けて事件ごとの質問、すでにしたこと、韓国に残る必要がある事情に順に答え、［次へ］を押します。",
+      vi: "Câu trả lời điền từ giấy tờ có nhãn 'đọc từ giấy tờ'. Nếu đúng bấm [Đúng vậy], nếu sai thì tự sửa. Tiếp theo trả lời câu hỏi theo vụ việc, những việc đã làm và lý do cần ở lại Hàn Quốc, rồi bấm [Tiếp].",
+    },
+    tip: {
+      ko: "확인하지 않은 답이 남아 있으면 [다음]이 눌리지 않습니다. 하지 않은 일을 한 것처럼 적으면 오히려 불리할 수 있습니다.",
+      en: "[Next] stays disabled while an answer is unconfirmed. Writing that you did something you didn't can hurt you.",
+      zh: "还有未确认的答案时，［下一步］无法点击。把没做的事写成做过，反而可能不利。",
+      ja: "確認していない答えが残っていると［次へ］が押せません。していないことをしたように書くと、かえって不利になることがあります。",
+      vi: "Còn câu trả lời chưa xác nhận thì không bấm được [Tiếp]. Ghi những việc chưa làm như đã làm có thể gây bất lợi.",
+    },
+    imgs: [{ shot: "06-fromdoc", alt: {
+      ko: "6단계 화면: '판결문에서 읽음' 표시가 붙은 답과 [맞아요] 단추에 빨간 테두리",
+      en: "Step 6 screen: an answer labelled 'read from the judgment' and its [Yes, that's right] button, marked in red",
+      zh: "第6步画面：带有“从判决书读取”标记的答案和［是的］按钮，红框标出",
+      ja: "ステップ6の画面：「判決文から読み取り」の印が付いた答えと［はい、合っています］ボタンに赤枠",
+      vi: "Màn hình bước 6: câu trả lời có nhãn 'đọc từ bản án' và nút [Đúng vậy], có khung đỏ",
+    } }],
+  },
+  {
+    id: "result",
+    title: { ko: "결과 화면에서 [반성문 쓰기]로 가세요", en: "On the results screen, go to [Write a personal statement]", zh: "在结果画面进入［写反省书］", ja: "結果画面から［反省文を書く］へ進んでください", vi: "Ở màn hình kết quả, chọn [Viết bản tường trình hối lỗi]" },
+    desc: {
+      ko: "질문을 마치면 내 상황에 맞는 필요서류 목록이 준비됩니다. 목록 내용은 반성문·탄원서를 결제하면 한 묶음으로 열립니다. 화면 아래 '다음 단계'에서 [반성문 쓰기]를 누릅니다.",
+      en: "When you finish the questions, a document checklist for your situation is prepared. Its contents open as part of the bundle when you pay for a statement or petition letter. Under 'Next steps', tap [Write a personal statement].",
+      zh: "回答完问题后，会准备好适合您情况的所需材料清单。清单内容在支付反省书·请愿书后作为一个套餐打开。在下方“下一步”中点击［写反省书］。",
+      ja: "質問を終えると、状況に合った必要書類リストが準備されます。リストの中身は反省文・嘆願書の支払い後にひとまとめで開きます。画面下の「次のステップ」で［反省文を書く］を押します。",
+      vi: "Trả lời xong, danh sách giấy tờ phù hợp với bạn được chuẩn bị. Nội dung danh sách được mở cùng gói khi thanh toán bản tường trình hoặc đơn thỉnh nguyện. Ở mục 'Bước tiếp theo', bấm [Viết bản tường trình hối lỗi].",
+    },
+    tip: {
+      ko: "앞 단계의 답을 고치려면 [이전]을 누르세요. 입력한 내용은 이 기기(브라우저)에만 저장됩니다.",
+      en: "To change an earlier answer, tap [Back]. What you enter is saved only on this device (browser).",
+      zh: "要修改前面的答案，请点［上一步］。输入的内容只保存在本设备（浏览器）中。",
+      ja: "前の答えを直すには［前へ］を押してください。入力内容はこの端末（ブラウザ）にだけ保存されます。",
+      vi: "Muốn sửa câu trả lời trước, bấm [Trước]. Nội dung chỉ lưu trên thiết bị (trình duyệt) này.",
+    },
+    imgs: [{ shot: "07-result", alt: {
+      ko: "7단계 화면: '준비할 서류' 안내(결제하면 목록이 한 묶음으로 열림)와 아래 [반성문 쓰기] 단추에 빨간 테두리",
+      en: "Step 7 screen: the 'documents to prepare' notice (the list opens with the paid bundle) and the [Write a personal statement] button marked in red",
+      zh: "第7步画面：“需要准备的文件”说明（付款后清单作为套餐打开）和下方红框标出的［写反省书］按钮",
+      ja: "ステップ7の画面：「準備する書類」の案内（支払うとリストがひとまとめで開く）と、赤枠の［反省文を書く］ボタン",
+      vi: "Màn hình bước 7: thông báo 'giấy tờ cần chuẩn bị' (danh sách mở cùng gói đã thanh toán) và nút [Viết bản tường trình hối lỗi] có khung đỏ",
+    } }],
+  },
+  {
+    id: "statement",
+    title: { ko: "반성문 칸마다 내 사실을 적으세요 — [예시 넣기] 사용법", en: "Fill in each statement box with your own facts — using [Insert example]", zh: "在反省书每一栏写下自己的事实 —［插入示例］用法", ja: "反省文の欄ごとに自分の事実を書いてください —［例を入れる］の使い方", vi: "Điền sự thật của bạn vào từng ô bản tường trình — cách dùng [Chèn ví dụ]" },
+    desc: {
+      ko: "칸 아래 [작성 예시 보기]를 누르면 사건 유형별 예시 문장이 펼쳐집니다. 내 사건과 비슷한 예시의 [예시 넣기]를 누르면 칸에 들어가니, 날짜·장소·한 일을 내 실제 사실로 고칩니다.",
+      en: "Tap [See writing examples] under a box to see example sentences for each case type. Tap [Insert example] on the one closest to your case; it goes into the box, then change the dates, places and actions to your real facts.",
+      zh: "点击栏位下方［查看撰写示例］，会展开各案件类型的示例句。点与自己案件相近示例的［插入示例］，内容会填入栏位，再把日期·地点·做过的事改成自己的真实情况。",
+      ja: "欄の下の［作成例を見る］を押すと、事件の種類ごとの例文が開きます。自分の事件に近い例の［例を入れる］を押すと欄に入るので、日付・場所・したことを自分の実際の事実に直します。",
+      vi: "Bấm [Xem ví dụ cách viết] dưới ô để xem câu mẫu theo loại vụ việc. Bấm [Chèn ví dụ] ở mẫu gần với vụ của bạn; câu được đưa vào ô, rồi sửa ngày, nơi và việc đã làm thành sự thật của bạn.",
+    },
+    tip: {
+      ko: "예시 문장을 그대로 두면 '예시 문장이 그대로 남아 있습니다' 경고가 나옵니다. 꼭 본인의 실제 사실로 고치세요.",
+      en: "If you leave an example unchanged, you'll see a warning that the example text is still there. Always rewrite it with your real facts.",
+      zh: "示例句原样不改会出现“示例句仍原样保留”的提醒。请一定改成本人的真实情况。",
+      ja: "例文をそのままにすると「例文がそのまま残っています」という警告が出ます。必ずご自身の実際の事実に直してください。",
+      vi: "Để nguyên câu mẫu sẽ hiện cảnh báo 'câu mẫu vẫn còn nguyên'. Hãy luôn sửa thành sự thật của chính bạn.",
+    },
+    imgs: [
+      { shot: "08a-example", alt: {
+        ko: "8단계 화면: 반성문 첫 칸 아래 [작성 예시 보기]를 펼친 모습 — 음주운전 예시 문장과 [예시 넣기] 단추에 빨간 테두리",
+        en: "Step 8 screen: [See writing examples] opened under the first statement box — a drunk-driving example sentence with its [Insert example] button marked in red",
+        zh: "第8步画面：反省书第一栏下展开的［查看撰写示例］— 酒后驾驶示例句和红框标出的［插入示例］按钮",
+        ja: "ステップ8の画面：反省文の最初の欄の下で［作成例を見る］を開いた様子 — 飲酒運転の例文と赤枠の［例を入れる］ボタン",
+        vi: "Màn hình bước 8: mục [Xem ví dụ cách viết] mở dưới ô đầu tiên — câu mẫu lái xe khi say rượu và nút [Chèn ví dụ] có khung đỏ",
+      } },
+      { shot: "08b-filled", alt: {
+        ko: "8단계 화면: [예시 넣기]를 누른 뒤 예시 문장이 들어간 입력 칸에 빨간 테두리 — 이 문장을 내 사실로 고쳐 씀",
+        en: "Step 8 screen: after tapping [Insert example], the box now holds the example sentence (marked in red) — rewrite it with your own facts",
+        zh: "第8步画面：点击［插入示例］后，示例句已填入的栏位（红框）— 请改成自己的事实",
+        ja: "ステップ8の画面：［例を入れる］を押したあと例文が入った入力欄に赤枠 — この文を自分の事実に書き直す",
+        vi: "Màn hình bước 8: sau khi bấm [Chèn ví dụ], câu mẫu đã nằm trong ô (khung đỏ) — hãy sửa thành sự thật của bạn",
+      } },
+    ],
+  },
+  {
+    id: "order",
+    title: { ko: "몇 부 필요한지 고르고 주문하세요", en: "Choose how many copies you need and place the order", zh: "选择需要的份数并下单", ja: "必要な部数を選んで注文してください", vi: "Chọn số bản cần và đặt hàng" },
+    desc: {
+      ko: "반성문 화면의 '완성본 이용권'에서 반성문 1부를 체크하고, 탄원서는 써 줄 사람 수만큼 [+]로 고릅니다. 문서 1장 11,000원(부가세 포함)이며 필요서류 목록은 같은 묶음에 들어 있습니다. 입금자명(통장에 찍힐 이름)을 적고 [주문하고 입금 안내 받기]를 누릅니다.",
+      en: "In 'Final version pass' on the statement screen, tick 1 personal statement and use [+] to choose one petition letter per writer. Each document is 11,000 won (VAT included) and the document checklist is in the same bundle. Enter the depositor name (the name that will appear on the transfer) and tap [Order and get payment instructions].",
+      zh: "在反省书画面的“正式版使用券”中勾选反省书1份，请愿书用［+］按写信人数选择。每份文件11,000韩元（含增值税），所需材料清单包含在同一套餐中。填写汇款人姓名（转账时显示的名字），点击［下单并获取汇款说明］。",
+      ja: "反省文画面の「完成版の利用券」で反省文1部にチェックし、嘆願書は書いてくれる人の数だけ［+］で選びます。文書1枚11,000ウォン（付加価値税込み）で、必要書類リストは同じセットに入っています。入金者名（通帳に出る名前）を入力して［注文して入金案内を受け取る］を押します。",
+      vi: "Ở mục 'quyền dùng bản hoàn chỉnh' trên màn hình bản tường trình, đánh dấu 1 bản tường trình và dùng [+] chọn số đơn thỉnh nguyện theo số người viết. Mỗi văn bản 11.000 won (đã gồm VAT), danh sách giấy tờ nằm trong cùng gói. Nhập tên người chuyển khoản (tên hiện khi chuyển tiền) rồi bấm [Đặt hàng và nhận hướng dẫn chuyển khoản].",
+    },
+    tip: {
+      ko: "전화번호는 적지 않아도 됩니다. 탄원서가 모자라면 나중에 더 살 수 있습니다. 결제 전에도 질문과 초안 미리보기는 할 수 있습니다.",
+      en: "A phone number is optional. You can buy more petition letters later. You can answer questions and preview the draft before paying.",
+      zh: "电话号码可以不填。请愿书不够时以后还可以再买。付款前也可以回答问题、预览草稿。",
+      ja: "電話番号は入れなくても大丈夫です。嘆願書が足りなければ後から追加で買えます。支払い前でも質問への回答と下書きのプレビューはできます。",
+      vi: "Số điện thoại không bắt buộc. Thiếu đơn thỉnh nguyện có thể mua thêm sau. Trước khi thanh toán vẫn trả lời câu hỏi và xem bản nháp được.",
+    },
+    imgs: [{ shot: "09a-pay-form", alt: {
+      ko: "9단계 화면: '몇 부 작성할지 고르기' — 본인 반성문 1부 체크, 탄원서 부수 1, 합계 22,000원, 입금자명 칸과 [주문하고 입금 안내 받기] 단추에 빨간 테두리",
+      en: "Step 9 screen: 'choose how many' — 1 personal statement ticked, 1 petition letter, total 22,000 won, the depositor name box and the [Order and get payment instructions] button marked in red",
+      zh: "第9步画面：“选择份数”— 勾选本人反省书1份、请愿书1份、合计22,000韩元，汇款人姓名栏和［下单并获取汇款说明］按钮用红框标出",
+      ja: "ステップ9の画面：「部数を選ぶ」— 本人の反省文1部にチェック、嘆願書1部、合計22,000ウォン、入金者名の欄と［注文して入金案内を受け取る］ボタンに赤枠",
+      vi: "Màn hình bước 9: chọn số bản — đánh dấu 1 bản tường trình, 1 đơn thỉnh nguyện, tổng 22.000 won, ô tên người chuyển khoản và nút [Đặt hàng và nhận hướng dẫn chuyển khoản] có khung đỏ",
+    } }],
+  },
+  {
+    id: "deposit",
+    title: { ko: "입금 안내를 읽고 이름 뒤 숫자 4자리까지 붙여 입금하세요", en: "Read the payment instructions and transfer with the 4 digits after your name", zh: "阅读汇款说明，汇款人姓名后加上4位数字再汇款", ja: "入金案内を読み、名前の後ろに4桁の数字を付けて振り込んでください", vi: "Đọc hướng dẫn và chuyển khoản, thêm 4 chữ số sau tên" },
+    desc: {
+      ko: "주문하면 입금액·입금 계좌·입금자명이 나옵니다. 은행 앱에서 그 계좌로 입금액을 보내고, 보내는 사람 이름을 화면에 나온 입금자명(이름 뒤 숫자 4자리 포함, 예: ○○○3928) 그대로 적습니다.",
+      en: "After ordering you see the amount, the bank account and the depositor name. In your banking app, send the amount to that account and set the sender name exactly as shown — your name followed by the 4 digits (for example ○○○3928).",
+      zh: "下单后会显示汇款金额、收款账户和汇款人姓名。在银行App中向该账户汇款，汇款人姓名按画面显示填写（姓名后加4位数字，例如○○○3928）。",
+      ja: "注文すると入金額・振込口座・入金者名が表示されます。銀行アプリでその口座に入金額を送り、送金者名を画面の入金者名どおり（名前の後ろに4桁の数字、例：○○○3928）にします。",
+      vi: "Đặt hàng xong sẽ hiện số tiền, tài khoản nhận và tên người chuyển. Trong ứng dụng ngân hàng, chuyển đúng số tiền vào tài khoản đó và ghi tên người gửi đúng như trên màn hình (tên + 4 chữ số, ví dụ ○○○3928).",
+    },
+    tip: {
+      ko: "숫자 4자리를 빼면 자동 확인이 안 되거나 늦어집니다. 주문번호를 적어 두면 다른 기기에서도 주문을 불러올 수 있습니다.",
+      en: "Without the 4 digits, automatic confirmation may fail or be delayed. Note the order number so you can load the order on another device.",
+      zh: "漏掉4位数字会导致无法自动确认或延迟。记下订单号，在其他设备上也能调出订单。",
+      ja: "4桁の数字がないと自動確認ができないか遅れます。注文番号を控えておけば、別の端末でも注文を呼び出せます。",
+      vi: "Thiếu 4 chữ số thì xác nhận tự động có thể không chạy hoặc chậm. Ghi lại mã đơn để mở đơn trên thiết bị khác.",
+    },
+    imgs: [{ shot: "10-order", alt: {
+      ko: "10단계 화면: 주문 내역 — 입금액 22,000원, 입금 계좌와 [계좌번호 복사], 입금자명 ○○○3928(이름 뒤 숫자 4자리)에 빨간 테두리",
+      en: "Step 10 screen: the order — amount 22,000 won, bank account with [Copy account number], and the depositor name ○○○3928 (4 digits after the name) marked in red",
+      zh: "第10步画面：订单内容 — 汇款金额22,000韩元、收款账户和［复制账号］、汇款人姓名○○○3928（姓名后4位数字）用红框标出",
+      ja: "ステップ10の画面：注文内容 — 入金額22,000ウォン、振込口座と［口座番号をコピー］、入金者名○○○3928（名前の後ろの4桁）に赤枠",
+      vi: "Màn hình bước 10: đơn hàng — số tiền 22.000 won, tài khoản kèm nút [Sao chép số tài khoản], tên người chuyển ○○○3928 (4 chữ số sau tên) có khung đỏ",
+    } }],
+  },
+  {
+    id: "download",
+    title: { ko: "입금이 확인되면 완성본을 내려받으세요", en: "When payment is confirmed, download the final copy", zh: "确认到账后下载完成版", ja: "入金が確認されたら完成版をダウンロードしてください", vi: "Khi đã xác nhận chuyển khoản, tải bản hoàn chỉnh" },
+    desc: {
+      ko: "입금이 확인되면 같은 화면이 자동으로 열립니다(바로 보려면 [입금 확인]). 미리보기를 끝까지 읽고 '사실과 같음을 확인했습니다'에 체크한 뒤 [Word 내려받기] 또는 [PDF 내려받기]를 누릅니다.",
+      en: "Once payment is confirmed, the same screen opens automatically (tap [Check payment] to check now). Read the preview to the end, tick 'I have read the content myself and confirmed that it matches the facts', then tap [Download Word] or [Download PDF].",
+      zh: "确认到账后同一画面会自动打开（想立即查看请点［确认汇款］）。把预览读到最后，勾选“已确认与事实一致”，再点［下载Word］或［下载PDF］。",
+      ja: "入金が確認されると同じ画面が自動で開きます（すぐ見るには［入金確認］）。プレビューを最後まで読み、「事実と同じであることを確認しました」にチェックしてから［Wordでダウンロード］または［PDFでダウンロード］を押します。",
+      vi: "Khi đã xác nhận, cùng màn hình đó tự mở ra (muốn xem ngay bấm [Xác nhận chuyển khoản]). Đọc hết bản xem trước, đánh dấu 'đã xác nhận đúng với sự thật', rồi bấm [Tải về Word] hoặc [Tải về PDF].",
+    },
+    tip: {
+      ko: "완성본을 내려받은 부수는 환불되지 않습니다. 내려받기 전에 한 번 더 읽어 보세요. 외국어로 쓴 경우 ① 한국어 제출본과 ② 확인용 번역본을 따로 내려받습니다.",
+      en: "Copies you have downloaded cannot be refunded, so read once more before downloading. If you wrote in another language, you download ① the Korean copy to submit and ② the copy for checking separately.",
+      zh: "已下载的份数不能退款，下载前请再读一遍。用外语填写时，①韩文提交版和②确认用译本分别下载。",
+      ja: "完成版をダウンロードした部数は返金されません。ダウンロード前にもう一度読んでください。外国語で書いた場合は①韓国語の提出用と②確認用の訳を別々にダウンロードします。",
+      vi: "Bản đã tải về sẽ không được hoàn tiền, hãy đọc lại trước khi tải. Nếu viết bằng ngôn ngữ khác, bạn tải riêng ① bản tiếng Hàn để nộp và ② bản dịch để kiểm tra.",
+    },
+    imgs: [
+      { shot: "11a-paid", alt: {
+        ko: "11단계 화면: 입금 확인 뒤 주문 상태가 '결제 완료'로 바뀌고 반성문 이용권이 열린 모습",
+        en: "Step 11 screen: after payment is confirmed, the order status changes to paid and the statement pass is available",
+        zh: "第11步画面：确认到账后订单状态变为“已付款”，反省书使用券已开通",
+        ja: "ステップ11の画面：入金確認後、注文の状態が「支払い完了」に変わり反省文の利用券が使える様子",
+        vi: "Màn hình bước 11: sau khi xác nhận, trạng thái đơn chuyển sang đã thanh toán và quyền dùng bản tường trình được mở",
+      } },
+      { shot: "11b-download", alt: {
+        ko: "11단계 화면: '사실과 같음을 확인했습니다' 체크와 [Word 내려받기]·[PDF 내려받기] 단추에 빨간 테두리",
+        en: "Step 11 screen: the 'confirmed that it matches the facts' tick box and the [Download Word] and [Download PDF] buttons marked in red",
+        zh: "第11步画面：勾选“已确认与事实一致”，［下载Word］·［下载PDF］按钮用红框标出",
+        ja: "ステップ11の画面：「事実と同じであることを確認しました」のチェックと［Wordでダウンロード］・［PDFでダウンロード］ボタンに赤枠",
+        vi: "Màn hình bước 11: ô 'đã xác nhận đúng với sự thật' và các nút [Tải về Word], [Tải về PDF] có khung đỏ",
+      } },
+    ],
+  },
+  {
+    id: "signed",
+    title: { ko: "완성된 반성문을 출력해 서명하세요", en: "Print the finished statement and sign it", zh: "打印完成的反省书并签名", ja: "完成した反省文を印刷して署名してください", vi: "In bản tường trình hoàn chỉnh và ký tên" },
+    desc: {
+      ko: "내려받은 반성문은 아래와 같은 모양입니다. 출력한 뒤 마지막 쪽 서명란에 직접 서명합니다. 외국어로 쓴 경우 내 언어 확인용 번역본(왼쪽·위)도 함께 받지만, 출입국에는 한국어 제출본만 냅니다.",
+      en: "The statement you download looks like this. Print it and sign by hand in the signature block on the last page. If you wrote in another language you also get a copy in your language for checking, but submit only the Korean copy to immigration.",
+      zh: "下载的反省书就是下面的样子。打印后在最后一页签名栏亲笔签名。用中文填写时会同时收到中文确认用译本，但向出入境机关只提交韩文版。",
+      ja: "ダウンロードした反省文は下のような形です。印刷して最後のページの署名欄に自分で署名します。日本語で書いた場合は確認用の日本語訳も受け取れますが、出入国当局には韓国語の提出用だけを出します。",
+      vi: "Bản tường trình tải về trông như dưới đây. In ra và tự ký vào ô chữ ký ở trang cuối. Nếu viết bằng tiếng Việt bạn có thêm bản dịch tiếng Việt để kiểm tra, nhưng chỉ nộp bản tiếng Hàn cho cơ quan xuất nhập cảnh.",
+    },
+    tip: {
+      ko: "외국인등록번호 칸을 비워 두었다면 출력한 뒤 손으로 적습니다. 견본 문장은 가상의 사례이니 그대로 베끼지 마세요.",
+      en: "If you left the registration number blank, write it by hand after printing. The sample text is a fictional case — do not copy it.",
+      zh: "外国人登录号栏如果空着，打印后手写即可。样本句子是虚构案例，请不要照抄。",
+      ja: "外国人登録番号の欄を空けた場合は、印刷後に手書きします。見本の文章は架空の事例なので、そのまま写さないでください。",
+      vi: "Nếu để trống số đăng ký người nước ngoài, hãy viết tay sau khi in. Câu trong bản mẫu là tình huống giả định — đừng chép nguyên.",
+    },
+    imgs: [{ doc: "statement-dui" }],
+  },
+  {
+    id: "link",
+    title: { ko: "탄원서를 써 줄 사람에게 링크를 보내세요", en: "Send a link to each person who will write a petition letter", zh: "给写请愿书的人发送链接", ja: "嘆願書を書いてくれる人にリンクを送ってください", vi: "Gửi liên kết cho người sẽ viết đơn thỉnh nguyện" },
+    desc: {
+      ko: "[탄원서 요청] 화면에서 써 줄 사람의 관계(부모·배우자·직장동료 등)를 고르고 [링크 만들기]를 누릅니다. 만들어진 링크를 [링크 복사]해 문자나 메신저로 그 사람에게 보냅니다.",
+      en: "On the [Petition letter requests] screen, choose the writer's relationship to you (parent, spouse, co-worker and so on) and tap [Create link]. Tap [Copy link] and send it to that person by text or messenger.",
+      zh: "在［请愿书请求］画面选择写信人与您的关系（父母·配偶·同事等），点击［生成链接］。点［复制链接］，通过短信或聊天软件发给对方。",
+      ja: "［嘆願書の依頼］画面で書き手との関係（親・配偶者・職場の同僚など）を選び、［リンクを作成］を押します。できたリンクを［リンクをコピー］して、メッセージやメッセンジャーでその人に送ります。",
+      vi: "Ở màn hình [Yêu cầu đơn thỉnh nguyện], chọn quan hệ của người viết (cha mẹ, vợ/chồng, đồng nghiệp…) rồi bấm [Tạo liên kết]. Bấm [Sao chép liên kết] và gửi cho người đó qua tin nhắn hoặc ứng dụng chat.",
+    },
+    tip: {
+      ko: "링크 1개에 탄원서 1부를 씁니다. 작성 전에 링크를 폐기하면 1부가 돌아옵니다. 링크는 한 사람에게만 보내세요.",
+      en: "Each link uses one petition letter. If you cancel a link before it is written, you get that copy back. Send each link to one person only.",
+      zh: "1个链接使用1份请愿书。对方撰写前作废链接，会退回1份。每个链接只发给一个人。",
+      ja: "リンク1つで嘆願書1部を使います。書かれる前にリンクを破棄すると1部戻ります。リンクは1人にだけ送ってください。",
+      vi: "Mỗi liên kết dùng 1 đơn thỉnh nguyện. Hủy liên kết trước khi người kia viết thì được trả lại 1 bản. Mỗi liên kết chỉ gửi cho một người.",
+    },
+    imgs: [
+      { shot: "12a-create", alt: {
+        ko: "13단계 화면: 탄원서 요청 화면의 '링크 만들기' 부분과 [링크 만들기] 단추에 빨간 테두리",
+        en: "Step 13 screen: the 'create link' part of the petition request screen with the [Create link] button marked in red",
+        zh: "第13步画面：请愿书请求画面的“生成链接”部分和红框标出的［生成链接］按钮",
+        ja: "ステップ13の画面：嘆願書の依頼画面の「リンクを作成」部分と赤枠の［リンクを作成］ボタン",
+        vi: "Màn hình bước 13: phần tạo liên kết trên màn hình yêu cầu đơn thỉnh nguyện, nút [Tạo liên kết] có khung đỏ",
+      } },
+      { shot: "12b-link", alt: {
+        ko: "13단계 화면: '보낸 링크'에 만들어진 부모용 링크와 [링크 복사] 단추에 빨간 테두리(링크 주소는 견본으로 바꿈)",
+        en: "Step 13 screen: the new link for a parent under 'sent links' and the [Copy link] button marked in red (link address replaced with a sample)",
+        zh: "第13步画面：“已发送的链接”中生成的父母用链接和红框标出的［复制链接］按钮（链接地址已换成样本）",
+        ja: "ステップ13の画面：「送ったリンク」にできた親向けリンクと赤枠の［リンクをコピー］ボタン（リンクのアドレスは見本に置き換え）",
+        vi: "Màn hình bước 13: liên kết cho cha mẹ trong mục 'liên kết đã gửi' và nút [Sao chép liên kết] có khung đỏ (địa chỉ đã thay bằng mẫu)",
+      } },
+    ],
+  },
+  {
+    id: "writer",
+    title: { ko: "탄원인이 링크를 열어 답하고 [신청인에게 보내기]를 누릅니다", en: "The writer opens the link, answers and taps [Send to the applicant]", zh: "写信人打开链接作答，并点击［发送给申请人］", ja: "嘆願人がリンクを開いて答え、［申請人に送る］を押します", vi: "Người viết mở liên kết, trả lời và bấm [Gửi cho người nộp đơn]" },
+    desc: {
+      ko: "링크를 받은 사람은 휴대폰에서 자기 언어를 골라 질문에 답합니다([작성 예시 보기]·[예시 넣기] 사용 가능). 다 쓰면 미리보기를 읽고 '직접 읽고 사실과 같음을 확인했습니다'에 체크한 뒤 [신청인에게 보내기]를 누릅니다.",
+      en: "The person who receives the link chooses their own language on their phone and answers the questions ([See writing examples] and [Insert example] work here too). When done, they read the preview, tick 'I have read it myself and confirmed that it matches the facts' and tap [Send to the applicant].",
+      zh: "收到链接的人在手机上选择自己的语言并回答问题（同样可以用［查看撰写示例］·［插入示例］）。写完后阅读预览，勾选“已亲自阅读并确认与事实一致”，再点［发送给申请人］。",
+      ja: "リンクを受け取った人はスマートフォンで自分の言語を選び、質問に答えます（［作成例を見る］・［例を入れる］も使えます）。書き終えたらプレビューを読み、「自分で読み、事実と同じであることを確認しました」にチェックして［申請人に送る］を押します。",
+      vi: "Người nhận liên kết chọn ngôn ngữ của mình trên điện thoại và trả lời câu hỏi (cũng dùng được [Xem ví dụ cách viết] và [Chèn ví dụ]). Viết xong, đọc bản xem trước, đánh dấu 'đã tự đọc và xác nhận đúng với sự thật' rồi bấm [Gửi cho người nộp đơn].",
+    },
+    tip: {
+      ko: "탄원인은 신청인의 반성문이나 다른 사람의 답을 볼 수 없습니다. 직접 본 사실과 전해 들은 사실을 나눠 적도록 미리 알려 주세요.",
+      en: "The writer cannot see your statement or anyone else's answers. Tell them beforehand to separate what they saw themselves from what they heard.",
+      zh: "写信人看不到申请人的反省书或其他人的回答。请事先告诉对方，把亲眼所见和听说的事情分开写。",
+      ja: "嘆願人は申請人の反省文や他の人の答えを見られません。自分で見たことと聞いたことを分けて書くよう、前もって伝えてください。",
+      vi: "Người viết không xem được bản tường trình của bạn hay câu trả lời của người khác. Hãy dặn trước họ ghi riêng điều tận mắt thấy và điều nghe kể lại.",
+    },
+    imgs: [
+      { shot: "13b-write-q", alt: {
+        ko: "14단계 화면: 탄원인이 보는 '탄원서 작성' 질문 화면 — 첫 질문 칸에 빨간 테두리",
+        en: "Step 14 screen: the petition writing screen the writer sees — the first question box marked in red",
+        zh: "第14步画面：写信人看到的“撰写请愿书”问题画面 — 第一个问题栏用红框标出",
+        ja: "ステップ14の画面：嘆願人が見る「嘆願書の作成」質問画面 — 最初の質問欄に赤枠",
+        vi: "Màn hình bước 14: màn hình viết đơn thỉnh nguyện người viết nhìn thấy — ô câu hỏi đầu tiên có khung đỏ",
+      } },
+      { shot: "13c-share", alt: {
+        ko: "14단계 화면: '직접 읽고 사실과 같음을 확인했습니다' 체크와 [신청인에게 보내기] 단추에 빨간 테두리",
+        en: "Step 14 screen: the 'confirmed that it matches the facts' tick box and the [Send to the applicant] button marked in red",
+        zh: "第14步画面：勾选“已确认与事实一致”和红框标出的［发送给申请人］按钮",
+        ja: "ステップ14の画面：「事実と同じであることを確認しました」のチェックと赤枠の［申請人に送る］ボタン",
+        vi: "Màn hình bước 14: ô 'đã xác nhận đúng với sự thật' và nút [Gửi cho người nộp đơn] có khung đỏ",
+      } },
+    ],
+  },
+  {
+    id: "receive",
+    title: { ko: "도착한 탄원서를 열어 내려받으세요", en: "Open the petition letter you received and download it", zh: "打开收到的请愿书并下载", ja: "届いた嘆願書を開いてダウンロードしてください", vi: "Mở đơn thỉnh nguyện đã nhận và tải về" },
+    desc: {
+      ko: "탄원서가 도착하면 [탄원서 요청] 화면 '보낸 링크'에 [공유된 탄원서 보기]가 생깁니다(안 보이면 [상태 새로고침]). 열어서 Word·PDF로 내려받고, 출력한 탄원서에 탄원인이 직접 서명하게 합니다. 완성된 탄원서는 아래와 같은 모양입니다.",
+      en: "When a letter arrives, [View shared petition letter] appears under 'sent links' on the [Petition letter requests] screen (tap [Refresh status] if you don't see it). Open it, download Word or PDF, print it and have the writer sign it by hand. A finished petition letter looks like this.",
+      zh: "请愿书送达后，［请愿书请求］画面的“已发送的链接”里会出现［查看共享的请愿书］（看不到时点［刷新状态］）。打开后下载Word·PDF，打印并请写信人亲笔签名。完成的请愿书就是下面的样子。",
+      ja: "嘆願書が届くと、［嘆願書の依頼］画面の「送ったリンク」に［共有された嘆願書を見る］が出ます（見えなければ［状態を更新］）。開いてWord・PDFでダウンロードし、印刷した嘆願書に嘆願人が自分で署名します。完成した嘆願書は下のような形です。",
+      vi: "Khi đơn đến, nút [Xem đơn thỉnh nguyện được chia sẻ] hiện trong mục 'liên kết đã gửi' của màn hình [Yêu cầu đơn thỉnh nguyện] (không thấy thì bấm [Làm mới trạng thái]). Mở ra, tải Word hoặc PDF, in và nhờ người viết tự ký. Đơn hoàn chỉnh trông như dưới đây.",
+    },
+    tip: {
+      ko: "내려받은 뒤 서버에 남은 사본은 [서버 사본 바로 지우기]로 지울 수 있습니다(지우지 않아도 14일 뒤 자동 삭제).",
+      en: "After downloading you can delete the server copy with [Delete server copy now] (it is deleted automatically after 14 days anyway).",
+      zh: "下载后可用［立即删除服务器副本］删除服务器上的副本（不删除也会在14天后自动删除）。",
+      ja: "ダウンロード後、サーバーに残った写しは［サーバーのコピーをすぐに消去］で消せます（消さなくても14日後に自動で削除）。",
+      vi: "Tải xong có thể xóa bản trên máy chủ bằng nút [Xóa ngay bản sao trên máy chủ] (không xóa thì cũng tự xóa sau 14 ngày).",
+    },
+    imgs: [
+      { shot: "14a-view", alt: {
+        ko: "15단계 화면: '보낸 링크'에서 상태가 '공유됨'으로 바뀐 링크와 [공유된 탄원서 보기] 단추에 빨간 테두리",
+        en: "Step 15 screen: a link whose status changed to shared under 'sent links' and the [View shared petition letter] button marked in red",
+        zh: "第15步画面：“已发送的链接”中状态变为“已共享”的链接和红框标出的［查看共享的请愿书］按钮",
+        ja: "ステップ15の画面：「送ったリンク」で状態が「共有済み」になったリンクと赤枠の［共有された嘆願書を見る］ボタン",
+        vi: "Màn hình bước 15: liên kết đã chuyển sang trạng thái đã chia sẻ và nút [Xem đơn thỉnh nguyện được chia sẻ] có khung đỏ",
+      } },
+      { shot: "14b-pet-dl", alt: {
+        ko: "15단계 화면: 받은 탄원서의 [Word 내려받기]·[PDF 내려받기] 단추에 빨간 테두리",
+        en: "Step 15 screen: the [Download Word] and [Download PDF] buttons for the received petition letter, marked in red",
+        zh: "第15步画面：收到的请愿书的［下载Word］·［下载PDF］按钮用红框标出",
+        ja: "ステップ15の画面：届いた嘆願書の［Wordでダウンロード］・［PDFでダウンロード］ボタンに赤枠",
+        vi: "Màn hình bước 15: các nút [Tải về Word], [Tải về PDF] của đơn thỉnh nguyện đã nhận, có khung đỏ",
+      } },
+      { doc: "petition-parent" },
+    ],
+  },
+  {
+    id: "submit",
+    title: { ko: "필요서류 목록 순서대로 챙겨 제출하세요", en: "Gather everything in the order of the document checklist and submit", zh: "按所需材料清单顺序准备好并提交", ja: "必要書類リストの順にそろえて提出してください", vi: "Chuẩn bị theo thứ tự danh sách giấy tờ rồi nộp" },
+    desc: {
+      ko: "결제한 묶음에 들어 있는 필요서류 목록(Word·PDF)을 내려받아, 목록에 적힌 서류를 하나씩 준비합니다. 서명한 반성문·탄원서와 목록의 서류를 함께 챙겨, 통지서에 적힌 날짜와 방법대로 관할 출입국에 냅니다.",
+      en: "Download the document checklist (Word or PDF) in your paid bundle and prepare the documents on it one by one. Take the signed statement and petition letters together with those documents, and submit them to the competent immigration office on the date and in the way stated in your notice.",
+      zh: "下载已付款套餐中的所需材料清单（Word·PDF），逐一准备清单上的文件。把签好名的反省书·请愿书和清单上的文件一起带上，按通知书上写的日期和方式提交给管辖出入境机关。",
+      ja: "支払ったセットに入っている必要書類リスト（Word・PDF）をダウンロードし、リストの書類を1つずつ用意します。署名した反省文・嘆願書とリストの書類を一緒にそろえ、通知書に書かれた日付と方法で管轄の出入国官署に出します。",
+      vi: "Tải danh sách giấy tờ (Word hoặc PDF) trong gói đã thanh toán và chuẩn bị lần lượt từng giấy tờ. Mang bản tường trình, đơn thỉnh nguyện đã ký cùng các giấy tờ đó, nộp cho cơ quan xuất nhập cảnh có thẩm quyền theo ngày và cách ghi trong thông báo.",
+    },
+    tip: {
+      ko: "통지서에서 요구한 서류가 가장 먼저입니다. 이 도구는 출입국에 자동으로 제출하지 않습니다. 제출 방법·기한이 헷갈리면 상담을 받으세요.",
+      en: "Documents requested in the notice come first. This tool does not submit anything to immigration for you. If the method or deadline is unclear, get advice.",
+      zh: "通知书要求的文件最优先。本工具不会自动向出入境机关提交。对提交方式·期限不清楚时，请咨询。",
+      ja: "通知書で求められた書類がいちばん先です。このツールは出入国当局に自動で提出しません。提出方法や期限が分かりにくければ相談してください。",
+      vi: "Giấy tờ được yêu cầu trong thông báo là ưu tiên số một. Công cụ này không tự nộp cho cơ quan xuất nhập cảnh. Nếu chưa rõ cách nộp hay thời hạn, hãy tư vấn.",
+    },
+    imgs: [
+      { shot: "11c-checklist", alt: {
+        ko: "16단계 화면: 결제한 묶음에 함께 들어 있는 '내 상황 필요서류 목록' 내려받기 부분에 빨간 테두리",
+        en: "Step 16 screen: the 'document checklist for my situation' download part included in the paid bundle, marked in red",
+        zh: "第16步画面：已付款套餐中附带的“我的情况所需材料清单”下载部分，红框标出",
+        ja: "ステップ16の画面：支払ったセットに入っている「自分の状況の必要書類リスト」のダウンロード部分に赤枠",
+        vi: "Màn hình bước 16: phần tải 'danh sách giấy tờ theo tình huống của tôi' kèm trong gói đã thanh toán, có khung đỏ",
+      } },
+      { doc: "checklist-dui" },
+    ],
+  },
+];

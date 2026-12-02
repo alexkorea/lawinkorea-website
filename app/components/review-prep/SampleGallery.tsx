@@ -1,96 +1,66 @@
-"use client";
-// LAW-SAMPLE-1202(보스 msg 9100·9103) — '완성 견본' 갤러리: 썸네일 → 누르면 크게(<dialog>), 모바일은 옆으로 넘기기(scroll-snap).
-//  variant="all": 견본 5종 전체(도구 첫 화면·/review-prep/samples) · variant="one": 견본 1장(반성문·탄원서 화면 상단) + 모음 쪽 링크
-//  외국어 화면은 '확인용 번역본 + 한국어 제출본'을 나란히. 서버 렌더 가능(쪽 /review-prep/samples 는 색인 대상) — i18n.ts 를 쓰지 않는다.
-import { useCallback, useEffect, useRef, useState } from "react";
-import { SAMPLE_IDS, S_TITLE, su, slidesOf, thumbOf, altOf, TH_W, TH_H, IMG_W, IMG_H, type SampleId, type SLang, type Slide } from "./samples-data";
+// LAW-SAMPLE-1202(보스 msg 9100·9103) — '완성 견본' 표시.
+// LAW-WALK-1202(보스 msg 9108): 썸네일·팝업 금지 → 처음부터 원본 크기(모바일 화면 폭 100%, PC 최대 800px)로 펼쳐서 보여 준다.
+//  · BigDoc: 견본 한 종을 큰 그림으로(외국어는 '확인용 번역본' → '한국어 제출본' 순서로 세로로 이어서). pages 미지정이면 첫 쪽만.
+//  · SampleGallery variant="all": 도구 첫 화면 — 반성문 견본 첫 쪽 + 견본 모두 보기·신청 방법 연결
+//    variant="one": 반성문·탄원서 화면 상단 — 그 견본 첫 쪽 + '완성까지 미리 보기 →'
+//    variant="docs": /review-prep/samples 맨 아래 '견본 문서 모아 보기' — 5종 전 쪽
+//  · WalkCta: 도구 첫 화면 맨 위 '처음이세요? 신청 방법 보기' 단추
+//  서버 렌더(/review-prep/samples)와 도구 화면(클라이언트)이 함께 쓴다 — i18n.ts 를 쓰지 않는다. 상태·스크립트 없음.
+import { SAMPLE_IDS, S_TITLE, PAGES, su, altOf, IMG_W, IMG_H, DIR, type SampleId, type SLang } from "./samples-data";
 import "./samples.css";
 
-export default function SampleGallery({ lang, variant = "all", only, heading = true, headingLevel = 2 }: { lang: SLang; variant?: "all" | "one"; only?: SampleId; heading?: boolean; headingLevel?: 2 | 3 }) {
-  const ids: SampleId[] = variant === "one" && only ? [only] : SAMPLE_IDS;
-  const slides: Slide[] = ids.flatMap((id) => slidesOf(id, lang));
-  const dlg = useRef<HTMLDialogElement>(null);
-  const track = useRef<HTMLDivElement>(null);
-  const [cur, setCur] = useState(0);
-  const [open, setOpen] = useState(false);
+const WALK = (l: SLang) => `/${l}/review-prep/samples`;
+
+export function BigDoc({ id, lang, pages, eager = false, titled = true }: { id: SampleId; lang: SLang; pages?: number[]; eager?: boolean; titled?: boolean }) {
   const foreign = lang !== "ko";
+  const ps = pages || [1];
+  const one = (l: SLang, p: number, which: "tr" | "kr") => (
+    <figure className="rp-big-page" data-src={`${DIR}/${id}.${l}.p${p}.webp`}>
+      <figcaption className={`rp-big-tag ${which}`}>{foreign ? su(which, lang) : ""}{foreign && PAGES[id] > 1 ? " · " : ""}{PAGES[id] > 1 ? su("page", lang, p) : ""}<span className="rp-big-badge">{su("badge", lang)}</span></figcaption>
+      <img src={`${DIR}/${id}.${l}.p${p}.webp`} width={IMG_W} height={IMG_H} loading={eager ? "eager" : "lazy"} decoding="async" alt={`${altOf(id, lang, which)}${PAGES[id] > 1 ? `, ${su("page", lang, p)}` : ""}`} />
+    </figure>
+  );
+  return (
+    <div className="rp-big" data-rp="big-doc" data-sample={id}>
+      {titled && <p className="rp-big-title">{S_TITLE[id][lang]}</p>}
+      {ps.map((p) => (
+        <div key={p} className={foreign ? "rp-big-pair" : "rp-big-single"}>
+          {foreign && one(lang, p, "tr")}
+          {one("ko", p, "kr")}
+        </div>
+      ))}
+    </div>
+  );
+}
 
-  const go = useCallback((i: number, smooth = true) => {
-    const tr = track.current;
-    if (!tr) return;
-    const el = tr.children[Math.max(0, Math.min(slides.length - 1, i))] as HTMLElement | undefined;
-    if (el) tr.scrollTo({ left: el.offsetLeft - tr.offsetLeft, behavior: smooth ? "smooth" : "auto" });
-  }, [slides.length]);
-  const show = (i: number) => {
-    dlg.current?.showModal();
-    setOpen(true);
-    setCur(i);
-    requestAnimationFrame(() => go(i, false));
-  };
-  // 넘긴 위치 → 지금 쪽 번호
-  useEffect(() => {
-    const tr = track.current;
-    if (!tr || !open) return;
-    const on = () => { const w = (tr.children[0] as HTMLElement | undefined)?.offsetWidth || 1; setCur(Math.round(tr.scrollLeft / w)); };
-    tr.addEventListener("scroll", on, { passive: true });
-    return () => tr.removeEventListener("scroll", on);
-  }, [open]);
-  const step = (d: number) => {
-    const tr = track.current;
-    const w = (tr?.children[0] as HTMLElement | undefined)?.offsetWidth || 1;
-    const per = tr ? Math.max(1, Math.round(tr.clientWidth / w)) : 1; // 넓은 화면은 두 장씩
-    go(cur + d * per);
-  };
-  const onKey = (e: React.KeyboardEvent) => { if (e.key === "ArrowRight") { e.preventDefault(); step(1); } if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); } };
-  const firstOf = (id: SampleId) => slides.findIndex((s) => s.id === id);
-  const H = headingLevel === 3 ? "h3" : "h2";
+export function WalkCta({ lang }: { lang: SLang }) {
+  return (
+    <a className="rp-walk-cta" href={WALK(lang)} data-rp="walk-cta">
+      <b>{su("walk", lang)}</b>
+      <span>{su("walkSub", lang)}</span>
+    </a>
+  );
+}
 
+export default function SampleGallery({ lang, variant = "all", only, heading = true }: { lang: SLang; variant?: "all" | "one" | "docs"; only?: SampleId; heading?: boolean; headingLevel?: 2 | 3 }) {
+  const foreign = lang !== "ko";
+  if (variant === "docs") {
+    return (
+      <section className="rp-smp rp-smp-docs" data-rp="samples" data-variant="docs" id="docs" aria-label={su("heading", lang)}>
+        {SAMPLE_IDS.map((id) => <BigDoc key={id} id={id} lang={lang} pages={Array.from({ length: PAGES[id] }, (_, i) => i + 1)} />)}
+      </section>
+    );
+  }
+  const id: SampleId = variant === "one" && only ? only : "statement-dui";
   return (
     <section className={`rp-smp rp-smp-${variant}`} data-rp="samples" data-variant={variant} aria-label={su("heading", lang)}>
-      {heading && (variant === "all" ? <H className="rp-smp-h">{su("heading", lang)}</H> : <p className="rp-smp-h">{su("one", lang)}</p>)}
-      {heading && variant === "all" && <p className="rp-smp-lead">{su("lead", lang)}{foreign ? " " + su("pair", lang) : ""}</p>}
-      <ul className="rp-smp-grid">
-        {ids.map((id) => (
-          <li key={id} className="rp-smp-card" data-sample={id}>
-            <button type="button" className="rp-smp-open" onClick={() => show(firstOf(id))} aria-label={`${S_TITLE[id][lang]} — ${su("open", lang)}`} data-rp="sample-open">
-              <span className={foreign ? "rp-smp-pair" : "rp-smp-single"}>
-                {foreign && (
-                  <span className="rp-smp-th">
-                    <img src={thumbOf(id, lang)} width={TH_W} height={TH_H} loading="lazy" decoding="async" alt={altOf(id, lang, "tr")} />
-                    <span className="rp-smp-tag">{su("tr", lang)}</span>
-                  </span>
-                )}
-                <span className="rp-smp-th">
-                  <img src={thumbOf(id, "ko")} width={TH_W} height={TH_H} loading="lazy" decoding="async" alt={altOf(id, lang, "kr")} />
-                  {foreign && <span className="rp-smp-tag kr">{su("kr", lang)}</span>}
-                </span>
-                <span className="rp-smp-badge" aria-hidden="true">{su("badge", lang)}</span>
-              </span>
-              <span className="rp-smp-cap">{S_TITLE[id][lang]}<span className="rp-smp-more">{su("open", lang)}</span></span>
-            </button>
-          </li>
-        ))}
-      </ul>
-      {variant === "one" && <p className="rp-smp-all"><a href={`/${lang}/review-prep/samples`} data-rp="samples-link">{su("all", lang)} →</a></p>}
-
-      <dialog ref={dlg} className="rp-smp-dlg" data-rp="sample-dialog" aria-label={su("heading", lang)} onClose={() => setOpen(false)} onKeyDown={onKey}
-        onClick={(e) => { if (e.target === dlg.current) dlg.current?.close(); }}>
-        <div className="rp-smp-bar">
-          <span className="rp-smp-count" aria-live="polite">{Math.min(cur + 1, slides.length)} / {slides.length}</span>
-          <span className="rp-smp-hint">{su("swipe", lang)}</span>
-          <button type="button" className="rp-smp-x" onClick={() => dlg.current?.close()} data-rp="sample-close">{su("close", lang)} ✕</button>
-        </div>
-        <div className="rp-smp-track" ref={track} data-rp="sample-track">
-          {slides.map((s, i) => (
-            <figure key={s.src + i} className="rp-smp-slide" data-src={s.src}>
-              {open && Math.abs(i - cur) <= 3 ? <img src={s.src} width={IMG_W} height={IMG_H} alt={s.alt} decoding="async" /> : <span className="rp-smp-ph" aria-hidden="true" />}
-              <figcaption>{s.cap}</figcaption>
-            </figure>
-          ))}
-        </div>
-        <button type="button" className="rp-smp-nav prev" onClick={() => step(-1)} disabled={cur <= 0} aria-label={su("prev", lang)} data-rp="sample-prev">‹</button>
-        <button type="button" className="rp-smp-nav next" onClick={() => step(1)} disabled={cur >= slides.length - 1} aria-label={su("next", lang)} data-rp="sample-next">›</button>
-      </dialog>
+      {heading && <p className="rp-smp-h">{variant === "all" ? su("heading", lang) : su("one", lang)}</p>}
+      {heading && variant === "all" && <p className="rp-smp-lead">{su("lead", lang)}{foreign ? " " + su("pairV", lang) : ""}</p>}
+      <p className="rp-smp-all">
+        <a href={WALK(lang)} data-rp="walk-link">{su("preview", lang)}</a>
+        <a href={`${WALK(lang)}#docs-h`} data-rp="samples-link">{su("allDocs", lang)}</a>
+      </p>
+      <BigDoc id={id} lang={lang} />
     </section>
   );
 }

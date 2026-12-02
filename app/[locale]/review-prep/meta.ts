@@ -34,11 +34,11 @@ const T: Record<Page, Record<RpLocale, [string, string]>> = {
   },
   // LAW-SAMPLE-1202(보스 9100·9103): 완성 견본 모음 — 색인 허용(홍보 링크용)
   samples: {
-    ko: ["사범심사 반성문·탄원서 완성 견본", "사범심사 준비 도구로 완성한 반성문(음주운전·체류기간 초과), 탄원서(직장동료·부모), 필요서류 목록 견본을 그림으로 확인하세요. 가상의 사례입니다."],
-    en: ["Finished Samples — Statements & Petitions for the Immigration Offense Review", "Finished samples from the review prep tool: statements (drunk driving, overstay), petition letters (co-worker, parent) and a document checklist. Fictional."],
-    zh: ["出入境违法审查 反省书·请愿书 完成样本", "查看用准备工具完成的反省书（酒后驾驶·超期滞留）、请愿书（同事·父母）和所需材料清单样本，中文译本与韩文提交版并列。均为虚构案例。"],
-    ja: ["出入国違反審査 反省文・嘆願書の完成見本", "準備ツールで作成した反省文（飲酒運転・在留期間超過）、嘆願書（同僚・親）、必要書類リストの見本を画像で確認できます。日本語訳と韓国語の提出用を並べて表示。架空の事例です。"],
-    vi: ["Bản mẫu hoàn chỉnh — tường trình và đơn thỉnh nguyện (사범심사)", "Bản mẫu làm bằng công cụ: bản tường trình (lái xe khi say rượu, quá hạn lưu trú), đơn thỉnh nguyện (đồng nghiệp, cha mẹ), danh sách giấy tờ. Ví dụ giả định."],
+    ko: ["사범심사 반성문·탄원서 신청 방법(따라하기)", "사범심사 준비 도구 신청 방법을 실제 화면 16단계로 안내합니다. 서류 올리기, 반성문 쓰기, 입금, 탄원서 요청, 완성 문서 견본까지 순서대로 따라 하세요."],
+    en: ["How to Apply — Statements & Petition Letters for the Immigration Offense Review", "Step-by-step guide with 16 real screens: upload documents, write your statement, pay, request petition letters and see finished sample documents."],
+    zh: ["违法审查 反省书·请愿书 申请方法（跟着做）", "用16步真实画面说明违法审查准备工具的申请方法：上传文件、撰写反省书、汇款、请求请愿书，以及完成文件样本。"],
+    ja: ["違反審査 反省文・嘆願書の申込み方法（手順どおりに）", "違反審査準備ツールの申込み方法を実際の画面16ステップで案内します。書類のアップロード、反省文の作成、入金、嘆願書の依頼、完成文書の見本まで。"],
+    vi: ["Cách đăng ký — bản tường trình và đơn thỉnh nguyện (사범심사)", "Hướng dẫn 16 bước bằng màn hình thật: tải giấy tờ, viết bản tường trình, chuyển khoản, nhờ viết đơn thỉnh nguyện và xem văn bản mẫu hoàn chỉnh."],
   },
   write: {
     ko: ["탄원서 작성", "요청받은 탄원서를 작성하고 확인해 신청인에게 공유합니다."],

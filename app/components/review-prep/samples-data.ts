@@ -9,7 +9,7 @@ export type SampleId = "statement-dui" | "statement-overstay" | "petition-cowork
 type L5 = Record<SLang, string>;
 
 /** 쪽 수(한국어 제출본·번역본). 필요서류 목록은 첫 쪽만 */
-const PAGES: Record<SampleId, number> = { "statement-dui": 2, "statement-overstay": 2, "petition-coworker": 2, "petition-parent": 2, "checklist-dui": 1 };
+export const PAGES: Record<SampleId, number> = { "statement-dui": 2, "statement-overstay": 2, "petition-coworker": 2, "petition-parent": 2, "checklist-dui": 1 };
 export const SAMPLE_IDS = Object.keys(PAGES) as SampleId[];
 export const IMG_W = 1000, IMG_H = 1414, TH_W = 360, TH_H = 509;
 export const DIR = "/review-prep/samples";
@@ -76,6 +76,13 @@ export const SU: Record<string, L5> = {
     ja: "日本語で書くと2つのファイルを受け取れます：確認用の日本語訳（左）と提出用の韓国語版（右）。",
     vi: "Viết bằng tiếng Việt, bạn nhận hai tệp: bản dịch tiếng Việt để kiểm tra (trái) và bản tiếng Hàn để nộp (phải).",
   },
+  pairV: {
+    ko: "",
+    en: "Writing in English gives you two files: an English copy for checking (shown first) and the Korean copy you submit (below it).",
+    zh: "用中文填写会得到两份文件：仅供确认的中文译本（上）和用于提交的韩文版（下）。",
+    ja: "日本語で書くと2つのファイルを受け取れます：確認用の日本語訳（上）と提出用の韓国語版（下）。",
+    vi: "Viết bằng tiếng Việt, bạn nhận hai tệp: bản dịch tiếng Việt để kiểm tra (ở trên) và bản tiếng Hàn để nộp (ở dưới).",
+  },
   tr: { ko: "확인용 번역본", en: "English copy (for checking)", zh: "中文译本（仅供确认）", ja: "日本語訳（確認用）", vi: "Bản dịch tiếng Việt (để kiểm tra)" },
   kr: { ko: "한국어 제출본", en: "Korean copy (to submit)", zh: "韩文提交版", ja: "韓国語の提出用", vi: "Bản tiếng Hàn (để nộp)" },
   open: { ko: "크게 보기", en: "View larger", zh: "放大查看", ja: "拡大して見る", vi: "Xem lớn" },
@@ -86,6 +93,11 @@ export const SU: Record<string, L5> = {
   all: { ko: "견본 모음 전체 보기", en: "See all samples", zh: "查看全部样本", ja: "見本をすべて見る", vi: "Xem tất cả bản mẫu" },
   badge: { ko: "견본", en: "SAMPLE", zh: "样本", ja: "見本", vi: "MẪU" },
   swipe: { ko: "옆으로 넘겨 다음 쪽을 봅니다", en: "Swipe sideways for the next page", zh: "左右滑动查看下一页", ja: "横にスワイプして次のページへ", vi: "Vuốt ngang để xem trang tiếp" },
+  // LAW-WALK-1202(보스 9108·9114): 썸네일 대신 큰 그림 + 신청 방법(따라하기) 쪽 연결
+  walk: { ko: "처음이세요? 신청 방법 보기", en: "First time? See how to apply", zh: "第一次使用？查看申请方法", ja: "初めてですか？申込み方法を見る", vi: "Lần đầu dùng? Xem cách đăng ký" },
+  walkSub: { ko: "실제 화면으로 순서대로 따라 하기(16단계)", en: "Follow the real screens step by step (16 steps)", zh: "用真实画面按顺序跟着做（16步）", ja: "実際の画面で順番どおりに（16ステップ）", vi: "Làm theo màn hình thật từng bước (16 bước)" },
+  preview: { ko: "완성까지 미리 보기 →", en: "Preview every step to the finished document →", zh: "预览到完成为止的全过程 →", ja: "完成までの流れを先に見る →", vi: "Xem trước đến khi hoàn thành →" },
+  allDocs: { ko: "견본 문서 모두 보기 →", en: "See all sample documents →", zh: "查看全部样本文件 →", ja: "見本文書をすべて見る →", vi: "Xem tất cả văn bản mẫu →" },
   one: { ko: "완성하면 이런 문서를 받습니다 — 가상 사례 견본", en: "What you get when you finish — sample with a fictional case", zh: "完成后会得到这样的文件 — 虚构案例样本", ja: "完成するとこのような文書を受け取れます — 架空事例の見本", vi: "Văn bản bạn nhận khi hoàn thành — bản mẫu tình huống giả định" },
 };
 export const su = (k: keyof typeof SU, l: SLang, n?: number) => SU[k][l].replace("{n}", String(n ?? ""));
