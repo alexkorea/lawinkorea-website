@@ -130,7 +130,10 @@ export async function saveOrder(e: Env, o: Order) {
 }
 export const getOrder = (e: Env, id: string) => (/^RP-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(id) ? getJSON<Order>(e.SABEOM_KV!, `o:${id}`) : Promise.resolve(null));
 export const phoneDigits = (p: string) => p.replace(/\D/g, "");
-/** 고객 인증: 주문번호 + 전화번호 뒷4자리 (다른 기기에서 불러오기와 같은 방법). 틀린 시도는 주문별로 세어 막는다. */
+/** 고객 확인 4자리: 전화번호를 적었으면 뒷4자리, 안 적었으면 입금자명 뒤 숫자 4자리 */
+export const orderKey4 = (o: { phone?: string; code4: string }) => (phoneDigits(o.phone || "") ? phoneDigits(o.phone || "").slice(-4) : o.code4);
+/** 고객 인증: 주문번호 + 전화번호 뒷4자리 (다른 기기에서 불러오기와 같은 방법). 틀린 시도는 주문별로 세어 막는다.
+ *  LAW-PAY-1202(보스 9073 2): 전화번호는 선택 — 전화번호 없이 주문한 건은 입금자명 뒤 숫자 4자리(code4)로 확인한다. */
 export async function orderAuth(e: Env, h: string): Promise<Order | null> {
   const [id, p4] = h.split(".");
   if (!id || !/^\d{4}$/.test(p4 || "")) return null;
@@ -139,7 +142,7 @@ export async function orderAuth(e: Env, h: string): Promise<Order | null> {
   const fails = Number((await kv.get(fk)) || 0);
   if (fails >= 20) return null;
   const o = await getOrder(e, id);
-  if (!o || phoneDigits(o.phone).slice(-4) !== p4) { if (o) await kv.put(fk, String(fails + 1), { expirationTtl: 3600 }); return null; }
+  if (!o || orderKey4(o) !== p4) { if (o) await kv.put(fk, String(fails + 1), { expirationTtl: 3600 }); return null; }
   return o;
 }
-export const publicOrder = (o: Order) => ({ orderId: o.id, code4: o.code4, name: o.name, stmt: o.stmt, pet: o.pet, qty: o.qty, amount: o.amount, status: o.status, createdAt: o.createdAt, paidAt: o.paidAt || null, stmtUsed: !!o.stmtDlAt, petIssued: o.petIssued, petDl: o.petDl.length });
+export const publicOrder = (o: Order) => ({ orderId: o.id, code4: o.code4, name: o.name, stmt: o.stmt, pet: o.pet, qty: o.qty, amount: o.amount, status: o.status, hasPhone: !!phoneDigits(o.phone || ""), createdAt: o.createdAt, paidAt: o.paidAt || null, stmtUsed: !!o.stmtDlAt, petIssued: o.petIssued, petDl: o.petDl.length });

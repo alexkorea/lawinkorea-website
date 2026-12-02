@@ -4,7 +4,8 @@ import { useCallback, useEffect, useState } from "react";
 import { PETITION, emptyPrep, needsVictimWarning, hiddenRoles, petitionLinks, isPending, noticeButPending, type PrepState } from "../../lib/review-prep/rules";
 import { PENDING_NOTE, NOTICE_PENDING_NOTE, WM_PENDING } from "../../lib/review-prep/compose";
 import { payApi, payHeader } from "../../lib/review-prep/pay";
-import { usePay, PayPanel, REFUND_CONFIRM } from "./PayPanel";
+import { usePay, PayPanel, REFUND_CONFIRM, BundleCard } from "./PayPanel";
+import { ChecklistBundle } from "./ChecklistBundle";
 import { loadPrep, savePrep, loadOwner, saveOwner, loadStmt, clearApp, appSavedAt, pauseSaving, KEEP_DAYS, sessionChosen, markChosen, type OwnerRef } from "../../lib/review-prep/store";
 import { DocIntake } from "./DocIntake";
 import Intro from "./Intro";
@@ -194,6 +195,8 @@ export default function PetitionApp() {
       {pending && <p className="rp-banner warn" data-rp="pending-note">{t(PENDING_NOTE)} {t("탄원서는 처분이 나온 뒤 이용권을 결제하고 요청할 수 있습니다.")}</p>}
       {noticeButPending(p) && <div className="rp-banner urgent" data-rp="notice-pending"><p style={{ margin: 0 }}><b>{t(NOTICE_PENDING_NOTE)}</b></p><div className="rp-btns" style={{ margin: "8px 0 0" }}><a className="rp-btn" href={langPath("/urgent-consultation")}>{t("긴급 상담 안내")}</a></div></div>}
       <PayPanel pay={pay} need="pet" pending={pending} />
+      {/* LAW-PAY-1202(보스 9074): 탄원서만 사도 내 상황 필요서류 목록이 같은 묶음에 */}
+      {pay.summary.petTotal > 0 && !pending && <section className="rp-card" data-rp="pet-bundle"><h2 style={{ marginTop: 0 }}>{t("탄원서 묶음")}</h2><BundleCard paid /><ChecklistBundle p={p} /></section>}
       {needsVictimWarning(p) && <p className="rp-banner urgent" data-rp="victim-warning">{PETITION.victim_warning}</p>}
       <p className="rp-banner info">{t("탄원인에게는 아래에 적은")} <b>{t("이름과 짧은 요약만")}</b> {t("보입니다. 반성문이나 다른 탄원인의 답변은 보이지 않습니다. 링크와 작성 내용은")} <b>{t("14일")}</b> {t("뒤 자동으로 지워지며, 아래")} <b>{t("[지금 모두 삭제]")}</b>{t("로 언제든 바로 지울 수 있습니다. 탄원서를 내려받았으면 서버 사본을 바로 지우세요.")}</p>
       {resume.note}
@@ -270,7 +273,7 @@ export default function PetitionApp() {
                   {pending ? <p className="rp-banner warn" data-rp="dl-locked">{t("형사절차가 끝난 뒤 완성본을 내려받을 수 있습니다(지금은 미리 준비 초안).")}</p> : (
                   <>
                   <p className="rp-banner warn" data-rp="refund-dl">{t("완성본(Word·PDF)을 내려받으면 디지털 콘텐츠 특성상 이 탄원서 1부는 환불되지 않습니다.")}</p>
-                  {(open[v.id] as Doc & { tr?: Doc }).tr && <p className="rp-small" data-rp="pet-tr-note">{t("① 한국어 제출본(출입국에 내는 문서)과 ② 작성자 언어 확인용 번역본(제출용 아님, 무료 동봉)을 받을 수 있습니다.")}</p>}
+                  {(open[v.id] as Doc & { tr?: Doc }).tr && <p className="rp-small" data-rp="pet-tr-note">{t("① 한국어 제출본(출입국에 내는 문서)과 ② 작성자 언어 확인용 번역본(제출용 아님, 함께 제공)을 받을 수 있습니다.")}</p>}
                   {(open[v.id] as Doc & { tr?: Doc }).tr && <Downloads doc={withApplicantTr((open[v.id] as Doc & { tr: Doc }).tr, open[v.id]!, maskDoc)} label={t("{lang} 확인용", { lang: LANG_NAME[((open[v.id] as Doc & { tr: Doc }).tr.lang || "en") as Lang] })} onDone={() => setDlDone((d) => ({ ...d, [v.id]: true }))}
                     beforeDl={async () => {
                       const ord = pay.orders.find((o) => o.orderId === v.orderId);

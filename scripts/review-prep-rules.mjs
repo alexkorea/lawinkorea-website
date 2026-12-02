@@ -22,6 +22,9 @@ const HIDDEN = new Set(['basis', 'note', 'reviewed'])
 
 const rules = yaml.safeLoad(fs.readFileSync(RULES, 'utf8'))
 const pet = yaml.safeLoad(fs.readFileSync(PET, 'utf8'))
+// LAW-PAY-1202(보스 9078) 작성 예시 원고 — 칸마다 [예시 넣기]
+const EXA = path.join(ROOT, 'content/review-prep/examples.yaml')
+const exa = yaml.safeLoad(fs.readFileSync(EXA, 'utf8'))
 const bad = []
 
 // seo-gate 의 금지어를 그대로 쓴다(한 곳에서만 관리)
@@ -177,7 +180,32 @@ const jur = yaml.safeLoad(fs.readFileSync(JUR, 'utf8'))
   if (/목동동로|문정동 493/.test(JSON.stringify(jur.offices))) bad.push('jurisdiction: 서울청 옛 주소(목동동로·문정동 493) 금지')
   if (!jur.unknown_note || !/하이코리아/.test(jur.unknown_note)) bad.push('jurisdiction: unknown_note(하이코리아 기관 안내) 없음')
 }
-const out = { rules: strip(rules), petition: strip(pet), jurisdiction: (({ basis: _b, checked: _c, ...r }) => r)(jur) }
+// ── 작성 예시 검사(LAW-PAY-1202) — 칸 id 가 실제로 있는지, 예시 모양 ──
+{
+  const STMT_IDS = ['s1', 's2', 's3', 's4', 's5', 's6']
+  const petQ = new Map([...(pet.common || []), ...(pet.roles || []).flatMap((r) => r.questions || [])].map((q) => [q.id, q]))
+  const ROLES = new Set((pet.roles || []).map((r) => r.id))
+  const exList = (l, where, facts) => {
+    if (!Array.isArray(l) || !l.length) { bad.push(`examples ${where}: 예시 목록이 비었음`); return }
+    for (const e of l) {
+      if (!e || typeof e.text !== 'string' || !/[가-힣]/.test(e.text)) bad.push(`examples ${where}: text 없음`)
+      if (facts && !['seen', 'record', 'heard'].includes(e.src)) bad.push(`examples ${where}: 사실 칸 예시는 src(seen·record·heard) 필요`)
+      if (/[가-힣]{2,3}\s?(씨|님)\b/.test(e.text || '')) bad.push(`examples ${where}: 실명처럼 보이는 이름 — ○○ 로`)
+    }
+  }
+  if (!exa?.guide) bad.push('examples: guide(예시 넣은 뒤 고치라는 안내) 없음')
+  for (const k of STMT_IDS) exList(exa?.statement?.[k], `statement.${k}`)
+  for (const k of Object.keys(exa?.statement || {})) if (!STMT_IDS.includes(k)) bad.push(`examples statement.${k}: 없는 반성문 칸`)
+  for (const [k, l] of Object.entries(exa?.prep || {})) { if (!Q[k]) bad.push(`examples prep.${k}: 없는 질문`); exList(l, `prep.${k}`) }
+  for (const [k, m] of Object.entries(exa?.petition || {})) {
+    const q = petQ.get(k)
+    if (!q) { bad.push(`examples petition.${k}: 없는 탄원서 질문`); continue }
+    for (const [r, l] of Object.entries(m || {})) { if (r !== 'all' && !ROLES.has(r)) bad.push(`examples petition.${k}.${r}: 없는 탄원인 유형`); exList(l, `petition.${k}.${r}`, q.type === 'facts') }
+  }
+  for (const q of petQ.values()) if (['text', 'longtext', 'facts'].includes(q.type) && !exa?.petition?.[q.id]) bad.push(`examples petition: 질문 ${q.id} 에 예시 없음`)
+  for (const [k, v] of Object.entries(exa?.docs || {})) { if (!D[k]) bad.push(`examples docs.${k}: 없는 서류`); if (typeof v !== 'string' || !v.startsWith('예: ')) bad.push(`examples docs.${k}: '예: '로 시작하는 문장이어야 함`) }
+}
+const out = { rules: strip(rules), petition: strip(pet), jurisdiction: (({ basis: _b, checked: _c, ...r }) => r)(jur), examples: strip(exa) }
 scanText(out, 'rules')
 
 // ── 피해자 연락 금지 규칙 (보스 8698 4절) ───────────────────────────────────

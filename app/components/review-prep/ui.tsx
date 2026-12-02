@@ -6,6 +6,8 @@ import { isForeign, dateKo } from "../../lib/review-prep/doc-model";
 const dateL = (iso?: unknown) => (getLang() === "ko" ? dateKo(iso) : String(iso || ""));
 import { COMPANY } from "../../lib/constants";
 import { t, getLang, langPath } from "../../lib/review-prep/i18n";
+import { ExampleBox } from "./Example";
+import { prepEx } from "../../lib/review-prep/examples";
 
 export function Field({ id, q, value, onChange }: { id: string; q: Question; value: unknown; onChange: (v: unknown) => void }) {
   const fid = `rp-${id}`;
@@ -52,6 +54,7 @@ export function Field({ id, q, value, onChange }: { id: string; q: Question; val
         <input id={fid} type={q.type === "date" ? "date" : "text"} placeholder={q.type === "date" ? undefined : q.ph} value={String(value ?? "")} onChange={(e) => onChange(e.target.value)} />
       )}
       {getLang() === "ko" && typeof value === "string" && value && q.type !== "date" && isForeign(value) && <p className="rp-help">한국어가 아닌 글은 제출 문서에 〔번역 필요〕로 표시됩니다.</p>}
+      {q.type !== "date" && <ExampleBox id={id} list={prepEx(id)} value={value} onInsert={(tx) => onChange(tx)} />}
     </div>
   );
 }

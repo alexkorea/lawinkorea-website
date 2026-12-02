@@ -32,6 +32,8 @@ function walk(v) {
   else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (!NO_TR.has(k)) walk(x)
 }
 walk(data.rules); walk(data.petition)
+// LAW-PAY-1202 작성 예시(content/review-prep/examples.yaml) — 외국어 화면은 그 언어 예시 + 한국어 제출본 예시
+for (const [k, x] of Object.entries(data.examples || {})) walk(x)
 // 관할 관서 이름·안내(jurisdiction.yaml) — 화면에서 t(o.name) 로 보여 준다(번역에 한국어 명칭 괄호 병기)
 for (const o of data.jurisdiction?.offices || []) ruleStr.add(o.name)
 if (data.jurisdiction?.unknown_note) ruleStr.add(data.jurisdiction.unknown_note)

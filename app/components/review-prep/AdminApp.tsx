@@ -56,7 +56,7 @@ export default function AdminApp() {
   return (
     <div className="rp rp-admin" id="rp-top">
       <h1>사범심사 도구 — 주문 관리</h1>
-      <p className="rp-small">사무소 전용 화면입니다. 주문에는 주문번호·4자리·전화번호·입금자명·부수·금액·상태·시각만 있습니다(문서 내용 없음). 결제 완료 건은 5년, 미입금 주문은 14일 뒤 자동 삭제됩니다.</p>
+      <p className="rp-small">사무소 전용 화면입니다. 주문에는 주문번호·4자리·입금자명·전화번호(고객이 적은 경우만)·부수·금액·상태·시각만 있습니다(문서 내용 없음). 전화번호가 없는 주문은 입금자명(이름+4자리)으로 확인합니다. 결제 완료 건은 5년, 미입금 주문은 14일 뒤 자동 삭제됩니다.</p>
       {!token ? (
         <section className="rp-card" data-rp="admin-login">
           <div className="rp-q"><label htmlFor="rp-apw">관리 비밀번호</label><input id="rp-apw" type="password" autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") void login(); }} /></div>
@@ -73,13 +73,13 @@ export default function AdminApp() {
           </div>
           <div className="rp-admin-wrap">
             <table data-rp="admin-table">
-              <thead><tr><th>주문번호 · 시각</th><th>입금자명</th><th>전화번호(현금영수증)</th><th>부수 · 금액</th><th>상태</th><th>처리</th></tr></thead>
+              <thead><tr><th>주문번호 · 시각</th><th>입금자명</th><th>전화번호(선택)</th><th>부수 · 금액</th><th>상태</th><th>처리</th></tr></thead>
               <tbody>
                 {shown.map((o) => (
                   <tr key={o.orderId} data-order={o.orderId} data-status={o.status}>
                     <td><b>{o.orderId}</b><br /><span className="rp-small">{fmt(o.createdAt)}</span></td>
                     <td><b>{o.name}{o.code4}</b>{o.depositor && o.depositor !== `${o.name}${o.code4}` ? <><br /><span className="rp-small">통장 표시: {o.depositor}</span></> : null}</td>
-                    <td>{o.phone}</td>
+                    <td>{o.phone || "—"}</td>
                     <td>{[o.stmt ? `반성문 ${o.stmt}` : "", o.pet ? `탄원서 ${o.pet}` : ""].filter(Boolean).join(" + ")}<br /><b>{won(o.amount)}</b>{o.paidAmount != null && o.paidAmount !== o.amount ? <><br /><span style={{ color: "#b00020" }}>입금 {won(o.paidAmount)}</span></> : null}</td>
                     <td data-rp="admin-status">{ST[o.status] || o.status}{o.reviewReason ? <><br /><span className="rp-small" style={{ color: "#b00020" }}>{o.reviewReason}</span></> : null}{o.paidAt ? <><br /><span className="rp-small">{o.approvedBy === "auto" ? "자동 승인" : "수동 승인"} {fmt(o.paidAt)}</span></> : null}{o.status === "paid" ? <><br /><span className="rp-small">사용: {o.stmtUsed ? "반성문 받음" : "반성문 미사용"} · 링크 {o.petIssued}/{o.pet} · 탄원서 받음 {o.petDl}</span></> : null}</td>
                     <td>

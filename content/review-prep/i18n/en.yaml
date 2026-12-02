@@ -190,11 +190,7 @@ ui:
   환불 안내(결제 전 꼭 읽어 주세요): Refund policy (please read before paying)
   부수별로 따집니다 — 아직 쓰지 않은(완성본을 내려받기 전) 부수는 연락 주시면 환불해 드리고, 내려받은 부수는 환불되지 않습니다.: Refunds are counted per copy — copies not yet used (final version not yet downloaded) are refunded if you contact us; copies already downloaded are not refunded.
   개인정보 수집·이용 안내: Collection and use of personal information
-  '수집 항목: 전화번호, 입금자명': 'Information collected: phone number, depositor name'
-  '이용 목적: 입금 확인과 현금영수증(계산서) 발행': 'Purpose: to confirm payment and issue a cash receipt (invoice)'
-  '보관 기간: 결제 완료 건은 세무 증빙을 위해 {y}년, 입금하지 않은 주문은 {d}일 뒤 자동 삭제': 'Retention: for completed payments, {y} year(s) for tax records; orders not paid are automatically deleted after {d} days'
   반성문·탄원서 내용은 서버에 저장하지 않습니다(문서는 이 기기에서 만듭니다).: The contents of your personal statement and petition letters are not stored on the server (documents are created on this device).
-  주문하면 위 목적으로 전화번호와 입금자명을 보관합니다. 동의하지 않으면 주문하지 않으셔도 됩니다(필요서류 확인은 무료).: If you place an order, we keep your phone number and depositor name for the purposes above. If you do not agree, you do not have to order (checking required documents is free).
   상호: Business name
   대표: Representative
   사업자등록번호: Business registration number
@@ -219,29 +215,20 @@ ui:
   탄원서 {n}부 중 {k}부 링크 발급: Links issued for {k} of {n} petition letters
   확인 중…: Checking…
   입금 확인: Check payment
-  입금 확인이 되면 이 화면에서 자동으로 열립니다(20초마다 확인). 다른 기기에서는 주문번호와 전화번호 뒷4자리로 불러올 수 있습니다.: Once payment is confirmed, it opens automatically on this screen (checked every 20 seconds). On another device, you can load it with your order number and the last 4 digits of your phone number.
   반성문이나 탄원서를 1부 이상 골라 주세요.: Please choose at least 1 personal statement or petition letter.
-  전화번호를 010-1234-5678 형식으로 적어 주세요(현금영수증 발행에 필요합니다).: Please write your phone number in the format 010-1234-5678 (needed to issue a cash receipt).
   입금자명(이름)을 숫자 없이 적어 주세요.: Please write the depositor name (your name) without numbers.
   전화번호 형식을 확인해 주세요.: Please check the phone number format.
   주문이 너무 많습니다. 잠시 뒤 다시 시도해 주세요.: Too many orders. Please try again in a moment.
   지금은 결제 기능을 쓸 수 없습니다(검수용 미리보기에서만 동작).: Payment is not available right now (works only in the review preview).
   주문을 만들지 못했습니다. 잠시 뒤 다시 시도해 주세요.: The order could not be created. Please try again in a moment.
-  주문번호(RP-XXXX-XXXX)와 전화번호 뒷4자리를 적어 주세요.: Please enter the order number (RP-XXXX-XXXX) and the last 4 digits of your phone number.
-  주문을 찾지 못했습니다. 주문번호와 전화번호 뒷4자리를 확인해 주세요.: The order was not found. Please check the order number and the last 4 digits of your phone number.
   이 환경에서는 결제 기능이 꺼져 있습니다(검수용 미리보기에서만 동작).: Payment is turned off in this environment (works only in the review preview).
   완성본 이용권: Final version pass
   사범심사는 수사·재판 등 형사절차가 모두 끝난 뒤 진행됩니다. 지금은 질문 미리 보기와: The immigration offense review takes place after all criminal procedures, such as investigation and trial, are finished. For now you can only preview the questions and see the
   미리 준비 초안: early preparation draft
   만 볼 수 있고, 결제·완성본은 처분이 나온 뒤에 할 수 있습니다.: ; payment and the final version are available after the disposition is issued.
-  필요서류 확인은 무료입니다. 반성문·탄원서: Checking required documents is free. For the personal statement and petition letters, the
   완성본(Word·PDF, 초안 표시 없음): final version (Word·PDF, no draft mark)
   과: ' and the'
-  은 부수를 먼저 정해 결제한 뒤 쓸 수 있습니다. 결제 전에도 질문과 기본 서식 초안(‘초안 — 결제 후 완성본’ 표시)은 볼 수 있습니다.: ' can be used after you choose the number of copies and pay. Even before paying, you can see the questions and the basic template draft (marked ‘Draft — final version after payment’).'
   1부 {price}: '{price} per copy'
-  (부가세 포함) — 반성문 1장 = 1부, 탄원서는 작성자 1명당 1부. 번역본은 따로 받지 않습니다(무료 동봉). 결제는 계좌이체만 됩니다.: ' (VAT included) — 1 personal statement = 1 copy; petition letters are 1 copy per writer. Translations are not charged separately (included free). Payment is by bank transfer only.'
-  가격과 장수는 한국어 제출본 기준입니다. 다른 언어로 쓰면 같은 내용의 확인용 번역본을 무료로 함께 드립니다.: Prices and page counts are based on the Korean submission copy. If you write in another language, you also get a translation for your reference with the same content, free of charge.
-  반성문 이용권이 있습니다 — AI 작성본과 완성본 내려받기를 쓸 수 있습니다.: You have a personal statement pass — you can use the AI-written version and download the final version.
   탄원서 이용권 {total}부 중 {used}부 사용 · 남은 {left}부: 'Petition letter pass: {used} of {total} used · {left} left'
   탄원서 부수 추가 구매: Buy more petition letter copies
   부수 추가 구매: Buy more copies
@@ -253,9 +240,6 @@ ui:
   탄원 링크는 산 부수만큼만 만들 수 있습니다. 모자라면 나중에 추가로 살 수 있습니다.: You can create only as many petition links as the copies you bought. If you need more, you can buy more later.
   합계: Total
   ({price} × {n}부, 부가세 포함): ({price} × {n} copies, VAT included)
-  전화번호(필수): Phone number (required)
-  현금영수증(계산서) 발행과 다른 기기에서 불러오기에 씁니다.: Used to issue a cash receipt (invoice) and to load your order on another device.
-  010-1234-5678 형식으로 적어 주세요.: Please write it in the format 010-1234-5678.
   입금자명(필수): Depositor name (required)
   통장에 찍힐 이름입니다. 주문하면 이름 뒤에 붙일 숫자 4자리를 알려 드립니다.: This is the name that will appear on the bank transfer. After you order, we will tell you the 4 digits to add after your name.
   주문하는 중…: Placing order…
@@ -263,7 +247,6 @@ ui:
   닫기: Close
   환불·개인정보·사업자 정보: Refunds · personal information · business information
   다른 기기에서 결제했나요? 주문번호로 불러오기: Paid on another device? Load with your order number
-  전화번호 뒷4자리: Last 4 digits of phone number
   불러오는 중…: Loading…
   불러오기: Load
   필요서류 확인: Check required documents
@@ -365,7 +348,6 @@ ui:
   사범심사 안내: About the immigration offense review
   준비 도구: Preparation tool
   사범심사 준비 도구 — 필요서류 확인: Immigration Offense Review Preparation Tool — Check required documents
-  내 상황을 고르면 준비할 서류를 정리해 드립니다. 이어서 본인 반성문과 가족·지인 탄원서도 만들 수 있습니다.: Choose your situation and we will list the documents to prepare. You can then also create your own personal statement and petition letters from family and friends.
   ① 필요서류 확인: ① Check required documents
   상황·사건 유형별 준비 서류: Documents to prepare by situation and case type
   ② 반성문 쓰기: ② Write a personal statement
@@ -586,7 +568,6 @@ ui:
   형사절차가 끝난 뒤 완성본을 받을 수 있습니다: You can get the final version after the criminal procedure is finished
   완성본(Word·PDF) 받기: Get the final version (Word·PDF)
   지금은 위 미리보기(미리 준비 초안)만 볼 수 있습니다. 처분·판결이 나오면 필요서류 확인에서 형사절차 결과를 고친 뒤 이용권을 결제하세요.: For now you can only see the preview above (early preparation draft). When the disposition or judgment is issued, correct the criminal case result in Check required documents and then pay for a pass.
-  지금 보이는 것은 ‘초안 — 결제 후 완성본’ 미리보기입니다. 반성문 이용권을 결제하면 AI 작성본과 초안 표시 없는 완성본을 내려받을 수 있습니다.: What you see now is a ‘Draft — final version after payment’ preview. If you pay for a personal statement pass, you can download the AI-written version and a final version without the draft mark.
   완성본 받기 — 이용권 결제: Get the final version — pay for a pass
   '다음: 탄원서 요청': 'Next: Request petition letters'
   서버에 임시 저장한 답변이 있으면 그 내용은 그대로 남습니다(지우려면 아래 [내 답변 지금 삭제]).: If there are answers temporarily saved on the server, they remain as they are (to delete them, use [Delete my answers now] below).
@@ -848,18 +829,15 @@ ui:
   고급 AI(Claude)를 쓸 수 없어 무료 AI로 번역했습니다. 번역이 덜 정확할 수 있습니다.: The advanced AI (Claude) was not available, so a free AI translated this. The translation may be less accurate.
   확인용 번역은 한국어 제출본이 정해지면 자동으로 만들어집니다.: The translation for your reference is made automatically once the Korean submission copy is set.
   '번역 AI 사용: {calls}회 · 토큰 입력 {input} / 출력 {output}': 'Translation AI use: {calls} time(s) · tokens in {input} / out {output}'
-  ① 한국어 제출본(출입국에 내는 문서)과 ② 작성자 언어 확인용 번역본(제출용 아님, 무료 동봉)을 받을 수 있습니다.: You can receive ① the Korean submission copy (the document you submit to immigration) and ② a translation for your reference in the writer's language (not for submission, included free).
   확인용 번역 — 서류를 낼 때는 한국어 목록을 쓰세요: Translation for your reference — use the Korean list when submitting documents
   ① 한국어 목록 — 상담·서류 발급 때 보여 주는 용: ① Korean list — to show during consultations and when getting documents issued
   한국어 목록: Korean list
   ② {lang} 목록 — 확인용: ② {lang} list — for your reference
   '{lang} 목록': '{lang} list'
   AI가 한국어 제출본을 다 쓰면 확인용 번역을 바로 만듭니다.: As soon as AI finishes writing the Korean submission copy, it makes the translation for your reference.
-  '{lang}로 편하게 적으세요. AI가 한국어 제출본을 쓰고, 같은 내용을 {lang} 확인용 번역본으로 함께 드립니다(번역본은 제출용이 아닙니다).': Feel free to write in {lang}. AI writes the Korean submission copy, and you also get the same content as a {lang} translation for your reference (the translation is not for submission).
+  '{lang}로 편하게 적으세요. AI가 한국어 제출본을 쓰고, 같은 내용을 {lang} 확인용 번역본으로 함께 드립니다(번역본은 제출용이 아닙니다).': You can write in {lang} as you like. AI writes the Korean submission copy, and you also get the same content as a {lang} translation for your reference (the translation is not for submission).
   확인용 번역본은 형사절차가 끝나고 반성문 이용권을 결제하면 완성본과 함께 만들어집니다.: The translation for your reference is made together with the final version after the criminal procedure is finished and you pay for a personal statement pass.
-  확인용 번역본은 반성문 이용권 결제 후 AI 작성본과 함께 만들어집니다(무료 동봉).: The translation for your reference is made together with the AI-written version after you pay for a personal statement pass (included free).
   ① 한국어 제출본 — 출입국에 내는 문서: ① Korean submission copy — the document you submit to immigration
-  ② {lang} 확인용 번역본 — 제출용 아님(무료 동봉): ② {lang} translation for your reference — not for submission (included free)
   내용을 이해하고 확인하는 용도입니다. 출입국에는 한국어 제출본만 내세요.: This is for understanding and checking the content. Submit only the Korean submission copy to immigration.
   번역이 끝나면 여기에서 내려받을 수 있습니다.: When the translation is finished, you can download it here.
   작성 언어: Writing language
@@ -898,15 +876,71 @@ ui:
   ? 저는 출입국 사범심사를 전문으로 다루는 행정사로서, 그동안 다양한 사건을 맡으며 쌓은 경험을 AI의 질문과 작성 기준에 반영했습니다. 사건 유형과 본인의 상황을 입력하면 어떤 서류를 준비해야 하는지, 반성문과 탄원서에 어떤 사실을 담아야 하는지 구체적으로 안내합니다.
   : As an Administrative Agent who focuses on immigration offense reviews, I have built the experience from many cases into the AI's questions and writing standards. Enter your case type and situation, and it tells you specifically which documents to prepare and which facts to include in your personal statement and petition letters.
   실제로 한 피해 회복과 재발 방지 노력, 한국에 계속 체류해야 하는 사정이 출입국 담당자에게 구체적으로 전달되도록, 본인의 이야기와 이를 뒷받침하는 자료를 연결해 반성문과 탄원서 초안을 작성해 드립니다.: We draft your personal statement and petition letters by connecting your own story with the documents that support it, so that the immigration officer clearly sees the damage recovery and prevention efforts you actually made and why you need to keep living in Korea.
-  필요서류 안내 + 반성문·탄원서 작성: Document checklist + personal statement and petition letters
   문서 1장 11,000원: 11,000원 per document
-  반성문 1장 · 탄원서는 작성자 1명당 1장 · 외국어 이용 시 번역본 무료 동봉 · 필요서류 확인은 무료: 1 personal statement = 1 document · 1 petition letter per writer · free translation included when you use another language · document checklist is free
   내 사건·상황에 맞는 필요서류 목록: Document checklist for your case and situation
   반성문 초안: Personal statement draft
   가족·동료 탄원서 초안: Petition letter drafts from family and co-workers
   입력하지 않아 일반 문장으로 채웠습니다 — 고치면 더 설득력 있어집니다. (Word·PDF 에는 표시되지 않습니다): Filled with a general sentence because you did not enter this — editing it makes it more convincing. (Not shown in Word/PDF)
   점선 밑줄: Dotted underline
   재발방지를 위한 다짐: Commitment to prevent a recurrence
+  # LAW-PAY-1202 (보스 9073·9074·9078)
+  필요서류 목록: Required documents list
+  묶음에 함께 들어 있는 내 상황 필요서류 목록: 'Required documents list for your situation, included in the bundle'
+  반성문·탄원서와 함께 내는 서류를 준비하는 목록입니다. 화면에서 상태(준비 중·확보 등)를 바꾸며 보려면: 'This is a list for preparing the documents you submit together with your personal statement and petition letters. To view it while changing the status (Preparing · Obtained, etc.) on screen, go to the'
+  필요서류 목록 화면: required documents list screen
+  으로 가세요.: .
+  필요서류 질문에 아직 답하지 않았습니다.: You have not answered the required documents questions yet.
+  필요서류 질문: Answer the required documents questions
+  에 답하면 내 상황에 맞는 목록이 이 묶음에 만들어집니다.: ' and a list for your situation will be created in this bundle.'
+  반성문이나 탄원서를 결제하면 내 상황에 맞는 필요서류 목록도 한 묶음으로 함께 받습니다.: 'When you pay for a personal statement or petition letter, you also get the required documents list for your situation in the same bundle.'
+  '지금까지 입력한 답은 이 기기에 저장되어 있어, 입금이 확인되면 이 화면에서 바로 목록이 열립니다.': 'The answers you have entered so far are saved on this device, so once payment is confirmed the list opens right on this screen.'
+  형사절차가 아직 진행 중이라 지금은 결제할 수 없습니다. 처분·판결이 나온 뒤 반성문이나 탄원서를 결제하면 목록을 함께 받습니다.: 'The criminal procedure is still in progress, so you cannot pay now. After the disposition or judgment is issued, pay for a personal statement or petition letter and you will get the list with it.'
+  반성문 작성·결제: Write and pay for a personal statement
+  탄원서 작성·결제: Write and pay for a petition letter
+  예시 문장이 그대로 남아 있습니다 — 본인의 실제 사실로 고쳐 주세요.: An example sentence is still there as it is — please change it to your own real facts.
+  작성 예시 보기: See writing examples
+  한국어 제출본 예시: Example of the Korean submission copy
+  지금 적은 내용을 이 예시로 바꿀까요?: Replace what you have written now with this example?
+  예시 넣기: Insert example
+  필요서류 안내 + 반성문·탄원서 작성 = 한 묶음: Required documents guide + personal statement and petition letter writing = one bundle
+  반성문 1장 · 탄원서는 작성자 1명당 1장 · 내 상황 필요서류 목록은 반성문·탄원서와 함께 제공 · 외국어 이용 시 확인용 번역본 함께 제공: '1 page per personal statement · petition letters are 1 page per writer · the required documents list for your situation comes with the personal statement or petition letter · if you use another language, a translation for your reference is included'
+  (반성문·탄원서와 함께 제공): (included with the personal statement or petition letter)
+  '수집 항목: 입금자명, 전화번호(적은 경우만)': 'Information collected: depositor name, phone number (only if entered)'
+  '이용 목적: 입금 확인, 다른 기기에서 주문 불러오기': 'Purpose of use: confirming payment, loading your order on another device'
+  '보관 기간: 결제 완료 건은 거래 기록 보관을 위해 {y}년, 입금하지 않은 주문은 {d}일 뒤 자동 삭제': 'Retention period: paid orders are kept for {y} years to retain transaction records; unpaid orders are deleted automatically after {d} days'
+  주문하면 위 목적으로 입금자명과 전화번호(적은 경우)를 보관합니다. 동의하지 않으면 주문하지 않으셔도 됩니다.: 'If you place an order, we keep your depositor name and phone number (if entered) for the purposes above. If you do not agree, you do not have to order.'
+  입금 확인이 되면 이 화면에서 자동으로 열립니다(20초마다 확인).: 'Once payment is confirmed, it opens automatically on this screen (checked every 20 seconds).'
+  '다른 기기에서는 주문번호와 입금자명 뒤 숫자 4자리({c})로 불러올 수 있으니 주문번호를 적어 두세요.': 'On another device, you can load it with your order number and the 4 digits after your depositor name ({c}), so please write down your order number.'
+  다른 기기에서는 주문번호와 전화번호 뒷4자리로 불러올 수 있습니다.: 'On another device, you can load it with your order number and the last 4 digits of your phone number.'
+  결제한 묶음에 들어 있는 것: What is in the bundle you paid for
+  결제하면 한 묶음으로 받는 것: What you get in one bundle when you pay
+  내 사건·상황에 맞는 필요서류 목록(Word·PDF): Required documents list for your case and situation (Word·PDF)
+  '반성문 또는 탄원서 완성본(Word·PDF, 초안 표시 없음)과 AI 작성본': 'Final version of the personal statement or petition letter (Word·PDF, no draft mark) and the AI-written version'
+  '같은 내용의 {lang} 확인용 번역본': 'A {lang} translation for your reference with the same content'
+  '반성문만 사도, 탄원서만 사도 필요서류 목록은 항상 같은 묶음에 들어 있습니다(목록만 따로 받을 수는 없습니다).': 'Whether you buy only a personal statement or only a petition letter, the required documents list is always in the same bundle (the list cannot be received separately).'
+  전화번호를 010-1234-5678 형식으로 적거나 비워 두세요(선택 항목).: Write your phone number in the format 010-1234-5678 or leave it blank (optional).
+  '주문번호(RP-XXXX-XXXX)와 확인 숫자 4자리(전화번호 뒷4자리, 전화번호를 안 적었으면 입금자명 뒤 숫자)를 적어 주세요.': 'Please enter the order number (RP-XXXX-XXXX) and the 4-digit check number (the last 4 digits of your phone number, or the digits after your depositor name if you did not enter a phone number).'
+  주문을 찾지 못했습니다. 주문번호와 확인 숫자 4자리를 확인해 주세요.: The order was not found. Please check the order number and the 4-digit check number.
+  반성문·탄원서: 'For the personal statement and petition letters, the'
+  ', 그리고 내 상황에 맞는 필요서류 목록은 부수를 먼저 정해 결제한 뒤 받을 수 있습니다. 결제 전에도 질문과 기본 서식 초안(‘초안 — 결제 후 완성본’ 표시)은 볼 수 있습니다.': ', along with the required documents list for your situation, are available after you choose the number of copies and pay. Even before paying, you can see the questions and the basic template draft (marked ‘Draft — final version after payment’).'
+  '(부가세 포함) — 반성문 1장 = 1부, 탄원서는 작성자 1명당 1부. 필요서류 목록과 확인용 번역본은 따로 값을 받지 않고 함께 드립니다. 결제는 계좌이체만 됩니다.': ' (VAT included) — 1 personal statement = 1 copy; petition letters are 1 copy per writer. The required documents list and the translation for your reference are not charged separately and are included. Payment is by bank transfer only.'
+  가격과 장수는 한국어 제출본 기준입니다. 다른 언어로 쓰면 같은 내용의 확인용 번역본을 추가 요금 없이 함께 드립니다.: 'Prices and page counts are based on the Korean submission copy. If you write in another language, you also get a translation for your reference with the same content at no extra charge.'
+  '반성문 이용권이 있습니다 — AI 작성본과 완성본 내려받기, 내 상황 필요서류 목록을 쓸 수 있습니다.': 'You have a personal statement pass — you can use the AI-written version, download the final version, and use the required documents list for your situation.'
+  전화번호(선택): Phone number (optional)
+  비워 두어도 주문·입금 확인이 됩니다(입금자명 뒤 숫자 4자리로 확인). 적으면 다른 기기에서 주문을 불러올 때 전화번호 뒷4자리로 확인합니다.: 'Your order and payment can be confirmed even if you leave this blank (checked with the 4 digits after your depositor name). If you enter it, the last 4 digits of your phone number are used to check when you load the order on another device.'
+  010-1234-5678 형식으로 적거나 비워 두세요.: Write it in the format 010-1234-5678 or leave it blank.
+  확인 숫자 4자리: 4-digit check number
+  전화번호 뒷4자리 — 전화번호를 적지 않았다면 입금자명 뒤 숫자 4자리: 'Last 4 digits of your phone number — if you did not enter a phone number, the 4 digits after your depositor name'
+  탄원서 묶음: Petition letter bundle
+  '① 한국어 제출본(출입국에 내는 문서)과 ② 작성자 언어 확인용 번역본(제출용 아님, 함께 제공)을 받을 수 있습니다.': 'You can receive ① the Korean submission copy (the document you submit to immigration) and ② a translation for your reference in the writer''s language (not for submission, included).'
+  '내 상황을 고르면 준비할 서류를 정리해, 반성문이나 탄원서를 결제할 때 한 묶음으로 함께 드립니다. 질문 답하기와 반성문·탄원서 초안 미리보기는 결제 전에도 할 수 있습니다.': 'Choose your situation and we will organize the documents to prepare, and give them to you in one bundle when you pay for a personal statement or petition letter. You can answer the questions and preview personal statement and petition letter drafts even before paying.'
+  준비 예시: Preparation example
+  결제 상태를 확인하는 중…: Checking payment status…
+  결제한 반성문·탄원서 묶음에 들어 있는 내 상황 필요서류 목록입니다.: 'This is the required documents list for your situation, included in the personal statement and petition letter bundle you paid for.'
+  확인용 번역본은 반성문 이용권 결제 후 AI 작성본과 함께 만들어집니다(추가 요금 없음).: The translation for your reference is made together with the AI-written version after you pay for a personal statement pass (no extra charge).
+  작성 예시 문장이 그대로 남은 칸이 있습니다. 내려받기 전에 본인의 실제 사실로 고쳐 주세요.: Some fields still contain the example sentences as they are. Please change them to your own real facts before downloading.
+  '② {lang} 확인용 번역본 — 제출용 아님(함께 제공)': '② {lang} translation for your reference — not for submission (included)'
+  '지금 보이는 것은 ‘초안 — 결제 후 완성본’ 미리보기입니다. 반성문 이용권을 결제하면 AI 작성본과 초안 표시 없는 완성본, 그리고 내 상황 필요서류 목록을 한 묶음으로 내려받을 수 있습니다.': 'What you see now is a ‘Draft — final version after payment’ preview. If you pay for a personal statement pass, you can download the AI-written version, a final version without the draft mark, and the required documents list for your situation in one bundle.'
 rules:
   완료 · 증빙 있음: Done · have proof
   완료 · 증빙 아직 없음: Done · no proof yet
@@ -1962,3 +1996,136 @@ rules:
   춘천출입국·외국인사무소 동해출장소: Donghae Branch Office, Chuncheon Immigration Office (춘천출입국·외국인사무소 동해출장소)
   춘천출입국·외국인사무소 속초출장소: Sokcho Branch Office, Chuncheon Immigration Office (춘천출입국·외국인사무소 속초출장소)
   관할 확인 필요 — 하이코리아(hikorea.go.kr) 기관 안내에서 주소지 관할 관서를 확인해 주세요.: The office in charge needs to be checked — please check the office in charge of your address in the agency guide on HiKorea (hikorea.go.kr).
+  # LAW-PAY-1202 작성 예시(content/review-prep/examples.yaml)
+  예시를 넣은 뒤에는 날짜·장소·한 일을 반드시 본인의 실제 사실로 고쳐 주세요. 하지 않은 일이나 확인하지 않은 일은 지우세요.: 'After inserting an example, be sure to change the dates, places and what you did to your own real facts. Delete anything you did not do or have not confirmed.'
+  음주운전: Drunk driving
+  2026년 10월 3일 밤 회식에서 술을 마신 뒤 제 차를 운전해 집으로 가다가 음주 단속에 걸렸습니다. 술을 마시고 운전한 것은 제 잘못입니다.: 'On the night of October 3, 2026, after drinking at a company dinner, I drove my car home and was caught at a drunk-driving checkpoint. Driving after drinking was my fault.'
+  폭행·다툼: Assault · fight
+  2026년 9월 12일 밤 숙소 근처 식당에서 동료와 말다툼을 하다가 제가 먼저 동료의 어깨를 밀었습니다. 동료가 넘어져 팔을 다쳤습니다.: 'On the night of September 12, 2026, at a restaurant near my lodging, I got into an argument with a coworker and I pushed his shoulder first. My coworker fell and injured his arm.'
+  체류기간 초과·허가 없는 취업: Overstay · working without permission
+  '체류기간이 2025년 8월에 끝났는데 연장 신청을 하지 않고 2026년 6월까지 한국에 머물렀고, 그동안 허가 없이 공장에서 일했습니다.': 'My period of stay ended in August 2025, but I stayed in Korea until June 2026 without applying for an extension, and during that time I worked at a factory without permission.'
+  '술을 마신 상태로 운전하면 판단이 늦어져, 사고가 났다면 다른 사람이 크게 다치거나 목숨을 잃을 수도 있었다고 생각합니다.': 'Driving after drinking slows your judgment, and I think that if there had been an accident, someone could have been seriously injured or even killed.'
+  '동료가 다쳐 한동안 일을 하지 못했고, 그 가족도 걱정했을 것입니다. 화가 나도 손을 대서는 안 되었습니다.': 'My coworker was injured and could not work for a while, and his family must have been worried too. Even if I was angry, I should never have laid a hand on him.'
+  '한국의 체류 질서를 지키지 않았고, 허가 없이 일한 것은 정해진 절차를 지킨 다른 외국인에게도 공정하지 않은 일이었다고 생각합니다.': 'I did not follow Korea''s rules on stay, and I think working without permission was also unfair to other foreigners who followed the proper procedures.'
+  '단속 다음 날부터 운전을 하지 않았고, 2026년 11월 5일에 제 차를 팔고 이전등록까지 마쳤습니다.': 'I have not driven since the day after I was caught, and on November 5, 2026, I sold my car and completed the ownership transfer registration.'
+  '2026년 9월 20일에 치료비 전액을 보냈고, 9월 25일에 합의서를 작성했습니다.': 'On September 20, 2026, I sent the full medical costs, and on September 25 we signed a settlement agreement.'
+  '2026년 6월 10일에 일을 그만두었고, 6월 12일에 출입국·외국인사무소에 스스로 찾아가 체류기간을 넘긴 사실을 신고했습니다.': 'On June 10, 2026, I quit the job, and on June 12 I went to the Immigration Office (출입국·외국인사무소) on my own and reported that I had overstayed my period of stay.'
+  매일 회사 통근버스로 출퇴근합니다. 회식이 있는 날에는 대중교통으로 갑니다.: 'I commute every day by company commuter bus. On days when there is a company dinner, I use public transportation.'
+  '다툰 동료와 다른 조로 근무를 옮겼고, 숙소도 회사 근처 다른 곳으로 옮겼습니다. 술자리는 줄였습니다.': 'I moved to a different shift from the coworker I fought with, and also moved to different lodging near the company. I have cut down on drinking occasions.'
+  '체류기간 만료일을 휴대전화 달력에 넣어 두고, 만료 두 달 전에 알림이 오도록 했습니다. 일을 시작하기 전에는 허가 범위를 먼저 확인합니다.': 'I put the expiry date of my period of stay in my phone calendar and set an alert for two months before it expires. Before starting any job, I first check what my permission allows.'
+  '2026년 12월 안에 교통안전교육을 받을 예정이고, 받으면 이수증을 함께 내겠습니다.': 'I plan to take a traffic safety course by December 2026, and once I complete it I will submit the certificate of completion as well.'
+  2027년 1월부터 지역 상담센터에서 분노 조절 상담을 받을 예정입니다(예약 완료).: 'From January 2027, I plan to receive anger management counseling at a local counseling center (appointment booked).'
+  '앞으로 체류자격에 맞는 일만 하고, 체류기간 연장은 만료 전에 신청하겠습니다.': 'From now on I will only do work that fits my status of stay, and I will apply for an extension of my period of stay before it expires.'
+  가족 돌봄: Family care
+  아내와 초등학생 딸 둘과 함께 삽니다. 아내가 저녁까지 일해서 아이들 등하교와 저녁 돌봄은 제가 맡고 있습니다.: 'I live with my wife and two daughters in elementary school. My wife works until the evening, so I take care of taking the children to and from school and looking after them in the evening.'
+  ○○산업에서 2021년부터 생산라인 검사 업무를 하고 있습니다. 숙련 검사자가 적어 회사에서 제 업무를 대신할 사람을 바로 구하기 어렵다고 합니다.: 'I have worked in production line inspection at ○○ Industry since 2021. The company says there are few skilled inspectors, so it would be hard to find someone to replace me right away.'
+  치료·부모 부양: Medical treatment · supporting parents
+  '어머니가 한국에서 함께 살며 무릎 치료를 받고 계십니다. 한 달에 두 번 병원에 모시고 가고, 생활비도 제가 냅니다.': 'My mother lives with me in Korea and is receiving treatment for her knees. I take her to the hospital twice a month, and I also pay her living expenses.'
+  '반성문, 재직증명서, 가족관계 서류, 판결문 사본(통지서에 적힌 순서대로)': 'Personal statement, certificate of employment, family relationship documents, copy of the court judgment (in the order written on the notice)'
+  2023년 음주운전으로 벌금 처분을 받았습니다.: 'In 2023, I was fined for drunk driving.'
+  10월 3일 밤 회식 뒤 제 차를 운전했고 단속에 걸렸습니다.: 'On the night of October 3, after a company dinner, I drove my car and was caught at a checkpoint.'
+  9월 12일 밤 식당에서 말다툼 중에 동료의 어깨를 밀었습니다.: 'On the night of September 12, at a restaurant, I pushed my coworker''s shoulder during an argument.'
+  '통지서에는 사건 날짜가 10월 4일로 적혀 있지만, 제 기억으로는 10월 3일 밤입니다.': 'The notice gives the date of the incident as October 4, but as I remember it, it was the night of October 3.'
+  '판결문에는 두 번 밀었다고 적혀 있지만, 제 기억으로는 한 번입니다.': 'The court judgment says I pushed him twice, but as I remember it, it was once.'
+  피해 회복: Making up for the harm
+  '9월 20일 치료비 전액 송금, 9월 25일 합의서 작성': 'Sent the full medical costs on September 20, signed a settlement agreement on September 25'
+  물건 반환: Returning items
+  11월 2일 가져간 물건을 가게에 돌려주고 수령 확인서를 받음: 'On November 2, returned the items I took to the store and received a receipt confirmation'
+  11월 5일 바뀐 주소로 체류지 변경 신고를 함: 'On November 5, reported the change of place of stay to my new address'
+  차를 팔았고 매일 통근버스로 출퇴근함: Sold the car and commute every day by commuter bus
+  근무 조를 바꾸고 숙소를 옮김: Changed my work shift and moved to different lodging
+  12월 안에 교통안전교육을 받을 예정(신청 완료): Plan to take a traffic safety course by December (application done)
+  '본국 집은 2015년에 팔았고, 본국에는 함께 살 가족이 없습니다.': 'I sold my house in my home country in 2015, and I have no family to live with there.'
+  2018년에 6개월 동안 본국에서 아버지 병간호를 했습니다.: 'In 2018, I spent 6 months in my home country caring for my father while he was ill.'
+  보험으로 처리되지 않은 상대방 차량의 휴업 손해 일부: 'Part of the other party''s loss of business from their vehicle being out of use, which insurance did not cover'
+  사고 직후 차를 세우고 119에 전화함 → 다친 분 곁에서 구급차를 기다림 → 경찰이 올 때까지 현장에 있었음: Right after the accident I stopped the car and called 119 → waited with the injured person for the ambulance → stayed at the scene until the police arrived
+  '가족차 열쇠는 아내가 보관하고, 저는 운전하지 않습니다.': 'My wife keeps the family car keys, and I do not drive.'
+  지난번 사건 뒤 6개월 동안 운전을 하지 않았고 교통안전교육을 받았습니다.: 'After the previous incident, I did not drive for 6 months and took a traffic safety course.'
+  야간 근무가 생기면서 통근버스가 없는 날 다시 차를 몰기 시작했습니다.: 'After I started working night shifts, I began driving again on days when there was no commuter bus.'
+  '이번에는 차를 팔았고, 야간 근무 날에는 동료 차에 함께 탑니다(동료가 확인해 줄 수 있음).': 'This time I sold the car, and on night-shift days I ride in a coworker''s car (the coworker can confirm this).'
+  '다툰 동료와 다른 숙소로 옮겼고, 근무 조도 바꿨습니다.': 'I moved to different lodging from the coworker I fought with, and also changed my work shift.'
+  남은 금액은 12월부터 매달 급여일에 나눠 갚기로 했습니다.: We agreed that I will pay the remaining amount in installments every payday starting in December.
+  10월부터 ○○중독관리센터에서 주 1회 상담을 받고 있습니다.: 'Since October, I have been receiving counseling once a week at the ○○ Addiction Management Center.'
+  '관련 앱을 지우고 연락처를 정리했으며, 월급 통장은 아내가 관리합니다.': 'I deleted the related apps and cleaned up my contacts, and my wife manages my salary account.'
+  만료일 무렵 입원 치료를 받느라 기한 안에 연장 신청을 하지 못했습니다.: 'Around the expiry date I was hospitalized for treatment, so I could not apply for an extension before the deadline.'
+  '신청인이 태어났을 때부터, 34년': 'Since the applicant was born, 34 years'
+  '2013년에 처음 만나 2015년에 결혼, 약 13년': 'First met in 2013, married in 2015, about 13 years'
+  '형으로서 태어났을 때부터, 31년': 'As his older brother, since he was born, 31 years'
+  '2022년 3월부터 같은 팀에서 일함, 약 4년': 'Worked on the same team since March 2022, about 4 years'
+  '2021년 5월 채용 때부터, 약 5년': 'Since hiring in May 2021, about 5 years'
+  2019년 같은 교회에서 만나 약 7년: 'Met at the same church in 2019, about 7 years'
+  같은 집에서 매일 함께 지냅니다.: We live in the same home and spend every day together.
+  주말마다 부모님 댁에서 만납니다.: We meet at our parents' home every weekend.
+  평일 매일 같은 교대조로 함께 일합니다.: We work together on the same shift every weekday.
+  평일 매일 현장에서 봅니다.: I see him at the worksite every weekday.
+  '매주 일요일 교회에서 만나고, 한 달에 한두 번 함께 식사합니다.': We meet at church every Sunday and have a meal together once or twice a month.
+  사건 뒤로 술을 마시고 늦게 들어오는 일이 없어졌습니다.: 'Since the incident, he no longer comes home late after drinking.'
+  '사건 다음 주에 차를 팔았고, 매일 아침 통근버스 정류장까지 걸어갑니다.': He sold his car the week after the incident and walks to the commuter bus stop every morning.
+  명절 모임에서도 술을 마시지 않았습니다.: He did not drink even at holiday family gatherings.
+  사건 뒤 매일 회사 통근버스로 출근하는 것을 봅니다.: 'Since the incident, I see him going to work by company commuter bus every day.'
+  '2026년 10월 10일부터 운전 업무에서 빠졌고, 배차표에서 확인됩니다.': 'He was taken off driving duties on October 10, 2026, which can be confirmed in the driving assignment schedule.'
+  모임에서 술을 권해도 마시지 않습니다.: He does not drink even when offered a drink at gatherings.
+  저는 무릎이 아파 혼자 병원에 가기 어렵습니다. 아들이 출국하면 병원에 함께 갈 사람이 없습니다.: 'My knees hurt, so it is hard for me to go to the hospital alone. If my son leaves the country, there will be no one to go to the hospital with me.'
+  '저는 저녁 9시까지 일해서, 남편이 출국하면 두 아이의 하교 뒤 돌봄을 맡을 사람이 없습니다.': 'I work until 9 p.m., so if my husband leaves the country, there will be no one to look after our two children after school.'
+  '아버지 투석 병원 동행을 동생이 맡고 있어, 동생이 출국하면 제가 직장을 그만둬야 할 수 있습니다.': 'My younger brother takes our father to his dialysis hospital, so if he leaves the country, I may have to quit my job.'
+  검사 공정을 아는 사람이 줄어 같은 조 동료들의 야간 근무가 늘어납니다.: 'There will be fewer people who know the inspection process, so night shifts will increase for coworkers on the same shift.'
+  숙련 검사자 1명이 빠져 새 사람을 뽑고 가르치는 데 몇 달이 걸립니다.: 'With one skilled inspector gone, it will take several months to hire and train a new person.'
+  교회 외국인 봉사 모임에서 통역을 맡아 온 사람이 없어집니다.: The church volunteer group for foreigners will lose the person who has been interpreting for it.
+  아들이 잘못을 뉘우치고 생활을 바꾸고 있습니다. 가족 사정을 살펴 주시기 바랍니다.: My son regrets his wrongdoing and is changing his life. I ask that you consider our family's circumstances.
+  남편이 잘못을 인정하고 차를 팔고 생활을 바꾸었습니다. 아이들과 함께 살 수 있도록 사정을 살펴 주시기 바랍니다.: 'My husband has admitted his wrongdoing, sold the car and changed his life. I ask that you consider our circumstances so that he can live with our children.'
+  동생이 반성하며 부모님을 돌보고 있습니다. 가족 사정을 헤아려 주시기 바랍니다.: My younger brother is remorseful and is caring for our parents. I ask that you take our family's circumstances into account.
+  곁에서 본 신청인은 성실한 동료입니다. 사건 뒤 달라진 모습을 살펴 주시기 바랍니다.: 'From what I have seen up close, the applicant is a diligent coworker. I ask that you consider how he has changed since the incident.'
+  회사에서 신청인의 근무 태도를 계속 지켜보겠습니다. 계속 일할 수 있도록 사정을 살펴 주시기 바랍니다.: The company will keep watching the applicant's attitude at work. I ask that you consider his circumstances so that he can continue working.
+  신청인이 실수를 바로잡으려고 노력하는 모습을 보았습니다. 사정을 살펴 주시기 바랍니다.: I have seen the applicant making efforts to correct his mistake. I ask that you consider his circumstances.
+  '매주 장을 봐 오고, 무거운 집안일(청소·빨래 널기)을 해 줍니다.': 'He does the grocery shopping every week and does heavy housework (cleaning, hanging laundry) for me.'
+  매달 한 번 생활비를 받아 월세와 약값에 씁니다.: I receive living expenses from him once a month and use them for rent and medicine.
+  '한 달에 두 번, 무릎 치료 때 병원에 함께 갑니다.': He goes to the hospital with me twice a month for my knee treatment.
+  주 3번 목욕을 돕고 저녁 식사를 준비해 줍니다.: He helps me bathe 3 times a week and prepares dinner for me.
+  다른 자녀는 모두 외국에 살아 대신 돌봐 줄 사람이 없습니다.: 'All my other children live abroad, so there is no one else to care for me.'
+  '같은 집에 살며 둘 다 일합니다. 저는 오전 근무, 남편은 주간 근무입니다.': We live in the same home and both work. I work the morning shift and my husband works the day shift.
+  '아이들 아침 등교는 제가, 하교 뒤 돌봄과 저녁 식사는 남편이 맡습니다.': 'I take the children to school in the morning, and my husband looks after them after school and makes dinner.'
+  둘이 함께 벌어 월세와 아이 학원비를 냅니다.: We both earn money and pay the rent and the children's academy fees together.
+  하교 뒤 아이들을 돌볼 사람이 없어 제가 근무 시간을 줄여야 합니다.: 'There will be no one to look after the children after school, so I will have to cut my working hours.'
+  '주 3회 아버지 투석 병원에 함께 가고, 병원비 일부를 냅니다.': He goes with our father to the dialysis hospital 3 times a week and pays part of the hospital bills.
+  '다른 형제가 없고, 어머니는 운전을 하지 못합니다.': 'We have no other siblings, and our mother cannot drive.'
+  매일 아침 회사 셔틀버스로 출근하는 것을 봅니다.: I see him going to work by company shuttle bus every morning.
+  운전 업무에서 빠진 것을 근무표에서 확인했습니다.: I confirmed in the work schedule that he was taken off driving duties.
+  '2026-10-10 배차 제외, 2026-10-12 검사 업무로 직무 변경': 'Removed from driving assignments on 2026-10-10, changed to inspection duties on 2026-10-12'
+  '배차표, 인사발령 공문, 근태 기록': 'Driving assignment schedule, personnel order document, attendance records'
+  숙련 검사자 1명이 빠지면 야간 검사 인원이 모자라 생산 일정이 늦어집니다.: 'If one skilled inspector leaves, there will not be enough people for night inspections and the production schedule will be delayed.'
+  11월 초 상담센터 첫 상담에 같이 갔습니다.: I went with him to his first counseling session at the counseling center in early November.
+  야간 근무 날에는 제 차로 함께 출퇴근하겠습니다.: 'On night-shift days, I will drive him to and from work in my car.'
+  '예: 회사 인사·총무 담당에게 ''출입국 제출용 재직증명서 1부(입사일·직위가 적힌 것)''를 요청 → 회사 도장이 찍힌 원본을 받음 → 원천징수영수증은 회사에 요청하거나 홈택스에서 출력 → 원본과 사본을 한 부씩 챙김': e.g. Ask the company's HR or general affairs staff for '1 certificate of employment for submission to immigration (showing hire date and position)' → receive the original with the company seal → ask the company for the withholding tax receipt or print it from Hometax (홈택스) → keep one original and one copy
+  '예: 입사 때 받은 근로계약서를 찾고, 없으면 회사에 사본을 요청 → 은행 앱에서 최근 6개월 급여 입금 내역을 내려받아 출력': 'e.g. Find the employment contract you received when hired, or ask the company for a copy if you don''t have it → download and print the last 6 months of salary deposit records from your bank app'
+  '예: 홈택스나 세무서에서 소득금액증명을 발급 → 회사에서 최근 급여명세서를 받음': e.g. Get a certificate of income amount (소득금액증명) from Hometax (홈택스) or the tax office → get your recent pay slips from the company
+  '예: 홈택스에서 사업자등록증명과 납세증명서를 출력(세무서 민원실에서도 발급)': e.g. Print a business registration certificate (사업자등록증명) and tax payment certificate (납세증명서) from Hometax (홈택스) (also available at the tax office civil service desk)
+  '예: 학교 행정실이나 학교 증명서 발급 시스템에서 재학증명서·성적증명서를 발급': e.g. Get a certificate of enrollment and transcript from the school administration office or the school's certificate issuance system
+  '예: 한국 국적 배우자는 주민센터나 전자가족관계등록시스템에서 혼인관계증명서를 발급 → 외국 국적 가족은 본국에서 발급한 가족관계 서류와 한국어 번역본을 함께 준비': 'e.g. A spouse with Korean nationality gets a marriage relationship certificate (혼인관계증명서) from the community service center or the electronic family relations registration system → for family members with foreign nationality, prepare family relationship documents issued in the home country together with a Korean translation'
+  '예: 함께 사는 가족의 외국인등록사실증명을 준비하고, 가족관계를 보여 주는 서류(가족관계증명서 또는 본국 서류 번역본)를 함께 묶음': 'e.g. Prepare a certificate of alien registration facts (외국인등록사실증명) for family members living with you, and bundle it with a document showing the family relationship (family relationship certificate or a translation of home-country documents)'
+  '예: 한국 국적 자녀는 가족관계증명서를, 외국 국적 자녀는 출생증명서와 한국어 번역본을 준비': 'e.g. For children with Korean nationality, prepare a family relationship certificate; for children with foreign nationality, prepare a birth certificate and a Korean translation'
+  '예: 아이가 다니는 학교 행정실에 재학증명서 1부를 요청': e.g. Ask the administration office of your child's school for 1 certificate of enrollment
+  '예: 어린이집 원장에게 재원확인서 1부를 요청': e.g. Ask the daycare center director for 1 certificate of attendance (재원확인서)
+  '예: 유치원 행정실에 재학증명서 1부를 요청': e.g. Ask the kindergarten administration office for 1 certificate of enrollment
+  '예: 진료받는 병원 원무과에 ''진료확인서(진료 기간·진단명 포함)''를 요청': e.g. Ask the billing office (원무과) of the hospital where you are treated for a 'certificate of medical treatment (진료확인서) including treatment period and diagnosis'
+  '예: 가족이 진료받는 병원에서 진단서와 간병이 필요하다는 소견을 받음(가족의 동의를 먼저 받기)': e.g. Get a medical certificate and a doctor's opinion that care is needed from the hospital where your family member is treated (get the family member's consent first)
+  '예: 아이가 다니는 병원 원무과에 진단서나 의사 소견서를 요청(필요한 내용만)': e.g. Ask the billing office (원무과) of your child's hospital for a medical certificate or a doctor's opinion (only the necessary content)
+  '예: 은행이나 송금업체 앱에서 최근 1년 해외 송금 내역을 내려받아 출력': e.g. Download and print the last 1 year of overseas remittance records from your bank or remittance company app
+  '예: 은행·카드 앱에서 월세·학원비·병원비를 낸 내역을 골라 출력': 'e.g. Pick out and print the records of rent, academy fees and hospital bills paid from your bank or card app'
+  '예: 은행 앱이나 창구에서 피해 배상금을 보낸 거래내역을 발급(받는 사람·날짜가 보이게)': e.g. Get the transaction record of the damages paid to the victim from your bank app or branch (showing the recipient and date)
+  '예: 합의금을 보낸 이체 내역을 출력하고, 합의서 사본과 함께 묶음': 'e.g. Print the transfer record of the settlement money paid, and bundle it with a copy of the settlement agreement'
+  '예: 치료비·수리비를 보낸 이체 내역이나 받은 영수증을 모아 날짜 순서로 정리': e.g. Collect the transfer records or receipts for medical or repair costs paid and arrange them by date
+  '예: 교육을 받은 기관에 이수증이나 참석 확인서를 발급해 주는지 먼저 묻고, 받으면 원본을 보관': 'e.g. First ask the organization where you took the course whether it issues a certificate of completion or attendance confirmation, and keep the original once you receive it'
+  '예: 상담 기관에 ''상담 참석 확인서(회차·기간 포함)''를 요청': e.g. Ask the counseling organization for a 'counseling attendance certificate (including number of sessions and period)'
+  '예: 치료·상담 기관에 이수 확인서나 참석 기록을 요청': e.g. Ask the treatment or counseling organization for a certificate of completion or attendance records
+  '예: 1365 자원봉사포털에 로그인해 자원봉사 실적확인서를 출력': e.g. Log in to the 1365 Volunteer Portal (1365 자원봉사포털) and print your volunteer service record certificate
+  '예: 기부한 단체에 전화해 기부금 영수증이나 기부 확인서를 요청': e.g. Call the organization you donated to and ask for a donation receipt or donation confirmation
+  '예: 정부24나 구청 차량등록 담당에서 자동차등록원부를 발급해 소유자가 바뀐 것을 확인': e.g. Get the vehicle registration record (자동차등록원부) from Government24 (정부24) or the vehicle registration office of the district office and check that the owner has changed
+  '예: 차를 넘길 때 받은 인수증을 찾고, 없으면 매매업자에게 확인서를 요청': 'e.g. Find the handover receipt you received when handing over the car, or ask the dealer for a confirmation if you don''t have it'
+  '예: 회사 인사담당자에게 ''운전 업무 제외·직무 변경 확인서(시행일 포함)''를 작성·날인해 달라고 요청': e.g. Ask the company's HR staff to write and seal a 'confirmation of removal from driving duties and change of duties (including effective date)'
+  '예: 회사 총무팀에 ''통근버스 이용 확인서''를 요청': e.g. Ask the company's general affairs team for a 'commuter bus use confirmation'
+  '예: 회사 배차 담당에게 배차표나 차량 관리대장 중 본인이 빠진 부분의 사본을 요청': e.g. Ask the company's driving assignment staff for a copy of the part of the driving assignment schedule or vehicle log showing you were removed
+  '예: 받은 면허처분 통지서를 찾고, 운전경력증명서는 경찰서 민원실이나 정부24에서 발급': e.g. Find the license disposition notice you received; the driving record certificate (운전경력증명서) is issued at a police station civil service desk or on Government24 (정부24)
+  '예: 벌금을 낼 때 받은 영수증을 찾고, 없으면 공소청(옛 검찰청) 징수 담당에 납부 확인을 문의': 'e.g. Find the receipt you got when paying the fine, or if you don''t have it, ask the collection section of the Public Prosecution Service (공소청, formerly the Prosecutors'' Office) to confirm payment'
+  '예: 받은 판결문을 찾아 사본을 만들고, 없으면 선고한 법원 민원실에 판결등본을 신청': 'e.g. Find the court judgment you received and make a copy, or if you don''t have it, apply for a certified copy of the judgment at the civil service desk of the court that issued it'
+  '예: 받은 출입국 통지서를 그대로 두고 사본 1부를 만들어 제출 서류 맨 앞에 둠': 'e.g. Keep the immigration notice you received as it is, make 1 copy, and put it at the very front of the documents you submit'
+  '예: 출석하는 날 여권과 외국인등록증 원본을 챙김(유효기간 확인)': 'e.g. On the day you appear, bring the originals of your passport and residence card (check the expiry dates)'

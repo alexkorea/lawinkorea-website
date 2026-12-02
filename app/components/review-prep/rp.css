@@ -199,3 +199,18 @@
   .rp-intro-ben { grid-template-columns: 1fr; gap: 6px; }
   .rp-intro-ben li { padding: 6px 10px; min-height: 0; }
 }
+/* LAW-PAY-1202 묶음 카드 · 작성 예시 */
+.rp-bundle { background: #f3f7fc; border-color: #c9d8ec; }
+.rp-bundle ul { margin: 6px 0; padding-left: 20px; }
+.rp-bundle-dl { border-color: #c9d8ec; }
+.rp-ex { margin: 6px 0 0; border: 1px dashed #b9c4d3; border-radius: 10px; padding: 6px 10px; background: #fbfcfe; }
+.rp-ex > summary { cursor: pointer; font-size: 14px; font-weight: 600; color: #1d4f91; min-height: 32px; display: flex; align-items: center; }
+.rp-ex-item { border-top: 1px solid #e6ebf2; padding: 8px 0; }
+.rp-ex-item:first-of-type { border-top: 0; }
+.rp-ex-text { margin: 4px 0; line-height: 1.6; word-break: keep-all; }
+.rp-ex-ko { margin: 0 0 6px; color: #445; }
+.rp-ex-item .rp-btn { min-height: 40px; padding: 4px 12px; }
+.rp-ex-guide { margin: 6px 0 2px; color: #8a4b00; }
+.rp-ex-left { color: #b00020; font-weight: 600; }
+.rp-ex-item .rp-chip { display: inline-block; min-height: 0; height: auto; padding: 2px 10px; line-height: 1.5; font-size: 12.5px; border-radius: 999px; margin: 0; }
+.rp-bundle ul { list-style: disc; }

@@ -8,10 +8,13 @@ import Intro from "./Intro";
 import { JurisPicker } from "./JurisPicker";
 import { applyIntakeToPrep, intakeOf, confirmFromDoc } from "../../lib/review-prep/intake";
 import { useResume } from "./Resume";
-import { composeChecklist, isDisputed, PENDING_NOTE, NOTICE_PENDING_NOTE } from "../../lib/review-prep/compose";
-import { Field, UrgentPanel, Downloads, StatusSelect } from "./ui";
-import { t, N_, langPath, getLang, LANG_NAME } from "../../lib/review-prep/i18n";
-import type { Doc } from "../../lib/review-prep/doc-model";
+import { isDisputed, PENDING_NOTE, NOTICE_PENDING_NOTE } from "../../lib/review-prep/compose";
+import { Field, UrgentPanel, StatusSelect } from "./ui";
+import { t, N_, langPath, getLang } from "../../lib/review-prep/i18n";
+import { usePay } from "./PayPanel";
+import { hasBundle } from "../../lib/review-prep/pay";
+import { ChecklistDownloads, ChecklistLocked } from "./ChecklistBundle";
+import { docEx } from "../../lib/review-prep/examples";
 
 const BASIC = ["notice_title", "notice_received", "notice_attend", "notice_supplement_due", "notice_requested", "stay_status", "stay_expiry", "stage", "no_charge_kind", "pros_edu_cond", "fine_route", "police_end", "outcome_date", "prior_same", "prior_immig", "prior_detail"];
 // LAW-PAY-1201 추가 A 체류 경력·생활 근거지(모든 국적) · 추가 8 사회 기여(모든 사건 공통, 해당 시 보강)
@@ -86,7 +89,7 @@ export default function PrepApp() {
     <div className="rp" id="rp-top" data-ready={ready ? "1" : "0"}>
       <nav className="rp-crumb"><a href={"/" + getLang()}>{t("홈")}</a> &gt; <a href={langPath("/immigration-offense-review")}>{t("사범심사 안내")}</a> &gt; {t("준비 도구")}</nav>
       <h1>{t("사범심사 준비 도구 — 필요서류 확인")}</h1>
-      <p className="rp-lead">{t("내 상황을 고르면 준비할 서류를 정리해 드립니다. 이어서 본인 반성문과 가족·지인 탄원서도 만들 수 있습니다.")}</p>
+      <p className="rp-lead">{t("내 상황을 고르면 준비할 서류를 정리해, 반성문이나 탄원서를 결제할 때 한 묶음으로 함께 드립니다. 질문 답하기와 반성문·탄원서 초안 미리보기는 결제 전에도 할 수 있습니다.")}</p>
       <Intro />
       <div className="rp-tools">
         <a className="rp-tool" href={langPath("/review-prep")}><b>{t("① 필요서류 확인")}</b>{t("상황·사건 유형별 준비 서류")}</a>
@@ -318,10 +321,10 @@ function Combined({ p }: { p: PrepState }) {
 }
 
 function Result({ p, setP }: { p: PrepState; setP: SetP }) {
+  // LAW-PAY-1202(보스 9073·9074): 필요서류 목록은 반성문·탄원서 결제(입금 확인) 묶음에 포함 — 결제 전에는 목록 내용 없이 안내만
+  const pay = usePay();
+  const open = hasBundle(pay.summary);
   const secs = buildChecklist(p);
-  const doc = composeChecklist(p);
-  const docKo = composeChecklist(p, "ko");
-  const docTr: Doc = { ...composeChecklist(p, getLang()), lang: getLang(), banner: `${t("확인용 번역 — 서류를 낼 때는 한국어 목록을 쓰세요")} (확인용 번역)` };
   const cards = eduCards(p);
   const links = petitionLinks(p);
   const hide = hiddenRoles(p);
@@ -341,6 +344,7 @@ function Result({ p, setP }: { p: PrepState; setP: SetP }) {
               <dl>
                 <dt>{t("입증할 사실")}</dt><dd>{r.proves}</dd>
                 <dt>{t("발급·확보 방법")}</dt><dd>{r.how}</dd>
+                {docEx(r.doc) && (<><dt>{t("준비 예시")}</dt><dd data-rp="doc-ex">{t(docEx(r.doc)!)}</dd></>)}
                 {r.alt && (<><dt>{t("대체자료")}</dt><dd>{r.alt}</dd></>)}
                 {r.use && (<><dt>{t("활용")}</dt><dd>{r.use}</dd></>)}
                 <dt>{t("상태")}</dt><dd data-rp="status">{r.status}{r.tier !== "notice" && r.missing ? <span className="rp-chip" data-rp="missing">{t("증빙 미확보")}</span> : null}{r.held ? <span className="rp-small"> — {t("올린 파일은 저장하지 않았으니 원본·사본을 따로 챙기세요")}</span> : null}</dd>
@@ -355,6 +359,8 @@ function Result({ p, setP }: { p: PrepState; setP: SetP }) {
       {isPending(p) && <p className="rp-banner warn" data-rp="pending-note"><b>{t(PENDING_NOTE)}</b> {t("아래 목록과 문서는 ‘미리 준비 초안’입니다.")}</p>}
       {noticeButPending(p) && <NoticePending />}
       <h2>{t("준비할 서류")}</h2>
+      {!pay.loaded ? <p className="rp-help" data-rp="docs-checking">{t("결제 상태를 확인하는 중…")}</p> : !open ? <ChecklistLocked pending={isPending(p)} /> : <>
+      <p className="rp-banner ok" data-rp="docs-open">{t("결제한 반성문·탄원서 묶음에 들어 있는 내 상황 필요서류 목록입니다.")}</p>
       <JurisPicker officeId={intakeOf(p).officeId} src={intakeOf(p).fromDoc?._office} compact onPick={(id, area) => setP((s) => { const it = intakeOf(s); const fd = { ...(it.fromDoc || {}) }; delete fd._office; return { ...s, intake: { ...it, officeId: id, area: area || it.area, fromDoc: fd } } as PrepState; })} />
       {heldN > 0 && <p className="rp-banner ok" data-rp="held-summary">{t("올린 서류로")} <b>{t("보유(올림) {n}개", { n: heldN })}</b>{t("를 체크했습니다.")} {t("나머지")} <b>{t("준비할 것 {n}개", { n: todoN })}</b>{t("만 준비하면 됩니다(원본은 따로 챙기세요).")}</p>}
       <p className="rp-banner info"><b>{t("관할 출입국이 요청한 서류를 우선 확인하세요.")}</b> {t("아래 목록은 입력한 내용으로 정리한 준비 안내이며, 서류를 낸다고 결과가 정해지지는 않습니다.")}</p>
@@ -386,6 +392,9 @@ function Result({ p, setP }: { p: PrepState; setP: SetP }) {
           {refSec.map(Sec)}
         </div>
       )}
+      <h2>{t("목록 내려받기")}</h2>
+      <ChecklistDownloads p={p} askClear={{ onClear: () => { clearApp(); pauseSaving(); } }} />
+      </>}
       {(links.length > 0 || hide.length > 0) && (
         <div className="rp-card" data-rp="links-panel">
           <h3 style={{ marginTop: 0 }}>{t("같은 답을 문서에 연결")}</h3>
@@ -394,14 +403,6 @@ function Result({ p, setP }: { p: PrepState; setP: SetP }) {
             {links.map((l) => <li key={l.role + l.stmt} data-link={l.role}>{l.stmt} → <b>{t("{role} 탄원서", { role: PETITION.roles.find((r) => r.id === l.role)?.label })}</b>: {l.ask}</li>)}
           </ul>
           {hide.length > 0 && <p className="rp-banner urgent" data-rp="victim-hidden">{PETITION.victim_hidden_note}</p>}
-        </div>
-      )}
-      <h2>{t("목록 내려받기")}</h2>
-      {getLang() === "ko" ? <Downloads doc={doc} askClear={{ onClear: () => { clearApp(); pauseSaving(); } }} /> : (
-        // LAW-I18N-1201: 한국어 목록(상담·제출 준비용) + 화면 언어 목록(확인용) — 규칙 사전으로 만든 같은 구조(문단 수 같음)
-        <div className="rp-dl2" data-rp="dl2">
-          <div className="rp-card" data-rp="dl-ko"><b>{t("① 한국어 목록 — 상담·서류 발급 때 보여 주는 용")}</b><Downloads doc={docKo} label={t("한국어 목록")} askClear={{ onClear: () => { clearApp(); pauseSaving(); } }} /></div>
-          <div className="rp-card" data-rp="dl-tr"><b>{t("② {lang} 목록 — 확인용", { lang: LANG_NAME[getLang()] })}</b><Downloads doc={docTr} label={t("{lang} 목록", { lang: LANG_NAME[getLang()] })} askClear={{ onClear: () => { clearApp(); pauseSaving(); } }} /></div>
         </div>
       )}
       <h2>{t("다음 단계")}</h2>

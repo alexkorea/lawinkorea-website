@@ -13,6 +13,8 @@ import { useAiPolish, type AiState } from "./AiPolish";
 import { t, getLang, LANGS, LANG_NAME, type Lang } from "../../lib/review-prep/i18n";
 import { useDocTranslation, DualDoc, type TrState } from "./DualDoc";
 import type { Block, Doc } from "../../lib/review-prep/doc-model";
+import { ExampleBox } from "./Example";
+import { petEx } from "../../lib/review-prep/examples";
 
 type Info = { role: string; wrole?: string | null; hide?: string[]; sharedName: string; summary: string; status: string; exp: number; draft: PetDraft | null; shared: unknown };
 const emptyDraft = (): PetDraft => ({ writerName: "", writerPhone: "", office: "", writtenDate: "", answers: {} });
@@ -135,7 +137,7 @@ export default function WriteApp() {
 
       <section className="rp-card" data-rp="questions">
         <h2>{t("질문")}</h2>
-        {qs.map((q) => <PQ key={q.id} q={q} value={d.answers[q.id]} onChange={(v) => setA(q.id, v)} />)}
+        {qs.map((q) => <PQ key={q.id} q={q} role={role} value={d.answers[q.id]} onChange={(v) => setA(q.id, v)} />)}
         <div className="rp-q"><label htmlFor="rp-wd">{t("작성일(비우면 오늘 날짜)")}</label><input id="rp-wd" type="text" value={d.writtenDate} onChange={(e) => setD({ ...d, writtenDate: e.target.value })} /></div>
       </section>
 
@@ -163,7 +165,9 @@ export default function WriteApp() {
   );
 }
 
-function PQ({ q, value, onChange }: { q: PetQ; value: unknown; onChange: (v: unknown) => void }) {
+function PQ({ q, value, onChange, role = "" }: { q: PetQ; value: unknown; onChange: (v: unknown) => void; role?: string }) {
+  // LAW-PAY-1202(보스 9078): 탄원인 유형별 작성 예시 — [예시 넣기]
+  const ex = petEx(q.id, role);
   const id = `rp-pq-${q.id}`;
   if (q.type === "single")
     return (
@@ -196,6 +200,7 @@ function PQ({ q, value, onChange }: { q: PetQ; value: unknown; onChange: (v: unk
           </div>
         ))}
         <button type="button" className="rp-btn sub" onClick={() => onChange([...list, { text: "", source: "seen" }])} data-rp="add-fact">{t("사실 추가")}</button>
+        <ExampleBox id={q.id} list={ex} value={list} onInsert={(tx, e) => onChange([...list.filter((f) => f.text.trim()), { text: tx, source: e.src || "seen" }])} />
       </div>
     );
   }
@@ -205,6 +210,7 @@ function PQ({ q, value, onChange }: { q: PetQ; value: unknown; onChange: (v: unk
       <label htmlFor={id}>{q.label}{q.required ? t(" (필수)") : ""}</label>
       {q.help && <p className="rp-help">{q.help}</p>}
       {q.type === "longtext" ? <textarea id={id} rows={2} style={{ minHeight: 64 }} placeholder={q.ph} value={v} onChange={(e) => onChange(e.target.value)} /> : <input id={id} type={q.type === "date" ? "date" : "text"} placeholder={q.type === "date" ? undefined : q.ph} required={q.required} value={v} onChange={(e) => onChange(e.target.value)} />}
+      <ExampleBox id={q.id} list={ex} value={v} onInsert={(tx) => onChange(tx)} />
       {v && isForeign(v) && <p className="rp-help">{t("한국어가 아닌 글은 기본 서식에 〔번역 필요〕로 표시됩니다. 미리보기의 ‘AI 작성본’은 한국어로 옮겨 씁니다.")}</p>}
     </div>
   );

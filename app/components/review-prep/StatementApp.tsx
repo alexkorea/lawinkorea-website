@@ -15,7 +15,10 @@ import { useAiPolish, type AiState } from "./AiPolish";
 import { STAGE_LABEL, PENDING_NOTE, NOTICE_PENDING_NOTE, WM_UNPAID, WM_PENDING } from "../../lib/review-prep/compose";
 import { setPolishAuth } from "../../lib/review-prep/ai-hook";
 import { payApi, payHeader } from "../../lib/review-prep/pay";
-import { usePay, PayPanel, REFUND_CONFIRM } from "./PayPanel";
+import { usePay, PayPanel, REFUND_CONFIRM, BundleCard } from "./PayPanel";
+import { ChecklistBundle } from "./ChecklistBundle";
+import { ExampleBox, isExampleText } from "./Example";
+import { stmtEx } from "../../lib/review-prep/examples";
 import type { Block, Doc } from "../../lib/review-prep/doc-model";
 import { isForeign } from "../../lib/review-prep/doc-model";
 import { UrgentPanel, DocView, Downloads } from "./ui";
@@ -278,7 +281,7 @@ export default function StatementApp() {
               <div className="rp-q"><label htmlFor="rp-s-jFacts">{t("판결에서 인정된 사실(요약)")}</label><p className="rp-help">{t("판결(처분)서가 인정한 사실입니다. 문서에는 ‘판결(처분)서에서 인정된 사실’로 따로 적히고, 아래 1)의 ‘내가 인정하거나 직접 확인한 사실’과 구분됩니다. AI 문장 다듬기에는 보내지 않습니다.")}</p><textarea id="rp-s-jFacts" value={I.jFacts} onChange={(e) => set("jFacts", e.target.value)} /><Mark k="jFacts" /></div>
             )}
             {Q6.map(([k, l, h, ph]) => (I.mode === "review_later" && (k === "s1" || k === "s2") ? null : (
-              <div key={k} className="rp-q"><label htmlFor={`rp-s-${k}`}>{t(l)}</label>{h && <p className="rp-help">{t(h)}</p>}<textarea id={`rp-s-${k}`} rows={2} style={{ minHeight: 64 }} placeholder={t(ph)} value={String(I[k] || "")} onChange={(e) => set(k, e.target.value)} /></div>
+              <div key={k} className="rp-q"><label htmlFor={`rp-s-${k}`}>{t(l)}</label>{h && <p className="rp-help">{t(h)}</p>}<textarea id={`rp-s-${k}`} rows={2} style={{ minHeight: 64 }} placeholder={t(ph)} value={String(I[k] || "")} onChange={(e) => set(k, e.target.value)} /><ExampleBox id={k} list={stmtEx(k)} value={I[k]} onInsert={(tx) => set(k, tx)} /></div>
             )))}
             <div className="rp-q"><label htmlFor="rp-s-writtenDate">{t("작성일(비우면 오늘 날짜)")}</label><input id="rp-s-writtenDate" type="text" placeholder={t("예: 2026년 12월 1일")} value={I.writtenDate} onChange={(e) => set("writtenDate", e.target.value)} /></div>
           </section>
@@ -289,7 +292,7 @@ export default function StatementApp() {
             {ai.top}
             {L !== "ko" && previewDoc ? (
               <DualDoc ko={previewDoc} tr={tr} trDoc={tr.buildFor(previewDoc)}
-                lockedNote={pending ? t("확인용 번역본은 형사절차가 끝나고 반성문 이용권을 결제하면 완성본과 함께 만들어집니다.") : !paid ? t("확인용 번역본은 반성문 이용권 결제 후 AI 작성본과 함께 만들어집니다(무료 동봉).") : undefined}
+                lockedNote={pending ? t("확인용 번역본은 형사절차가 끝나고 반성문 이용권을 결제하면 완성본과 함께 만들어집니다.") : !paid ? t("확인용 번역본은 반성문 이용권 결제 후 AI 작성본과 함께 만들어집니다(추가 요금 없음).") : undefined}
                 onEditKo={shownBase ? (i, text) => { const b = shownBase.blocks[i]; if (b && b.t === "p") setSt((s) => (s ? { ...s, edits: { ...s.edits, [`${i}:${b.text}`]: text } } : s)); } : undefined} />
             ) : <>
             <div className="rp-btns" style={{ marginTop: 0 }}>
@@ -313,6 +316,8 @@ export default function StatementApp() {
                   <input type="checkbox" data-rp="final" disabled={I.mode === "review_later"} checked={I.final && I.mode !== "review_later"} onChange={(e) => set("final", e.target.checked)} />
                   <span>{t("내용을 직접 읽고 사실과 같음을 확인했습니다(최종본으로 내려받기)")}{I.mode === "review_later" ? t(" — '사실관계 정리 후 검토'는 초안만 가능합니다") : ""}</span>
                 </label>
+                {Q6.some(([k]) => isExampleText(stmtEx(k), I[k])) && <p className="rp-banner warn" data-rp="ex-left-dl">{t("작성 예시 문장이 그대로 남은 칸이 있습니다. 내려받기 전에 본인의 실제 사실로 고쳐 주세요.")}</p>}
+                <BundleCard paid />
                 <p className="rp-banner warn" data-rp="refund-dl">{t("완성본(Word·PDF)을 내려받으면 디지털 콘텐츠 특성상 반성문 이용권은 환불되지 않습니다.")}</p>
                 {dlDoc && (() => {
                   const beforeDl = async () => {
@@ -327,18 +332,20 @@ export default function StatementApp() {
                   return (
                     <div className="rp-dl2" data-rp="dl2">
                       <div className="rp-card" data-rp="dl-ko"><b>{t("① 한국어 제출본 — 출입국에 내는 문서")}</b><Downloads doc={dlDoc} label={t("한국어 제출본")} note={t("서명은 출력한 뒤 본인이 직접 합니다. 이 도구는 출입국에 자동으로 제출하지 않습니다.")} askClear={askClear} beforeDl={beforeDl} /></div>
-                      <div className="rp-card" data-rp="dl-tr"><b>{t("② {lang} 확인용 번역본 — 제출용 아님(무료 동봉)", { lang: LANG_NAME[L] })}</b>
+                      <div className="rp-card" data-rp="dl-tr"><b>{t("② {lang} 확인용 번역본 — 제출용 아님(함께 제공)", { lang: LANG_NAME[L] })}</b>
                         {trReady && trDl ? <Downloads doc={trDl} label={t("{lang} 확인용", { lang: LANG_NAME[L] })} note={t("내용을 이해하고 확인하는 용도입니다. 출입국에는 한국어 제출본만 내세요.")} askClear={askClear} beforeDl={beforeDl} />
                           : <p className="rp-help" data-rp="dl-tr-wait">{tr.busy ? t("확인용 번역을 만드는 중입니다(보통 10~30초).") : t("번역이 끝나면 여기에서 내려받을 수 있습니다.")}</p>}
                       </div>
                     </div>
                   );
                 })()}
+                {/* LAW-PAY-1202(보스 9074): 같은 묶음 — 내 상황 필요서류 목록 */}
+                <ChecklistBundle p={p} />
               </>
             ) : (
               <div className="rp-card" data-rp="dl-locked">
                 <b>{pending ? t("형사절차가 끝난 뒤 완성본을 받을 수 있습니다") : t("완성본(Word·PDF) 받기")}</b>
-                <p className="rp-help" style={{ margin: "6px 0" }}>{pending ? t("지금은 위 미리보기(미리 준비 초안)만 볼 수 있습니다. 처분·판결이 나오면 필요서류 확인에서 형사절차 결과를 고친 뒤 이용권을 결제하세요.") : t("지금 보이는 것은 ‘초안 — 결제 후 완성본’ 미리보기입니다. 반성문 이용권을 결제하면 AI 작성본과 초안 표시 없는 완성본을 내려받을 수 있습니다.")}</p>
+                <p className="rp-help" style={{ margin: "6px 0" }}>{pending ? t("지금은 위 미리보기(미리 준비 초안)만 볼 수 있습니다. 처분·판결이 나오면 필요서류 확인에서 형사절차 결과를 고친 뒤 이용권을 결제하세요.") : t("지금 보이는 것은 ‘초안 — 결제 후 완성본’ 미리보기입니다. 반성문 이용권을 결제하면 AI 작성본과 초안 표시 없는 완성본, 그리고 내 상황 필요서류 목록을 한 묶음으로 내려받을 수 있습니다.")}</p>
                 {!pending && <a className="rp-btn" href="#rp-pay" data-rp="go-pay">{t("완성본 받기 — 이용권 결제")}</a>}
               </div>
             )}
