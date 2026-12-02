@@ -168,7 +168,7 @@ Khi có vi phạm hoạt động ngoài tư cách, không chỉ người lao đ�
 - Chủ sử dụng hợp tác: thanh toán lương, đóng bảo hiểm → có thể được xem xét như tình tiết giảm nhẹ
 - Chủ sử dụng bỏ trốn: có thể bất lợi cho người lao động
 
-## 8. Cách Sunshine hỗ trợ
+## 8. Cách Vision hỗ trợ
 
 ### Gói 5 bước
 1. **Tư vấn ban đầu** (trong ngày)

@@ -2,7 +2,7 @@ import { COMPANY } from "../lib/constants";
 import { withCodeWrap } from "../lib/visa-code"; // CODEWRAP-1124
 
 // 대표 프로필(LAW-V1b 4, 보스 msg 1808) — 소개 페이지·홈 담당자 영역 공통.
-// 사진 = visaskorea.com 공식 사진(public/team/hankt.jpg). 등록 정보는 사업자등록번호만 적는다 —
+// 사진 = visaskorea.com 대표 행정사 공식 사진(public/team/leewj-rep.jpg = visaskorea.com/assets/team/leewj.jpg, LAW-OPERATOR-1203). 등록 정보는 사업자등록번호만 적는다 —
 // 경력·행정사 자격번호·처리 건수는 넣지 않는다.
 type L = "ko" | "en" | "ja" | "zh" | "vi";
 
@@ -14,8 +14,8 @@ const TEXT: Record<L, { heading: string; role: string; bizName: string; rep: str
   vi: { heading: "Hành chính sĩ phụ trách", role: "Hành chính sĩ đại diện", bizName: "Tên doanh nghiệp", rep: "Người đại diện", bizNo: "Số đăng ký kinh doanh" },
 };
 
-export const REP_PHOTO = "/team/hankt.jpg";
-export const REP_PHOTO_ALT = "한경택 대표 행정사";
+export const REP_PHOTO = "/team/leewj-rep.jpg";
+export const REP_PHOTO_ALT = "이원중 대표 행정사";
 
 function RepresentativeCard__Raw({ locale, showHeading = true }: { locale: L; showHeading?: boolean }) {
   const t = TEXT[locale];

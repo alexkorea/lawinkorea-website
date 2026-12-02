@@ -10,7 +10,7 @@ keywords:
   - "Korea DUI visa review"
   - "Korea deportation defense"
   - "Korea visa denial appeal"
-  - "Sunshine Administrative Agent Office"
+  - "Vision Administrative Office"
 faq:
   - q: "What is an Immigration Offense Review (사범심사)?"
     a: "A separate administrative procedure conducted by the Korea Immigration Office to re-examine a foreigner's residence status after a violation of immigration law or a criminal case. It runs independently from criminal proceedings, and outcomes include visa renewal denial, departure order, deportation, or entry ban."
@@ -133,9 +133,9 @@ The biggest distinction is between **departure order** and **deportation**. A de
 | Visa applications/extensions/changes | Handled |
 | Administrative appeals/litigation | Administrative appeals possible (litigation is outside the scope) |
 
-**Many Immigration Offense Reviews are administrative procedures that follow the conclusion of criminal cases**, making administrative agents the cost-effective primary partner. Even when criminal proceedings are still under way (e.g., trial in progress), Sunshine Administrative Agent Office handles only the administrative track; we do not handle litigation or court representation (outside the scope of an administrative agent).
+**Many Immigration Offense Reviews are administrative procedures that follow the conclusion of criminal cases**, making administrative agents the cost-effective primary partner. Even when criminal proceedings are still under way (e.g., trial in progress), Vision Administrative Office handles only the administrative track; we do not handle litigation or court representation (outside the scope of an administrative agent).
 
-## 6. Sunshine's Five-Step Response Protocol
+## 6. Vision Administrative Office's Five-Step Response Protocol
 
 ### Step 1. Intake and Initial Consultation (within 1 day)
 Accurate situation assessment and case-risk evaluation. Multilingual; KakaoTalk, WeChat, LINE, WhatsApp all available.
@@ -171,4 +171,4 @@ The 10 essential Q&A above (FAQ section) cover the core questions. Case-specific
 
 Among foreigners who have received an Immigration Offense Review, a regret we often hear is, **"I should have called a professional sooner."**
 
-Sunshine Administrative Agent Office offers an initial consultation. **Reach out without commitment.** Korean, English, Chinese, Japanese, Vietnamese — all supported.
+Vision Administrative Office offers an initial consultation. **Reach out without commitment.** Korean, English, Chinese, Japanese, Vietnamese — all supported.

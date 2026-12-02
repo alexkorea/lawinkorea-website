@@ -159,7 +159,7 @@ Khi người nước ngoài cho mượn tài khoản ngân hàng Hàn Quốc c�
 
 **Không nên cho mượn tài khoản của bạn, kể cả khi được trả tiền.**
 
-## 9. Cách Sunshine hỗ trợ
+## 9. Cách Vision hỗ trợ
 
 ### Gói 4 bước
 1. **Tư vấn ban đầu** (trong ngày, bảo mật) — phân tích rủi ro hình sự + xem xét vi phạm

@@ -1,6 +1,6 @@
 ---
 title: "Xem xét vi phạm xuất nhập cảnh — thủ tục và các điểm cần kiểm tra"
-description: "Hướng dẫn từng bước cho người nước ngoài bị triệu tập xem xét vi phạm vì DUI, án hình sự, ma túy hay lao động trái phép, từ thực tiễn của Sunshine."
+description: "Hướng dẫn từng bước cho người nước ngoài bị triệu tập xem xét vi phạm vì DUI, án hình sự, ma túy hay lao động trái phép, từ thực tiễn của Vision."
 date: "2026-05-01"
 category: "PILLAR · Hướng dẫn xem xét vi phạm"
 cluster: "pillar"
@@ -147,9 +147,9 @@ Khác biệt lớn nhất nằm giữa **"lệnh xuất cảnh" và "trục xu�
 | Xin, gia hạn, đổi visa | Chuyên môn chính |
 | Xét xử hành chính, kiện hành chính | Xét xử hành chính (kiện hành chính nằm ngoài phạm vi) |
 
-**Xem xét vi phạm là thủ tục hành chính, có thể diễn ra sau khi phần hình sự đã khép lại.** Ngay cả khi thủ tục hình sự vẫn đang diễn ra (ví dụ đang xét xử sơ thẩm), Sunshine chỉ phụ trách phần hành chính và không đại diện tố tụng hoặc tại tòa (ngoài phạm vi nghiệp vụ của hành chính sĩ).
+**Xem xét vi phạm là thủ tục hành chính, có thể diễn ra sau khi phần hình sự đã khép lại.** Ngay cả khi thủ tục hình sự vẫn đang diễn ra (ví dụ đang xét xử sơ thẩm), Vision chỉ phụ trách phần hành chính và không đại diện tố tụng hoặc tại tòa (ngoài phạm vi nghiệp vụ của hành chính sĩ).
 
-## 6. Quy trình ứng phó 5 bước của Sunshine
+## 6. Quy trình ứng phó 5 bước của Vision
 
 ### Bước 1. Tiếp nhận và tư vấn ban đầu (trong 1 ngày)
 
@@ -190,4 +190,4 @@ Mục FAQ phía trên đã tổng hợp 10 câu hỏi cốt lõi. Các câu hỏ
 
 Khi nhận thông báo xem xét vi phạm, việc kiểm tra thời hạn và chuẩn bị hồ sơ sớm giúp bạn có thời gian trình bày đầy đủ tình tiết. Kết quả phụ thuộc vào từng vụ việc.
 
-Văn phòng Hành chính sĩ Sunshine cung cấp tư vấn ban đầu. **Hãy liên hệ mà không cần đắn đo.** Ngay cả khi tiếng Hàn còn hạn chế, chúng tôi hỗ trợ tiếng Anh, Trung, Nhật và Việt.
+Văn phòng Hành chính sĩ Vision cung cấp tư vấn ban đầu. **Hãy liên hệ mà không cần đắn đo.** Ngay cả khi tiếng Hàn còn hạn chế, chúng tôi hỗ trợ tiếng Anh, Trung, Nhật và Việt.

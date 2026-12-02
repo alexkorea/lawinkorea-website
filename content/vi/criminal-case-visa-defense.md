@@ -170,7 +170,7 @@ Kết quả của mỗi vụ việc phụ thuộc vào nhiều yếu tố; hồ 
 
 ## 6. Có hành chính sĩ đồng hành thì khác gì
 
-Gói hỗ trợ xem xét vi phạm cho án hình sự của [Văn phòng Hành chính sĩ Sunshine](/vi):
+Gói hỗ trợ xem xét vi phạm cho án hình sự của [Văn phòng Hành chính sĩ Vision](/vi):
 
 1. **Phân tích vụ việc** (trong ngày) — chẩn đoán mức xử lý hình sự và ảnh hưởng visa
 2. **Thu thập và sắp xếp tài liệu** (5~7 ngày) — hệ thống hóa hồ sơ gia đình/công việc/đóng góp

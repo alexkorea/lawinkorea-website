@@ -171,7 +171,7 @@ Korean F-5 / citizenship application: **disclose foreign criminal records too.**
 - F-5 / citizenship cancellation
 - Deportation + permanent entry ban
 
-## 9. Sunshine's PR Consulting
+## 9. Vision Administrative Office's PR Consulting
 
 ### 5-step package
 1. Initial consultation — criminal record + status + family review

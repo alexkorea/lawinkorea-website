@@ -1,10 +1,11 @@
 export const COMPANY = {
-  nameKo: "선샤인행정사사무소",
-  // 영문·중문·일문 사무소명은 Boss 확정 대기(brand_registry 브랜드 E) — 임의 생성 금지.
-  // 확정 전까지 스키마 alternateName 등 대외 표기에는 사용하지 않는다.
-  brandKo: "선샤인행정사사무소",
-  representative: "한경택",
-  bizRegNo: "752-17-01689",
+  nameKo: "비전행정사사무소",
+  // 운영 주체 = 비전행정사사무소(대표 이원중, 405-05-54079, 개업 2018) — 보스 msg 9473 LAW-OPERATOR-1203(옛 운영 주체에서 교체).
+  // 영문명 Vision Administrative Office.
+  nameEn: "Vision Administrative Office",
+  brandKo: "비전행정사사무소",
+  representative: "이원중",
+  bizRegNo: "405-05-54079",
   addressKo: "서울특별시 중구 퇴계로 324, 3층(광희동2가, 성우빌딩)",
   addressKoExtra: "동대문역사문화공원역 4번출구 10미터",
   addressEn: "3F Sungwoo Bldg, 324 Toegye-ro, Jung-gu, Seoul",

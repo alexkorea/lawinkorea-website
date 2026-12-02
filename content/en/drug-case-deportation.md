@@ -137,7 +137,7 @@ Applications to lift a ban can be filed, but **drug cases are reviewed strictly*
 
 Even with these factors, the result depends on the individual review.
 
-## 8. Sunshine's Drug-Case Protocol
+## 8. Vision Administrative Office's Drug-Case Protocol
 
 ### 4-step package
 1. Initial consultation (same day) — risk assessment

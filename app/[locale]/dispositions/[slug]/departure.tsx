@@ -69,7 +69,7 @@ function renderDoc(c: Doc, locale: string) {
 
         <div style={{ background: ACCENT.primary, color: "#fff", borderRadius: 10, padding: "28px 32px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" as const, gap: 18, marginBottom: 40 }}>
           <div>
-            <div style={{ fontWeight: 700, fontSize: 18, marginBottom: 6 }}>선샤인행정사사무소</div>
+            <div style={{ fontWeight: 700, fontSize: 18, marginBottom: 6 }}>비전행정사사무소</div>
             <div style={{ opacity: 0.9, fontSize: 15 }}>서울특별시 중구 퇴계로 324, 3층(광희동2가, 성우빌딩) · +82-2-309-3107</div>
           </div>
           <a href={`/${locale}/contact`} style={{ background: "#fff", color: ACCENT.primary, padding: "11px 24px", borderRadius: 6, fontWeight: 700, fontSize: 14, textDecoration: "none", whiteSpace: "nowrap" as const }}>{c.cta}</a>
@@ -137,7 +137,7 @@ const ORDER: Record<L, Doc> = {
       { t: "출국명령서를 받았을 때 할 일", path: "/situations/departure-order-received" },
       { t: "강제퇴거명령 안내", path: "/dispositions/deportation-order" },
     ],
-    s3: "선샤인행정사사무소가 할 수 있는 일",
+    s3: "비전행정사사무소가 할 수 있는 일",
     p3: "출국명령을 받은 분께 다음을 도와드립니다.",
     services: [
       "출국명령서의 기한·조건·이행보증금 내용 확인과 정리",
@@ -153,7 +153,7 @@ const ORDER: Record<L, Doc> = {
       { q: "출국명령과 강제퇴거명령은 어떻게 다른가요?", a: "강제퇴거명령은 심사 결과 강제퇴거 대상에 해당한다고 인정될 때 하는 처분입니다. 강제퇴거명령에 대한 이의신청은 명령서를 받은 날부터 7일 이내에 법무부장관에게 합니다. 강제퇴거명령을 받고 출국한 후 5년이 지나지 않은 사람은 입국금지 대상이 될 수 있습니다." },
       { q: "출국기한을 늘릴 수 있나요?", a: "타고 나갈 교통편이 없거나 질병 등 부득이한 사유로 기한 안에 출국할 수 없음이 명백한 때에는 출국기한을 유예할 수 있습니다. 출국기한유예신청서에 사유를 소명하는 자료를 붙여 관서에 제출합니다." },
     ],
-    notice: "※ 이 페이지는 일반적인 법령 정보 제공 목적이며 개별 사건에 대한 법률 조언이 아닙니다. 구체적인 상담은 선샤인행정사사무소에 문의하십시오.",
+    notice: "※ 이 페이지는 일반적인 법령 정보 제공 목적이며 개별 사건에 대한 법률 조언이 아닙니다. 구체적인 상담은 비전행정사사무소에 문의하십시오.",
   },
   en: {
     tag: "Departure Order",
@@ -195,7 +195,7 @@ const ORDER: Record<L, Doc> = {
       { t: "What to do after receiving a departure order", path: "/situations/departure-order-received" },
       { t: "Deportation Order", path: "/dispositions/deportation-order" },
     ],
-    s3: "How Sunshine Can Help",
+    s3: "How Vision Administrative Office Can Help",
     p3: "We can help people who received a departure order with the following:",
     services: [
       "Reviewing the deadline, conditions and bond stated in the order",
@@ -253,7 +253,7 @@ const ORDER: Record<L, Doc> = {
       { t: "出国命令書を受け取ったら", path: "/situations/departure-order-received" },
       { t: "強制退去命令", path: "/dispositions/deportation-order" },
     ],
-    s3: "サンシャインにできること",
+    s3: "ビジョン行政士事務所にできること",
     p3: "出国命令を受けた方を次のようにサポートします。",
     services: [
       "出国命令書の期限・条件・履行保証金の確認と整理",
@@ -311,7 +311,7 @@ const ORDER: Record<L, Doc> = {
       { t: "收到出境命令书后该做什么", path: "/situations/departure-order-received" },
       { t: "强制驱逐命令", path: "/dispositions/deportation-order" },
     ],
-    s3: "Sunshine能提供的帮助",
+    s3: "Vision行政士事务所能提供的帮助",
     p3: "我们为收到出境命令的人提供以下支持：",
     services: [
       "确认并整理出境命令书上的期限、条件和履约保证金",
@@ -369,7 +369,7 @@ const ORDER: Record<L, Doc> = {
       { t: "Việc cần làm khi nhận lệnh xuất cảnh", path: "/situations/departure-order-received" },
       { t: "Lệnh trục xuất", path: "/dispositions/deportation-order" },
     ],
-    s3: "Sunshine có thể hỗ trợ gì?",
+    s3: "Vision có thể hỗ trợ gì?",
     p3: "Chúng tôi hỗ trợ người nhận lệnh xuất cảnh như sau:",
     services: [
       "Kiểm tra và tóm tắt thời hạn, điều kiện, tiền bảo đảm ghi trên lệnh",
@@ -427,7 +427,7 @@ const RECOMMENDATION: Record<L, Doc> = {
       { t: "강제퇴거명령 안내", path: "/dispositions/deportation-order" },
       { t: "처분 유형 비교", path: "/dispositions" },
     ],
-    s3: "선샤인행정사사무소가 할 수 있는 일",
+    s3: "비전행정사사무소가 할 수 있는 일",
     p3: "출국권고를 받은 분께 다음을 도와드립니다.",
     services: [
       "출국권고서의 사유와 기한 확인·정리",
@@ -442,7 +442,7 @@ const RECOMMENDATION: Record<L, Doc> = {
       { q: "출국권고를 지키지 않으면 바로 강제퇴거되나요?", a: "법은 출국권고를 이행하지 않은 사람을 출국명령 대상으로 정하고 있습니다. 출국명령을 받고도 기한까지 출국하지 않거나 조건을 어기면 그때 강제퇴거명령서가 발급됩니다." },
       { q: "출국권고와 출국명령은 어떻게 다른가요?", a: "출국권고는 스스로 출국하도록 권고하는 처분이고 기한은 5일의 범위입니다. 출국명령은 출국을 명하는 처분으로, 기한(발부일부터 30일의 범위)과 주거 제한 등 조건이 붙고 2천만원 이하의 이행보증금을 맡기게 할 수 있습니다." },
     ],
-    notice: "※ 이 페이지는 일반적인 법령 정보 제공 목적이며 개별 사건에 대한 법률 조언이 아닙니다. 구체적인 상담은 선샤인행정사사무소에 문의하십시오.",
+    notice: "※ 이 페이지는 일반적인 법령 정보 제공 목적이며 개별 사건에 대한 법률 조언이 아닙니다. 구체적인 상담은 비전행정사사무소에 문의하십시오.",
   },
   en: {
     tag: "Departure Recommendation",
@@ -480,7 +480,7 @@ const RECOMMENDATION: Record<L, Doc> = {
       { t: "Deportation Order", path: "/dispositions/deportation-order" },
       { t: "Compare dispositions", path: "/dispositions" },
     ],
-    s3: "How Sunshine Can Help",
+    s3: "How Vision Administrative Office Can Help",
     p3: "We can help people who received a departure recommendation with the following:",
     services: [
       "Reviewing the grounds and deadline in the recommendation",
@@ -533,7 +533,7 @@ const RECOMMENDATION: Record<L, Doc> = {
       { t: "強制退去命令", path: "/dispositions/deportation-order" },
       { t: "処分の種類の比較", path: "/dispositions" },
     ],
-    s3: "サンシャインにできること",
+    s3: "ビジョン行政士事務所にできること",
     p3: "出国勧告を受けた方を次のようにサポートします。",
     services: [
       "出国勧告書の事由と期限の確認・整理",
@@ -586,7 +586,7 @@ const RECOMMENDATION: Record<L, Doc> = {
       { t: "强制驱逐命令", path: "/dispositions/deportation-order" },
       { t: "处分类型比较", path: "/dispositions" },
     ],
-    s3: "Sunshine能提供的帮助",
+    s3: "Vision行政士事务所能提供的帮助",
     p3: "我们为收到出境建议的人提供以下支持：",
     services: [
       "确认并整理出境建议书上的事由和期限",
@@ -639,7 +639,7 @@ const RECOMMENDATION: Record<L, Doc> = {
       { t: "Lệnh trục xuất", path: "/dispositions/deportation-order" },
       { t: "So sánh các loại xử lý", path: "/dispositions" },
     ],
-    s3: "Sunshine có thể hỗ trợ gì?",
+    s3: "Vision có thể hỗ trợ gì?",
     p3: "Chúng tôi hỗ trợ người nhận khuyến nghị xuất cảnh như sau:",
     services: [
       "Kiểm tra và tóm tắt lý do, thời hạn trong giấy khuyến nghị",

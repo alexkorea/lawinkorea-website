@@ -128,11 +128,12 @@ for (const page of pages) {
 // 패턴 문자열은 \u 이스케이프로 적는다 — 소스 재스캔에서 게이트 자신이 금지어로 잡히지 않게.
 export const BANNED_TERMS = new RegExp('\ubcc0\ud638\uc0ac|\ubc95\ubb34\ubc95\uc778|\ub85c\ud38c|(?<![Oo]f )(?<![Oo]f-)\\b(?:\\u006cawyers?|\\u0061ttorneys?|\\u006caw firms?|\\u006caw office)\\b|lu\u1eadt s\u01b0|\u5f8b\u5e08|(?<!\u8abf)\u5f8b\u5e2b|\u5f01\u8b77\u58eb|\u0430\u0434\u0432\u043e\u043a\u0430\u0442\\p{L}*|\u044e\u0440\u0438\u0441\u0442\\p{L}*|\u0e17\u0e19\u0e32\u0e22|\u0645\u062d\u0627\u0645\\p{L}*', 'giu');
 // ── 브랜드 게이트 (맥7 2026-10-03 · 보스 msg 1688) ─────────────────────
-// lawinkorea 운영 주체는 선샤인행정사사무소(등록부 E). 옛 브랜드 A(비전) 표기가 어느 로캘에도 나오면 안 된다.
-// 일반명사 '비전문(취업)'은 제외. 대소문자 구분 — 소문자 vision(일반 영단어)은 대상 아님.
+// lawinkorea 운영 주체는 비전행정사사무소(대표 이원중, 405-05-54079) — 보스 msg 9473 LAW-OPERATOR-1203(2026-12-03).
+// 옛 운영 주체의 상호(한·영·일)·대표 이름·사업자번호가 어느 로캘에도 나오면 안 된다. 패턴은 \u 이스케이프(게이트 자신이 잔존 검사에 걸리지 않게).
+// 대소문자 구분 — 소문자 sunshine(로고 파일명 logo-sunshine*)은 대상 아님.
 // 출처·확인일·기준일 화면 노출 0 (보스 규칙, 맥7 WQA-1007-FIX). 원고(blog-posts-data.ts)만 검사한다 — 근거는 내부 데이터로만.
 export const SOURCE_BANNED = /(기준일|확인일|출처|基準日|基准日|核对日|出典|出处|来源|资料来源|Ngày đối chiếu|Nguồn(?: pháp lý| pháp luật)?)\s*[:：]|\bSources?\s*:|Legal sources|checked on law\.go\.kr|Checked against the current statutes|tra cứu law\.go\.kr|law\.go\.kr\s*確認|\d+일 검색 기준|検索時点|internal compilation|사내 정리 자료/gu;
-export const BRAND_BANNED = new RegExp('\\bVISION\\b|\\bVision\\b|비전(?!문)|飞展', 'gu');
+export const BRAND_BANNED = new RegExp('\\uc120\\uc0e4\\uc778|\\b\\u0053unshine\\b|\\u0053UNSHINE|\\u30b5\\u30f3\\u30b7\\u30e3\\u30a4\\u30f3|\\ud55c\\uacbd\\ud0dd|752-17-0\\u0031689', 'gu');
 {
   const exts = ['.html', '.rsc', '.txt', '.json', '.meta', '.body', '.js', '.xml'];
   const all = [];

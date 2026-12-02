@@ -168,7 +168,7 @@ Vì vậy cần giải trình hợp lý và chuẩn bị hồ sơ đầy đủ k
 ---
 
 Với vấn đề cư trú bất hợp pháp, nên kiểm tra sớm tình trạng và các lựa chọn của mình.
-Từ xuất cảnh tự nguyện, dỡ bỏ lệnh cấm đến xin visa nhập cảnh lại, Văn phòng Hành chính sĩ Sunshine sẽ đồng hành cùng bạn từng bước.
+Từ xuất cảnh tự nguyện, dỡ bỏ lệnh cấm đến xin visa nhập cảnh lại, Văn phòng Hành chính sĩ Vision sẽ đồng hành cùng bạn từng bước.
 
 **Hãy yêu cầu tư vấn ngay bây giờ.**
 

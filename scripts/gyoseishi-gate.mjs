@@ -4,7 +4,7 @@
  * 예외: '日本の行政書士に相当' 꼴의 비교 설명(바로 앞이 '日本の')만 허용. 간체 '行政书士'도 같은 규칙.
  *   node scripts/gyoseishi-gate.mjs                 → 원고·소스(app·content·scripts/lawinkorea-daily/bank·build-site-og) 검사 (prebuild)
  *   node scripts/gyoseishi-gate.mjs <dir> [<dir>…]  → 빌드 산출물 검사 (build·deploy.sh)
- * LAW-JA-NAME-2(2026-10-28, 맥7 승인): en 행정사 = 'Administrative Agent'(상호 'Sunshine Administrative Agent Office').
+ * LAW-JA-NAME-2(2026-10-28, 맥7 승인): en 행정사 = 'Administrative Agent'(옛 상호 시절 결정, 2026-12-03 부터 상호 영문명은 'Vision Administrative Office').
  *   'Scrivener' 계열·'Administrative Agency Office'·og 'ADMINISTRATIVE AGENCY' 도 같은 함수로 거부한다(정부 'administrative agencies' 는 통과).
  * TERM-UNIFY-1028(맥7 승인): en 법 이름은 'Certified Administrative Agents Act' 하나 — 'Haengjeongsa Act'·'Administrative Agent Act' 꼴 거부.
  * 원고 은행 발행 검사는 scripts/lawinkorea-daily/run.mjs 가 findGyoseishiViolations 를 직접 쓴다.
@@ -42,5 +42,5 @@ if (isMain) {
   }
   for (const r of roots) visit(r)
   console.log(`[gyoseishi-gate] files=${files} hits=${bad}`)
-  if (bad) { console.error("✗ LAW-JA-NAME: '行政書士'·'Scrivener' 표기 — 한국 행정사는 ja '行政士'(예외: '日本の行政書士に相当' 비교 설명)·en 'Administrative Agent'(상호 Sunshine Administrative Agent Office). 원고 파일에서 고칠 것"); process.exit(1) }
+  if (bad) { console.error("✗ LAW-JA-NAME: '行政書士'·'Scrivener' 표기 — 한국 행정사는 ja '行政士'(예외: '日本の行政書士に相当' 비교 설명)·en 'Administrative Agent'(상호 영문명 Vision Administrative Office). 원고 파일에서 고칠 것"); process.exit(1) }
 }

@@ -166,7 +166,7 @@ The period of an entry ban is decided by the Ministry of Justice for each case, 
 4. Insufficient home-country stability proof
 5. Weak sponsor
 
-## 7. Sunshine's Removal Application Package
+## 7. Vision Administrative Office's Removal Application Package
 
 ### 6-step procedure
 1. Initial consultation (deportation reason analysis)

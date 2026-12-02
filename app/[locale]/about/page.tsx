@@ -19,7 +19,7 @@ export async function generateStaticParams() {
 const CONTENT: Record<L, { title: string; intro: string; points: { label: string; desc: string }[]; closing: string }> = {
   ko: {
     title: "사무소 소개",
-    intro: "선샤인행정사사무소는 외국인 출입국 사범심사 대응을 전문으로 하는 행정사 사무소입니다. 음주운전, 형사사건, 불법취업, 출국명령 등 체류 위기 상황에서 외국인의 권익 보호를 위해 활동합니다.",
+    intro: "비전행정사사무소는 외국인 출입국 사범심사 대응을 전문으로 하는 행정사 사무소입니다. 음주운전, 형사사건, 불법취업, 출국명령 등 체류 위기 상황에서 외국인의 권익 보호를 위해 활동합니다.",
     points: [
       { label: "전문 분야", desc: "외국인 출입국사범심사 소명 대응, 체류자격 유지 지원, 출국명령·강제퇴거 이의신청 보조" },
       { label: "서비스 언어", desc: "한국어, 영어, 일본어, 중국어, 베트남어 상담 가능" },
@@ -30,7 +30,7 @@ const CONTENT: Record<L, { title: string; intro: string; points: { label: string
   },
   en: {
     title: "About Us",
-    intro: "Sunshine Administrative Agent Office specializes in immigration offense review support for foreign nationals in Korea. We assist with DUI, criminal charges, unauthorized employment, departure orders, and other visa crisis situations.",
+    intro: "Vision Administrative Office specializes in immigration offense review support for foreign nationals in Korea. We assist with DUI, criminal charges, unauthorized employment, departure orders, and other visa crisis situations.",
     points: [
       { label: "Specialization", desc: "Immigration offense review response, visa status preservation, departure order and deportation appeal support" },
       { label: "Languages", desc: "Korean, English, Japanese, Chinese, Vietnamese" },
@@ -41,7 +41,7 @@ const CONTENT: Record<L, { title: string; intro: string; points: { label: string
   },
   zh: {
     title: "事务所介绍",
-    intro: "Sunshine行政士事务所专注于外国人出入境事犯审查应对。我们在酒驾、刑事案件、非法就业、出境命令等居留危机情况下，致力于维护外国人的合法权益。",
+    intro: "Vision行政士事务所专注于外国人出入境事犯审查应对。我们在酒驾、刑事案件、非法就业、出境命令等居留危机情况下，致力于维护外国人的合法权益。",
     points: [
       { label: "专业领域", desc: "外国人出入境事犯审查说明应对、居留资格维持支持、出境命令·强制驱逐异议申请协助" },
       { label: "服务语言", desc: "韩语、英语、日语、中文、越南语" },
@@ -52,7 +52,7 @@ const CONTENT: Record<L, { title: string; intro: string; points: { label: string
   },
   ja: {
     title: "事務所紹介",
-    intro: "サンシャイン行政士事務所は、外国人の出入国事犯審査対応を専門とする行政士事務所です。飲酒運転、刑事事件、不法就労、出国命令など在留危機の状況で、外国人の権益保護のために活動しています。",
+    intro: "ビジョン行政士事務所は、外国人の出入国事犯審査対応を専門とする行政士事務所です。飲酒運転、刑事事件、不法就労、出国命令など在留危機の状況で、外国人の権益保護のために活動しています。",
     points: [
       { label: "専門分野", desc: "外国人出入国事犯審査疎明対応、在留資格維持支援、出国命令・強制退去異議申し立て補助" },
       { label: "対応言語", desc: "韓国語、英語、日本語、中国語、ベトナム語" },
@@ -63,7 +63,7 @@ const CONTENT: Record<L, { title: string; intro: string; points: { label: string
   },
   vi: {
     title: "Giới thiệu văn phòng",
-    intro: "Văn phòng Hành chính sĩ Sunshine chuyên hỗ trợ xem xét vi phạm xuất nhập cảnh cho người nước ngoài tại Hàn Quốc. Chúng tôi hỗ trợ trong các trường hợp DUI, tội danh hình sự, lao động trái phép, lệnh xuất cảnh và các tình huống khủng hoảng visa khác.",
+    intro: "Văn phòng Hành chính sĩ Vision chuyên hỗ trợ xem xét vi phạm xuất nhập cảnh cho người nước ngoài tại Hàn Quốc. Chúng tôi hỗ trợ trong các trường hợp DUI, tội danh hình sự, lao động trái phép, lệnh xuất cảnh và các tình huống khủng hoảng visa khác.",
     points: [
       { label: "Chuyên môn", desc: "Hỗ trợ xem xét vi phạm xuất nhập cảnh, bảo vệ tư cách lưu trú, hỗ trợ kháng cáo lệnh xuất cảnh và trục xuất" },
       { label: "Ngôn ngữ phục vụ", desc: "Tiếng Hàn, tiếng Anh, tiếng Nhật, tiếng Trung, tiếng Việt" },
@@ -76,7 +76,7 @@ const CONTENT: Record<L, { title: string; intro: string; points: { label: string
 
 
 /**
- * 7장 회사허브 보강(맥7 K-exec 2026-10-03): 등록 정보(대표 행정사 한경택 — 등록부 브랜드 E),
+ * 7장 회사허브 보강(맥7 K-exec 2026-10-03): 등록 정보(대표 행정사 이원중 — 등록부 브랜드 E),
  * 업무범위(ScopeBlock), 핵심 서비스 링크, FAQ(화면=FAQPage 1:1), 관련 블로그.
  * 외국어 사무소명은 Boss 미확정 → 새 블록에서는 사무소명을 번역하지 않는다.
  * 우편번호(04614/04620)는 Boss 확인 대기라 주소 표기에서 뺐다(기존 값은 건드리지 않음).
@@ -90,11 +90,11 @@ const ADDRESS: Record<L, string> = {
 };
 
 const INFO: Record<L, { title: string; name: string; rep: string; repValue: string; addr: string; tel: string; biz: string; hours: string; hoursValue: string; langs: string; langsValue: string }> = {
-  ko: { title: "사무소 등록 정보", name: "상호", rep: "대표 행정사", repValue: "한경택", addr: "주소", tel: "전화", biz: "사업자등록번호", hours: "상담 시간", hoursValue: "월~금 09:30–17:30 (토·일·공휴일 휴무)", langs: "상담 언어", langsValue: "한국어 · 영어 · 일본어 · 중국어 · 베트남어" },
-  en: { title: "Registered office details", name: "Registered name", rep: "Representative administrative agent", repValue: "한경택", addr: "Address", tel: "Phone", biz: "Business registration no.", hours: "Hours", hoursValue: "Mon–Fri 09:30–17:30 KST (closed weekends and public holidays)", langs: "Consultation languages", langsValue: "Korean · English · Japanese · Chinese · Vietnamese" },
-  zh: { title: "事务所登记信息", name: "商号", rep: "代表行政士", repValue: "한경택", addr: "地址", tel: "电话", biz: "营业执照号码", hours: "咨询时间", hoursValue: "周一至周五 09:30–17:30（周末及法定节假日休息）", langs: "咨询语言", langsValue: "韩语 · 英语 · 日语 · 中文 · 越南语" },
-  ja: { title: "事務所の登録情報", name: "商号", rep: "代表行政士", repValue: "한경택", addr: "所在地", tel: "電話", biz: "事業者登録番号", hours: "相談時間", hoursValue: "月〜金 09:30–17:30（土日祝休み）", langs: "相談言語", langsValue: "韓国語 · 英語 · 日本語 · 中国語 · ベトナム語" },
-  vi: { title: "Thông tin đăng ký văn phòng", name: "Tên đăng ký", rep: "Hành chính sĩ đại diện", repValue: "한경택", addr: "Địa chỉ", tel: "Điện thoại", biz: "Số đăng ký kinh doanh", hours: "Giờ tư vấn", hoursValue: "Thứ Hai–Thứ Sáu 09:30–17:30 (nghỉ cuối tuần và ngày lễ)", langs: "Ngôn ngữ tư vấn", langsValue: "Tiếng Hàn · tiếng Anh · tiếng Nhật · tiếng Trung · tiếng Việt" },
+  ko: { title: "사무소 등록 정보", name: "상호", rep: "대표 행정사", repValue: "이원중", addr: "주소", tel: "전화", biz: "사업자등록번호", hours: "상담 시간", hoursValue: "월~금 09:30–17:30 (토·일·공휴일 휴무)", langs: "상담 언어", langsValue: "한국어 · 영어 · 일본어 · 중국어 · 베트남어" },
+  en: { title: "Registered office details", name: "Registered name", rep: "Representative administrative agent", repValue: "이원중", addr: "Address", tel: "Phone", biz: "Business registration no.", hours: "Hours", hoursValue: "Mon–Fri 09:30–17:30 KST (closed weekends and public holidays)", langs: "Consultation languages", langsValue: "Korean · English · Japanese · Chinese · Vietnamese" },
+  zh: { title: "事务所登记信息", name: "商号", rep: "代表行政士", repValue: "이원중", addr: "地址", tel: "电话", biz: "营业执照号码", hours: "咨询时间", hoursValue: "周一至周五 09:30–17:30（周末及法定节假日休息）", langs: "咨询语言", langsValue: "韩语 · 英语 · 日语 · 中文 · 越南语" },
+  ja: { title: "事務所の登録情報", name: "商号", rep: "代表行政士", repValue: "이원중", addr: "所在地", tel: "電話", biz: "事業者登録番号", hours: "相談時間", hoursValue: "月〜金 09:30–17:30（土日祝休み）", langs: "相談言語", langsValue: "韓国語 · 英語 · 日本語 · 中国語 · ベトナム語" },
+  vi: { title: "Thông tin đăng ký văn phòng", name: "Tên đăng ký", rep: "Hành chính sĩ đại diện", repValue: "이원중", addr: "Địa chỉ", tel: "Điện thoại", biz: "Số đăng ký kinh doanh", hours: "Giờ tư vấn", hoursValue: "Thứ Hai–Thứ Sáu 09:30–17:30 (nghỉ cuối tuần và ngày lễ)", langs: "Ngôn ngữ tư vấn", langsValue: "Tiếng Hàn · tiếng Anh · tiếng Nhật · tiếng Trung · tiếng Việt" },
 };
 
 const SERVICES: Record<L, { title: string; items: { t: string; href: string }[] }> = {
@@ -144,7 +144,7 @@ const FAQ_TITLE: Record<L, string> = { ko: "자주 묻는 질문", en: "Frequent
 
 const FAQ: Record<L, { q: string; a: string }[]> = {
   ko: [
-    { q: "선샤인행정사사무소는 어떤 곳인가요?", a: "서울특별시 중구 퇴계로 324, 3층(광희동2가, 성우빌딩)에 있는 행정사 사무소이며 대표 행정사는 한경택입니다. 외국인의 출입국 사범심사와 체류 관련 처분에 필요한 서류의 작성·제출을 지원합니다." },
+    { q: "비전행정사사무소는 어떤 곳인가요?", a: "서울특별시 중구 퇴계로 324, 3층(광희동2가, 성우빌딩)에 있는 행정사 사무소이며 대표 행정사는 이원중입니다. 외국인의 출입국 사범심사와 체류 관련 처분에 필요한 서류의 작성·제출을 지원합니다." },
     { q: "행정사는 사범심사에서 무엇을 도와줄 수 있나요?", a: "행정사법에 따라 출입국관서에 제출하는 서류의 작성과 제출 대행, 사실관계를 증명하는 서류의 작성, 행정기관 업무와 관련된 서류의 번역을 할 수 있습니다. 의견서·반성문·탄원서 작성도 이 범위에서 지원합니다." },
     { q: "형사재판 변호도 맡아 주나요?", a: "아닙니다. 형사재판 변호와 소송 대리는 행정사 업무 범위 밖이라 맡지 않습니다." },
     { q: "출국명령이나 강제퇴거명령에 대한 행정심판도 대리하나요?", a: "행정심판은 대리하지 않고, 행정심판 청구서의 작성과 제출을 지원합니다. 행정심판은 처분이 있음을 알게 된 날부터 90일 이내에 서면으로 청구해야 합니다." },
@@ -152,7 +152,7 @@ const FAQ: Record<L, { q: string; a: string }[]> = {
     { q: "어떤 언어로 상담할 수 있나요?", a: "한국어·영어·일본어·중국어·베트남어로 상담합니다." },
     { q: "상담 시간은 언제인가요?", a: "월요일부터 금요일 09:30–17:30이며 토·일요일과 공휴일은 휴무입니다." },
     { q: "비용은 어떻게 정해지나요?", a: "비용은 사례별로 상이하므로 상담 시 사건 내용을 확인한 뒤 정확히 안내드립니다. 홈페이지에는 고정 금액을 게시하지 않습니다." },
-    { q: "사업자 정보는 어디서 확인할 수 있나요?", a: "상호 선샤인행정사사무소, 대표 한경택, 사업자등록번호 752-17-01689입니다. 같은 정보가 모든 페이지 하단에도 적혀 있습니다." },
+    { q: "사업자 정보는 어디서 확인할 수 있나요?", a: "상호 비전행정사사무소, 대표 이원중, 사업자등록번호 405-05-54079입니다. 같은 정보가 모든 페이지 하단에도 적혀 있습니다." },
   ],
   en: [
     { q: "Who runs this website?", a: "An administrative agent office located on the 3rd floor of the Sungwoo Building, 324 Toegye-ro, Jung-gu, Seoul. The office prepares and submits documents for foreign nationals facing an immigration offense review or a residence-related disposition." },

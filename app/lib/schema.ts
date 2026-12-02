@@ -70,15 +70,15 @@ const REP_JOB_TITLE: Record<string, string> = {
   vi: "Hành chính sĩ · Giám đốc",
 };
 
-// 대표 행정사 = 한경택(brand_registry 브랜드 E).
+// 대표 행정사 = 이원중(운영 주체 비전행정사사무소 = brand_registry 브랜드 A, 보스 msg 9473 LAW-OPERATOR-1203).
 // 외국어 표기(로마자·한자·가타카나)는 Boss 확정 대기 — 임의 생성 금지이므로
 // 확정 전까지 전 로케일에서 검증된 한글 표기를 그대로 쓴다.
 const REP_NAME: Record<string, string> = {
-  ko: "한경택",
-  en: "한경택",
-  zh: "한경택",
-  ja: "한경택",
-  vi: "한경택",
+  ko: "이원중",
+  en: "이원중",
+  zh: "이원중",
+  ja: "이원중",
+  vi: "이원중",
 };
 
 /** Person(대표 행정사) — STANDARD §2 / §3 저자 표기 */
@@ -91,7 +91,7 @@ export function personSchema(locale: string) {
     worksFor: { "@id": ORG_ID },
     url: `${SITE.url}/${locale}/about`,
     // 대표 사진 — visaskorea.com 공식 사진(보스 msg 1808). 자격번호·경력(hasCredential)은 넣지 않는다.
-    image: `${SITE.url}/team/hankt.jpg`,
+    image: `${SITE.url}/team/leewj-rep.jpg`,
     knowsLanguage: ["ko", "en", "zh", "ja", "vi"],
     knowsAbout: [
       "출입국사범심사",
@@ -151,21 +151,22 @@ export function siteGraph(locale: Locale | string) {
         "@type": ["Organization", "ProfessionalService"],
         "@id": ORG_ID,
         name: COMPANY.brandKo,
-        // 영문 사무소명 확정 전까지 사이트 브랜드명만 둔다(옛 브랜드 VISION 표기 제거).
-        alternateName: ["Law in Korea"],
+        // 사이트 브랜드명 Law in Korea 유지 + 영문 사무소명(보스 msg 9473 LAW-OPERATOR-1203).
+        alternateName: ["Law in Korea", "Vision Administrative Office"],
         url: SITE.url,
         // AI-RECO-1103 9절: 정사각 512 PNG(불투명) + image
         logo: { "@type": "ImageObject", url: `${SITE.url}/logo-512.png`, width: 512, height: 512 },
         // AI-RECO-2 C-1: image 는 실사진 og(logo 와 구분)
-        image: `${SITE.url}/og/site-ko.jpg`,
+        image: `${SITE.url}/og/site-ko.jpg?v=20261203`,
         telephone: COMPANY.phoneIntl,
         email: COMPANY.consultEmail,
         legalName: COMPANY.nameKo,
         taxID: COMPANY.bizRegNo,
         // 옛 루트 레이아웃 ProfessionalService 블록에만 있던 description 을 여기로 병합(I3b 명세 문안).
         description: "출입국사범심사·비자 연장·출국명령·입국금지 해제 상담 행정사사무소.",
-        // foundingDate 는 넣지 않는다 — 근거 없는 2018 표기를 보스 지시(msg 1869, 2026-10-04)로 삭제. 새 설립일도 쓰지 말 것.
-        // founder = 대표 행정사 한경택(I3b 명세 최종 노드, 맥7 2026-10-03).
+        // 개업 2018(비전행정사사무소, 보스 msg 9473 LAW-OPERATOR-1203). 옛 msg 1869 삭제는 옛 운영 주체 기준이었다.
+        foundingDate: "2018",
+        // founder = 대표 행정사 이원중(I3b 명세 최종 노드, 맥7 2026-10-03).
         employee: { "@id": PERSON_ID },
         // 같은 Person(#representative) 을 다시 선언하지 않도록 @id 참조만 둔다(이름은 Person 노드에 있다).
         founder: { "@id": PERSON_ID },

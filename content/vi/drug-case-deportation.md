@@ -140,7 +140,7 @@ Có thể nộp đơn xin dỡ bỏ lệnh cấm. Những điểm thường đư
 
 Kết quả phụ thuộc vào từng vụ việc.
 
-## 8. Cách Sunshine hỗ trợ vụ việc ma túy
+## 8. Cách Vision hỗ trợ vụ việc ma túy
 
 ### Gói 4 bước
 1. **Tư vấn ban đầu** (trong ngày) — phân tích rủi ro hình sự + xem xét vi phạm

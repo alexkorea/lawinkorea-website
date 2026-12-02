@@ -32,7 +32,7 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
 
   "deportation-order": {
     meta: {
-      ko: { title: "강제퇴거명령 — 절차·이의신청·재입국금지 · Law in Korea", description: "강제퇴거명령의 의미, 보호(구금) 절차, 이의신청 방법, 재입국 금지 기간 및 선샤인행정사사무소의 대응 방법을 안내합니다." },
+      ko: { title: "강제퇴거명령 — 절차·이의신청·재입국금지 · Law in Korea", description: "강제퇴거명령의 의미, 보호(구금) 절차, 이의신청 방법, 재입국 금지 기간 및 비전행정사사무소의 대응 방법을 안내합니다." },
       en: { title: "Forced Deportation Order (강제퇴거명령) in Korea — Process & Appeals · Law in Korea", description: "Everything you need to know about Korea's forced deportation order: what triggers it, detention process, appeal options, and re-entry ban periods." },
       ja: { title: "強制退去命令（강제퇴거명령）— 手続き・異議申立て・再入国禁止 · Law in Korea", description: "韓国の強制退去命令の意味、保護（拘禁）手続き、異議申立て方法、再入国禁止期間と対応方法を解説します。" },
       zh: { title: "强制出境命令（강제퇴거명령）— 程序·申诉·再入境禁止 · Law in Korea", description: "了解韩国强制出境命令的触发条件、保护（拘留）程序、申诉方法及再入境禁止期限。" },
@@ -63,8 +63,8 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
             "강제퇴거 집행 (항공편 탑승 후 출국)",
             "출국 후 재입국 금지 기간 적용 (1년~영구)",
           ],
-          s3: "선샤인행정사사무소가 할 수 있는 일",
-          p3: "선샤인행정사사무소는 강제퇴거명령을 받은 외국인을 위해 다음과 같이 지원합니다:",
+          s3: "비전행정사사무소가 할 수 있는 일",
+          p3: "비전행정사사무소는 강제퇴거명령을 받은 외국인을 위해 다음과 같이 지원합니다:",
           services: [
             "강제퇴거명령에 대한 이의신청 및 행정 소송 제기 검토",
             "보호 집행 정지 신청 지원",
@@ -80,7 +80,7 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
             { q: "강제퇴거 집행을 유예받을 수 있나요?", a: "인도주의적 사유(중병, 영아 양육 등) 또는 행정 소송 진행 중인 경우 집행 유예가 인정되는 사례가 있습니다. 전문가 조력이 필수적입니다." },
             { q: "출국명령과 강제퇴거는 어떻게 다른가요? 재입국에도 영향이 있나요?", a: "출국명령은 강제퇴거 사유에 해당한다고 인정되지만 자기비용으로 자진 출국하려는 사람 등에게 출국기한을 정해 내리는 처분이고, 강제퇴거명령은 심사 결과 강제퇴거 사유에 해당한다고 인정될 때 내리는 처분입니다. 출국명령을 받고도 지정된 기한까지 출국하지 않으면 강제퇴거명령서가 발급되며, 강제퇴거명령에 대한 이의신청은 명령서를 받은 날부터 7일 이내에 해야 합니다. 강제퇴거명령을 받고 출국한 후 5년이 지나지 않은 사람은 법무부장관이 입국을 금지할 수 있는 대상으로 법에 규정되어 있고, 영주(F-5) 심사에서는 강제퇴거 후 출국 7년, 출국명령 후 출국 5년이 지나지 않으면 결격사유로 안내됩니다. 어떤 처분인지는 받으신 서류로 먼저 확인하고, 기한은 관할 출입국·외국인관서 안내를 따르세요." },
           ],
-          notice: "※ 이 페이지는 일반적인 법령 정보 제공 목적이며 개별 사건에 대한 법률 조언이 아닙니다. 구체적인 상담은 선샤인행정사사무소에 문의하십시오.",
+          notice: "※ 이 페이지는 일반적인 법령 정보 제공 목적이며 개별 사건에 대한 법률 조언이 아닙니다. 구체적인 상담은 비전행정사사무소에 문의하십시오.",
         },
         en: {
           tag: "Deportation Order",
@@ -105,7 +105,7 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
             "Execution of deportation (boarding aircraft and departure)",
             "Re-entry ban of 1 year to permanent applied after departure",
           ],
-          s3: "How Sunshine Can Help",
+          s3: "How Vision Administrative Office Can Help",
           p3: "Our office provides the following support for those facing a forced deportation order:",
           services: [
             "Review of grounds for administrative appeal or litigation",
@@ -147,7 +147,7 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
             "強制退去の執行（航空便搭乗後出国）",
             "出国後の再入国禁止期間適用（1年〜永久）",
           ],
-          s3: "サンシャインにできること",
+          s3: "ビジョン行政士事務所にできること",
           p3: "当事務所は強制退去命令を受けた外国人を以下のように支援します：",
           services: [
             "強制退去命令に対する異議申立・行政訴訟の検討",
@@ -189,7 +189,7 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
             "强制出境执行（登机后出境）",
             "出境后适用再入境禁止期（1年至永久）",
           ],
-          s3: "Sunshine能提供的帮助",
+          s3: "Vision行政士事务所能提供的帮助",
           p3: "本事务所为收到强制出境命令的外国人提供以下支持：",
           services: [
             "评估提起行政申诉或诉讼的可行性",
@@ -231,7 +231,7 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
             "Thực thi trục xuất (lên máy bay và rời đi)",
             "Cấm tái nhập cảnh từ 1 năm đến vĩnh viễn sau khi xuất cảnh",
           ],
-          s3: "Sunshine có thể hỗ trợ gì?",
+          s3: "Vision có thể hỗ trợ gì?",
           p3: "Văn phòng chúng tôi cung cấp hỗ trợ sau cho những người đối mặt với lệnh trục xuất cưỡng bức:",
           services: [
             "Xem xét căn cứ kháng cáo hành chính hoặc khởi kiện",
@@ -279,7 +279,7 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
 
             <div style={{ background: ACCENT.primary, color: "#fff", borderRadius: 10, padding: "28px 32px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" as const, gap: 18, marginBottom: 40 }}>
               <div>
-                <div style={{ fontWeight: 700, fontSize: 18, marginBottom: 6 }}>선샤인행정사사무소</div>
+                <div style={{ fontWeight: 700, fontSize: 18, marginBottom: 6 }}>비전행정사사무소</div>
                 <div style={{ opacity: 0.9, fontSize: 15 }}>서울특별시 중구 퇴계로 324, 3층(광희동2가, 성우빌딩) · +82-2-309-3107</div>
               </div>
               <a href={`/${locale}/contact`} style={{ background: "#fff", color: ACCENT.primary, padding: "11px 24px", borderRadius: 6, fontWeight: 700, fontSize: 14, textDecoration: "none", whiteSpace: "nowrap" as const }}>{c.cta}</a>
@@ -308,7 +308,7 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
 
   "entry-ban": {
     meta: {
-      ko: { title: "입국금지(입국규제) — 기간·사유·해제 신청 · Law in Korea", description: "한국 입국금지(입국금지) 처분의 기간 유형, 발부 사유, 해제 신청 방법, 가족에 대한 영향을 선샤인행정사사무소가 안내합니다." },
+      ko: { title: "입국금지(입국규제) — 기간·사유·해제 신청 · Law in Korea", description: "한국 입국금지(입국금지) 처분의 기간 유형, 발부 사유, 해제 신청 방법, 가족에 대한 영향을 비전행정사사무소가 안내합니다." },
       en: { title: "Entry Ban (입국금지) in Korea — Duration, Grounds & How to Lift It · Law in Korea", description: "Understand Korea's entry ban system: ban duration categories, grounds for entry ban, how to apply to lift an entry ban, and whether family members are affected." },
       ja: { title: "入国禁止（입국금지）— 期間・事由・解除申請 · Law in Korea", description: "韓国の入国禁止処分の期間、発付事由、解除申請の方法、家族への影響について解説します。" },
       zh: { title: "韩国入境禁止期限与解除申请 — 无限期禁止入境怎么办 · Law in Korea", description: "了解韩国入境禁止处分的期限类型、发出事由、申请解除方法及对家属的影响。" },
@@ -338,8 +338,8 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
             "법무부 심사 (통상 수주~수개월 소요)",
             "해제 결정 또는 기각 통보",
           ],
-          s3: "선샤인행정사사무소가 할 수 있는 일",
-          p3: "선샤인행정사사무소는 입국금지 해제를 원하는 외국인을 위해 다음과 같이 지원합니다:",
+          s3: "비전행정사사무소가 할 수 있는 일",
+          p3: "비전행정사사무소는 입국금지 해제를 원하는 외국인을 위해 다음과 같이 지원합니다:",
           services: [
             "입국금지 여부 및 금지 기간 확인 지원",
             "해제 신청을 위한 소명 자료 작성 및 번역",
@@ -354,7 +354,7 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
             { q: "내가 입국금지 명단에 있는지 어떻게 알 수 있나요?", a: "본인 확인은 재외공관(대사관·영사관)에 비자 신청을 시도하는 방법이 가장 일반적입니다. 국내에서는 출입국·외국인청에 문의할 수 있습니다." },
             { q: "입국금지가 가족 비자에도 영향을 주나요?", a: "입국금지는 원칙적으로 해당 개인에게만 적용됩니다. 다만 입국금지된 배우자의 가족 초청 자격이 제한될 수 있으며, 동반 가족의 체류 자격에 간접적 영향이 있을 수 있습니다." },
           ],
-          notice: "※ 이 페이지는 일반적인 법령 정보 제공 목적이며 개별 사건에 대한 법률 조언이 아닙니다. 구체적인 상담은 선샤인행정사사무소에 문의하십시오.",
+          notice: "※ 이 페이지는 일반적인 법령 정보 제공 목적이며 개별 사건에 대한 법률 조언이 아닙니다. 구체적인 상담은 비전행정사사무소에 문의하십시오.",
         },
         en: {
           tag: "Entry Ban",
@@ -378,7 +378,7 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
             "Ministry of Justice review (typically several weeks to months)",
             "Notification of approval or rejection",
           ],
-          s3: "How Sunshine Can Help",
+          s3: "How Vision Administrative Office Can Help",
           p3: "Our office provides the following support for those seeking to lift an entry ban:",
           services: [
             "Checking entry ban status and ban duration",
@@ -418,7 +418,7 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
             "法務部審査（通常数週間〜数か月）",
             "解除決定または棄却通知",
           ],
-          s3: "サンシャインにできること",
+          s3: "ビジョン行政士事務所にできること",
           p3: "当事務所は入国禁止の解除を希望する外国人を以下のように支援します：",
           services: [
             "入国禁止の有無・期間の確認支援",
@@ -458,7 +458,7 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
             "法务部审查（通常需数周至数月）",
             "通知解除决定或驳回结果",
           ],
-          s3: "Sunshine能提供的帮助",
+          s3: "Vision行政士事务所能提供的帮助",
           p3: "本事务所为寻求解除入境禁止的外国人提供以下支持：",
           services: [
             "确认入境禁止状态及禁止期限",
@@ -498,7 +498,7 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
             "Bộ Tư pháp xem xét (thường mất vài tuần đến vài tháng)",
             "Thông báo chấp thuận hoặc từ chối",
           ],
-          s3: "Sunshine có thể hỗ trợ gì?",
+          s3: "Vision có thể hỗ trợ gì?",
           p3: "Văn phòng chúng tôi cung cấp hỗ trợ sau cho những người muốn dỡ bỏ lệnh cấm nhập cảnh:",
           services: [
             "Kiểm tra tình trạng và thời hạn cấm nhập cảnh",
@@ -546,7 +546,7 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
 
             <div style={{ background: ACCENT.primary, color: "#fff", borderRadius: 10, padding: "28px 32px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" as const, gap: 18, marginBottom: 40 }}>
               <div>
-                <div style={{ fontWeight: 700, fontSize: 18, marginBottom: 6 }}>선샤인행정사사무소</div>
+                <div style={{ fontWeight: 700, fontSize: 18, marginBottom: 6 }}>비전행정사사무소</div>
                 <div style={{ opacity: 0.9, fontSize: 15 }}>서울특별시 중구 퇴계로 324, 3층(광희동2가, 성우빌딩) · +82-2-309-3107</div>
               </div>
               <a href={`/${locale}/contact`} style={{ background: "#fff", color: ACCENT.primary, padding: "11px 24px", borderRadius: 6, fontWeight: 700, fontSize: 14, textDecoration: "none", whiteSpace: "nowrap" as const }}>{c.cta}</a>
@@ -575,8 +575,8 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
 
   "visa-denial": {
     meta: {
-      ko: { title: "사증발급거부 — 사유·이의신청·재신청 전략 · Law in Korea", description: "한국 비자 거부(사증발급거부) 사유, 이의신청 방법, 재신청 전략, 향후 비자 심사에 미치는 영향을 선샤인행정사사무소가 안내합니다." },
-      en: { title: "Visa Denial in Korea — Grounds & Appeals · Law in Korea", description: "Why Korean visas get denied, how to appeal or reapply, and how denial history affects future applications — Sunshine Administrative Agent Office explains." },
+      ko: { title: "사증발급거부 — 사유·이의신청·재신청 전략 · Law in Korea", description: "한국 비자 거부(사증발급거부) 사유, 이의신청 방법, 재신청 전략, 향후 비자 심사에 미치는 영향을 비전행정사사무소가 안내합니다." },
+      en: { title: "Visa Denial in Korea — Grounds & Appeals · Law in Korea", description: "Why Korean visas get denied, how to appeal or reapply, and how denial history affects future applications — Vision Administrative Office explains." },
       ja: { title: "査証発給拒否（사증발급거부）— 事由・異議申立て・再申請 · Law in Korea", description: "韓国ビザの拒否事由、異議申立て方法、再申請戦略、将来の審査への影響について解説します。" },
       zh: { title: "签证发放拒绝（사증발급거부）— 事由·申诉·再申请 · Law in Korea", description: "了解韩国签证被拒的常见原因、申诉方法、再申请策略及对未来申请的影响。" },
       vi: { title: "Từ chối cấp thị thực (사증발급거부) tại Hàn Quốc · Law in Korea", description: "Tìm hiểu lý do visa Hàn Quốc bị từ chối, cách kháng cáo hoặc tái nộp đơn, và lịch sử bị từ chối ảnh hưởng như thế nào đến đơn tương lai." },
@@ -606,8 +606,8 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
             "재외공관 또는 법무부에 이의신청 또는 재신청",
             "심사 결과 대기 (통상 수주~수개월 소요)",
           ],
-          s3: "선샤인행정사사무소가 할 수 있는 일",
-          p3: "선샤인행정사사무소는 비자 거부에 대응하는 외국인을 위해 다음 서비스를 제공합니다:",
+          s3: "비전행정사사무소가 할 수 있는 일",
+          p3: "비전행정사사무소는 비자 거부에 대응하는 외국인을 위해 다음 서비스를 제공합니다:",
           services: [
             "비자 거부 사유 분석 및 대응 전략 수립",
             "이의신청서 작성 및 소명 자료 번역 지원",
@@ -622,7 +622,7 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
             { q: "거부 후 얼마나 기다렸다가 재신청해야 하나요?", a: "거부 사유가 해소된 경우 즉시 재신청이 가능합니다. 그러나 같은 사유로 반복 거부될 경우 심사에서 불리하게 작용할 수 있으므로, 전문가와 전략을 수립한 후 재신청하는 것이 중요합니다." },
             { q: "비자 거부 이력이 향후 신청에 계속 남나요?", a: "거부 이력은 기록에 남으며 향후 비자 심사에서 참고됩니다. 다만 거부 사유가 해소되었음을 충분히 소명하면 불이익을 최소화할 수 있습니다." },
           ],
-          notice: "※ 이 페이지는 일반적인 법령 정보 제공 목적이며 개별 사건에 대한 법률 조언이 아닙니다. 구체적인 상담은 선샤인행정사사무소에 문의하십시오.",
+          notice: "※ 이 페이지는 일반적인 법령 정보 제공 목적이며 개별 사건에 대한 법률 조언이 아닙니다. 구체적인 상담은 비전행정사사무소에 문의하십시오.",
         },
         en: {
           tag: "Visa Denial",
@@ -647,7 +647,7 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
             "File an appeal or reapplication with the embassy or Ministry of Justice",
             "Await decision (typically several weeks to months)",
           ],
-          s3: "How Sunshine Can Help",
+          s3: "How Vision Administrative Office Can Help",
           p3: "Our office provides the following support for those dealing with a visa denial:",
           services: [
             "Analysis of denial grounds and strategy development",
@@ -688,7 +688,7 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
             "在外公館または法務部への異議申立てまたは再申請",
             "審査結果を待つ（通常数週間〜数か月）",
           ],
-          s3: "サンシャインにできること",
+          s3: "ビジョン行政士事務所にできること",
           p3: "当事務所はビザ拒否に対応する外国人を以下のように支援します：",
           services: [
             "ビザ拒否事由の分析と対応戦略の立案",
@@ -729,7 +729,7 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
             "向大使馆/领事馆或法务部提起申诉或再申请",
             "等待审查结果（通常需数周至数月）",
           ],
-          s3: "Sunshine能提供的帮助",
+          s3: "Vision行政士事务所能提供的帮助",
           p3: "本事务所为应对签证拒绝的外国人提供以下服务：",
           services: [
             "分析拒绝原因并制定应对策略",
@@ -770,7 +770,7 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
             "Nộp kháng cáo hoặc tái nộp đơn tại đại sứ quán hoặc Bộ Tư pháp",
             "Chờ quyết định (thường mất vài tuần đến vài tháng)",
           ],
-          s3: "Sunshine có thể hỗ trợ gì?",
+          s3: "Vision có thể hỗ trợ gì?",
           p3: "Văn phòng chúng tôi cung cấp hỗ trợ sau cho những người đang đối phó với từ chối visa:",
           services: [
             "Phân tích căn cứ từ chối và xây dựng chiến lược",
@@ -818,7 +818,7 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
 
             <div style={{ background: ACCENT.primary, color: "#fff", borderRadius: 10, padding: "28px 32px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" as const, gap: 18, marginBottom: 40 }}>
               <div>
-                <div style={{ fontWeight: 700, fontSize: 18, marginBottom: 6 }}>선샤인행정사사무소</div>
+                <div style={{ fontWeight: 700, fontSize: 18, marginBottom: 6 }}>비전행정사사무소</div>
                 <div style={{ opacity: 0.9, fontSize: 15 }}>서울특별시 중구 퇴계로 324, 3층(광희동2가, 성우빌딩) · +82-2-309-3107</div>
               </div>
               <a href={`/${locale}/contact`} style={{ background: "#fff", color: ACCENT.primary, padding: "11px 24px", borderRadius: 6, fontWeight: 700, fontSize: 14, textDecoration: "none", whiteSpace: "nowrap" as const }}>{c.cta}</a>
@@ -868,7 +868,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   }
   if (!COMING_SOON_SLUGS.includes(slug)) return {};
   return {
-    title: brandTitle(LABELS[l].title + " · 선샤인행정사사무소"),
+    title: brandTitle(LABELS[l].title + " · 비전행정사사무소"),
     robots: { index: false, follow: true, googleBot: { index: false, follow: true } },
   };
 }

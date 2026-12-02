@@ -154,7 +154,7 @@ Voice-phishing cases require strong criminal defense.
 
 **Do not lend your bank account to anyone.**
 
-## 9. Sunshine's Voice-Phishing Protocol
+## 9. Vision Administrative Office's Voice-Phishing Protocol
 
 ### 4-step package
 1. Initial consultation (same day, confidential)
@@ -163,7 +163,7 @@ Voice-phishing cases require strong criminal defense.
 4. Office attendance + post-decision strategy
 
 ### Confidentiality
-Voice-phishing cases impact family and workplace heavily. Sunshine keeps your consultation strictly confidential.
+Voice-phishing cases impact family and workplace heavily. Vision Administrative Office keeps your consultation strictly confidential.
 
 ## 10. Act Now
 

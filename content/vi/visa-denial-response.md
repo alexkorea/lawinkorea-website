@@ -228,7 +228,7 @@ Tùy tư cách bị từ chối mà có thể chuyển sang:
 
 Xuất cảnh tự nguyện khác với việc xuất cảnh theo lệnh xuất cảnh hoặc lệnh trục xuất; hãy kiểm tra tình trạng của mình trước khi rời đi.
 
-## 8. Cách Sunshine hỗ trợ khi bị từ chối
+## 8. Cách Vision hỗ trợ khi bị từ chối
 
 ### Gói hỗ trợ theo từng bước
 1. **Tư vấn ban đầu** — phân tích lý do, xác định hướng ứng phó

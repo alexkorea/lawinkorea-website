@@ -94,7 +94,7 @@ Bảng trên là mức xử phạt hình sự và bằng lái theo luật. Mức
 
 ## 4. Ví dụ về vai trò của tài liệu giảm nhẹ
 
-Dưới đây là hai vụ việc thực tế do Sunshine xử lý.
+Dưới đây là hai vụ việc thực tế do Vision xử lý.
 
 ### Trường hợp A: Hồ sơ sơ sài → Trục xuất
 - Nam, ngoài 30 tuổi, thường trú F-5-1
@@ -119,7 +119,7 @@ Kết quả của mỗi vụ việc phụ thuộc vào nhiều yếu tố; chấ
 
 ## 5. Có hành chính sĩ đi cùng thì khác gì
 
-Những điểm khác biệt khi [Văn phòng Hành chính sĩ Sunshine](/vi) thực sự đồng hành tại buổi xem xét:
+Những điểm khác biệt khi [Văn phòng Hành chính sĩ Vision](/vi) thực sự đồng hành tại buổi xem xét:
 
 ### (1) Diễn tập trước
 Chuẩn bị các câu hỏi mà cán bộ xuất nhập cảnh thường hỏi và tinh chỉnh câu trả lời của thân chủ. Với câu "Tại sao anh lái xe khi đã uống rượu?", trả lời "Tôi chỉ uống một ly" lại càng nguy hiểm.
@@ -154,7 +154,7 @@ Ngay khi có kết quả, bắt đầu ngay việc khiếu nại (đối với l
 
 Nếu bạn bị bắt vì lái xe say rượu, hãy **bắt đầu chuẩn bị cho buổi xem xét vi phạm ngay cả khi thủ tục hình sự còn đang tiếp diễn.** Nếu đợi xử lý hình sự xong mới bắt đầu, thời gian chuẩn bị có thể bị hạn chế.
 
-Văn phòng Hành chính sĩ Sunshine cung cấp tư vấn bằng tiếng Hàn, Anh, Trung, Nhật và Việt.
+Văn phòng Hành chính sĩ Vision cung cấp tư vấn bằng tiếng Hàn, Anh, Trung, Nhật và Việt.
 
 [Yêu cầu tư vấn ngay →](/vi/contact)
 

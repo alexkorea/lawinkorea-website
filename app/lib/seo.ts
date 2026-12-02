@@ -47,14 +47,14 @@ type Seo = { title: string; description: string };
  * 블로그 글·벌금기준표처럼 자체 이미지가 있는 페이지는 각자 images 를 그대로 쓴다.
  */
 const OG_ALT: Record<string, string> = {
-  ko: "선샤인행정사사무소 · 외국인 출입국 사범심사",
+  ko: "비전행정사사무소 · 외국인 출입국 사범심사",
   en: "Law in Korea · Immigration offense review for foreigners",
   ja: "Law in Korea · 外国人の出入国事犯審査",
   zh: "Law in Korea · 外国人出入境违规审查",
   vi: "Law in Korea · Xem xét vi phạm xuất nhập cảnh",
 };
 /** 다시 그린 언어의 캐시 무효화 값(파일명 고정이라 엣지가 옛 바이트를 준다) — LAW-JA-NAME 10-28 ja 상호 行政士. */
-const OG_VER: Record<string, string> = { ja: "20261028", en: "20261028" };
+const OG_VER: Record<string, string> = { ko: "20261203", en: "20261203", zh: "20261203", ja: "20261203", vi: "20261203" }; // LAW-OPERATOR-1203 상호 교체로 5언어 다시 그림
 export function siteOgImages(rawLocale: string) {
   const l = (LOCALES as readonly string[]).includes(rawLocale) ? rawLocale : "ko";
   return [{ url: `${SITE.url}/og/site-${l}.jpg${OG_VER[l] ? `?v=${OG_VER[l]}` : ""}`, width: 1200, height: 630, alt: OG_ALT[l] }];
@@ -90,56 +90,56 @@ export const ROOT_OPEN_GRAPH = {
 export const PAGE_SEO: Record<string, Record<Locale, Seo>> = {
   about: {
     ko: {
-      title: "사무소 소개 — 출입국사범심사 전문 선샤인행정사사무소",
+      title: "사무소 소개 — 출입국사범심사 전문 비전행정사사무소",
       description:
-        "선샤인행정사사무소는 외국인 출입국사범심사 대응을 전문으로 하는 서울 중구 소재 행정사 사무소입니다. 음주운전·형사사건·불법취업·출국명령 등 체류 위기 대응 전문 분야와 4개 국어 상담 체계를 안내합니다.",
+        "비전행정사사무소는 외국인 출입국사범심사 대응을 전문으로 하는 서울 중구 소재 행정사 사무소입니다. 음주운전·형사사건·불법취업·출국명령 등 체류 위기 대응 전문 분야와 4개 국어 상담 체계를 안내합니다.",
     },
     en: {
-      title: "About Sunshine — Korea Immigration Offense Review Specialists",
+      title: "About Vision Administrative Office — Korea Immigration Offense Review Specialists",
       description:
-        "Sunshine Administrative Agent Office in Seoul specializes in immigration offense review for foreign nationals in Korea. Learn about our practice areas — DUI, criminal charges, unauthorized employment, departure orders — and four-language support.",
+        "Vision Administrative Office in Seoul specializes in immigration offense review for foreign nationals in Korea. Learn about our practice areas — DUI, criminal charges, unauthorized employment, departure orders — and four-language support.",
     },
     zh: {
       title: "事务所介绍 — 韩国出入境事犯审查专业行政士",
       description:
-        "Sunshine行政士事务所位于首尔中区，专注于外国人出入境事犯审查应对。介绍我们的专业领域——酒驾、刑事案件、非法就业、出境命令等居留危机应对，以及四种语言的咨询体系。",
+        "Vision行政士事务所位于首尔中区，专注于外国人出入境事犯审查应对。介绍我们的专业领域——酒驾、刑事案件、非法就业、出境命令等居留危机应对，以及四种语言的咨询体系。",
     },
     ja: {
       title: "事務所紹介 — 韓国出入国事犯審査の専門行政士",
       description:
-        "サンシャイン行政士事務所はソウル中区に所在し、外国人の出入国事犯審査対応を専門としています。飲酒運転・刑事事件・不法就労・出国命令など在留危機への対応分野と、4か国語対応体制をご案内します。",
+        "ビジョン行政士事務所はソウル中区に所在し、外国人の出入国事犯審査対応を専門としています。飲酒運転・刑事事件・不法就労・出国命令など在留危機への対応分野と、4か国語対応体制をご案内します。",
     },
     vi: {
-      title: "Chuyên gia xem xét vi phạm XNC Hàn Quốc — Sunshine",
+      title: "Chuyên gia xem xét vi phạm XNC Hàn Quốc — Vision",
       description:
-        "Văn phòng Hành chính sĩ Sunshine tại Jung-gu, Seoul chuyên hỗ trợ xem xét vi phạm xuất nhập cảnh cho người nước ngoài.",
+        "Văn phòng Hành chính sĩ Vision tại Jung-gu, Seoul chuyên hỗ trợ xem xét vi phạm xuất nhập cảnh cho người nước ngoài.",
     },
   },
   cases: {
     ko: {
       title: "주요 대응 사례 — 사범심사·출국명령 처리 사례 모음",
       description:
-        "선샤인행정사사무소가 지원한 출입국사범심사 대응 사례를 유형별로 정리했습니다. 음주운전, 형사사건 입건, 허가 외 취업, 체류기간 초과 자진출국 등 실제 처리 흐름과 쟁점을 익명·재구성해 소개합니다.",
+        "비전행정사사무소가 지원한 출입국사범심사 대응 사례를 유형별로 정리했습니다. 음주운전, 형사사건 입건, 허가 외 취업, 체류기간 초과 자진출국 등 실제 처리 흐름과 쟁점을 익명·재구성해 소개합니다.",
     },
     en: {
       title: "Case Highlights — Immigration Offense Review Outcomes",
       description:
-        "Anonymised, reconstructed case summaries from Sunshine's immigration offense review practice in Korea: DUI, criminal charges, unauthorized employment, and overstay voluntary departure — the issues raised and how each submission was prepared.",
+        "Anonymised, reconstructed case summaries from Vision Administrative Office's immigration offense review practice in Korea: DUI, criminal charges, unauthorized employment, and overstay voluntary departure — the issues raised and how each submission was prepared.",
     },
     zh: {
       title: "主要应对案例 — 事犯审查·出境命令处理实例",
       description:
-        "整理Sunshine行政士事务所支援的出入境事犯审查应对案例。涵盖酒驾、刑事案件立案、许可外就业、超期滞留自愿出境等实际处理流程与争议点，均已匿名化重构。",
+        "整理Vision行政士事务所支援的出入境事犯审查应对案例。涵盖酒驾、刑事案件立案、许可外就业、超期滞留自愿出境等实际处理流程与争议点，均已匿名化重构。",
     },
     ja: {
       title: "主な対応事例 — 事犯審査・出国命令の処理実例",
       description:
-        "サンシャイン行政士事務所が支援した出入国事犯審査対応の事例を類型別に整理しました。飲酒運転、刑事事件立件、許可外就労、在留期間超過の自主出国など、実際の流れと争点を匿名・再構成してご紹介します。",
+        "ビジョン行政士事務所が支援した出入国事犯審査対応の事例を類型別に整理しました。飲酒運転、刑事事件立件、許可外就労、在留期間超過の自主出国など、実際の流れと争点を匿名・再構成してご紹介します。",
     },
     vi: {
       title: "Các trường hợp tiêu biểu — Kết quả xem xét vi phạm XNC",
       description:
-        "Tóm tắt các vụ việc đã ẩn danh và tái dựng từ thực tiễn xem xét vi phạm xuất nhập cảnh của Sunshine: DUI, án hình sự, xuất cảnh tự nguyện do quá hạn.",
+        "Tóm tắt các vụ việc đã ẩn danh và tái dựng từ thực tiễn xem xét vi phạm xuất nhập cảnh của Vision: DUI, án hình sự, xuất cảnh tự nguyện do quá hạn.",
     },
   },
   contact: {
@@ -149,7 +149,7 @@ export const PAGE_SEO: Record<string, Record<Locale, Seo>> = {
         "출입국사범심사 통보를 받았다면 기한 내 대응이 결과를 좌우합니다. 전화·이메일·카카오톡으로 상황을 알려주시면 평일 기준 1시간 이내에 초기 진단 결과와 필요한 준비 서류를 회신드립니다.",
     },
     en: {
-      title: "Contact Sunshine — Request an Immigration Case Consultation",
+      title: "Contact Vision Administrative Office — Request an Immigration Case Consultation",
       description:
         "If you have received an immigration offense review notice, responding within the deadline decides the outcome. Send us your situation by phone, email or KakaoTalk and we reply with an initial assessment within one hour on weekdays.",
     },
@@ -164,36 +164,36 @@ export const PAGE_SEO: Record<string, Record<Locale, Seo>> = {
         "出入国事犯審査の通知を受け取ったら、期限内の対応が結果を左右します。電話・メール・カカオトークで状況をお知らせいただければ、平日1時間以内に初期診断結果と必要書類をご返信します。",
     },
     vi: {
-      title: "Liên hệ Sunshine — Yêu cầu tư vấn hồ sơ XNC",
+      title: "Liên hệ Vision — Yêu cầu tư vấn hồ sơ XNC",
       description:
         "Nếu bạn nhận được thông báo xem xét vi phạm xuất nhập cảnh, phản hồi đúng hạn sẽ quyết định kết quả. Hãy gửi qua điện thoại, email hoặc KakaoTalk.",
     },
   },
   services: {
     ko: {
-      title: "처리 업무 전체 목록 — 선샤인행정사사무소",
+      title: "처리 업무 전체 목록 — 비전행정사사무소",
       description:
-        "선샤인행정사사무소가 처리하는 출입국사범심사·범칙금·출국명령·출국권고·강제퇴거·입국금지·사증발급 거부 대응 등 업무를 정식 명칭, 관할 기관, 대상과 함께 한 페이지에 정리했습니다.",
+        "비전행정사사무소가 처리하는 출입국사범심사·범칙금·출국명령·출국권고·강제퇴거·입국금지·사증발급 거부 대응 등 업무를 정식 명칭, 관할 기관, 대상과 함께 한 페이지에 정리했습니다.",
     },
     en: {
-      title: "Full List of Services — Sunshine Administrative Agent Office",
+      title: "Full List of Services — Vision Administrative Office",
       description:
-        "Every service Sunshine Administrative Agent Office handles — offense review, fines, departure orders, deportation orders, entry bans and visa denials.",
+        "Every service Vision Administrative Office handles — offense review, fines, departure orders, deportation orders, entry bans and visa denials.",
     },
     zh: {
-      title: "全部办理业务一览 — Sunshine行政士事务所",
+      title: "全部办理业务一览 — Vision行政士事务所",
       description:
-        "汇总Sunshine行政士事务所办理的出入境违规审查、罚款、出国命令、出国劝告、强制出境、入境禁止、签证拒签应对等业务，列出正式名称、管辖机关与适用对象。",
+        "汇总Vision行政士事务所办理的出入境违规审查、罚款、出国命令、出国劝告、强制出境、入境禁止、签证拒签应对等业务，列出正式名称、管辖机关与适用对象。",
     },
     ja: {
-      title: "取扱業務一覧 — サンシャイン行政士事務所",
+      title: "取扱業務一覧 — ビジョン行政士事務所",
       description:
-        "サンシャイン行政士事務所が取り扱う出入国事犯審査・犯則金・出国命令・出国勧告・強制退去・入国禁止・査証発給拒否への対応などの業務を、正式名称・管轄機関・対象とあわせて一覧にしました。",
+        "ビジョン行政士事務所が取り扱う出入国事犯審査・犯則金・出国命令・出国勧告・強制退去・入国禁止・査証発給拒否への対応などの業務を、正式名称・管轄機関・対象とあわせて一覧にしました。",
     },
     vi: {
       title: "Danh sách toàn bộ công việc — Law in Korea",
       description:
-        "Tổng hợp các công việc Sunshine xử lý: thẩm tra vi phạm xuất nhập cảnh, tiền phạt, lệnh xuất cảnh, lệnh trục xuất, cấm nhập cảnh, bị từ chối thị thực.",
+        "Tổng hợp các công việc Vision xử lý: thẩm tra vi phạm xuất nhập cảnh, tiền phạt, lệnh xuất cảnh, lệnh trục xuất, cấm nhập cảnh, bị từ chối thị thực.",
     },
   },
   documents: {
@@ -254,27 +254,27 @@ export const PAGE_SEO: Record<string, Record<Locale, Seo>> = {
     ko: {
       title: "상담 진행 절차 — 접수부터 사범심사 동행까지",
       description:
-        "선샤인행정사사무소의 상담은 초기 진단, 자료 정리, 소명서 작성, 출석 시뮬레이션, 사범심사 동행, 결과 통보 후 후속 대응 순으로 진행됩니다. 각 단계에서 무엇을 준비하고 얼마나 걸리는지 안내합니다.",
+        "비전행정사사무소의 상담은 초기 진단, 자료 정리, 소명서 작성, 출석 시뮬레이션, 사범심사 동행, 결과 통보 후 후속 대응 순으로 진행됩니다. 각 단계에서 무엇을 준비하고 얼마나 걸리는지 안내합니다.",
     },
     en: {
       title: "Our Process — From Intake to Immigration Review Attendance",
       description:
-        "Sunshine's engagement runs through initial assessment, document assembly, drafting the written explanation, interview rehearsal, attendance at the immigration review, and follow-up after the decision. See what each stage requires and how long it takes.",
+        "Vision Administrative Office's engagement runs through initial assessment, document assembly, drafting the written explanation, interview rehearsal, attendance at the immigration review, and follow-up after the decision. See what each stage requires and how long it takes.",
     },
     zh: {
       title: "咨询进行程序 — 从受理到事犯审查陪同",
       description:
-        "Sunshine行政士事务所的咨询按初步诊断、资料整理、说明书撰写、出席模拟、事犯审查陪同、结果通知后续应对的顺序进行。为您介绍各阶段需准备的内容与所需时间。",
+        "Vision行政士事务所的咨询按初步诊断、资料整理、说明书撰写、出席模拟、事犯审查陪同、结果通知后续应对的顺序进行。为您介绍各阶段需准备的内容与所需时间。",
     },
     ja: {
       title: "相談進行手続き — 受付から事犯審査の同行まで",
       description:
-        "サンシャイン行政士事務所の相談は、初期診断、資料整理、疎明書作成、出席シミュレーション、事犯審査同行、結果通知後のフォローの順に進みます。各段階で何を準備し、どれくらいかかるかをご案内します。",
+        "ビジョン行政士事務所の相談は、初期診断、資料整理、疎明書作成、出席シミュレーション、事犯審査同行、結果通知後のフォローの順に進みます。各段階で何を準備し、どれくらいかかるかをご案内します。",
     },
     vi: {
       title: "Quy trình tư vấn — Từ tiếp nhận đến đồng hành buổi xem xét",
       description:
-        "Quy trình của Sunshine gồm chẩn đoán ban đầu, tập hợp tài liệu, soạn bản giải trình, đồng hành tại buổi xem xét vi phạm và xử lý tiếp sau khi có kết quả.",
+        "Quy trình của Vision gồm chẩn đoán ban đầu, tập hợp tài liệu, soạn bản giải trình, đồng hành tại buổi xem xét vi phạm và xử lý tiếp sau khi có kết quả.",
     },
   },
   "urgent-consultation": {
@@ -354,10 +354,10 @@ export function pageMetadata(rawLocale: string, key: keyof typeof PAGE_SEO, path
 
 /**
  * 루트 레이아웃 템플릿("%s · Law in Korea")을 거치는 title 의 단일 관문.
- * 원천 문자열에 이미 브랜드(Law in Korea·선샤인행정사사무소)가 들어 있으면 템플릿을 건너뛰고
+ * 원천 문자열에 이미 브랜드(Law in Korea·비전행정사사무소)가 들어 있으면 템플릿을 건너뛰고
  * (absolute) 그대로 쓴다 — 'X · Law in Korea · Law in Korea' 이중 접미사의 생성 원천 차단
  * (맥7 K-exec 2026-10-03). 브랜드가 없으면 기존처럼 템플릿이 한 번 붙는다.
  */
 export function brandTitle(title: string): Metadata["title"] {
-  return /Law in Korea|선샤인행정사사무소/.test(title) ? { absolute: title } : title;
+  return /Law in Korea|비전행정사사무소/.test(title) ? { absolute: title } : title;
 }

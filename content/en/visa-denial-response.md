@@ -210,7 +210,7 @@ Voluntary departure **before** receiving departure order:
 
 Timing matters: check your options with the immigration office before an order is issued.
 
-## 8. Sunshine's Denial-Response Package
+## 8. Vision Administrative Office's Denial-Response Package
 
 ### 30-day package
 1. **Day 1–2: Consultation** — denial reason analysis, response decision

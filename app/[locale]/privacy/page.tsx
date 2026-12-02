@@ -6,7 +6,7 @@ import { breadcrumbSchema } from "../../lib/schema";
 import { codeWrapPage } from "../../lib/visa-code"; // CODEWRAP-1124
 
 // QA01-FIX3(맥7 2026-10-05) — "Coming soon" 자리에 정식 개인정보 처리방침(5언어).
-// 운영 주체 = NAS team-relay/brand_registry.md 브랜드 E(선샤인행정사사무소). 외국어 사무소명은 Boss 미확정이라 국문 그대로 쓴다.
+// 운영 주체 = NAS team-relay/brand_registry.md 브랜드 E(비전행정사사무소). 외국어 사무소명은 Boss 미확정이라 국문 그대로 쓴다.
 // 수집 항목 = ContactForm 실제 필드(name·email·contact·caseType·nationality·message) + /api/contact 가 남기는 User-Agent.
 // 보유기간 1년 = ContactForm 동의 문구와 같아야 한다. 위탁·국외 이전 = /api/contact 가 실제로 부르는 Resend·Notion,
 // 관리자 알림 수신함(Gmail), 호스팅(Cloudflare), 방문 통계(Google Analytics, HtmlShell).

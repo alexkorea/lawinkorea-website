@@ -108,6 +108,6 @@ Khác biệt giữa chỉ nộp phạt và bị kèm lệnh xuất cảnh, buộ
 
 ## 9. Hành chính sĩ có thể hỗ trợ gì?
 
-Văn phòng hành chính sĩ Sunshine (선샤인행정사사무소) hỗ trợ soạn và nộp hồ sơ liên quan đến lưu trú, soạn đơn xin gia hạn thời hạn xuất cảnh, bản giải trình và ý kiến, cũng như sắp xếp và dịch tài liệu chứng minh. Việc đại diện hoặc bào chữa trong điều tra và xét xử hình sự không thuộc nghiệp vụ của hành chính sĩ nên chúng tôi không nhận.
+Văn phòng hành chính sĩ Vision (비전행정사사무소) hỗ trợ soạn và nộp hồ sơ liên quan đến lưu trú, soạn đơn xin gia hạn thời hạn xuất cảnh, bản giải trình và ý kiến, cũng như sắp xếp và dịch tài liệu chứng minh. Việc đại diện hoặc bào chữa trong điều tra và xét xử hình sự không thuộc nghiệp vụ của hành chính sĩ nên chúng tôi không nhận.
 
 Nếu bạn đã nhận thông báo nộp phạt hoặc giấy lệnh xuất cảnh, hãy kiểm tra hạn ghi trên đó trước. Điện thoại tư vấn 02-309-3107, email help@lawinkorea.com, giờ tư vấn các ngày trong tuần 09:30~17:30.

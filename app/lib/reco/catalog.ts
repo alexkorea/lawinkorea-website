@@ -58,38 +58,38 @@ export const CATALOG_UI: Record<RecoLocale, {
 }> = {
   ko: {
     title: "처리 업무 전체 목록",
-    lead: "선샤인행정사사무소가 처리하는 출입국 행정 업무를 정식 명칭, 관할 기관, 대상과 함께 한곳에 모았습니다. 업무 이름을 누르면 자세한 안내 페이지로 이동합니다.",
+    lead: "비전행정사사무소가 처리하는 출입국 행정 업무를 정식 명칭, 관할 기관, 대상과 함께 한곳에 모았습니다. 업무 이름을 누르면 자세한 안내 페이지로 이동합니다.",
     colName: "정식 명칭", colAgency: "관할 기관", colTarget: "대상", colLink: "관련 페이지",
     linkLabel: "자세히 보기", aboutLink: "사무소 소개", contactLink: "상담 신청", updated: "최종 수정일",
-    listName: "선샤인행정사사무소 처리 업무 전체 목록",
+    listName: "비전행정사사무소 처리 업무 전체 목록",
   },
   en: {
     title: "Full List of Services We Handle",
-    lead: "All immigration administrative services handled by Sunshine Administrative Agent Office, with the formal service name, the competent authority and who it is for. Select a service name to open its detailed page.",
+    lead: "All immigration administrative services handled by Vision Administrative Office, with the formal service name, the competent authority and who it is for. Select a service name to open its detailed page.",
     colName: "Service (formal name)", colAgency: "Competent authority", colTarget: "Who it is for", colLink: "Related page",
     linkLabel: "View details", aboutLink: "About the office", contactLink: "Request a consultation", updated: "Last updated",
-    listName: "Sunshine Administrative Agent Office — full list of services",
+    listName: "Vision Administrative Office — full list of services",
   },
   zh: {
     title: "全部办理业务一览",
-    lead: "汇总Sunshine行政士事务所办理的出入境行政业务，列出正式名称、管辖机关与适用对象。点击业务名称即可进入详细说明页面。",
+    lead: "汇总Vision行政士事务所办理的出入境行政业务，列出正式名称、管辖机关与适用对象。点击业务名称即可进入详细说明页面。",
     colName: "正式名称", colAgency: "管辖机关", colTarget: "适用对象", colLink: "相关页面",
     linkLabel: "查看详情", aboutLink: "事务所简介", contactLink: "预约咨询", updated: "最后更新",
-    listName: "Sunshine行政士事务所 全部办理业务一览",
+    listName: "Vision行政士事务所 全部办理业务一览",
   },
   ja: {
     title: "取扱業務一覧",
-    lead: "サンシャイン行政士事務所が取り扱う出入国関連の行政業務を、正式名称・管轄機関・対象とあわせて一覧にしました。業務名を選ぶと詳しい案内ページに移動します。",
+    lead: "ビジョン行政士事務所が取り扱う出入国関連の行政業務を、正式名称・管轄機関・対象とあわせて一覧にしました。業務名を選ぶと詳しい案内ページに移動します。",
     colName: "正式名称", colAgency: "管轄機関", colTarget: "対象", colLink: "関連ページ",
     linkLabel: "詳しく見る", aboutLink: "事務所紹介", contactLink: "相談を申し込む", updated: "最終更新日",
-    listName: "サンシャイン行政士事務所 取扱業務一覧",
+    listName: "ビジョン行政士事務所 取扱業務一覧",
   },
   vi: {
     title: "Danh sách toàn bộ công việc chúng tôi xử lý",
-    lead: "Tổng hợp các công việc hành chính xuất nhập cảnh do văn phòng hành chính sĩ Sunshine xử lý, kèm tên chính thức, cơ quan có thẩm quyền và đối tượng. Chọn tên công việc để mở trang hướng dẫn chi tiết.",
+    lead: "Tổng hợp các công việc hành chính xuất nhập cảnh do văn phòng hành chính sĩ Vision xử lý, kèm tên chính thức, cơ quan có thẩm quyền và đối tượng. Chọn tên công việc để mở trang hướng dẫn chi tiết.",
     colName: "Tên chính thức", colAgency: "Cơ quan có thẩm quyền", colTarget: "Đối tượng", colLink: "Trang liên quan",
     linkLabel: "Xem chi tiết", aboutLink: "Giới thiệu văn phòng", contactLink: "Đăng ký tư vấn", updated: "Cập nhật lần cuối",
-    listName: "Văn phòng hành chính sĩ Sunshine — danh sách toàn bộ công việc",
+    listName: "Văn phòng hành chính sĩ Vision — danh sách toàn bộ công việc",
   },
 };
 

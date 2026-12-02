@@ -120,7 +120,7 @@ Nếu về lâu dài tính đến thường trú (F-5), người không thể du
 4. Gom giấy tờ theo lý do: hồ sơ tố tụng và tài liệu chứng minh lỗi nếu ly hôn, giấy chứng nhận tương ứng nếu tử vong hoặc mất tích.
 5. Nếu khó chứng minh lỗi của bên kia, cân nhắc thêm hướng xử lý việc nhà và nuôi con.
 
-## 9. Văn phòng Hành chính sĩ Sunshine (선샤인행정사사무소) có thể giúp gì?
+## 9. Văn phòng Hành chính sĩ Vision (비전행정사사무소) có thể giúp gì?
 
 Chúng tôi hỗ trợ soạn và nộp hồ sơ gia hạn thời hạn lưu trú, đổi tư cách lưu trú, soạn bản giải trình/ý kiến nêu rõ quá trình đổ vỡ hôn nhân, sắp xếp và dịch tài liệu chứng minh. Việc đại diện hoặc bào chữa trong vụ kiện ly hôn, điều tra hay xét xử hình sự không thuộc nghiệp vụ của hành chính sĩ nên chúng tôi không nhận.
 

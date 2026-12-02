@@ -112,6 +112,6 @@ Reissue of the physical card is a ground on which the existing mobile ID can be 
 
 ## 7. What an administrative agent can do for you
 
-Sunshine Administrative Agent Office (선샤인행정사사무소) helps with drafting the permanent resident card reissue application and checking your documents, submitting on your behalf within what the law allows, writing a statement explaining why a deadline was missed, and organizing and translating supporting records. We do not handle defense in investigations or criminal trials.
+Vision Administrative Office (비전행정사사무소) helps with drafting the permanent resident card reissue application and checking your documents, submitting on your behalf within what the law allows, writing a statement explaining why a deadline was missed, and organizing and translating supporting records. We do not handle defense in investigations or criminal trials.
 
 If you are unsure about your card's deadline or think it has already passed, call 02-309-3107 or email help@lawinkorea.com. Consultation hours are weekdays 09:30~17:30. If you are also worried about permanent residence after a long time away from Korea, see our [guide to the exception to deportation for permanent residents](/en/blog/permanent-resident-deportation-exception) and our [guide to the re-entry permit exemption](/en/blog/reentry-permit-exemption-guide).

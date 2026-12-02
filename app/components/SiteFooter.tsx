@@ -21,7 +21,7 @@ const NAV: Record<string, {
     tel: "대표전화",
     hours: "운영시간",
     hoursVal: "평일 09:30 – 17:30",
-    copy: "선샤인행정사사무소 · Law in Korea. All rights reserved.",
+    copy: "비전행정사사무소 · Law in Korea. All rights reserved.",
     bizName: "상호", bizRep: "대표", bizNo: "사업자등록번호",
     // QA1014-FIX L2(맥7 2026-10-15) — 한국어 푸터 영문 제목·링크를 한국어로. 다른 언어는 기본값(영문) 유지
     menuTitle: "메뉴", servicesTitle: "주요 업무", privacy: "개인정보처리방침", terms: "이용약관",
@@ -33,7 +33,7 @@ const NAV: Record<string, {
     tel: "Phone",
     hours: "Hours",
     hoursVal: "Mon–Fri 09:30 – 17:30 KST",
-    copy: "선샤인행정사사무소 · Law in Korea. All rights reserved.",
+    copy: "비전행정사사무소 · Law in Korea. All rights reserved.",
     bizName: "Business name", bizRep: "Representative", bizNo: "Business Registration No.",
   },
   ja: {
@@ -43,7 +43,7 @@ const NAV: Record<string, {
     tel: "電話",
     hours: "営業時間",
     hoursVal: "平日 09:30 – 17:30 KST",
-    copy: "선샤인행정사사무소 · Law in Korea. All rights reserved.",
+    copy: "비전행정사사무소 · Law in Korea. All rights reserved.",
     bizName: "商号", bizRep: "代表", bizNo: "事業者登録番号",
   },
   zh: {
@@ -53,7 +53,7 @@ const NAV: Record<string, {
     tel: "电话",
     hours: "营业时间",
     hoursVal: "周一至周五 09:30 – 17:30 KST",
-    copy: "선샤인행정사사무소 · Law in Korea. All rights reserved.",
+    copy: "비전행정사사무소 · Law in Korea. All rights reserved.",
     bizName: "商号", bizRep: "代表", bizNo: "营业执照号码",
   },
   vi: {
@@ -63,7 +63,7 @@ const NAV: Record<string, {
     tel: "Điện thoại",
     hours: "Giờ làm việc",
     hoursVal: "Thứ 2–6: 09:30 – 17:30 KST",
-    copy: "선샤인행정사사무소 · Law in Korea. All rights reserved.",
+    copy: "비전행정사사무소 · Law in Korea. All rights reserved.",
     bizName: "Tên doanh nghiệp", bizRep: "Người đại diện", bizNo: "Số đăng ký kinh doanh",
   },
 };
@@ -80,7 +80,7 @@ function SiteFooter__Raw() {
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "48px 24px 32px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 40 }}>
         {/* 회사 정보 */}
         <div>
-          <div style={{ color: "#fff", fontWeight: 700, fontSize: 16, marginBottom: 12 }}>선샤인행정사사무소</div>
+          <div style={{ color: "#fff", fontWeight: 700, fontSize: 16, marginBottom: 12 }}>비전행정사사무소</div>
           <div style={{ fontSize: 13, lineHeight: 1.7 }}>
             <div>{t.address}</div>
             <div>{t.addressDetail}</div>

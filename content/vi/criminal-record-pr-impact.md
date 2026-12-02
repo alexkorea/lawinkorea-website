@@ -211,7 +211,7 @@ Khi xin thường trú hoặc quốc tịch Hàn Quốc, **tiền án ở nướ
 - Có thể bị hủy thường trú / quốc tịch
 - Có thể bị trục xuất hoặc cấm nhập cảnh; mức xử lý phụ thuộc vào từng vụ việc
 
-## 9. Dịch vụ tư vấn thường trú của Sunshine
+## 9. Dịch vụ tư vấn thường trú của Vision
 
 ### Gói 5 bước
 1. **Tư vấn ban đầu** — rà soát tổng hợp tiền án + tư cách + quan hệ gia đình

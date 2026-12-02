@@ -35,7 +35,7 @@ const VALID_LOCALES = ["ko", "en", "ja", "zh", "vi"] as const;
 type L = (typeof VALID_LOCALES)[number];
 
 const titles: Record<L, string> = {
-  ko: "외국인 출입국 사범심사 대응 · 선샤인행정사사무소",
+  ko: "외국인 출입국 사범심사 대응 · 비전행정사사무소",
   en: "Immigration Offense Review Specialists · Law in Korea",
   ja: "出入国審査専門 · Law in Korea",
   zh: "出入境违规专业 · Law in Korea",
@@ -44,10 +44,10 @@ const titles: Record<L, string> = {
 
 const descriptions: Record<L, string> = {
   ko: "형사사건이나 출입국법 위반 이후의 체류 문제는 형사처분과 별도로 검토될 수 있습니다. 음주운전·폭행·마약·불법취업·출국명령·강제퇴거 등 상황별 사범심사 대응과 소명자료 준비를 안내합니다.",
-  en: "Certified administrative agent specializing in immigration offense review — DUI, criminal cases, visa crisis. Sunshine Administrative Agent Office, Seoul.",
-  ja: "飲酒運転・刑事事件・出入国法違反の事犯審査専門行政士。サンシャイン行政士事務所、ソウル。",
-  zh: "专业行政士，专注出入境违规审查——酒驾、刑事案件、签证危机。Sunshine行政士事务所，首尔。",
-  vi: "Chuyên viên hành chính chuyên xem xét vi phạm xuất nhập cảnh — lái xe say rượu, vụ án hình sự, khủng hoảng visa. Văn phòng Sunshine, Seoul.",
+  en: "Certified administrative agent specializing in immigration offense review — DUI, criminal cases, visa crisis. Vision Administrative Office, Seoul.",
+  ja: "飲酒運転・刑事事件・出入国法違反の事犯審査専門行政士。ビジョン行政士事務所、ソウル。",
+  zh: "专业行政士，专注出入境违规审查——酒驾、刑事案件、签证危机。Vision行政士事务所，首尔。",
+  vi: "Chuyên viên hành chính chuyên xem xét vi phạm xuất nhập cảnh — lái xe say rượu, vụ án hình sự, khủng hoảng visa. Văn phòng Vision, Seoul.",
 };
 
 const ogTitles: Record<L, string> = {
@@ -86,7 +86,7 @@ export async function generateMetadata({
       title: ogTitles[l],
       description: ogDescriptions[l],
       url: `${SITE.url}/${l}`,
-      siteName: "선샤인행정사사무소 | Law in Korea",
+      siteName: "비전행정사사무소 | Law in Korea",
       locale: l,
       type: "website",
       images: siteOgImages(l),
@@ -230,10 +230,10 @@ const KoHomePage = () => (
       </p>
     </section>
 
-    {/* 선샤인이 도와드리는 방식 */}
+    {/* 비전이 도와드리는 방식 */}
     <section style={{ background: "#f1f5f9", padding: "64px 24px" }}>
       <div style={{ maxWidth: 800, margin: "0 auto" }}>
-        <h2 style={{ fontSize: 26, fontWeight: 700, color: "#0a1628", marginBottom: 32 }}>선샤인행정사사무소가 도와드리는 방식</h2>
+        <h2 style={{ fontSize: 26, fontWeight: 700, color: "#0a1628", marginBottom: 32 }}>비전행정사사무소가 도와드리는 방식</h2>
         <ul style={{ lineHeight: 2, color: "#374151", paddingLeft: 20 }}>
           <li>담당 행정사가 사건 개요와 체류 상황을 함께 확인합니다.</li>
           <li>출입국 제출용 소명자료와 진술서·사유서·탄원서 등 행정서류 작성을 지원합니다.</li>
@@ -399,7 +399,7 @@ const GENERIC_CONTENT: Record<Exclude<L, "ko">, LangContent> = {
       p3: "The right approach is to review your case record and residency history first, then determine what to explain and how. Actual outcomes depend on the discretion of the relevant immigration authority.",
     },
     how: {
-      title: "How Sunshine Administrative Agent Office can help",
+      title: "How Vision Administrative Office can help",
       items: [
         "Our administrative agent reviews your case and residency situation together.",
         "We assist with preparing explanatory statements, supporting documents, and administrative paperwork for immigration submissions.",
@@ -499,7 +499,7 @@ const GENERIC_CONTENT: Record<Exclude<L, "ko">, LangContent> = {
       p3: "正確な判断のためには、事件記録と在留記録をまず確認し、どのような事情をどのように説明するかを事前に整理することが重要です。実際の適用は管轄出入国管署の審査によって異なります。",
     },
     how: {
-      title: "サンシャイン行政士事務所のサポート内容",
+      title: "ビジョン行政士事務所のサポート内容",
       items: [
         "担当行政士が事件の概要と在留状況を一緒に確認します。",
         "出入国提出用の疎明資料・陳述書・理由書・嘆願書等の行政書類作成をサポートします。",
@@ -597,7 +597,7 @@ const GENERIC_CONTENT: Record<Exclude<L, "ko">, LangContent> = {
       p3: "正确的做法是先确认案件记录和居留记录，再确定需要说明什么、如何说明。实际处理结果取决于相关出入境机构的裁量。",
     },
     how: {
-      title: "Sunshine行政士事务所的服务方式",
+      title: "Vision行政士事务所的服务方式",
       items: [
         "由负责行政士与您共同确认案件概况和居留情况。",
         "协助准备向出入境机构提交的证明材料、陈述书、理由书及行政文件。",
@@ -695,7 +695,7 @@ const GENERIC_CONTENT: Record<Exclude<L, "ko">, LangContent> = {
       p3: "Cách tiếp cận đúng đắn là trước tiên xem xét hồ sơ vụ án và hồ sơ lưu trú, sau đó xác định cần giải thích gì và như thế nào. Kết quả thực tế phụ thuộc vào quyết định của cơ quan xuất nhập cảnh có thẩm quyền.",
     },
     how: {
-      title: "Văn phòng Hành chính sĩ Sunshine hỗ trợ bạn như thế nào",
+      title: "Văn phòng Hành chính sĩ Vision hỗ trợ bạn như thế nào",
       items: [
         "Chuyên viên hành chính phụ trách xem xét vụ việc và tình trạng lưu trú của bạn cùng nhau.",
         "Hỗ trợ chuẩn bị tài liệu trình bày, thư giải thích và các văn bản hành chính để nộp cho cơ quan xuất nhập cảnh.",
@@ -822,7 +822,7 @@ const GenericHomePage = ({ l }: { l: Exclude<L, "ko"> }) => {
         <p style={{ lineHeight: 1.9, color: "#374151" }}>{c.why.p3}</p>
       </section>
 
-      {/* 선샤인이 도와드리는 방식 */}
+      {/* 비전이 도와드리는 방식 */}
       <section style={{ background: "#f1f5f9", padding: "64px 24px" }}>
         <div style={{ maxWidth: 800, margin: "0 auto" }}>
           <h2 style={{ fontSize: 24, fontWeight: 700, color: "#0a1628", marginBottom: 28 }}>{c.how.title}</h2>

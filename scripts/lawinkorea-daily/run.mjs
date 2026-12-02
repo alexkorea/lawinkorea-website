@@ -63,8 +63,8 @@ const FINE_IDS = new Set(JSON.parse(fs.readFileSync(path.join(REPO, 'app', 'data
 // ── 검사 규칙 ────────────────────────────────────────────────────────────────
 // 변호사 표현 금지(변호사법) — lawinkorea 발신명·문구 사고 이력. 'power of attorney' 만 예외.
 const C6_RE = /변호사|법무법인|로펌|(?<![Oo]f )\b(?:lawyers?|attorneys?|law firms?|law office)\b|luật sư|律师|(?<!調)律師|弁護士/giu
-// 브랜드 E(선샤인행정사사무소) 외 표기 — team-relay/content-guard/brand_registry.json 에서 옮겼다(NAS 멈춤에 발행이 걸리지 않게 내장).
-const BRAND_FORBIDDEN = /VISION|Vision (?:Admin|Immigration|Visa)|비전\s*행정|(?:ビジョン|愿景|远景)\s*行政|행정사사무소 이룸|유선행정|에이원|A-One|teamone1?163|teamhelp888|5000meter|lwj95|visaskorea|f4visa|f6visa|investkorea|inhega|kocation|229-57-00755|405-05-54079|722-39-01297/gu
+// 운영 사무소(비전행정사사무소, LAW-OPERATOR-1203) 외 표기 — 옛 운영 주체 상호·대표·사업자번호(\u 이스케이프) 포함. 원래 목록은 — team-relay/content-guard/brand_registry.json 에서 옮겼다(NAS 멈춤에 발행이 걸리지 않게 내장).
+const BRAND_FORBIDDEN = /\uc120\uc0e4\uc778|\b\u0053unshine\b|\u0053UNSHINE|\u30b5\u30f3\u30b7\u30e3\u30a4\u30f3|\ud55c\uacbd\ud0dd|752-17-0\u0031689|행정사사무소 이룸|유선행정|에이원|A-One|teamone1?163|teamhelp888|5000meter|lwj95|visaskorea|f4visa|f6visa|investkorea|inhega|kocation|229-57-00755|722-39-01297/gu
 const HYPE_RE = /100%|최고의?|업계 1위|무조건|합격 보장|승인 보장|허가 보장|guarantee[ds]? (?:approval|success)/i
 const DATE_IN_SLUG = /(?:^|-)20\d\d-?\d\d-?\d\d(?:-|$)/
 const PHONE_RE = /0\d{1,2}-\d{3,4}-\d{4}/g
@@ -159,7 +159,7 @@ function checkEntry(e) {
     if (HYPE_RE.test(raw)) fails.push(`[${loc}] 과장·보장 표현: ${HYPE_RE.exec(raw)[0]}`)
     for (const ph of new Set(raw.match(PHONE_RE) || [])) if (ph !== PHONE) fails.push(`[${loc}] 등록 외 전화번호 ${ph} (정답 ${PHONE})`)
     for (const em of new Set(raw.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g) || [])) if (!EMAILS.includes(em.toLowerCase())) fails.push(`[${loc}] 등록 외 이메일 ${em}`)
-    if (loc === 'ko' && !/선샤인행정사사무소/.test(body)) warns.push('[ko] 본문에 사무소명(선샤인행정사사무소) 없음')
+    if (loc === 'ko' && !/비전행정사사무소/.test(body)) warns.push('[ko] 본문에 사무소명(비전행정사사무소) 없음')
     docs[loc] = { raw, data: d, body }
   }
   return { fails, warns, docs }
