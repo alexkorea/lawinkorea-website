@@ -941,6 +941,47 @@ ui:
   작성 예시 문장이 그대로 남은 칸이 있습니다. 내려받기 전에 본인의 실제 사실로 고쳐 주세요.: Some fields still contain the example sentences as they are. Please change them to your own real facts before downloading.
   '② {lang} 확인용 번역본 — 제출용 아님(함께 제공)': '② {lang} translation for your reference — not for submission (included)'
   '지금 보이는 것은 ‘초안 — 결제 후 완성본’ 미리보기입니다. 반성문 이용권을 결제하면 AI 작성본과 초안 표시 없는 완성본, 그리고 내 상황 필요서류 목록을 한 묶음으로 내려받을 수 있습니다.': 'What you see now is a ‘Draft — final version after payment’ preview. If you pay for a personal statement pass, you can download the AI-written version, a final version without the draft mark, and the required documents list for your situation in one bundle.'
+  # LAW-TR-1202: 신분증에서 읽은 국적(parse-id NAT 표) — 화면 표시만, 저장·제출본은 한국어
+  베트남: Vietnam
+  중국: China
+  필리핀: Philippines
+  태국: Thailand
+  인도네시아: Indonesia
+  우즈베키스탄: Uzbekistan
+  캄보디아: Cambodia
+  네팔: Nepal
+  미얀마: Myanmar
+  몽골: Mongolia
+  스리랑카: Sri Lanka
+  방글라데시: Bangladesh
+  파키스탄: Pakistan
+  인도: India
+  카자흐스탄: Kazakhstan
+  키르기스스탄: Kyrgyzstan
+  러시아: Russia
+  우크라이나: Ukraine
+  미국: United States
+  캐나다: Canada
+  일본: Japan
+  대만: Taiwan
+  라오스: Laos
+  동티모르: Timor-Leste
+  호주: Australia
+  영국: United Kingdom
+  프랑스: France
+  독일: Germany
+  나이지리아: Nigeria
+  가나: Ghana
+  이집트: Egypt
+  튀르키예: Türkiye
+  브라질: Brazil
+  페루: Peru
+  말레이시아: Malaysia
+  싱가포르: Singapore
+  홍콩: Hong Kong
+  타지키스탄: Tajikistan
+  투르크메니스탄: Turkmenistan
+  아제르바이잔: Azerbaijan
 rules:
   완료 · 증빙 있음: Done · have proof
   완료 · 증빙 아직 없음: Done · no proof yet
@@ -2129,3 +2170,36 @@ rules:
   '예: 받은 판결문을 찾아 사본을 만들고, 없으면 선고한 법원 민원실에 판결등본을 신청': 'e.g. Find the court judgment you received and make a copy, or if you don''t have it, apply for a certified copy of the judgment at the civil service desk of the court that issued it'
   '예: 받은 출입국 통지서를 그대로 두고 사본 1부를 만들어 제출 서류 맨 앞에 둠': 'e.g. Keep the immigration notice you received as it is, make 1 copy, and put it at the very front of the documents you submit'
   '예: 출석하는 날 여권과 외국인등록증 원본을 챙김(유효기간 확인)': 'e.g. On the day you appear, bring the originals of your passport and residence card (check the expiry dates)'
+  # LAW-TR-1202: 사건 유형 이름(rules.yaml offenses) — 화면 표시, 제출본은 한국어
+  음주측정 거부: Refusing a breathalyzer test
+  무면허운전: Driving without a license
+  인명피해 교통사고: Traffic accident causing injury or death
+  뺑소니·사고 후 미조치: Hit-and-run · failing to take required action after an accident
+  폭행: Assault
+  상해: Bodily injury
+  특수폭행·특수상해: Aggravated assault · aggravated bodily injury
+  협박·특수협박: Intimidation · aggravated intimidation
+  가정폭력: Domestic violence
+  재물손괴: Damage to property
+  업무방해: Obstruction of business
+  공무집행방해: Obstruction of official duties
+  스토킹: Stalking
+  명예훼손·모욕: Defamation · insult
+  조치가 실제로 이뤄진 경우만 — 사건 자료(원본·캡처)는 보존: Only if the action was actually taken — keep the case materials (originals, screenshots)
+  절도: Theft
+  점유이탈물횡령: Embezzlement of lost property
+  사기: Fraud
+  횡령·업무상횡령: Embezzlement · occupational embezzlement
+  보이스피싱 관련: Voice phishing related
+  통장·카드 등 대여·양도: Lending or handing over a bank account, card, etc.
+  문서위조·위조문서 사용: Forgery of documents · use of forged documents
+  강제추행·준강제추행: Indecent assault · quasi-indecent assault
+  강간·준강간 등: Rape · quasi-rape, etc.
+  불법촬영·촬영물 유포 등: Illegal filming · distributing the recordings, etc.
+  사건 관련 자료는 스스로 지우지 않음: Do not delete materials related to the case yourself
+  기관·플랫폼 확인서를 받으면 보완: Add the confirmation from the agency or platform once you receive it
+  성매매·성매매 알선: Prostitution · arranging prostitution
+  마약류 투약·흡연·소지: Drug use · smoking · possession
+  마약류 매매·알선·밀반입: Drug dealing · brokering · smuggling into Korea
+  도박·상습도박: Gambling · habitual gambling
+  도박장·불법 도박사이트 운영: Running a gambling den or an illegal gambling website

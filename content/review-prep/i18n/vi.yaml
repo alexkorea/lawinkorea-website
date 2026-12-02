@@ -941,6 +941,47 @@ ui:
   작성 예시 문장이 그대로 남은 칸이 있습니다. 내려받기 전에 본인의 실제 사실로 고쳐 주세요.: 'Có ô vẫn còn nguyên câu ví dụ. Trước khi tải về, hãy sửa lại theo sự thật thực tế của bản thân.'
   '② {lang} 확인용 번역본 — 제출용 아님(함께 제공)': '② Bản dịch để tham khảo bằng {lang} — không dùng để nộp (gửi kèm)'
   '지금 보이는 것은 ‘초안 — 결제 후 완성본’ 미리보기입니다. 반성문 이용권을 결제하면 AI 작성본과 초안 표시 없는 완성본, 그리고 내 상황 필요서류 목록을 한 묶음으로 내려받을 수 있습니다.': 'Nội dung đang hiển thị là bản xem trước ‘Bản nháp — bản hoàn chỉnh sau khi thanh toán’. Khi thanh toán gói sử dụng bản tường trình hối lỗi, bạn có thể tải về trong một bộ: bản do AI viết, bản hoàn chỉnh không có dấu bản nháp, và danh sách giấy tờ cần chuẩn bị theo tình huống của bạn.'
+  # LAW-TR-1202: 신분증에서 읽은 국적(parse-id NAT 표) — 화면 표시만, 저장·제출본은 한국어
+  베트남: Việt Nam
+  중국: Trung Quốc
+  필리핀: Philippines
+  태국: Thái Lan
+  인도네시아: Indonesia
+  우즈베키스탄: Uzbekistan
+  캄보디아: Campuchia
+  네팔: Nepal
+  미얀마: Myanmar
+  몽골: Mông Cổ
+  스리랑카: Sri Lanka
+  방글라데시: Bangladesh
+  파키스탄: Pakistan
+  인도: Ấn Độ
+  카자흐스탄: Kazakhstan
+  키르기스스탄: Kyrgyzstan
+  러시아: Nga
+  우크라이나: Ukraina
+  미국: Hoa Kỳ
+  캐나다: Canada
+  일본: Nhật Bản
+  대만: Đài Loan
+  라오스: Lào
+  동티모르: Đông Timor
+  호주: Úc
+  영국: Vương quốc Anh
+  프랑스: Pháp
+  독일: Đức
+  나이지리아: Nigeria
+  가나: Ghana
+  이집트: Ai Cập
+  튀르키예: Thổ Nhĩ Kỳ
+  브라질: Brazil
+  페루: Peru
+  말레이시아: Malaysia
+  싱가포르: Singapore
+  홍콩: Hồng Kông
+  타지키스탄: Tajikistan
+  투르크메니스탄: Turkmenistan
+  아제르바이잔: Azerbaijan
 rules:
   완료 · 증빙 있음: Đã hoàn thành · có giấy tờ chứng minh
   완료 · 증빙 아직 없음: Đã hoàn thành · chưa có giấy tờ chứng minh
@@ -2129,3 +2170,36 @@ rules:
   '예: 받은 판결문을 찾아 사본을 만들고, 없으면 선고한 법원 민원실에 판결등본을 신청': 'Ví dụ: Tìm bản án đã nhận và làm bản sao, nếu không có thì xin cấp bản sao bản án (판결등본) tại phòng tiếp dân của tòa án đã tuyên án'
   '예: 받은 출입국 통지서를 그대로 두고 사본 1부를 만들어 제출 서류 맨 앞에 둠': 'Ví dụ: Giữ nguyên thông báo của cơ quan xuất nhập cảnh đã nhận, làm 1 bản sao và đặt ở đầu tập giấy tờ nộp'
   '예: 출석하는 날 여권과 외국인등록증 원본을 챙김(유효기간 확인)': 'Ví dụ: Vào ngày đến trình diện, mang theo bản gốc hộ chiếu và thẻ đăng ký người nước ngoài (kiểm tra thời hạn hiệu lực)'
+  # LAW-TR-1202: 사건 유형 이름(rules.yaml offenses) — 화면 표시, 제출본은 한국어
+  음주측정 거부: Từ chối kiểm tra nồng độ cồn
+  무면허운전: Lái xe không có giấy phép lái xe
+  인명피해 교통사고: Tai nạn giao thông gây thương vong
+  뺑소니·사고 후 미조치: Bỏ chạy sau tai nạn · không thực hiện biện pháp cần thiết sau tai nạn
+  폭행: Hành hung
+  상해: Gây thương tích
+  특수폭행·특수상해: Hành hung đặc biệt · gây thương tích đặc biệt
+  협박·특수협박: Đe dọa · đe dọa đặc biệt
+  가정폭력: Bạo lực gia đình
+  재물손괴: Hủy hoại tài sản
+  업무방해: Cản trở hoạt động kinh doanh
+  공무집행방해: Chống người thi hành công vụ
+  스토킹: Theo dõi, đeo bám (stalking)
+  명예훼손·모욕: Phỉ báng · lăng mạ
+  조치가 실제로 이뤄진 경우만 — 사건 자료(원본·캡처)는 보존: Chỉ khi biện pháp đã thực sự được thực hiện — giữ lại tài liệu vụ việc (bản gốc, ảnh chụp màn hình)
+  절도: Trộm cắp tài sản
+  점유이탈물횡령: Chiếm giữ trái phép tài sản bị đánh rơi
+  사기: Lừa đảo
+  횡령·업무상횡령: Biển thủ · biển thủ trong công việc
+  보이스피싱 관련: Liên quan đến lừa đảo qua điện thoại (voice phishing)
+  통장·카드 등 대여·양도: Cho mượn · chuyển nhượng sổ tài khoản, thẻ ngân hàng v.v.
+  문서위조·위조문서 사용: Giả mạo giấy tờ · sử dụng giấy tờ giả
+  강제추행·준강제추행: Cưỡng ép dâm ô · dâm ô người không có khả năng kháng cự
+  강간·준강간 등: Hiếp dâm · hiếp dâm người không có khả năng kháng cự, v.v.
+  불법촬영·촬영물 유포 등: Quay lén · phát tán nội dung quay lén, v.v.
+  사건 관련 자료는 스스로 지우지 않음: Không tự xóa tài liệu liên quan đến vụ việc
+  기관·플랫폼 확인서를 받으면 보완: Bổ sung khi nhận được giấy xác nhận của cơ quan · nền tảng
+  성매매·성매매 알선: Mua bán dâm · môi giới mại dâm
+  마약류 투약·흡연·소지: Sử dụng · hút · tàng trữ ma túy
+  마약류 매매·알선·밀반입: Mua bán · môi giới · buôn lậu ma túy vào Hàn Quốc
+  도박·상습도박: Đánh bạc · đánh bạc thường xuyên
+  도박장·불법 도박사이트 운영: Tổ chức sòng bạc · điều hành trang web cờ bạc bất hợp pháp

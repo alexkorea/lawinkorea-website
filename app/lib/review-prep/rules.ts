@@ -42,7 +42,11 @@ export const PETITION_KO = (DATA as unknown as { petition: Petition }).petition;
 export let RULES: Rules = RULES_KO;
 export let PETITION: Petition = PETITION_KO;
 /** 번역 대상이 아닌 칸(값·조건·참조 id) */
-const NO_TR = new Set(["v", "id", "type", "when", "q", "in", "doc", "tier", "status_q", "use_q", "kind", "kinds", "offenses", "groups", "extra_q", "category", "no", "w", "c", "need", "situation", "max", "cert", "required", "per_child", "role", "stay_need_questions"]);
+const NO_TR = new Set(["v", "id", "type", "when", "q", "in", "doc", "tier", "status_q", "use_q", "kind", "kinds", "groups", "extra_q", "category", "no", "w", "c", "need", "situation", "max", "cert", "required", "per_child", "role", "stay_need_questions"]);
+/** LAW-TR-1202: "offenses" 는 교육 과정(programs[].offenses)에선 사건 id 목록(번역 안 함)이지만,
+ *  RULES.offenses 는 사건 유형 표(label 번역 필요) — 이름만 보고 통째로 빼면 사건 유형 이름이 외국어 화면에 한국어로 남는다. */
+const ID_LIST_KEYS = new Set(["offenses"]);
+const isIdList = (k: string, x: unknown) => ID_LIST_KEYS.has(k) && Array.isArray(x) && x.every((e) => typeof e === "string");
 function localize<T>(v: T, d: Record<string, string>, path: string[] = []): T {
   if (typeof v === "string") {
     const tr = d[v];
@@ -55,7 +59,7 @@ function localize<T>(v: T, d: Record<string, string>, path: string[] = []): T {
   if (Array.isArray(v)) return v.map((x, i) => localize(x, d, [...path, String(i)])) as unknown as T;
   if (v && typeof v === "object") {
     const o: Record<string, unknown> = {};
-    for (const [k, x] of Object.entries(v)) o[k] = NO_TR.has(k) ? x : localize(x, d, [...path, k]);
+    for (const [k, x] of Object.entries(v)) o[k] = NO_TR.has(k) || isIdList(k, x) ? x : localize(x, d, [...path, k]);
     return o as T;
   }
   return v;

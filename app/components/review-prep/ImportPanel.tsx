@@ -103,7 +103,8 @@ export function ImportPanel(props: {
 
   const decided = parsed ? parsed.cands.filter((c) => choice[c.key]).length : 0;
   const picked = parsed ? parsed.cands.filter((c) => choice[c.key] === "ok" || choice[c.key] === "edit").length : 0;
-  const show = (c: Cand) => (c.secret && !reveal[c.key] ? maskTail(c.value, c.secret) : c.value);
+  // LAW-TR-1202: 국적은 한국어 국명으로 저장·제출 — 외국어 화면에선 표시만 번역
+  const show = (c: Cand) => (c.secret && !reveal[c.key] ? maskTail(c.value, c.secret) : c.key === "nationality" ? t(c.value) : c.value);
 
   return (
     <section className="rp-card rp-imp" id={props.id} data-rp={`import-${mode}`}>

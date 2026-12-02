@@ -23,13 +23,15 @@ const I18N = path.join(ROOT, 'content/review-prep/i18n')
 const args = process.argv.slice(2)
 
 // ── 1) 규칙 문구 — rules.ts localize() 와 같은 기준(번역하지 않는 칸 제외) ──
-const NO_TR = new Set(['v', 'id', 'type', 'when', 'q', 'in', 'doc', 'tier', 'status_q', 'use_q', 'kind', 'kinds', 'offenses', 'groups', 'extra_q', 'category', 'no', 'w', 'c', 'need', 'situation', 'max', 'cert', 'required', 'per_child', 'role', 'stay_need_questions'])
+const NO_TR = new Set(['v', 'id', 'type', 'when', 'q', 'in', 'doc', 'tier', 'status_q', 'use_q', 'kind', 'kinds', 'groups', 'extra_q', 'category', 'no', 'w', 'c', 'need', 'situation', 'max', 'cert', 'required', 'per_child', 'role', 'stay_need_questions'])
+// LAW-TR-1202: offenses 는 사건 id 목록(문자열 배열)일 때만 제외 — RULES.offenses(사건 유형 표)는 번역 대상
+const isIdList = (k, x) => k === 'offenses' && Array.isArray(x) && x.every((e) => typeof e === 'string')
 const data = JSON.parse(fs.readFileSync(GEN, 'utf8'))
 const ruleStr = new Set()
 function walk(v) {
   if (typeof v === 'string') { if (/[가-힣]/.test(v)) ruleStr.add(v) }
   else if (Array.isArray(v)) v.forEach(walk)
-  else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (!NO_TR.has(k)) walk(x)
+  else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (!NO_TR.has(k) && !isIdList(k, x)) walk(x)
 }
 walk(data.rules); walk(data.petition)
 // LAW-PAY-1202 작성 예시(content/review-prep/examples.yaml) — 외국어 화면은 그 언어 예시 + 한국어 제출본 예시

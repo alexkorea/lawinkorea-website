@@ -11,17 +11,18 @@ export const ID_LABEL: Record<IdKey, string> = {
 };
 
 // ICAO 3자리 → 한국어 국명 / 영문 국명(등록증 표기)
+//  LAW-TR-1202: 값은 한국어 국명 그대로 저장·제출(외국어 화면은 표시할 때만 t() — N_ 는 번역 목록 추출용)
 const NAT: [string, string, string][] = [
-  ["VNM", "베트남", "VIETNAM|VIET NAM"], ["CHN", "중국", "CHINA"], ["PHL", "필리핀", "PHILIPPINES"], ["THA", "태국", "THAILAND"],
-  ["IDN", "인도네시아", "INDONESIA"], ["UZB", "우즈베키스탄", "UZBEKISTAN"], ["KHM", "캄보디아", "CAMBODIA"], ["NPL", "네팔", "NEPAL"],
-  ["MMR", "미얀마", "MYANMAR"], ["MNG", "몽골", "MONGOLIA"], ["LKA", "스리랑카", "SRI LANKA"], ["BGD", "방글라데시", "BANGLADESH"],
-  ["PAK", "파키스탄", "PAKISTAN"], ["IND", "인도", "INDIA"], ["KAZ", "카자흐스탄", "KAZAKHSTAN"], ["KGZ", "키르기스스탄", "KYRGYZSTAN|KYRGYZ"],
-  ["RUS", "러시아", "RUSSIA|RUSSIAN FEDERATION"], ["UKR", "우크라이나", "UKRAINE"], ["USA", "미국", "UNITED STATES|USA"], ["CAN", "캐나다", "CANADA"],
-  ["JPN", "일본", "JAPAN"], ["TWN", "대만", "TAIWAN"], ["LAO", "라오스", "LAOS|LAO"], ["TLS", "동티모르", "TIMOR-LESTE|TIMOR LESTE"],
-  ["AUS", "호주", "AUSTRALIA"], ["GBR", "영국", "UNITED KINGDOM"], ["FRA", "프랑스", "FRANCE"], ["DEU", "독일", "GERMANY"],
-  ["NGA", "나이지리아", "NIGERIA"], ["GHA", "가나", "GHANA"], ["EGY", "이집트", "EGYPT"], ["TUR", "튀르키예", "TURKIYE|TURKEY"],
-  ["BRA", "브라질", "BRAZIL"], ["PER", "페루", "PERU"], ["MYS", "말레이시아", "MALAYSIA"], ["SGP", "싱가포르", "SINGAPORE"],
-  ["HKG", "홍콩", "HONG KONG"], ["TJK", "타지키스탄", "TAJIKISTAN"], ["TKM", "투르크메니스탄", "TURKMENISTAN"], ["AZE", "아제르바이잔", "AZERBAIJAN"],
+  ["VNM", N_("베트남"), "VIETNAM|VIET NAM"], ["CHN", N_("중국"), "CHINA"], ["PHL", N_("필리핀"), "PHILIPPINES"], ["THA", N_("태국"), "THAILAND"],
+  ["IDN", N_("인도네시아"), "INDONESIA"], ["UZB", N_("우즈베키스탄"), "UZBEKISTAN"], ["KHM", N_("캄보디아"), "CAMBODIA"], ["NPL", N_("네팔"), "NEPAL"],
+  ["MMR", N_("미얀마"), "MYANMAR"], ["MNG", N_("몽골"), "MONGOLIA"], ["LKA", N_("스리랑카"), "SRI LANKA"], ["BGD", N_("방글라데시"), "BANGLADESH"],
+  ["PAK", N_("파키스탄"), "PAKISTAN"], ["IND", N_("인도"), "INDIA"], ["KAZ", N_("카자흐스탄"), "KAZAKHSTAN"], ["KGZ", N_("키르기스스탄"), "KYRGYZSTAN|KYRGYZ"],
+  ["RUS", N_("러시아"), "RUSSIA|RUSSIAN FEDERATION"], ["UKR", N_("우크라이나"), "UKRAINE"], ["USA", N_("미국"), "UNITED STATES|USA"], ["CAN", N_("캐나다"), "CANADA"],
+  ["JPN", N_("일본"), "JAPAN"], ["TWN", N_("대만"), "TAIWAN"], ["LAO", N_("라오스"), "LAOS|LAO"], ["TLS", N_("동티모르"), "TIMOR-LESTE|TIMOR LESTE"],
+  ["AUS", N_("호주"), "AUSTRALIA"], ["GBR", N_("영국"), "UNITED KINGDOM"], ["FRA", N_("프랑스"), "FRANCE"], ["DEU", N_("독일"), "GERMANY"],
+  ["NGA", N_("나이지리아"), "NIGERIA"], ["GHA", N_("가나"), "GHANA"], ["EGY", N_("이집트"), "EGYPT"], ["TUR", N_("튀르키예"), "TURKIYE|TURKEY"],
+  ["BRA", N_("브라질"), "BRAZIL"], ["PER", N_("페루"), "PERU"], ["MYS", N_("말레이시아"), "MALAYSIA"], ["SGP", N_("싱가포르"), "SINGAPORE"],
+  ["HKG", N_("홍콩"), "HONG KONG"], ["TJK", N_("타지키스탄"), "TAJIKISTAN"], ["TKM", N_("투르크메니스탄"), "TURKMENISTAN"], ["AZE", N_("아제르바이잔"), "AZERBAIJAN"],
 ];
 export const natFromCode = (c: string) => NAT.find((n) => n[0] === c)?.[1] || "";
 const natFromEn = (s: string) => NAT.find((n) => new RegExp(`^(?:${n[2]})$`).test(s.trim()))?.[1] || "";
