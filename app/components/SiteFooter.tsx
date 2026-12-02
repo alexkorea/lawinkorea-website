@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { ACCENT, COMPANY } from "../lib/constants";
 import { CATALOG_LINK_LABEL } from "../lib/reco/catalog";
 import { withCodeWrap } from "../lib/visa-code"; // CODEWRAP-1124
+import { PREP_LABEL } from "./SiteHeader"; // LAW-I18N-PROD-1202
 
 const NAV: Record<string, {
   about: string; cases: string; process: string; blog: string; offenses: string; dispositions: string; contact: string;
@@ -94,8 +95,8 @@ function SiteFooter__Raw() {
           <nav style={{ display: "flex", flexDirection: "column" as const, gap: 0 }}>
             {[
               { href: `${base}/`, label: t.about },
-              // LAW-PUB-1201: 사범심사 준비 도구(1차 한국어만)
-              ...(locale === "ko" ? [{ href: "/ko/review-prep", label: "사범심사 준비" }] : []),
+              // LAW-PUB-1201 사범심사 준비 도구 → LAW-I18N-PROD-1202 5개 언어
+              ...(PREP_LABEL[locale] ? [{ href: `/${locale}/review-prep`, label: PREP_LABEL[locale] }] : []),
               { href: `${base}/offenses`, label: t.offenses },
               { href: `${base}/dispositions`, label: t.dispositions },
               { href: `${base}/cases`, label: t.cases },

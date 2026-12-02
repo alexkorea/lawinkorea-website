@@ -26,6 +26,9 @@ const CTA_NAV: Record<string, string> = {
   vi: "Tư vấn khẩn",
 };
 
+/** 사범심사 준비 도구 메뉴 이름(LAW-I18N-PROD-1202) — 푸터도 같은 값을 쓴다. */
+export const PREP_LABEL: Record<string, string> = { ko: "사범심사 준비", en: "Review Prep", zh: "审查准备", ja: "審査準備", vi: "Chuẩn bị hồ sơ" };
+
 const MENU_LABEL: Record<string, { open: string; close: string; lang: string }> = {
   ko: { open: "메뉴 열기", close: "메뉴 닫기", lang: "언어 선택" },
   en: { open: "Open menu", close: "Close menu", lang: "Select language" },
@@ -69,8 +72,8 @@ function SiteHeader__Raw() {
     { key: "blog", href: `${base}/blog`, match: "/blog" },
   ];
 
-  // LAW-PUB-1201(보스 msg 8788): '사범심사 준비'(도구) — '사범심사' 바로 옆. 도구는 1차 한국어만이라 ko 에만 건다.
-  const prep = locale === "ko" ? { href: "/ko/review-prep", match: "/review-prep", label: "사범심사 준비" } : null;
+  // LAW-PUB-1201(보스 msg 8788): '사범심사 준비'(도구) — '사범심사' 바로 옆. LAW-I18N-PROD-1202(보스 9047·9048): 5개 언어.
+  const prep = PREP_LABEL[locale] ? { href: `/${locale}/review-prep`, match: "/review-prep", label: PREP_LABEL[locale] } : null;
 
   const isActive = (item: { key: NavKey; match: string }) =>
     item.key === "home" ? new RegExp(item.match).test(pathname) : pathname.includes(item.match);
