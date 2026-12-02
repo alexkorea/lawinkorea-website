@@ -48,3 +48,4 @@ app/data/page-lastmod.generated.ts
 
 # LAW-SABEOM-1201 생성물 — 원고는 content/review-prep/*.yaml (prebuild: scripts/review-prep-rules.mjs)
 /app/data/review-prep-rules.generated.json
+/app/data/review-prep-i18n.*.generated.json

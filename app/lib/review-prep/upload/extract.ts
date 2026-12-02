@@ -4,6 +4,7 @@
 //  · 파일 바이트·추출 글자는 어떤 요청에도 실리지 않는다 — 요청은 정적 파일 GET(라이브러리·언어 데이터)뿐.
 //  · 끝나면 OCR 워커·PDF 문서를 바로 닫아 메모리를 놓는다.
 import { mergeDigits } from "./ocr-merge";
+import { t } from "../i18n";
 export type Progress = (msg: string, ratio?: number) => void;
 export type Extracted = { text: string; method: "pdf-text" | "pdf-ocr" | "image-ocr" | "mixed"; pages: number; preview?: string };
 
@@ -58,7 +59,7 @@ async function ocrWorker(langs: string, onP?: Progress): Promise<TWorker> {
     workerBlobURL: false,
     logger: (m: { status: string; progress: number }) => {
       if (!onP) return;
-      const st = m.status.includes("recogniz") ? "글자 읽는 중" : m.status.includes("load") ? "글자 인식 도구 준비 중" : "준비 중";
+      const st = m.status.includes("recogniz") ? t("글자 읽는 중") : m.status.includes("load") ? t("글자 인식 도구 준비 중") : t("준비 중");
       onP(st, m.progress);
     },
   });
@@ -128,7 +129,7 @@ export async function extractFile(file: File, mode: "judgment" | "id", onP?: Pro
   const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
   if (isPdf) return extractPdf(file, mode, onP, signal);
   if (!/^image\//.test(file.type) && !/\.(jpe?g|png|webp|heic|heif|bmp|gif|tiff?)$/i.test(file.name)) throw new Error("bad_type");
-  onP?.("사진 여는 중");
+  onP?.(t("사진 여는 중"));
   let bmp: ImageBitmap;
   try { bmp = await createImageBitmap(file, { imageOrientation: "from-image" } as ImageBitmapOptions); }
   catch { throw new Error("image_decode"); }
@@ -142,9 +143,9 @@ export async function extractFile(file: File, mode: "judgment" | "id", onP?: Pro
 }
 
 function thumb(c: HTMLCanvasElement): string {
-  const t = canvasFrom(c, c.width, c.height, 360, 0);
-  const u = t.toDataURL("image/jpeg", 0.6);
-  wipeCanvas(t);
+  const th = canvasFrom(c, c.width, c.height, 360, 0);
+  const u = th.toDataURL("image/jpeg", 0.6);
+  wipeCanvas(th);
   return u;
 }
 
@@ -157,9 +158,9 @@ async function ocrCanvas(cs: HTMLCanvasElement[], mode: "judgment" | "id", onP?:
     const parts: string[] = [];
     for (let i = 0; i < cs.length; i++) {
       if (signal?.cancelled) throw new Error("cancelled");
-      onP?.(cs.length > 1 ? `글자 읽는 중 (${i + 1}/${cs.length}쪽)` : "글자 읽는 중", 0);
+      onP?.(cs.length > 1 ? t("글자 읽는 중 ({i}/{n}쪽)", { i: i + 1, n: cs.length }) : t("글자 읽는 중"), 0);
       const rk = await main.recognize(cs[i], {}, { text: true, blocks: true });
-      onP?.(cs.length > 1 ? `숫자 확인 중 (${i + 1}/${cs.length}쪽)` : "숫자 확인 중", 0);
+      onP?.(cs.length > 1 ? t("숫자 확인 중 ({i}/{n}쪽)", { i: i + 1, n: cs.length }) : t("숫자 확인 중"), 0);
       const re = await eng.recognize(cs[i], {}, { text: true, blocks: true });
       parts.push(mergeDigits(rk.data.text, rk.data.blocks as never, re.data.blocks as never).text);
     }
@@ -178,7 +179,7 @@ async function ocrCanvas(cs: HTMLCanvasElement[], mode: "judgment" | "id", onP?:
 }
 
 async function extractPdf(file: File, mode: "judgment" | "id", onP?: Progress, signal?: { cancelled: boolean }): Promise<Extracted> {
-  onP?.("PDF 여는 중");
+  onP?.(t("PDF 여는 중"));
   const pdfjs = await loadPdfjs();
   const data = new Uint8Array(await file.arrayBuffer());
   const task = pdfjs.getDocument({
@@ -196,12 +197,12 @@ async function extractPdf(file: File, mode: "judgment" | "id", onP?: Progress, s
     let preview = "";
     for (let i = 1; i <= n; i++) {
       if (signal?.cancelled) throw new Error("cancelled");
-      onP?.(`PDF 글자 읽는 중 (${i}/${n}쪽)`, i / n);
+      onP?.(t("PDF 글자 읽는 중 ({i}/{n}쪽)", { i, n }), i / n);
       const pg = await doc.getPage(i);
       const tc = await pg.getTextContent();
-      const t = itemsToText(tc.items);
-      texts.push(t);
-      const need = t.replace(/\s/g, "").length < 40;
+      const pt = itemsToText(tc.items);
+      texts.push(pt);
+      const need = pt.replace(/\s/g, "").length < 40;
       if (need || i === 1) {
         // 스캔 쪽은 그림 해상도를 살려 긴 변 약 3000px 로 그린다(작게 그리면 숫자를 잘못 읽는다)
         const base = pg.getViewport({ scale: 1 });

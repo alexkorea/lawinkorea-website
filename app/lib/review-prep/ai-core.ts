@@ -18,6 +18,7 @@ export type PolishRequest = {
   only?: string; // 이 절만 다시 쓰기
   variant?: number; // 다시 쓰기 횟수(문장 표현만 바꾸도록)
   model?: string; // QA 비교용(허용 목록 안에서만)
+  lang?: string; // LAW-I18N-1201: 화면(입력) 언어 — 외국어 입력이면 [src_ko] 대조
 };
 export type OutPara = { text: string; check?: string[]; base?: boolean };
 export type PolishResult = {
@@ -211,7 +212,11 @@ export function parseOutput(raw: string, ids: string[]): Record<string, string[]
 }
 
 // ── 가드 ─────────────────────────────────────────────────────────────────
-export const splitSentences = (p: string) => p.match(/[^.!?。]+[.!?。]?["'”’)]*\s*/g)?.map((s) => s.trim()).filter(Boolean) || [];
+// LAW-I18N-1201: 천 단위 구분(7,000,000 · 7.000.000(베트남어 등) · 7 000 000)은 한 숫자로 본다 — 입력 언어와 출력 한국어 숫자 대조
+export const NUMSEP = /(\d{1,3})((?:[.,\u00a0 ]\d{3})+)(?!\d)|(\d),(\d)/g;
+export const numJoin = (_m: string, a?: string, b?: string, c?: string, d?: string) => (a ? a + (b || "").replace(/[.,\u00a0 ]/g, "") : `${c}${d}`);
+// 숫자 사이 점(7.000.000·2026.10.03)에서는 문장을 자르지 않는다
+export const splitSentences = (p: string) => p.match(/(?:[^.!?。]|\.(?=\d))+[.!?。]?["'”’)]*\s*/g)?.map((s) => s.trim()).filter(Boolean) || [];
 const norm = (s: string) => s.replace(/[\s,]/g, "");
 const QUAL = /아직|예정|않았|않은|않고|진행 중|진행하고|진행하는|하겠|할 것|계획|일부|협의|받고 있|하고 있|중입니다/;
 
@@ -256,18 +261,18 @@ export function checkSentence(s: string, g: GuardCtx): string[] {
   const C = g.corpus;
   const Cn = norm(C);
   // 숫자·날짜·금액
-  const digits = Array.from(s.replace(/(\d),(\d)/g, "$1$2").matchAll(/\d+/g), (x) => x[0]);
-  const cDigits = new Set(Array.from(C.replace(/(\d),(\d)/g, "$1$2").matchAll(/\d+/g), (x) => String(+x[0])));
+  const digits = Array.from(s.replace(NUMSEP, numJoin).matchAll(/\d+/g), (x) => x[0]);
+  const cDigits = new Set(Array.from(C.replace(NUMSEP, numJoin).matchAll(/\d+/g), (x) => String(+x[0])));
   for (const d of digits) if (!cDigits.has(String(+d))) { why.push(`입력에 없는 숫자(${d})`); break; }
   // 숫자+단위(3년 ≠ 3개월) — 단위가 붙은 수는 입력에도 같은 수·단위가 있어야 한다
   if (!why.length) {
     const U = /(\d+)\s*(년(?!도)|개월|달|주일?|일|시간|분|명|회|번|차례|살|세|km|킬로미터|원|만\s*원)/g;
     const unitN = (u: string) => (u === "킬로미터" ? "km" : u === "달" ? "개월" : u === "세" ? "살" : u === "번" || u === "차례" ? "회" : u.replace(/\s/g, ""));
-    const cU = new Set(Array.from(C.replace(/(\d),(\d)/g, "$1$2").matchAll(U), (x) => `${+x[1]}${unitN(x[2])}`));
+    const cU = new Set(Array.from(C.replace(NUMSEP, numJoin).matchAll(U), (x) => `${+x[1]}${unitN(x[2])}`));
     // 날짜 표기(2026-10-10, 10-03)는 년·월·일 로 풀어 쓴 것도 인정
     for (const m of C.matchAll(/(?:(\d{4})[-.])?(\d{1,2})[-.](\d{1,2})/g)) { if (m[1]) cU.add(`${+m[1]}년`); cU.add(`${+m[2]}월`); cU.add(`${+m[3]}일`); }
     for (const m of C.matchAll(/(\d+)\s*월/g)) cU.add(`${+m[1]}월`);
-    for (const x of s.replace(/(\d),(\d)/g, "$1$2").matchAll(U)) {
+    for (const x of s.replace(NUMSEP, numJoin).matchAll(U)) {
       const k = `${+x[1]}${unitN(x[2])}`;
       if (!cU.has(k)) { why.push(`입력에 없는 수치(${x[0].trim()})`); break; }
     }
@@ -360,13 +365,82 @@ export function guardOutput(req: PolishRequest, parsed: Record<string, string[]>
       if (reasons.length) flagged++;
     }
     // 누락 보완: 입력의 숫자(날짜·기한)가 출력 절에서 빠지면 기본 문장을 덧붙인다
-    const outDigits = new Set(Array.from(res.map((r) => r.text).join(" ").replace(/(\d),(\d)/g, "$1$2").matchAll(/\d+/g), (x) => String(+x[0])));
+    const outDigits = new Set(Array.from(res.map((r) => r.text).join(" ").replace(NUMSEP, numJoin).matchAll(/\d+/g), (x) => String(+x[0])));
     for (const b of baseSents) {
       // 날짜·기한·금액만 누락 보완 대상(‘1명’ 같은 수는 문장에서 자연스럽게 빠질 수 있다)
-      const ds = Array.from(b.replace(/(\d),(\d)/g, "$1$2").matchAll(/(\d+)\s*(?=년|월|일|원|만\s*원|개월|-\d)|(?<=-)(\d+)/g), (x) => String(+(x[1] || x[2])));
+      const ds = Array.from(b.replace(NUMSEP, numJoin).matchAll(/(\d+)\s*(?=년|월|일|원|만\s*원|개월|-\d)|(?<=-)(\d+)/g), (x) => String(+(x[1] || x[2])));
       if (ds.length && ds.some((d) => !outDigits.has(d)) && !used.has(b)) { res.push({ text: b, base: true, check: ["AI 문장에서 빠진 날짜·숫자를 기본 문장으로 보완"] }); ds.forEach((d) => outDigits.add(d)); flagged++; }
     }
     out[sec.id] = res.length ? res : sec.facts.map((t) => ({ text: t, base: true, check: ["AI 문장 없음 — 기본 서식"] }));
   }
   return { sections: out, flagged };
+}
+
+// ── LAW-I18N-1201 다국어 (보스 msg 8758) ─────────────────────────────────────
+/** 외국어 입력: 모델이 [src_ko] 절에 입력 사실을 줄마다 한국어로 그대로 옮기게 한다 → 가드 말뭉치(원문 + 옮김)로 쓴다. */
+export const SRC_KO = "src_ko";
+export function srcKoRule(langName: string): string {
+  return `15. 입력 사실은 ${langName}(으)로 적혀 있습니다. 출력 맨 앞에 [${SRC_KO}] 절을 두고, 입력 사실을 한 줄에 하나씩 '- ' 로 시작해 뜻만 그대로 한국어로 옮기세요(덧붙이거나 빼지 말 것, 숫자·날짜는 그대로). 그 다음 절들은 이 옮긴 사실만 근거로 씁니다.`;
+}
+/** 옮긴 줄 중 원문에 없는 숫자가 들어간 줄은 버린다(입력 언어의 사실과 대조) */
+export function crossCheckSrc(lines: string[], original: string): { ok: string[]; dropped: string[] } {
+  const nums = new Set(Array.from(original.replace(NUMSEP, numJoin).matchAll(/\d+/g), (x) => String(+x[0])));
+  const ok: string[] = [], dropped: string[] = [];
+  for (const l of lines) {
+    const ds = Array.from(l.replace(NUMSEP, numJoin).matchAll(/\d+/g), (x) => String(+x[0]));
+    (ds.every((d) => nums.has(d)) ? ok : dropped).push(l);
+  }
+  return { ok, dropped };
+}
+
+/** 문단 번역(한국어 제출본 ↔ 사용자 언어 확인본). dir=ko2x: 한국어→lang, x2ko: lang→한국어(사용자가 번역본을 고쳤을 때 제출본 문단 다시 쓰기) */
+export type TrDir = "ko2x" | "x2ko";
+export type TrRequest = { kind: PolishKind; dir: TrDir; lang: string; langName: string; paras: { id: string; text: string }[] };
+export type TrPara = { id: string; text: string; check?: string[] };
+export function buildTranslatePrompt(r: TrRequest): { system: string; user: string } {
+  const from = r.dir === "ko2x" ? "Korean" : r.langName;
+  const to = r.dir === "ko2x" ? r.langName : "Korean";
+  const docName = r.kind === "statement" ? "a personal statement (반성문) written by a foreign resident" : r.kind === "petition" ? "a petition letter (탄원서) written by an acquaintance of a foreign resident" : "a document checklist";
+  const rules = [
+    `You translate ${docName} for a Korean immigration offense review (사범심사).`,
+    `Translate each numbered item from ${from} into ${to}.`,
+    "Rules:",
+    "1. Faithful translation only. Do not add, remove, soften or strengthen any fact, date, number, amount, name, relationship, status (planned / ongoing / done) or admission. Keep every number and date exactly.",
+    "2. Keep placeholders such as {신청인}, {탄원인}, [가림], 〔…〕 exactly as they are.",
+    "3. Keep the same number of items, in the same order. Never merge or split items. Keep line breaks inside an item.",
+    r.dir === "ko2x"
+      ? "4. The reader is the applicant who wants to understand what the Korean document says. Use plain, natural language. For Korean official document names and agency names, write the translation followed by the Korean name in parentheses, e.g. \"Family Relationship Certificate (가족관계증명서)\"."
+      : "4. Write polite, formal Korean suitable for a document submitted to a Korean immigration office (합니다체, 1st person '저는' for a personal statement). Do not add explanations.",
+    "5. Output only the items, each starting on a new line with its tag, exactly like: [1] translated text",
+  ];
+  const user = r.paras.map((p, i) => `[${i + 1}] ${p.text}`).join("\n\n");
+  return { system: rules.join("\n"), user };
+}
+export function parseNumbered(raw: string, n: number): (string | undefined)[] {
+  const text = raw.replace(/<think>[\s\S]*?<\/think>/g, "").replace(/\r/g, "");
+  const out: (string | undefined)[] = Array(n).fill(undefined);
+  const re = /^[\s*#>]*\[(\d{1,3})\]\s?/gm;
+  const marks: { i: number; at: number; end: number }[] = [];
+  for (const m of text.matchAll(re)) marks.push({ i: +m[1] - 1, at: m.index!, end: m.index! + m[0].length });
+  marks.forEach((m, k) => {
+    if (m.i < 0 || m.i >= n || out[m.i] !== undefined) return;
+    const body = text.slice(m.end, k + 1 < marks.length ? marks[k + 1].at : undefined).trim();
+    if (body) out[m.i] = body;
+  });
+  return out;
+}
+/** 번역 검사: 원문에 없는 숫자가 생기면 표시, 자리표시자가 빠지면 표시. x2ko 는 한국어 비율도 본다. */
+export function guardTranslation(src: string, out: string, dir: TrDir): string[] {
+  const why: string[] = [];
+  const nums = (s: string) => Array.from(s.replace(NUMSEP, numJoin).matchAll(/\d+/g), (x) => String(+x[0]));
+  const sN = new Set(nums(src));
+  const extra = nums(out).filter((d) => !sN.has(d));
+  if (extra.length) why.push(`원문에 없는 숫자(${extra[0]})`);
+  for (const ph of ["{신청인}", "{탄원인}", "[가림]"]) if (src.includes(ph) && !out.includes(ph)) { why.push("이름 자리 빠짐"); break; }
+  if (dir === "x2ko") {
+    const letters = out.replace(/[\s\d\p{P}\p{S}]/gu, "").replace(/신청인|탄원인/g, "");
+    if (letters.length >= 4 && (letters.match(/[가-힣]/g) || []).length / letters.length < 0.6) why.push("한국어가 아닌 문장");
+    if (GUARANTEE.test(out)) why.push("확률·보장 표현");
+  }
+  return why;
 }

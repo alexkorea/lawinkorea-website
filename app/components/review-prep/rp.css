@@ -154,6 +154,33 @@
 .rp-chip.todo { background: #fff3e8; color: #9a3412; border-color: #f7c79b; margin-left: 6px; }
 .rp-intake-bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
 @media (max-width: 560px) { .rp-intake-file .rp-imp-thumb, .rp-intake-ph { width: 64px; } }
+
+/* LAW-I18N-1201 — 한국어 제출본 + 확인용 번역본 나란히(넓은 화면), 탭(좁은 화면). 문단 i 끼리 같은 줄. */
+.rp-dual { margin: 10px 0; }
+.rp-dual-tabs { margin: 0 0 10px; }
+.rp-dual-cap { display: none; }
+.rp-dual-grid { display: grid; grid-template-columns: minmax(0, 1fr); border: 1px solid #c9ced8; border-radius: 6px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.06); padding: 22px 0; }
+.rp-dual-row { display: contents; }
+.rp-dual .rp-dual-col.rp-doc { border: 0; border-radius: 0; box-shadow: none; padding: 0 18px; background: transparent; min-width: 0; }
+.rp-dual[data-tab="ko"] .rp-dual-col.tr, .rp-dual[data-tab="tr"] .rp-dual-col.ko { display: none; }
+.rp-dual .rp-dual-col.tr:lang(zh-Hans) { font-family: "Noto Serif SC", "Songti SC", serif; }
+.rp-dual .rp-dual-col.tr:lang(ja) { font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif; }
+.rp-dual .rp-dual-col.tr:lang(en), .rp-dual .rp-dual-col.tr:lang(vi) { font-family: "Noto Serif", Georgia, serif; }
+.rp-dual .rp-dual-col .p, .rp-dual .rp-dual-col .kv { margin: 0 0 10px; }
+.rp-banner-tr { font-weight: 700; }
+.rp-tr-wait { color: #555; font-size: 14px; background: #f3f5f9; border-radius: 6px; padding: 10px 12px; margin-bottom: 8px; }
+.rp-pbtn { display: block; margin: 4px 0 0 auto; min-height: 32px; padding: 2px 10px; font-size: 13px; border: 1px solid #9fb0d0; border-radius: 6px; background: #f5f8ff; color: #1f4fa8; cursor: pointer; font-family: system-ui, sans-serif; }
+.rp-pedit textarea { width: 100%; min-height: 96px; font-size: 16px; }
+@media (min-width: 900px) {
+  .rp-dual-tabs { display: none; }
+  .rp-dual-cap { display: grid; grid-template-columns: 1fr 1fr; gap: 0; font-size: 13px; color: #1f4fa8; margin-bottom: 6px; }
+  .rp-dual-cap b:last-child { color: #b00020; padding-left: 18px; }
+  .rp-dual-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .rp-dual[data-tab] .rp-dual-col.tr, .rp-dual[data-tab] .rp-dual-col.ko { display: block; }
+  .rp-dual .rp-dual-col.tr { border-left: 1px dashed #d4d9e2; }
+}
+.rp-dl2 { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .rp-dl2 { grid-template-columns: 1fr 1fr; } }
 /* LAW-INTRO-1201 상단 소개 블록 — 사이트 남색(#001f3f)·파랑(#0056b3) 체계 */
 .rp-intro { border: 1px solid #b9d0ee; border-left: 4px solid #0056b3; border-radius: 12px; background: #f4f8fd; padding: 14px 16px; margin: 12px 0 16px; }
 .rp .rp-intro-t { font-size: 18px; font-weight: 800; line-height: 1.45; color: #001f3f; margin: 0 0 10px; word-break: keep-all; }

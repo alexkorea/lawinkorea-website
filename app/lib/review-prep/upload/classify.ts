@@ -4,6 +4,7 @@
 import { normalizeText } from "./parse-judgment";
 import { maskSensitive } from "./mask";
 import { OFFICES } from "../juris";
+import { N_ } from "../i18n";
 
 export type DocKind =
   | "arc" | "arc_back" | "passport"
@@ -15,13 +16,13 @@ export type DocKind =
   | "other";
 
 export const KIND_LABEL: Record<DocKind, string> = {
-  arc: "외국인등록증(앞면)", arc_back: "외국인등록증(뒷면 — 체류지)", passport: "여권",
-  judgment: "판결문", summary_order: "약식명령", pros_result: "처분결과 통지서·증명서(공소청·옛 검찰청)", nonreferral: "불송치 결정 통지서(수사결과 통지)", summary_trial: "즉결심판 서류", fine_receipt: "벌금 납부 영수증",
-  immig_summons: "출입국 출석요구서", immig_supplement: "출입국 보완(추가 서류) 요청서", immig_disposition: "출입국 처분서(결정서)",
-  edu_cert: "교육 이수 확인서·이수증", edu_reservation: "교육 예약·신청 확인",
-  employment: "재직증명서", business: "사업자등록증명", study: "본인 재학증명서", family_rel: "가족관계증명서", child_school: "자녀 재학(원)증명서",
-  car_contract: "자동차 매매계약서", car_register: "자동차등록원부", insurance: "보험금 지급 확인", settlement: "합의서", volunteer: "자원봉사 확인서", donation: "기부금 영수증·기부 확인서",
-  other: "그 밖의 서류",
+  arc: N_("외국인등록증(앞면)"), arc_back: N_("외국인등록증(뒷면 — 체류지)"), passport: N_("여권"),
+  judgment: N_("판결문"), summary_order: N_("약식명령"), pros_result: N_("처분결과 통지서·증명서(공소청·옛 검찰청)"), nonreferral: N_("불송치 결정 통지서(수사결과 통지)"), summary_trial: N_("즉결심판 서류"), fine_receipt: N_("벌금 납부 영수증"),
+  immig_summons: N_("출입국 출석요구서"), immig_supplement: N_("출입국 보완(추가 서류) 요청서"), immig_disposition: N_("출입국 처분서(결정서)"),
+  edu_cert: N_("교육 이수 확인서·이수증"), edu_reservation: N_("교육 예약·신청 확인"),
+  employment: N_("재직증명서"), business: N_("사업자등록증명"), study: N_("본인 재학증명서"), family_rel: N_("가족관계증명서"), child_school: N_("자녀 재학(원)증명서"),
+  car_contract: N_("자동차 매매계약서"), car_register: N_("자동차등록원부"), insurance: N_("보험금 지급 확인"), settlement: N_("합의서"), volunteer: N_("자원봉사 확인서"), donation: N_("기부금 영수증·기부 확인서"),
+  other: N_("그 밖의 서류"),
 };
 /** 화면 고르기 순서 */
 export const KIND_ORDER: DocKind[] = ["arc", "arc_back", "passport", "judgment", "summary_order", "pros_result", "nonreferral", "summary_trial", "fine_receipt", "immig_summons", "immig_supplement", "immig_disposition", "edu_cert", "edu_reservation", "employment", "business", "study", "family_rel", "child_school", "car_contract", "car_register", "insurance", "settlement", "volunteer", "donation", "other"];
@@ -145,86 +146,86 @@ export function kindCands(kind: DocKind, raw: string): KCand[] {
     case "pros_result": {
       const sus = has(t, "기소유예");
       const nc = has(t, "혐의없음") ? "no_suspicion" : has(t, "죄가안됨") ? "no_crime" : has(t, "공소권없음") ? "no_right" : "";
-      add("stage", "형사절차 결과", sus ? "suspended_prosecution" : nc ? "no_charge" : "", "처분결과 서류에 적힌 처분");
-      if (nc && !sus) add("no_charge_kind", "불기소 이유", nc);
-      if (sus) add("pros_edu_cond", "교육이수조건부 여부", has(t, "교육이수조건부", "조건부 기소유예", "교육 이수 조건") ? "yes" : "", "조건 문구가 있을 때만");
-      add("outcome_date", "처분일", dateAfter(t, "처분일", "처분일자", "결정일", "처분 일자"));
+      add("stage", N_("형사절차 결과"), sus ? "suspended_prosecution" : nc ? "no_charge" : "", N_("처분결과 서류에 적힌 처분"));
+      if (nc && !sus) add("no_charge_kind", N_("불기소 이유"), nc);
+      if (sus) add("pros_edu_cond", N_("교육이수조건부 여부"), has(t, "교육이수조건부", "조건부 기소유예", "교육 이수 조건") ? "yes" : "", N_("조건 문구가 있을 때만"));
+      add("outcome_date", N_("처분일"), dateAfter(t, "처분일", "처분일자", "결정일", "처분 일자"));
       break;
     }
     case "nonreferral":
-      add("stage", "형사절차 결과", "police_closed", "불송치 결정 통지");
-      add("police_end", "경찰 단계 종결 방식", "non_referral");
-      add("outcome_date", "결정일", dateAfter(t, "결정일", "결정 일자", "통지일"));
+      add("stage", N_("형사절차 결과"), "police_closed", N_("불송치 결정 통지"));
+      add("police_end", N_("경찰 단계 종결 방식"), "non_referral");
+      add("outcome_date", N_("결정일"), dateAfter(t, "결정일", "결정 일자", "통지일"));
       break;
     case "summary_trial":
-      add("stage", "형사절차 결과", "police_closed", "즉결심판");
-      add("police_end", "경찰 단계 종결 방식", "summary_trial");
-      add("outcome_date", "선고일", dateAfter(t, "선고일", "심판일"));
+      add("stage", N_("형사절차 결과"), "police_closed", N_("즉결심판"));
+      add("police_end", N_("경찰 단계 종결 방식"), "summary_trial");
+      add("outcome_date", N_("선고일"), dateAfter(t, "선고일", "심판일"));
       break;
     case "summary_order":
-      add("stage", "형사절차 결과", "fine", "약식명령");
-      add("fine_route", "벌금이 정해진 방식", "summary_order");
-      add("outcome_date", "약식명령일(확정일을 알면 고침)", dateAfter(t, "확정", "발령일", "명령일"));
+      add("stage", N_("형사절차 결과"), "fine", N_("약식명령"));
+      add("fine_route", N_("벌금이 정해진 방식"), "summary_order");
+      add("outcome_date", N_("약식명령일(확정일을 알면 고침)"), dateAfter(t, "확정", "발령일", "명령일"));
       break;
     case "immig_summons": {
-      add("_situation", "지금 상황", "summons", "출석요구서");
-      add("notice_title", "통지서 제목", oneLine(firstLine(t)).slice(0, 40));
-      add("notice_attend", "출석하라고 적힌 날", dateAfter(t, "출석일시", "출석 일시", "출석일", "일시"));
-      add("notice_received", "통지서 날짜(받은 날과 다르면 고침)", dateAfter(t, "발송일", "작성일", "통지일") || lastDate(t));
-      add("_office", "통지서를 보낸 관서(제출처 후보)", issuer(t));
+      add("_situation", N_("지금 상황"), "summons", N_("출석요구서"));
+      add("notice_title", N_("통지서 제목"), oneLine(firstLine(t)).slice(0, 40));
+      add("notice_attend", N_("출석하라고 적힌 날"), dateAfter(t, "출석일시", "출석 일시", "출석일", "일시"));
+      add("notice_received", N_("통지서 날짜(받은 날과 다르면 고침)"), dateAfter(t, "발송일", "작성일", "통지일") || lastDate(t));
+      add("_office", N_("통지서를 보낸 관서(제출처 후보)"), issuer(t));
       break;
     }
     case "immig_supplement":
-      add("_situation", "지금 상황", "supplement", "보완 요청서");
-      add("notice_title", "통지서 제목", oneLine(firstLine(t)).slice(0, 40));
-      add("_office", "통지서를 보낸 관서(제출처 후보)", issuer(t));
-      add("notice_supplement_due", "서류 보완 기한", dateAfter(t, "제출기한", "제출 기한", "보완기한", "보완 기한", "기한"));
+      add("_situation", N_("지금 상황"), "supplement", N_("보완 요청서"));
+      add("notice_title", N_("통지서 제목"), oneLine(firstLine(t)).slice(0, 40));
+      add("_office", N_("통지서를 보낸 관서(제출처 후보)"), issuer(t));
+      add("notice_supplement_due", N_("서류 보완 기한"), dateAfter(t, "제출기한", "제출 기한", "보완기한", "보완 기한", "기한"));
       break;
     case "immig_disposition": {
-      add("_situation", "지금 상황", "disposition", "처분서");
+      add("_situation", N_("지금 상황"), "disposition", N_("처분서"));
       const dn = has(t, "강제퇴거") ? "deportation" : has(t, "출국명령") ? "departure_order" : has(t, "출국권고") ? "recommendation" : has(t, "연장") && has(t, "불허") ? "ext_denied" : has(t, "허가") && has(t, "취소") ? "permit_cancel" : has(t, "통고처분", "범칙금") ? "notice_fine" : "";
-      add("disp_name", "처분 이름", dn);
-      add("_office", "처분서를 보낸 관서(제출처 후보)", issuer(t));
-      add("disp_deadline", "처분서에 적힌 기한", dateAfter(t, "출국기한", "출국 기한", "납부기한", "납부 기한", "기한"));
-      add("notice_title", "처분서 제목", oneLine(firstLine(t)).slice(0, 40));
+      add("disp_name", N_("처분 이름"), dn);
+      add("_office", N_("처분서를 보낸 관서(제출처 후보)"), issuer(t));
+      add("disp_deadline", N_("처분서에 적힌 기한"), dateAfter(t, "출국기한", "출국 기한", "납부기한", "납부 기한", "기한"));
+      add("notice_title", N_("처분서 제목"), oneLine(firstLine(t)).slice(0, 40));
       break;
     }
     case "edu_cert":
-      add("_edu", "교육 이행 상태", "done_cert", "이수증·확인서 — '이수함 · 확인서 있음'");
-      add("_edu_name", "과정명", trimP(oneLine((/(?:과정명|교육명|교육과정|과\s*정)\s*:?\s*([^\n]{2,40})/.exec(t) || [])[1] || "")));
-      add("_edu_date", "이수일", dateAfter(t, "이수일", "수료일", "교육기간", "교육일"));
+      add("_edu", N_("교육 이행 상태"), "done_cert", N_("이수증·확인서 — '이수함 · 확인서 있음'"));
+      add("_edu_name", N_("과정명"), trimP(oneLine((/(?:과정명|교육명|교육과정|과\s*정)\s*:?\s*([^\n]{2,40})/.exec(t) || [])[1] || "")));
+      add("_edu_date", N_("이수일"), dateAfter(t, "이수일", "수료일", "교육기간", "교육일"));
       break;
     case "edu_reservation":
-      add("_edu", "교육 이행 상태", "reserved", "예약·신청 확인 — 이수한 것이 아님");
-      add("_edu_name", "과정명", trimP(oneLine((/(?:과정명|교육명|교육과정)\s*:?\s*([^\n]{2,40})/.exec(t) || [])[1] || "")));
-      add("_edu_date", "예약일", dateAfter(t, "교육일", "예약일", "교육일시", "일시"));
+      add("_edu", N_("교육 이행 상태"), "reserved", N_("예약·신청 확인 — 이수한 것이 아님"));
+      add("_edu_name", N_("과정명"), trimP(oneLine((/(?:과정명|교육명|교육과정)\s*:?\s*([^\n]{2,40})/.exec(t) || [])[1] || "")));
+      add("_edu_date", N_("예약일"), dateAfter(t, "교육일", "예약일", "교육일시", "일시"));
       break;
-    case "employment": add("_need", "체류 사정", "job", "재직증명서"); break;
-    case "business": add("_need", "체류 사정", "business", "사업자등록증명"); break;
-    case "study": add("_need", "체류 사정", "study", "재학증명서(본인)"); break;
-    case "child_school": add("_need", "체류 사정", "child", "자녀 재학(원)증명서"); break;
-    case "family_rel": add("_need", "체류 사정", "spouse", "가족관계증명서 — 배우자가 아니면 버림"); break;
+    case "employment": add("_need", N_("체류 사정"), "job", N_("재직증명서")); break;
+    case "business": add("_need", N_("체류 사정"), "business", N_("사업자등록증명")); break;
+    case "study": add("_need", N_("체류 사정"), "study", N_("재학증명서(본인)")); break;
+    case "child_school": add("_need", N_("체류 사정"), "child", N_("자녀 재학(원)증명서")); break;
+    case "family_rel": add("_need", N_("체류 사정"), "spouse", N_("가족관계증명서 — 배우자가 아니면 버림")); break;
     case "car_contract":
-      add("veh_sale", "본인 차 처리 상태", "contract", "매매계약서만으로는 이전 완료가 아닙니다");
-      add("veh_transfer_date", "인도·이전등록 예정일", dateAfter(t, "인도일", "잔금일", "이전등록"));
+      add("veh_sale", N_("본인 차 처리 상태"), "contract", N_("매매계약서만으로는 이전 완료가 아닙니다"));
+      add("veh_transfer_date", N_("인도·이전등록 예정일"), dateAfter(t, "인도일", "잔금일", "이전등록"));
       break;
     case "car_register": {
       const v = has(t, "말소") ? "scrapped" : has(t, "소유권이전", "이전등록") ? "transferred" : "";
-      add("veh_sale", "본인 차 처리 상태", v, v ? "등록원부에 적힌 기록 그대로" : "");
+      add("veh_sale", N_("본인 차 처리 상태"), v, v ? N_("등록원부에 적힌 기록 그대로") : "");
       break;
     }
     case "insurance":
-      add("insurance_filed", "보험 접수", "yes");
-      add("insurance_paid", "보험금 지급", has(t, "지급완료", "지급 완료", "지급일", "지급하였") ? "full" : "", "지급 완료 문구가 있을 때만");
+      add("insurance_filed", N_("보험 접수"), "yes");
+      add("insurance_paid", N_("보험금 지급"), has(t, "지급완료", "지급 완료", "지급일", "지급하였") ? "full" : "", N_("지급 완료 문구가 있을 때만"));
       break;
-    case "settlement": add("settlement", "피해자와 합의", "done", "합의서 작성 — 합의금 이행은 따로 확인"); break;
+    case "settlement": add("settlement", N_("피해자와 합의"), "done", N_("합의서 작성 — 합의금 이행은 따로 확인")); break;
     case "volunteer":
-      add("volunteer", "자원봉사 경력", "yes");
-      add("volunteer_org", "봉사 기관", oneLine((/(?:기관명|봉사처|수요처|활동기관)\s*:?\s*([^\n]{2,30})/.exec(t) || [])[1] || ""));
+      add("volunteer", N_("자원봉사 경력"), "yes");
+      add("volunteer_org", N_("봉사 기관"), oneLine((/(?:기관명|봉사처|수요처|활동기관)\s*:?\s*([^\n]{2,30})/.exec(t) || [])[1] || ""));
       break;
     case "donation":
-      add("donation", "기부 기록", "yes");
-      add("donation_org", "기부처", oneLine((/(?:기부처|단체명|기부금\s*단체|법인명)\s*:?\s*([^\n]{2,30})/.exec(t) || [])[1] || ""));
+      add("donation", N_("기부 기록"), "yes");
+      add("donation_org", N_("기부처"), oneLine((/(?:기부처|단체명|기부금\s*단체|법인명)\s*:?\s*([^\n]{2,30})/.exec(t) || [])[1] || ""));
       break;
     case "fine_receipt": case "other": default: break;
   }
@@ -234,17 +235,17 @@ export function kindCands(kind: DocKind, raw: string): KCand[] {
 
 /** 질문 값 → 화면 라벨(확인표용) */
 export const VALUE_LABEL: Record<string, Record<string, string>> = {
-  stage: { no_charge: "무혐의·불기소", suspended_prosecution: "기소유예", fine: "벌금(약식명령 포함)", sentence_suspended: "선고유예", probation: "집행유예", prison: "실형", police_closed: "경찰 단계에서 끝남" },
-  no_charge_kind: { no_suspicion: "혐의없음", no_crime: "죄가안됨", no_right: "공소권없음" },
-  pros_edu_cond: { yes: "교육이수조건부 기소유예" },
-  police_end: { non_referral: "불송치 결정", summary_trial: "즉결심판" },
-  fine_route: { summary_order: "약식명령", court: "정식재판 판결" },
-  _situation: { summons: "출석 요구(출석 통지)를 받음", supplement: "추가 서류 제출 요청을 받음", disposition: "처분서(결정서)를 받음" },
-  disp_name: { departure_order: "출국명령", deportation: "강제퇴거명령", recommendation: "출국권고", ext_denied: "체류기간 연장 불허가", permit_cancel: "체류허가 취소", notice_fine: "통고처분(범칙금)" },
-  _edu: { done_cert: "이수함 · 이수증·확인서 있음", reserved: "예약·신청만 함(아직 안 받음)" },
-  _need: { job: "직장", business: "사업", study: "학업", child: "자녀 양육", spouse: "배우자" },
-  veh_sale: { contract: "매매계약만 함(이전·인도 전)", transferred: "이전등록·인도까지 끝남", scrapped: "폐차하고 말소등록함" },
-  insurance_filed: { yes: "접수함" }, insurance_paid: { full: "지급 끝남" },
-  settlement: { done: "합의서를 작성함" }, volunteer: { yes: "있음" }, donation: { yes: "있음" },
+  stage: { no_charge: N_("무혐의·불기소"), suspended_prosecution: N_("기소유예"), fine: N_("벌금(약식명령 포함)"), sentence_suspended: N_("선고유예"), probation: N_("집행유예"), prison: N_("실형"), police_closed: N_("경찰 단계에서 끝남") },
+  no_charge_kind: { no_suspicion: N_("혐의없음"), no_crime: N_("죄가안됨"), no_right: N_("공소권없음") },
+  pros_edu_cond: { yes: N_("교육이수조건부 기소유예") },
+  police_end: { non_referral: N_("불송치 결정"), summary_trial: N_("즉결심판") },
+  fine_route: { summary_order: N_("약식명령"), court: N_("정식재판 판결") },
+  _situation: { summons: N_("출석 요구(출석 통지)를 받음"), supplement: N_("추가 서류 제출 요청을 받음"), disposition: N_("처분서(결정서)를 받음") },
+  disp_name: { departure_order: N_("출국명령"), deportation: N_("강제퇴거명령"), recommendation: N_("출국권고"), ext_denied: N_("체류기간 연장 불허가"), permit_cancel: N_("체류허가 취소"), notice_fine: N_("통고처분(범칙금)") },
+  _edu: { done_cert: N_("이수함 · 이수증·확인서 있음"), reserved: N_("예약·신청만 함(아직 안 받음)") },
+  _need: { job: N_("직장"), business: N_("사업"), study: N_("학업"), child: N_("자녀 양육"), spouse: N_("배우자") },
+  veh_sale: { contract: N_("매매계약만 함(이전·인도 전)"), transferred: N_("이전등록·인도까지 끝남"), scrapped: N_("폐차하고 말소등록함") },
+  insurance_filed: { yes: N_("접수함") }, insurance_paid: { full: N_("지급 끝남") },
+  settlement: { done: N_("합의서를 작성함") }, volunteer: { yes: N_("있음") }, donation: { yes: N_("있음") },
 };
 export const showValue = (key: string, v: string) => VALUE_LABEL[key]?.[v] || v;

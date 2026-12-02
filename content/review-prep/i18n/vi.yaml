@@ -1,0 +1,1964 @@
+ui:
+  문서 보기: Xem tài liệu
+  AI 작성본: Bản do AI viết
+  기본 서식: Mẫu cơ bản
+  AI가 문장을 쓰는 중입니다(보통 10~40초). 끝날 때까지 아래에는 기본 서식을 보여 드립니다.: AI đang viết câu (thường mất 10~40 giây). Trong lúc chờ, bên dưới sẽ hiển thị mẫu cơ bản.
+  오늘 AI 작성 한도를 모두 썼습니다: Hôm nay đã dùng hết hạn mức viết bằng AI
+  AI 문장 작성에 실패했습니다: AI viết câu không thành công
+  아래 문서는: Tài liệu dưới đây là
+  AI가 쓰지 않은 기본 서식: mẫu cơ bản không do AI viết
+  입니다.: .
+  AI 작성 다시 시도: Thử lại viết bằng AI
+  오늘 고급 AI(Claude) 사용 한도를 넘어 무료 AI로 작성했습니다.: Hôm nay đã vượt hạn mức dùng AI cao cấp (Claude) nên tài liệu được viết bằng AI miễn phí.
+  고급 AI(Claude) 연결이 되지 않아 무료 AI로 작성했습니다.: Không kết nối được với AI cao cấp (Claude) nên tài liệu được viết bằng AI miễn phí.
+  문장이 덜 자연스러울 수 있으니 꼼꼼히 읽어 주세요.: Câu văn có thể kém tự nhiên hơn, vui lòng đọc kỹ.
+  입력을 마치고 이 미리보기를 보면 AI가 자동으로 문장을 씁니다.: Khi bạn nhập xong và mở phần xem trước này, AI sẽ tự động viết câu.
+  입력이 바뀌어 이전 AI 문장 대신 기본 서식을 보여 줍니다.: Nội dung nhập đã thay đổi nên hiển thị mẫu cơ bản thay cho câu AI trước đó.
+  입력이 바뀌어 이전 AI 문장 대신 새 AI 문장을 만들 때까지 기본 서식을 보여 줍니다.: Nội dung nhập đã thay đổi nên hiển thị mẫu cơ bản thay cho câu AI trước đó cho đến khi AI viết xong câu mới.
+  '기본 서식: 입력한 문장을 그대로 정리한 문서입니다. ‘AI 작성본’을 누르면 AI 문장으로 바뀝니다.': 'Mẫu cơ bản: là tài liệu sắp xếp nguyên văn các câu bạn đã nhập. Nhấn ‘Bản do AI viết’ để chuyển sang câu do AI viết.'
+  AI가 입력한 사실만으로 쓴 문장입니다. 입력하지 않은 사실(날짜·금액·합의·완료 등)은 넣지 않으며, 맞지 않는 문장은 자동으로 기본 문장으로 바꾸고: Đây là câu do AI viết chỉ dựa trên các sự thật bạn đã nhập. AI không thêm sự thật bạn chưa nhập (ngày, số tiền, hòa giải, việc đã hoàn thành, v.v.); câu nào không khớp sẽ tự động được thay bằng câu cơ bản và đánh dấu
+  확인 필요: Cần kiểm tra
+  로 표시합니다. 이름·연락처는 보내지 않고, 보낸 내용은 서버에 저장하지 않습니다.: . Tên và số liên lạc không được gửi đi, và nội dung đã gửi không được lưu trên máy chủ.
+  쓰는 중…: Đang viết…
+  AI로 전체 다시 쓰기: Viết lại toàn bộ bằng AI
+  다시 쓰는 중…: Đang viết lại…
+  ‘{title}’ 다시 쓰기: Viết lại ‘{title}’
+  확인 필요 문단 {n}개 — 입력과 맞지 않아 기본 문장으로 바꾼 곳입니다. 미리보기에서 직접 읽고 고쳐 주세요.: '{n} đoạn cần kiểm tra — là những chỗ không khớp với nội dung nhập nên đã được thay bằng câu cơ bản. Vui lòng tự đọc và sửa trong phần xem trước.'
+  AI 작성본 · 제출 전 모든 문장을 직접 읽어 사실과 같은지 확인하세요.: Bản do AI viết · Trước khi nộp, hãy tự đọc từng câu và kiểm tra xem có đúng sự thật không.
+  파일이 너무 큽니다(25MB 까지).: Tệp quá lớn (tối đa 25MB).
+  PDF 또는 사진 파일(JPG·PNG 등)만 올릴 수 있습니다.: Chỉ có thể tải lên tệp PDF hoặc tệp ảnh (JPG, PNG, v.v.).
+  이 사진 형식을 열지 못했습니다. JPG·PNG 로 바꿔 올려 주세요(아이폰 HEIC 는 '호환성 우선'으로 찍거나 스크린샷).: Không mở được định dạng ảnh này. Vui lòng đổi sang JPG hoặc PNG rồi tải lên (với HEIC của iPhone, hãy chụp ở chế độ ‘Tương thích nhất’ hoặc dùng ảnh chụp màn hình).
+  글자 인식 도구를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.: Không tải được công cụ nhận dạng chữ. Vui lòng kiểm tra kết nối Internet.
+  ? 외국인등록증(앞·뒷면)·여권, 판결문·약식명령·처분결과 통지서·불송치 결정 통지서, 출입국 출석요구서·보완요청서·처분서, 교육 이수증·예약 확인, 재직·사업자·재학증명서, 가족관계증명서·자녀 재학증명서, 자동차 매매계약서·등록원부, 보험금 지급 확인, 합의서, 자원봉사·기부 확인서
+  : Thẻ đăng ký người nước ngoài (mặt trước và mặt sau), hộ chiếu, bản án, lệnh xử lý rút gọn (약식명령), thông báo kết quả xử lý, thông báo quyết định không chuyển hồ sơ (불송치), giấy yêu cầu có mặt, yêu cầu bổ sung hồ sơ và quyết định xử lý của cơ quan xuất nhập cảnh, giấy chứng nhận hoàn thành khóa học, xác nhận đặt lịch, giấy chứng nhận đang làm việc / đăng ký kinh doanh / đang đi học, giấy chứng nhận quan hệ gia đình (가족관계증명서), giấy chứng nhận đang đi học của con, hợp đồng mua bán ô tô, sổ đăng ký ô tô, xác nhận chi trả tiền bảo hiểm, văn bản thỏa thuận hòa giải, giấy xác nhận tình nguyện / quyên góp
+  성명(영문): Họ tên (tiếng Anh)
+  성명(한글): Họ tên (tiếng Hàn)
+  국적: Quốc tịch
+  생년월일: Ngày sinh
+  성별: Giới tính
+  외국인등록번호: Số đăng ký người nước ngoài
+  여권번호: Số hộ chiếu
+  체류자격: Tư cách lưu trú
+  체류기간: Thời hạn lưu trú
+  한 번에 최대 {max}개까지 올릴 수 있습니다. {n}개는 올리지 않았습니다.: Mỗi lần chỉ tải lên được tối đa {max} tệp. {n} tệp chưa được tải lên.
+  '{name} 읽는 중': Đang đọc {name}
+  신분증 사진은 최대 {n}장까지입니다. 이 장은 읽지 않았습니다.: Ảnh giấy tờ tùy thân tối đa {n} tấm. Tấm này không được đọc.
+  이 파일을 읽지 못했습니다. 다른 파일로 올리거나 직접 입력해 주세요.: Không đọc được tệp này. Vui lòng tải lên tệp khác hoặc tự nhập.
+  다른 서류 값 '{v}' — 대조해 주세요: Giấy tờ khác ghi giá trị ‘{v}’ — vui lòng đối chiếu
+  체류지(뒷면 가장 마지막 줄 — 시·도~구까지만): Nơi cư trú (dòng cuối cùng ở mặt sau — chỉ ghi đến tỉnh/thành phố ~ quận/huyện)
+  체류지 {n}줄 중 가장 최근 것: Dòng mới nhất trong {n} dòng nơi cư trú
+  관할 출입국·외국인관서(제출처 후보): Cơ quan xuất nhập cảnh có thẩm quyền (nơi nộp dự kiến)
+  같은 이름의 시·군·구가 두 곳에 있습니다 — ‘고침’에서 고르세요: Có hai quận/huyện/thành phố trùng tên — vui lòng chọn ở mục ‘Sửa’
+  (체류지를 읽지 못함): (không đọc được nơi cư trú)
+  외국인등록증·여권(합친 결과): Thẻ đăng ký người nước ngoài và hộ chiếu (kết quả gộp)
+  ({n}장을 올린 순서대로 합침): (gộp theo thứ tự tải lên {n} tấm)
+  판결이 인정한 사실입니다. 본인이 인정하는 사실과 따로 표시됩니다.: Đây là các sự thật mà bản án đã công nhận. Chúng được hiển thị riêng với các sự thật do bạn tự thừa nhận.
+  형사절차 결과(주문에서): Kết quả thủ tục hình sự (theo phần quyết định)
+  판결 주문에 적힌 형: Mức hình phạt ghi trong phần quyết định của bản án
+  벌금이 정해진 방식: Cách xác định tiền phạt
+  판결이 나온 날(확정일 우선): Ngày ra bản án (ưu tiên ngày có hiệu lực)
+  등록번호 {n}곳: '{n} số đăng ký'
+  이름 {n}명: '{n} tên người'
+  주소 {n}곳: '{n} địa chỉ'
+  연락처 {n}곳: '{n} số liên lạc'
+  '자동으로 가린 것: {list}': 'Đã tự động che: {list}'
+  외국인등록증 뒷면 체류지: Nơi cư trú ở mặt sau thẻ đăng ký người nước ngoài
+  직접 입력한 주소: Địa chỉ tự nhập
+  확인한 {n}개 항목을 반영했습니다.: Đã áp dụng {n} mục đã kiểm tra.
+  1단계 — 갖고 있는 서류 먼저 올리기(선택): Bước 1 — Tải lên trước các giấy tờ bạn đang có (không bắt buộc)
+  서류를 먼저 올리면 읽은 값으로 {what}를 미리 채우고, 빈칸만 입력하면 됩니다. 사진·PDF 를 한꺼번에 최대 {max}개까지 올릴 수 있습니다.: Nếu tải giấy tờ lên trước, {what} sẽ được điền sẵn bằng các giá trị đọc được, bạn chỉ cần nhập các ô còn trống. Có thể tải lên cùng lúc tối đa {max} tệp ảnh hoặc PDF.
+  제출처·본인 정보·판결 정보: nơi nộp, thông tin cá nhân và thông tin bản án
+  신청인 이름과 판결 요지: tên người nộp đơn và tóm tắt bản án
+  상황·형사절차 결과·조치 상태와 관할 출입국: tình huống, kết quả thủ tục hình sự, tình trạng các biện pháp và cơ quan xuất nhập cảnh có thẩm quyền
+  '예: {list}': 'Ví dụ: {list}'
+  파일은 서버로 보내지 않습니다.: Tệp không được gửi lên máy chủ.
+  이 기기의 브라우저 안에서만 글자를 읽고, 파일과 읽은 글자는 저장하지 않습니다. 새로고침하거나 [모두 지우기]를 누르면 바로 사라집니다.: Chữ chỉ được đọc bên trong trình duyệt của thiết bị này; tệp và chữ đã đọc không được lưu lại. Khi tải lại trang hoặc nhấn [Xóa tất cả], chúng sẽ biến mất ngay.
+  서류 고르기·찍기(여러 개): Chọn / chụp giấy tờ (nhiều tệp)
+  모두 지우기: Xóa tất cả
+  서류 없이 직접 입력하기: Tự nhập, không dùng giấy tờ
+  (사진·스캔은 기기에서 직접 읽어 1장에 1분 안팎 걸릴 수 있습니다): (Ảnh và bản scan được đọc trực tiếp trên thiết bị, mỗi tấm có thể mất khoảng 1 phút)
+  지웠습니다. 올린 파일·미리보기·읽은 글자를 이 화면의 메모리에서 모두 지웠습니다(서버에는 처음부터 보내지 않았습니다).: Đã xóa. Toàn bộ tệp đã tải lên, bản xem trước và chữ đã đọc đã được xóa khỏi bộ nhớ của màn hình này (ngay từ đầu chúng không được gửi lên máy chủ).
+  '{n}번째 파일 미리보기': Xem trước tệp thứ {n}
+  기다리는 중: Đang chờ
+  읽는 중: Đang đọc
+  '{n}쪽': Trang {n}
+  PDF 글자층: Lớp chữ PDF
+  글자 인식: Nhận dạng chữ
+  문서 종류: Loại giấy tờ
+  — 종류를 골라 주세요 —: — Vui lòng chọn loại —
+  종류를 확실히 알 수 없습니다 — ‘{kind}’ 같습니다. 골라 주세요.: Không xác định chắc chắn được loại — có vẻ là ‘{kind}’. Vui lòng chọn.
+  종류를 확실히 알 수 없습니다. 골라 주세요.: Không xác định chắc chắn được loại. Vui lòng chọn.
+  '{n}번째 파일 위로': Đưa tệp thứ {n} lên trên
+  위로: Lên
+  '{n}번째 파일 아래로': Đưa tệp thứ {n} xuống dưới
+  아래로: Xuống
+  지우기: Xóa
+  종류를 고르지 않은 서류 {n}개는 확인표에 나오지 않습니다.: '{n} giấy tờ chưa chọn loại sẽ không xuất hiện trong bảng kiểm tra.'
+  읽은 내용 확인: Kiểm tra nội dung đã đọc
+  자동으로 읽은: Các giá trị tự động đọc được là
+  후보: giá trị đề xuất
+  입니다. 항목마다: . Với mỗi mục, vui lòng chọn
+  맞음·고침·버림: Đúng · Sửa · Bỏ
+  을 골라 주세요. 고르지 않은 항목과 ‘버림’은 반영되지 않습니다. 반영한 답에는 ‘서류에서 읽음’ 표시가 붙고, 다음 화면에서 한 번 더 확인합니다.: . Các mục chưa chọn và mục chọn ‘Bỏ’ sẽ không được áp dụng. Câu trả lời được áp dụng sẽ có dấu ‘Đọc từ giấy tờ’, và sẽ được kiểm tra thêm một lần ở màn hình tiếp theo.
+  체류지 ‘{area}’: Nơi cư trú ‘{area}’
+  미리 채울 값은 없습니다. 이 서류는 필요서류 목록에서 ‘보유(올림)’으로 표시됩니다.: Không có giá trị nào để điền sẵn. Giấy tờ này sẽ được đánh dấu ‘Đã có (đã tải lên)’ trong danh sách giấy tờ cần chuẩn bị.
+  (찾지 못함): (không tìm thấy)
+  가리기: Che
+  전체 보기: Xem toàn bộ
+  관할 관서 고르기: Chọn cơ quan có thẩm quyền
+  — 관서 고르기 —: — Chọn cơ quan —
+  '{label} 고치기': Sửa {label}
+  '{label} 확인': Kiểm tra {label}
+  맞음: Đúng
+  고침: Sửa
+  버림: Bỏ
+  읽은 글자 보기(남의 개인정보는 가림 처리됨): Xem chữ đã đọc (thông tin cá nhân của người khác đã được che)
+  등록증 없이 주소로 관할 출입국 찾기(선택): Tìm cơ quan xuất nhập cảnh có thẩm quyền theo địa chỉ, không cần thẻ đăng ký (không bắt buộc)
+  지금 사는 주소(체류지)를 시·군·구까지만 적어도 됩니다. 주소는 이 브라우저 안에서만 계산하고 서버로 보내거나 저장하지 않습니다.: Chỉ cần ghi địa chỉ đang sống (nơi cư trú) đến cấp quận/huyện/thành phố. Địa chỉ chỉ được xử lý bên trong trình duyệt này, không gửi lên máy chủ và không được lưu lại.
+  주소: Địa chỉ
+  '예: 경기도 안산시 단원구': 'Ví dụ: Gyeonggi-do Ansan-si Danwon-gu (경기도 안산시 단원구)'
+  '{area} 관할': Cơ quan có thẩm quyền đối với {area}
+  이 관서를 제출처로 쓰기: Chọn cơ quan này làm nơi nộp
+  '같은 이름이 두 곳에 있습니다. 시·도까지 적어 주세요:': 'Có hai nơi trùng tên. Vui lòng ghi cả tỉnh/thành phố:'
+  '시·도를 함께 적어 주세요(예: 경기도 안산시).': 'Vui lòng ghi cả tỉnh/thành phố (ví dụ: Gyeonggi-do Ansan-si (경기도 안산시)).'
+  확인한 항목 반영하고 다음({n}개): Áp dụng các mục đã kiểm tra và tiếp tục ({n} mục)
+  '{done}/{all}개 확인함': Đã kiểm tra {done}/{all} mục
+  PDF 또는 사진 파일(JPG·PNG 등)만 불러올 수 있습니다.: Chỉ có thể mở tệp PDF hoặc tệp ảnh (JPG, PNG, v.v.).
+  이 사진 형식을 열지 못했습니다. JPG·PNG 로 바꿔 다시 올려 주세요(아이폰 HEIC 는 '호환성 우선'으로 찍거나 스크린샷을 올려 주세요).: Không mở được định dạng ảnh này. Vui lòng đổi sang JPG hoặc PNG rồi tải lên lại (với HEIC của iPhone, hãy chụp ở chế độ ‘Tương thích nhất’ hoặc tải lên ảnh chụp màn hình).
+  글자 인식 도구를 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.: Không tải được công cụ nhận dạng chữ. Vui lòng kiểm tra kết nối Internet rồi thử lại.
+  파일 여는 중: Đang mở tệp
+  글자를 거의 읽지 못했습니다. 밝은 곳에서 카드·여권 사진면이 화면 가득 들어오게 다시 찍어 주세요. 직접 입력해도 됩니다.: Hầu như không đọc được chữ. Vui lòng chụp lại ở nơi đủ sáng sao cho mặt thẻ hoặc trang ảnh hộ chiếu chiếm trọn màn hình. Bạn cũng có thể tự nhập.
+  글자를 거의 읽지 못했습니다. 더 선명한 스캔이나 PDF 원본을 올리거나, 아래 칸에 직접 적어 주세요.: Hầu như không đọc được chữ. Vui lòng tải lên bản scan rõ hơn hoặc bản PDF gốc, hoặc tự ghi vào các ô bên dưới.
+  파일을 읽지 못했습니다. 다른 파일로 다시 시도하거나 직접 입력해 주세요.: Không đọc được tệp. Vui lòng thử lại với tệp khác hoặc tự nhập.
+  열기: Mở
+  이 기기의 브라우저 안에서만 글자를 읽고, 파일과 읽은 글자는 저장하지 않습니다.: Chữ chỉ được đọc bên trong trình duyệt của thiết bị này; tệp và chữ đã đọc không được lưu lại.
+  화면을 닫거나 새로고침하면 사라지며, [파일 지우기]로 바로 지울 수도 있습니다.: Khi đóng màn hình hoặc tải lại trang, chúng sẽ biến mất; bạn cũng có thể xóa ngay bằng nút [Xóa tệp].
+  사진 고르기·찍기: Chọn / chụp ảnh
+  파일 고르기(PDF·사진): Chọn tệp (PDF, ảnh)
+  (사진·스캔은 기기에서 직접 읽어 1분 안팎 걸릴 수 있습니다): (Ảnh và bản scan được đọc trực tiếp trên thiết bị, có thể mất khoảng 1 phút)
+  지웠습니다. 파일·미리보기·읽은 글자를 이 화면의 메모리에서 모두 지웠습니다(서버에는 처음부터 보내지 않았습니다).: Đã xóa. Tệp, bản xem trước và chữ đã đọc đã được xóa khỏi bộ nhớ của màn hình này (ngay từ đầu chúng không được gửi lên máy chủ).
+  불러온 파일 첫 쪽 미리보기: Xem trước trang đầu của tệp đã mở
+  PDF 글자층에서 읽음: Đọc từ lớp chữ PDF
+  사진에서 글자 인식(OCR): Nhận dạng chữ từ ảnh (OCR)
+  스캔 PDF 에서 글자 인식(OCR): Nhận dạng chữ từ PDF scan (OCR)
+  PDF 글자층 + 스캔 쪽 글자 인식: Lớp chữ PDF + nhận dạng chữ ở các trang scan
+  파일 지우기: Xóa tệp
+  불러온 내용 확인: Kiểm tra nội dung đã đọc
+  항목마다: Với mỗi mục, vui lòng chọn
+  을 골라 주세요.: .
+  고르지 않은 항목과 ‘버림’은 문서에 들어가지 않습니다.: Các mục chưa chọn và mục chọn ‘Bỏ’ sẽ không được đưa vào tài liệu.
+  번호는 화면에서 뒷자리를 가려 보여 줍니다.: Các số được hiển thị trên màn hình với phần đuôi đã được che.
+  확인한 항목 반영({n}개): Áp dụng các mục đã kiểm tra ({n} mục)
+  '{done}/{total}개 확인함': Đã kiểm tra {done}/{total} mục
+  다 쓰셨으면 [파일 지우기]를 눌러 주세요.: Khi dùng xong, vui lòng nhấn [Xóa tệp].
+  판결문·약식명령·사건처분결과증명서·불송치 결정 통지서 불러오기(선택): Mở bản án, lệnh xử lý rút gọn (약식명령), giấy chứng nhận kết quả xử lý vụ việc hoặc thông báo quyết định không chuyển hồ sơ (불송치) (không bắt buộc)
+  갖고 있는 판결문·약식명령·결정서·처분서(PDF 또는 사진)를 불러오면 사건번호·법원·선고일·죄명·주문·확정 표시와: Nếu bạn mở bản án, lệnh xử lý rút gọn, quyết định hoặc quyết định xử lý đang có (PDF hoặc ảnh), công cụ sẽ tìm số vụ án, tòa án, ngày tuyên án, tội danh, phần quyết định, dấu hiệu đã có hiệu lực và
+  판결에서 인정된 사실: các sự thật được bản án công nhận
+  을 찾아 칸 채우기를 돕습니다. 꼭 필요한 것은 아니며, 없으면 직접 적으면 됩니다.: ' để giúp bạn điền các ô. Việc này không bắt buộc; nếu không có, bạn chỉ cần tự ghi.'
+  메일 {n}곳: '{n} địa chỉ email'
+  '자동으로 가린 것: {list} (피해자·증인·다른 피고인 이름, 주민·외국인등록번호, 주소, 연락처 → ○○○·(가림))': 'Đã tự động che: {list} (tên người bị hại, người làm chứng, bị cáo khác, số đăng ký cư trú / số đăng ký người nước ngoài, địa chỉ, số liên lạc → ○○○ hoặc (đã che))'
+  가릴 개인정보를 찾지 못했습니다. 사실 칸에 남의 이름·주소가 있으면 ‘고침’으로 지워 주세요.: Không tìm thấy thông tin cá nhân cần che. Nếu ô sự thật có tên hoặc địa chỉ của người khác, hãy xóa bằng ‘Sửa’.
+  외국인등록증·여권 사진 불러오기(선택): Mở ảnh thẻ đăng ký người nước ngoài hoặc hộ chiếu (không bắt buộc)
+  외국인등록증 앞면이나 여권 사진면을 찍어 올리면 이름·국적·생년월일 등을 찾아 ‘본인 정보’ 칸을 채웁니다.: Nếu chụp và tải lên mặt trước thẻ đăng ký người nước ngoài hoặc trang ảnh hộ chiếu, công cụ sẽ tìm tên, quốc tịch, ngày sinh, v.v. để điền vào các ô ‘Thông tin cá nhân’.
+  꼭 필요한 것은 아닙니다: Không bắt buộc
+  직접 입력해도 됩니다. 번호는 AI 문장 다듬기에 보내지 않습니다.: Bạn cũng có thể tự nhập. Các số giấy tờ không được gửi đi để AI chỉnh câu.
+  여권: Hộ chiếu
+  외국인등록증: Thẻ đăng ký người nước ngoài
+  관할 출입국·외국인관서: Cơ quan xuất nhập cảnh có thẩm quyền (출입국·외국인관서)
+  '{src}에서 읽음': Đọc từ {src}
+  아직 정하지 않았습니다. 주소(체류지)로 찾거나 직접 고르세요.: Chưa chọn. Hãy tìm theo địa chỉ (nơi cư trú) hoặc tự chọn.
+  모르면: Nếu không biết
+  다른 관서로 바꾸기: Đổi sang cơ quan khác
+  관할 찾기: Tìm cơ quan có thẩm quyền
+  주소로 찾기(시·군·구까지만 적어도 됨 — 저장·전송하지 않음): Tìm theo địa chỉ (chỉ cần ghi đến quận/huyện/thành phố — không lưu, không gửi đi)
+  이 관서로: Chọn cơ quan này
+  '같은 이름이 두 곳에 있습니다 — 고르세요:': 'Có hai nơi trùng tên — vui lòng chọn:'
+  또는 직접 고르기: hoặc tự chọn
+  완성본(Word·PDF)을 내려받은 뒤에는 디지털 콘텐츠 특성상 환불되지 않습니다. 입금 후 완성본을 내려받기 전이라면 사무소로 연락 주시면 환불해 드립니다.: Sau khi đã tải về bản hoàn chỉnh (Word, PDF), do đặc thù của nội dung số nên không được hoàn tiền. Nếu đã chuyển khoản nhưng chưa tải về bản hoàn chỉnh, hãy liên hệ văn phòng để được hoàn tiền.
+  ? '내려받으면 환불되지 않습니다.
+
+
+    완성본(Word·PDF)을 내려받은 뒤에는 디지털 콘텐츠 특성상 이 부수는 환불되지 않습니다. 내려받을까요?'
+  : 'Sau khi tải về sẽ không được hoàn tiền.
+
+
+    Sau khi đã tải về bản hoàn chỉnh (Word, PDF), do đặc thù của nội dung số nên bản này không được hoàn tiền. Bạn có muốn tải về không?'
+  입금 확인 중: Đang xác nhận chuyển khoản
+  결제 완료 — 이용권 사용 가능: Đã thanh toán — có thể dùng gói sử dụng
+  입금 내용 확인 중(사무소 확인 후 승인): Đang xác nhận nội dung chuyển khoản (được duyệt sau khi văn phòng xác nhận)
+  취소됨: Đã hủy
+  환불 안내(결제 전 꼭 읽어 주세요): Hướng dẫn hoàn tiền (vui lòng đọc trước khi thanh toán)
+  부수별로 따집니다 — 아직 쓰지 않은(완성본을 내려받기 전) 부수는 연락 주시면 환불해 드리고, 내려받은 부수는 환불되지 않습니다.: Tính theo từng bản — những bản chưa dùng (chưa tải về bản hoàn chỉnh) sẽ được hoàn tiền nếu bạn liên hệ; những bản đã tải về thì không được hoàn tiền.
+  개인정보 수집·이용 안내: Thông báo về việc thu thập và sử dụng thông tin cá nhân
+  '수집 항목: 전화번호, 입금자명': 'Thông tin thu thập: số điện thoại, tên người chuyển khoản'
+  '이용 목적: 입금 확인과 현금영수증(계산서) 발행': 'Mục đích sử dụng: xác nhận chuyển khoản và xuất hóa đơn tiền mặt (hóa đơn)'
+  '보관 기간: 결제 완료 건은 세무 증빙을 위해 {y}년, 입금하지 않은 주문은 {d}일 뒤 자동 삭제': 'Thời gian lưu giữ: đơn đã thanh toán được lưu {y} năm để làm chứng từ thuế; đơn chưa chuyển khoản sẽ tự động bị xóa sau {d} ngày'
+  반성문·탄원서 내용은 서버에 저장하지 않습니다(문서는 이 기기에서 만듭니다).: Nội dung bản tường trình hối lỗi và đơn thỉnh nguyện không được lưu trên máy chủ (tài liệu được tạo trên thiết bị này).
+  주문하면 위 목적으로 전화번호와 입금자명을 보관합니다. 동의하지 않으면 주문하지 않으셔도 됩니다(필요서류 확인은 무료).: Khi đặt hàng, số điện thoại và tên người chuyển khoản sẽ được lưu giữ cho các mục đích trên. Nếu không đồng ý, bạn có thể không đặt hàng (việc kiểm tra giấy tờ cần chuẩn bị là miễn phí).
+  상호: Tên cơ sở
+  대표: Người đại diện
+  사업자등록번호: Số đăng ký kinh doanh
+  전화: Điện thoại
+  길게 눌러 복사하세요: Nhấn giữ để sao chép
+  복사됨: Đã sao chép
+  주문번호: Mã đơn hàng
+  부수: Số bản
+  반성문 {n}부: 'Bản tường trình hối lỗi: {n} bản'
+  탄원서 {n}부: 'Đơn thỉnh nguyện: {n} bản'
+  입금액: Số tiền chuyển khoản
+  (부가세 포함): (đã gồm VAT)
+  입금 계좌: Tài khoản nhận tiền
+  예금주: Chủ tài khoản
+  계좌번호 복사: Sao chép số tài khoản
+  입금자명: Tên người chuyển khoản
+  이름 뒤에 숫자 4자리: sau tên, nhất định phải thêm 4 chữ số
+  를 꼭 붙여 주세요(자동 확인에 씁니다).: ' (dùng để xác nhận tự động).'
+  이용권: Gói sử dụng
+  반성문 완성본 받음: Đã nhận bản hoàn chỉnh của bản tường trình hối lỗi
+  반성문 사용 가능: Có thể dùng cho bản tường trình hối lỗi
+  탄원서 {n}부 중 {k}부 링크 발급: Đã tạo liên kết cho {k} trong {n} đơn thỉnh nguyện
+  확인 중…: Đang kiểm tra…
+  입금 확인: Xác nhận chuyển khoản
+  입금 확인이 되면 이 화면에서 자동으로 열립니다(20초마다 확인). 다른 기기에서는 주문번호와 전화번호 뒷4자리로 불러올 수 있습니다.: Khi chuyển khoản được xác nhận, màn hình này sẽ tự động mở khóa (kiểm tra mỗi 20 giây). Trên thiết bị khác, bạn có thể mở lại bằng mã đơn hàng và 4 số cuối của số điện thoại.
+  반성문이나 탄원서를 1부 이상 골라 주세요.: Vui lòng chọn ít nhất 1 bản tường trình hối lỗi hoặc đơn thỉnh nguyện.
+  전화번호를 010-1234-5678 형식으로 적어 주세요(현금영수증 발행에 필요합니다).: Vui lòng ghi số điện thoại theo dạng 010-1234-5678 (cần để xuất hóa đơn tiền mặt).
+  입금자명(이름)을 숫자 없이 적어 주세요.: Vui lòng ghi tên người chuyển khoản (họ tên), không kèm chữ số.
+  전화번호 형식을 확인해 주세요.: Vui lòng kiểm tra lại định dạng số điện thoại.
+  주문이 너무 많습니다. 잠시 뒤 다시 시도해 주세요.: Có quá nhiều đơn hàng. Vui lòng thử lại sau ít phút.
+  지금은 결제 기능을 쓸 수 없습니다(검수용 미리보기에서만 동작).: Hiện không thể dùng chức năng thanh toán (chỉ hoạt động ở bản xem trước để kiểm duyệt).
+  주문을 만들지 못했습니다. 잠시 뒤 다시 시도해 주세요.: Không tạo được đơn hàng. Vui lòng thử lại sau ít phút.
+  주문번호(RP-XXXX-XXXX)와 전화번호 뒷4자리를 적어 주세요.: Vui lòng ghi mã đơn hàng (RP-XXXX-XXXX) và 4 số cuối của số điện thoại.
+  주문을 찾지 못했습니다. 주문번호와 전화번호 뒷4자리를 확인해 주세요.: Không tìm thấy đơn hàng. Vui lòng kiểm tra mã đơn hàng và 4 số cuối của số điện thoại.
+  이 환경에서는 결제 기능이 꺼져 있습니다(검수용 미리보기에서만 동작).: Chức năng thanh toán đang tắt trong môi trường này (chỉ hoạt động ở bản xem trước để kiểm duyệt).
+  완성본 이용권: Gói sử dụng bản hoàn chỉnh
+  사범심사는 수사·재판 등 형사절차가 모두 끝난 뒤 진행됩니다. 지금은 질문 미리 보기와: Thẩm tra vi phạm xuất nhập cảnh (사범심사) được tiến hành sau khi toàn bộ thủ tục hình sự như điều tra, xét xử đã kết thúc. Hiện tại bạn chỉ có thể xem trước các câu hỏi và
+  미리 준비 초안: bản nháp chuẩn bị trước
+  만 볼 수 있고, 결제·완성본은 처분이 나온 뒤에 할 수 있습니다.: ; việc thanh toán và bản hoàn chỉnh chỉ thực hiện được sau khi đã có kết quả xử lý.
+  필요서류 확인은 무료입니다. 반성문·탄원서: Kiểm tra giấy tờ cần chuẩn bị là miễn phí. Đối với bản tường trình hối lỗi và đơn thỉnh nguyện,
+  완성본(Word·PDF, 초안 표시 없음): bản hoàn chỉnh (Word, PDF, không có dấu bản nháp)
+  과: ' và'
+  은 부수를 먼저 정해 결제한 뒤 쓸 수 있습니다. 결제 전에도 질문과 기본 서식 초안(‘초안 — 결제 후 완성본’ 표시)은 볼 수 있습니다.: ' chỉ dùng được sau khi chọn số bản trước và thanh toán. Ngay cả trước khi thanh toán, bạn vẫn xem được các câu hỏi và bản nháp theo mẫu cơ bản (có dấu ‘Bản nháp — bản hoàn chỉnh sau khi thanh toán’).'
+  1부 {price}: 1 bản {price}
+  (부가세 포함) — 반성문 1장 = 1부, 탄원서는 작성자 1명당 1부. 번역본은 따로 받지 않습니다(무료 동봉). 결제는 계좌이체만 됩니다.: ' (đã gồm VAT) — 1 tờ bản tường trình hối lỗi = 1 bản; đơn thỉnh nguyện tính 1 bản cho mỗi người viết. Bản dịch không tính tiền riêng (gửi kèm miễn phí). Chỉ thanh toán bằng chuyển khoản ngân hàng.'
+  가격과 장수는 한국어 제출본 기준입니다. 다른 언어로 쓰면 같은 내용의 확인용 번역본을 무료로 함께 드립니다.: Giá và số tờ tính theo bản nộp bằng tiếng Hàn. Nếu bạn viết bằng ngôn ngữ khác, chúng tôi gửi kèm miễn phí bản dịch để tham khảo có cùng nội dung.
+  반성문 이용권이 있습니다 — AI 작성본과 완성본 내려받기를 쓸 수 있습니다.: Bạn đã có gói sử dụng cho bản tường trình hối lỗi — có thể dùng bản do AI viết và tải về bản hoàn chỉnh.
+  탄원서 이용권 {total}부 중 {used}부 사용 · 남은 {left}부: 'Gói đơn thỉnh nguyện: đã dùng {used} trong {total} bản · còn lại {left} bản'
+  탄원서 부수 추가 구매: Mua thêm bản đơn thỉnh nguyện
+  부수 추가 구매: Mua thêm bản
+  몇 부 작성할지 고르기: Chọn số bản cần viết
+  본인 반성문 1부: 1 bản tường trình hối lỗi của bản thân
+  탄원서 부수(탄원서를 써 줄 사람 수): Số bản đơn thỉnh nguyện (số người sẽ viết đơn thỉnh nguyện cho bạn)
+  탄원서 한 부 빼기: Bớt một bản đơn thỉnh nguyện
+  탄원서 한 부 더하기: Thêm một bản đơn thỉnh nguyện
+  탄원 링크는 산 부수만큼만 만들 수 있습니다. 모자라면 나중에 추가로 살 수 있습니다.: Chỉ tạo được liên kết thỉnh nguyện đúng bằng số bản đã mua. Nếu thiếu, bạn có thể mua thêm sau.
+  합계: Tổng cộng
+  ({price} × {n}부, 부가세 포함): ({price} × {n} bản, đã gồm VAT)
+  전화번호(필수): Số điện thoại (bắt buộc)
+  현금영수증(계산서) 발행과 다른 기기에서 불러오기에 씁니다.: Dùng để xuất hóa đơn tiền mặt (hóa đơn) và để mở lại trên thiết bị khác.
+  010-1234-5678 형식으로 적어 주세요.: Vui lòng ghi theo dạng 010-1234-5678.
+  입금자명(필수): Tên người chuyển khoản (bắt buộc)
+  통장에 찍힐 이름입니다. 주문하면 이름 뒤에 붙일 숫자 4자리를 알려 드립니다.: Đây là tên sẽ hiện trên sao kê ngân hàng. Khi đặt hàng, chúng tôi sẽ cho bạn biết 4 chữ số cần thêm vào sau tên.
+  주문하는 중…: Đang đặt hàng…
+  주문하고 입금 안내 받기({price}): Đặt hàng và nhận hướng dẫn chuyển khoản ({price})
+  닫기: Đóng
+  환불·개인정보·사업자 정보: Hoàn tiền · Thông tin cá nhân · Thông tin doanh nghiệp
+  다른 기기에서 결제했나요? 주문번호로 불러오기: Bạn đã thanh toán trên thiết bị khác? Mở lại bằng mã đơn hàng
+  전화번호 뒷4자리: 4 số cuối của số điện thoại
+  불러오는 중…: Đang tải…
+  불러오기: Mở lại
+  필요서류 확인: Kiểm tra giấy tờ cần chuẩn bị
+  저장된 요청 기록이 만료되었거나 지워졌습니다. 새로 링크를 만들어 주세요.: Lịch sử yêu cầu đã lưu đã hết hạn hoặc đã bị xóa. Vui lòng tạo liên kết mới.
+  목록을 불러오지 못했습니다.: Không tải được danh sách.
+  탄원인에게 보여 줄 신청인 이름을 적어 주세요.: Vui lòng ghi tên người nộp đơn để hiển thị cho người viết đơn thỉnh nguyện.
+  탄원서 이용권이 없습니다. 위에서 탄원서 부수를 결제한 뒤 링크를 만들 수 있습니다.: Bạn chưa có gói sử dụng đơn thỉnh nguyện. Có thể tạo liên kết sau khi thanh toán số bản đơn thỉnh nguyện ở phía trên.
+  링크는 12개까지 만들 수 있습니다.: Có thể tạo tối đa 12 liên kết.
+  지금은 탄원 링크 기능을 쓸 수 없습니다.: Hiện không thể dùng chức năng liên kết thỉnh nguyện.
+  남은 탄원서 이용권이 없습니다. [탄원서 부수 추가 구매]로 부수를 늘려 주세요.: Không còn gói sử dụng đơn thỉnh nguyện. Vui lòng tăng số bản bằng [Mua thêm bản đơn thỉnh nguyện].
+  링크를 만들지 못했습니다. 잠시 뒤 다시 시도해 주세요.: Không tạo được liên kết. Vui lòng thử lại sau ít phút.
+  서버에 있는 이 탄원서 사본을 지금 지울까요? 내려받은 파일은 그대로 남고, 링크는 더 이상 열리지 않습니다.: Xóa ngay bản sao đơn thỉnh nguyện này trên máy chủ? Tệp đã tải về vẫn giữ nguyên, và liên kết sẽ không mở được nữa.
+  이 링크를 폐기할까요? 폐기하면 작성자가 더 이상 열 수 없고, 서버에 있는 작성 내용도 바로 지워집니다.: Hủy liên kết này? Sau khi hủy, người viết sẽ không mở được nữa và nội dung đã viết trên máy chủ cũng bị xóa ngay.
+  링크를 폐기하고 서버에 있던 작성 내용을 지웠습니다. 작성 전 링크였다면 탄원서 이용권 1부가 돌아왔습니다.: Đã hủy liên kết và xóa nội dung đã viết trên máy chủ. Nếu đó là liên kết chưa được viết, 1 bản gói sử dụng đơn thỉnh nguyện đã được hoàn lại.
+  지우지 못했습니다. 잠시 뒤 다시 눌러 주세요.: Không xóa được. Vui lòng nhấn lại sau ít phút.
+  공유된 문서를 불러오지 못했습니다.: Không tải được tài liệu được chia sẻ.
+  지금 모두 삭제할까요? 만든 링크와 서버에 저장된 탄원서·작성 중인 답변이 바로 지워지고 되돌릴 수 없습니다.: Xóa tất cả ngay bây giờ? Các liên kết đã tạo, đơn thỉnh nguyện và câu trả lời đang viết lưu trên máy chủ sẽ bị xóa ngay và không thể khôi phục.
+  서버에서 지우지 못했습니다. 잠시 뒤 다시 눌러 주세요.: Không xóa được trên máy chủ. Vui lòng nhấn lại sau ít phút.
+  모두 삭제했습니다. 서버에 이 사건의 링크·탄원서·답변이 남아 있지 않습니다.: Đã xóa tất cả. Trên máy chủ không còn liên kết, đơn thỉnh nguyện hay câu trả lời nào của vụ việc này.
+  링크를 길게 눌러 복사하세요: Nhấn giữ liên kết để sao chép
+  가족·지인에게 탄원서 부탁하기: Nhờ gia đình, người quen viết đơn thỉnh nguyện
+  홈: Trang chủ
+  사범심사 준비 도구: Công cụ chuẩn bị thẩm tra vi phạm xuất nhập cảnh (사범심사)
+  탄원서 요청: Yêu cầu đơn thỉnh nguyện
+  탄원인 유형을 고르면 작성자별 링크가 만들어집니다. 링크를 복사해 직접 보내 주세요. 작성자가 직접 쓰고 확인한 탄원서만 여기서 내려받을 수 있습니다.: Khi chọn loại người viết đơn thỉnh nguyện, liên kết riêng cho từng người viết sẽ được tạo. Hãy sao chép liên kết và tự gửi cho họ. Chỉ những đơn thỉnh nguyện do chính người viết viết và xác nhận mới tải về được ở đây.
+  '이미 채운 신청인 이름: {name}. 더 올릴 서류가 없으면 아래 ‘서류 없이 직접 입력하기’를 누르세요.': 'Tên người nộp đơn đã điền: {name}. Nếu không còn giấy tờ nào cần tải lên, hãy nhấn ‘Tự nhập, không dùng giấy tờ’ bên dưới.'
+  서류에서 읽은 값을 채웠습니다: Đã điền các giá trị đọc từ giấy tờ
+  (신청인 이름): ' (tên người nộp đơn)'
+  ' · 판결 요지는 아래 ‘판결 요지 한 줄’에서 넣을 수 있습니다(기본은 넣지 않음)': ' · Có thể đưa tóm tắt bản án vào ở mục ‘Một dòng tóm tắt bản án’ bên dưới (mặc định không đưa vào)'
+  국적·생년월일·번호는 이 화면 메모리에만 있습니다.: Quốc tịch, ngày sinh và các số giấy tờ chỉ nằm trong bộ nhớ của màn hình này.
+  1단계 서류 올리기: 'Bước 1: Tải giấy tờ lên'
+  — 등록증을 올리면 신청인 이름이 채워집니다: — Nếu tải thẻ đăng ký lên, tên người nộp đơn sẽ được điền sẵn
+  서류 올리기: Tải giấy tờ lên
+  탄원서는 처분이 나온 뒤 이용권을 결제하고 요청할 수 있습니다.: Có thể yêu cầu đơn thỉnh nguyện sau khi đã có kết quả xử lý và thanh toán gói sử dụng.
+  긴급 상담 안내: Hướng dẫn tư vấn khẩn cấp
+  탄원인에게는 아래에 적은: Người viết đơn thỉnh nguyện chỉ thấy
+  이름과 짧은 요약만: tên và bản tóm tắt ngắn
+  보입니다. 반성문이나 다른 탄원인의 답변은 보이지 않습니다. 링크와 작성 내용은: ghi dưới đây. Họ không thấy bản tường trình hối lỗi hay câu trả lời của những người viết đơn thỉnh nguyện khác. Liên kết và nội dung đã viết sẽ tự động bị xóa sau
+  14일: 14 ngày
+  뒤 자동으로 지워지며, 아래: và bạn có thể xóa ngay bất cứ lúc nào bằng nút bên dưới
+  '[지금 모두 삭제]': '[Xóa tất cả ngay]'
+  로 언제든 바로 지울 수 있습니다. 탄원서를 내려받았으면 서버 사본을 바로 지우세요.: . Nếu đã tải đơn thỉnh nguyện về, hãy xóa ngay bản sao trên máy chủ.
+  이 화면의 입력과 링크 관리 기록은 이 기기(브라우저)에만 저장되며 마지막 수정 후 {n}일이 지나면 자동으로 지워집니다.: Nội dung nhập và lịch sử quản lý liên kết trên màn hình này chỉ được lưu trên thiết bị này (trình duyệt) và sẽ tự động bị xóa sau {n} ngày kể từ lần sửa cuối cùng.
+  이 환경에서는 탄원 링크 기능이 꺼져 있습니다(검수용 미리보기에서만 동작).: Chức năng liên kết thỉnh nguyện đang tắt trong môi trường này (chỉ hoạt động ở bản xem trước để kiểm duyệt).
+  탄원인에게 보여 줄 정보: Thông tin hiển thị cho người viết đơn thỉnh nguyện
+  신청인 이름(탄원인이 알아볼 이름): Tên người nộp đơn (tên mà người viết đơn thỉnh nguyện nhận ra được)
+  탄원인이 알아볼 이름인지 확인해 주세요.: Vui lòng kiểm tra xem đây có phải là tên mà người viết đơn thỉnh nguyện nhận ra được không.
+  맞아요: Đúng vậy
+  짧은 요약(최소한만): Tóm tắt ngắn (chỉ điều tối thiểu)
+  사건 내용을 자세히 적지 마세요. 탄원인이 알아야 할 최소한만 적습니다.: Đừng ghi chi tiết nội dung vụ việc. Chỉ ghi điều tối thiểu mà người viết đơn thỉnh nguyện cần biết.
+  요약에 판결 요지 한 줄 넣기(선택 — 기본은 넣지 않음): Đưa một dòng tóm tắt bản án vào phần tóm tắt (không bắt buộc — mặc định không đưa vào)
+  '넣을 문장:': 'Câu sẽ đưa vào:'
+  — 탄원인에게 그대로 보입니다. 꼭 필요할 때만 넣으세요.: — Người viết đơn thỉnh nguyện sẽ thấy nguyên văn. Chỉ đưa vào khi thật sự cần.
+  반성문 화면에서 판결문을 불러와 죄명·주문을 확인하면 쓸 수 있습니다.: Có thể dùng sau khi mở bản án ở màn hình bản tường trình hối lỗi và kiểm tra tội danh, phần quyết định.
+  탄원서에 넣을 신청인 정보(이 화면에만 있음): Thông tin người nộp đơn đưa vào đơn thỉnh nguyện (chỉ có trên màn hình này)
+  '국적:': 'Quốc tịch:'
+  '생년월일:': 'Ngày sinh:'
+  '외국인등록번호:': 'Số đăng ký người nước ngoài:'
+  '여권번호:': 'Số hộ chiếu:'
+  화면에서 번호 뒷자리 가리기: Che phần đuôi các số trên màn hình
+  내려받는 문서에서도 번호 뒷자리 가리기: Che phần đuôi các số cả trong tài liệu tải về
+  불러온 정보 지우기: Xóa thông tin đã nhập từ giấy tờ
+  링크 만들기: Tạo liên kết
+  탄원인 유형: Loại người viết đơn thỉnh nguyện
+  필요서류에 적은 내용과 연결 — 이 탄원인에게 확인 부탁 한 줄 넣기: Liên kết với nội dung đã ghi ở phần giấy tờ cần chuẩn bị — thêm một dòng nhờ người viết đơn thỉnh nguyện này xác nhận
+  — 직접 보거나 기록으로 확인한 것만 적어 달라는 뜻입니다.: — nghĩa là nhờ họ chỉ ghi những gì họ đã trực tiếp thấy hoặc đã xác nhận qua hồ sơ.
+  '구분 이름(선택, 신청인만 봄 — 예: 어머니, 김 반장)': 'Tên phân biệt (không bắt buộc, chỉ người nộp đơn thấy — ví dụ: Mẹ, tổ trưởng Kim)'
+  남은 탄원서 이용권 {n}부 — 링크 1개에 1부를 씁니다. 작성 전 링크를 폐기하면 1부가 돌아옵니다.: Còn {n} bản gói sử dụng đơn thỉnh nguyện — mỗi liên kết dùng 1 bản. Nếu hủy liên kết trước khi được viết, 1 bản sẽ được hoàn lại.
+  형사절차가 끝난 뒤 탄원서 이용권을 결제하면 링크를 만들 수 있습니다.: Có thể tạo liên kết sau khi thủ tục hình sự kết thúc và đã thanh toán gói sử dụng đơn thỉnh nguyện.
+  탄원서 이용권이 없습니다. 위 ‘완성본 이용권’에서 탄원서 부수를 결제하면 링크를 만들 수 있습니다.: Bạn chưa có gói sử dụng đơn thỉnh nguyện. Có thể tạo liên kết sau khi thanh toán số bản đơn thỉnh nguyện ở mục ‘Gói sử dụng bản hoàn chỉnh’ phía trên.
+  만드는 중…: Đang tạo…
+  보낸 링크: Liên kết đã gửi
+  상태 새로고침: Làm mới trạng thái
+  ' (작성자가 다시 고치는 중 — 아래는 마지막으로 확인한 문안)': ' (người viết đang sửa lại — dưới đây là nội dung đã xác nhận lần cuối)'
+  이 기기에서 만든 링크가 아니어서 주소를 다시 보여 줄 수 없습니다.: Liên kết này không được tạo trên thiết bị này nên không thể hiển thị lại địa chỉ.
+  링크 복사: Sao chép liên kết
+  폐기(서버에서 삭제): Hủy (xóa khỏi máy chủ)
+  공유된 탄원서 보기: Xem đơn thỉnh nguyện được chia sẻ
+  형사절차가 끝난 뒤 완성본을 내려받을 수 있습니다(지금은 미리 준비 초안).: Có thể tải về bản hoàn chỉnh sau khi thủ tục hình sự kết thúc (hiện tại là bản nháp chuẩn bị trước).
+  완성본(Word·PDF)을 내려받으면 디지털 콘텐츠 특성상 이 탄원서 1부는 환불되지 않습니다.: Nếu tải về bản hoàn chỉnh (Word, PDF), do đặc thù của nội dung số nên 1 bản đơn thỉnh nguyện này sẽ không được hoàn tiền.
+  문안은 작성자가 확인한 그대로입니다. 고쳐야 하면 작성자에게 다시 확인을 부탁하세요.: Nội dung đúng như người viết đã xác nhận. Nếu cần sửa, hãy nhờ người viết xác nhận lại.
+  필요서류 확인·반성문 입력과 이 기기의 탄원 링크 관리 기록이 지워집니다(서버의 탄원서 사본은 [서버 사본 바로 지우기]·[지금 모두 삭제]로 따로 지웁니다).: Nội dung kiểm tra giấy tờ cần chuẩn bị, nội dung nhập cho bản tường trình hối lỗi và lịch sử quản lý liên kết thỉnh nguyện trên thiết bị này sẽ bị xóa (bản sao đơn thỉnh nguyện trên máy chủ được xóa riêng bằng [Xóa ngay bản sao trên máy chủ] hoặc [Xóa tất cả ngay]).
+  내려받기가 끝났습니다. 서버에 있는 사본은 더 필요 없으면 바로 지우세요.: Đã tải về xong. Nếu không còn cần bản sao trên máy chủ, hãy xóa ngay.
+  서버 사본을 지웠습니다. 내려받은 파일은 이 기기에만 있습니다.: Đã xóa bản sao trên máy chủ. Tệp đã tải về chỉ còn trên thiết bị này.
+  서버 사본 바로 지우기: Xóa ngay bản sao trên máy chủ
+  서버에 저장된 내용 지우기: Xóa nội dung lưu trên máy chủ
+  이 사건으로 만든 모든 링크, 탄원인이 작성·공유한 탄원서를 서버에서 바로 지웁니다. 지우지 않아도 14일 뒤 자동으로 지워집니다.: Xóa ngay khỏi máy chủ tất cả các liên kết đã tạo cho vụ việc này và các đơn thỉnh nguyện mà người viết đơn thỉnh nguyện đã viết và chia sẻ. Nếu không xóa, chúng cũng sẽ tự động bị xóa sau 14 ngày.
+  지금 모두 삭제: Xóa tất cả ngay
+  상황: Tình huống
+  처분서 확인: Kiểm tra quyết định xử lý
+  기본 정보: Thông tin cơ bản
+  사건 유형: Loại vụ việc
+  사건별 질문: Câu hỏi theo vụ việc
+  사실·조치: Sự thật và biện pháp
+  체류 사정: Hoàn cảnh lưu trú
+  결과: Kết quả
+  교육 서류: Giấy tờ về khóa học
+  서류에서 읽은 답입니다 — 맞는지 확인해 주세요.: Đây là câu trả lời đọc từ giấy tờ — vui lòng kiểm tra xem có đúng không.
+  사범심사 안내: Hướng dẫn về thẩm tra vi phạm
+  준비 도구: Công cụ chuẩn bị
+  사범심사 준비 도구 — 필요서류 확인: Công cụ chuẩn bị thẩm tra vi phạm xuất nhập cảnh (사범심사) — Kiểm tra giấy tờ cần chuẩn bị
+  내 상황을 고르면 준비할 서류를 정리해 드립니다. 이어서 본인 반성문과 가족·지인 탄원서도 만들 수 있습니다.: Khi bạn chọn tình huống của mình, công cụ sẽ sắp xếp danh sách giấy tờ cần chuẩn bị. Tiếp theo, bạn cũng có thể tạo bản tường trình hối lỗi của bản thân và đơn thỉnh nguyện của gia đình, người quen.
+  ① 필요서류 확인: ① Kiểm tra giấy tờ cần chuẩn bị
+  상황·사건 유형별 준비 서류: Giấy tờ cần chuẩn bị theo tình huống và loại vụ việc
+  ② 반성문 쓰기: ② Viết bản tường trình hối lỗi
+  입력한 사실로 한국어 문서 만들기: Tạo tài liệu tiếng Hàn từ các sự thật đã nhập
+  ③ 탄원서 요청: ③ Yêu cầu đơn thỉnh nguyện
+  작성자별 링크 보내기: Gửi liên kết riêng cho từng người viết
+  입력한 내용은 이 기기(브라우저)에만 저장되고 서버로 보내지 않습니다. 마지막 수정 후 {n}일이 지나면 자동으로 지워집니다. 올린 서류 파일·원문과 여권번호·외국인등록번호는 저장하지 않습니다.: Nội dung bạn nhập chỉ được lưu trên thiết bị này (trình duyệt) và không gửi lên máy chủ. Sau {n} ngày kể từ lần sửa cuối cùng, nội dung sẽ tự động bị xóa. Tệp giấy tờ đã tải lên, nguyên văn của chúng, số hộ chiếu và số đăng ký người nước ngoài không được lưu lại.
+  이 기기에 저장된 입력을 모두 지울까요?: Xóa toàn bộ nội dung nhập đã lưu trên thiết bị này?
+  이 기기에서 지우기: Xóa khỏi thiết bị này
+  진행 단계: Các bước
+  지금 어떤 상황인가요?: Hiện tại tình huống của bạn thế nào?
+  처분서에 적힌 내용부터 확인합니다: Trước hết, kiểm tra nội dung ghi trong quyết định xử lý
+  처분서를 받았다면 서류 준비보다: Nếu đã nhận quyết định xử lý, trước khi chuẩn bị giấy tờ, hãy kiểm tra
+  처분 이름과 기한: tên quyết định xử lý và thời hạn
+  을 먼저 확인하고 상담을 받으세요.: ' trước, rồi nhận tư vấn.'
+  아래 값은 처분서에 적힌 그대로 옮겨 적어 주세요(모르면 비워 두세요).: Hãy chép đúng nguyên văn các giá trị dưới đây như ghi trong quyết định xử lý (nếu không biết thì để trống).
+  통지·체류·형사절차 결과: Thông báo · lưu trú · kết quả thủ tục hình sự
+  사범심사는 경찰 조사·검사 처분·법원 판결 등 형사절차가 모두 끝난 뒤 진행됩니다. 형사절차 결과는 받은 처분·판결 서류를 보고 골라 주세요.: Thẩm tra vi phạm xuất nhập cảnh (사범심사) được tiến hành sau khi toàn bộ thủ tục hình sự như điều tra của cảnh sát, quyết định của công tố viên, bản án của tòa án đã kết thúc. Hãy chọn kết quả thủ tục hình sự dựa trên giấy tờ quyết định xử lý hoặc bản án mà bạn đã nhận.
+  어떤 일과 관련되어 있나요? (여러 개 선택): Việc này liên quan đến chuyện gì? (chọn nhiều)
+  아래 이름은 상황을 고르기 위한 분류이며 공식 죄명과 다를 수 있습니다.: Các tên dưới đây là phân loại để chọn tình huống, có thể khác với tội danh chính thức.
+  출입국·체류 위반 (함께 선택 가능): Vi phạm xuất nhập cảnh và lưu trú (có thể chọn cùng)
+  그 밖에: Khác
+  죄명을 모르겠어요: Tôi không biết tội danh
+  기타: Khác
+  기타 — 어떤 일인지 짧게: Khác — mô tả ngắn đó là việc gì
+  사건별 추가 질문: Câu hỏi bổ sung theo vụ việc
+  사건 유형을 고르지 않았습니다. 앞 단계에서 고르거나 '죄명을 모르겠어요'를 선택해 주세요.: Bạn chưa chọn loại vụ việc. Hãy chọn ở bước trước hoặc chọn ‘Tôi không biết tội danh’.
+  교육·명령 — 먼저 판결문·통지서를 확인하세요: Khóa học và lệnh — trước hết hãy kiểm tra bản án và thông báo
+  교육을 먼저 고르지 마세요. 판결문·처분통지서·면허 처분 통지서에 교육이나 명령이 적혀 있는지부터 확인하고, 적힌 근거대로 고릅니다. 예약만 한 것과 이수한 것은 다른 상태로 고릅니다.: Đừng chọn khóa học trước. Trước hết hãy kiểm tra xem trong bản án, thông báo quyết định xử lý hoặc thông báo xử lý giấy phép lái xe có ghi khóa học hay lệnh nào không, rồi chọn đúng theo căn cứ đã ghi. Chỉ mới đặt lịch và đã hoàn thành là hai trạng thái khác nhau, hãy chọn cho đúng.
+  판결문의 '주문', 공소청(옛 검찰청) 처분통지의 '조건', 면허 처분 통지서를 먼저 확인한 뒤 아래를 고르는 것이 정확합니다. 모르면 '모름'을 고르세요.: Sẽ chính xác hơn nếu bạn kiểm tra trước ‘phần quyết định’ (주문) trong bản án, ‘điều kiện’ trong thông báo quyết định xử lý của Viện Công tố (공소청, trước đây là Viện Kiểm sát) và thông báo xử lý giấy phép lái xe, rồi mới chọn mục dưới đây. Nếu không biết, hãy chọn ‘Không biết’.
+  앞에서 답한 질문 {n}개는 다시 묻지 않습니다.: '{n} câu hỏi đã trả lời ở trước sẽ không hỏi lại.'
+  앞 사건에서 같은 질문에 모두 답했습니다.: Bạn đã trả lời tất cả các câu hỏi giống nhau ở vụ việc trước.
+  사실관계와 이미 한 조치: Sự thật và các biện pháp đã thực hiện
+  이미 한 일과 앞으로 할 일을 나눠 적어 주세요. 하지 않은 일을 한 것처럼 적으면 오히려 불리할 수 있습니다.: Hãy ghi tách riêng những việc đã làm và những việc sẽ làm. Nếu ghi việc chưa làm như thể đã làm, có thể còn bất lợi hơn.
+  사회 기여 자료: Tài liệu về đóng góp cho xã hội
+  해당 시 보강: Bổ sung nếu có
+  실제로 한 활동만 적어 주세요. 사건 이후 시작했다면 그 사실 그대로 적힙니다. 금액은 문서에만 입력한 그대로 들어갑니다.: Chỉ ghi những hoạt động đã thực sự làm. Nếu bạn bắt đầu sau vụ việc, điều đó sẽ được ghi đúng như vậy. Số tiền chỉ được đưa vào tài liệu đúng như bạn đã nhập.
+  봉사·기부는 피해 회복을 대신하지 않습니다. 피해 회복(배상·합의 등)은 위 칸에 따로 적어 주세요.: Tình nguyện hay quyên góp không thay thế cho việc khắc phục thiệt hại. Việc khắc phục thiệt hại (bồi thường, hòa giải, v.v.) hãy ghi riêng ở ô phía trên.
+  한국에 계속 있어야 하는 구체적인 사정: Hoàn cảnh cụ thể khiến bạn cần tiếp tục ở lại Hàn Quốc
+  체류 경력과 생활 근거지: Quá trình lưu trú và nơi sinh sống
+  ? 한국에서 얼마나 오래 살았는지, 가족이 어디에 있는지, 본국에 돌아갈 생활 근거지가 있는지를 적습니다. 입력한 내용만 반성문 ‘체류 유지 요청’에 들어갑니다. 출입국 기록은 출입국에서 직접 확인하므로 따로 발급할 필요가 없습니다.
+  : Ghi bạn đã sống ở Hàn Quốc bao lâu, gia đình đang ở đâu, và ở nước nhà bạn có nơi sinh sống để quay về hay không. Chỉ nội dung bạn nhập mới được đưa vào phần ‘Đề nghị cho tiếp tục lưu trú’ trong bản tường trình hối lỗi. Hồ sơ xuất nhập cảnh do cơ quan xuất nhập cảnh tự kiểm tra nên bạn không cần xin cấp riêng.
+  '''자녀가 있다''에서 끝내지 말고, 누가 어떤 도움에 기대고 있는지, 출국하면 무엇이 바뀌는지 적어 주세요.': Đừng chỉ dừng ở câu ‘tôi có con’; hãy ghi ai đang dựa vào sự giúp đỡ nào của bạn, và nếu bạn xuất cảnh thì điều gì sẽ thay đổi.
+  서류에서 읽은 답 {n}개를 확인해 주세요(‘맞아요’를 누르거나 직접 고치면 됩니다).: Vui lòng kiểm tra {n} câu trả lời đọc từ giấy tờ (nhấn ‘Đúng vậy’ hoặc tự sửa).
+  이전: Trước
+  결과 보기: Xem kết quả
+  다음: Tiếp
+  자녀별로 적어 주세요: Hãy ghi riêng cho từng con
+  자녀마다 따로 — 한국에서 학교·어린이집에 다니는지 → 누구와 사는지 → 내가 맡는 돌봄 → 내가 출국하면 생기는 변화. 재학증명서·돌봄 자료가 자녀별로 나옵니다.: Ghi riêng cho từng con — con có đang đi học ở trường hoặc nhà trẻ tại Hàn Quốc không → con sống với ai → việc chăm sóc do bạn đảm nhận → thay đổi xảy ra nếu bạn xuất cảnh. Giấy chứng nhận đang đi học và tài liệu về chăm sóc sẽ hiện riêng cho từng con.
+  자녀 {n}: Con {n}
+  자녀 {n} 지우기: Xóa con {n}
+  자녀 추가: Thêm con
+  '교육·명령: {list}': 'Khóa học và lệnh: {list}'
+  '회사차: 배차 제외·열쇠 반환·직무 변경 확인서': 'Xe công ty: giấy xác nhận không phân công lái xe, đã trả chìa khóa, đã đổi công việc'
+  '본인 차: 이전등록·인도 완료 자료': 'Xe của bản thân: tài liệu chứng minh đã sang tên và đã bàn giao xe'
+  '본인 차: 매각 진행 중(이전등록 전)': 'Xe của bản thân: đang bán (chưa sang tên)'
+  운전 대신 쓰는 출퇴근 수단 기록: Ghi chép về phương tiện đi làm thay cho việc lái xe
+  '자녀 {name}: {info}': 'Con {name}: {info}'
+  내가 맡는 돌봄 {care}: 'Việc chăm sóc do bạn đảm nhận: {care}'
+  입력 필요: Cần nhập
+  한눈에 보기 — 사건 이후 달라진 것 + 출국하면 생기는 영향: Tổng quan — những gì đã thay đổi sau vụ việc + ảnh hưởng nếu phải xuất cảnh
+  출입국 담당자가 확인하는 것은 사건 이후 무엇이 실제로 달라졌는지, 그리고 출국하면 누구에게 어떤 영향이 생기는지입니다.: Điều mà cán bộ xuất nhập cảnh xem xét là sau vụ việc, điều gì đã thực sự thay đổi, và nếu bạn xuất cảnh thì ai sẽ chịu ảnh hưởng gì.
+  사건 이후 달라진 것: Những gì đã thay đổi sau vụ việc
+  아래 사건별 서류에서 실제로 한 조치를 확인하세요: Hãy kiểm tra các biện pháp đã thực sự thực hiện trong phần giấy tờ theo vụ việc bên dưới
+  출국하면 생기는 영향: Ảnh hưởng nếu phải xuất cảnh
+  체류 사정을 입력하지 않았습니다: Bạn chưa nhập hoàn cảnh lưu trú
+  보유(올림): Đã có (đã tải lên)
+  준비할 것: Cần chuẩn bị
+  입증할 사실: Sự thật cần chứng minh
+  발급·확보 방법: Cách xin cấp / cách có được
+  대체자료: Tài liệu thay thế
+  활용: Cách dùng
+  상태: Trạng thái
+  증빙 미확보: Chưa có giấy tờ chứng minh
+  올린 파일은 저장하지 않았으니 원본·사본을 따로 챙기세요: Tệp đã tải lên không được lưu lại, nên hãy tự giữ bản gốc và bản sao
+  상태 바꾸기: Đổi trạng thái
+  아래 목록과 문서는 ‘미리 준비 초안’입니다.: Danh sách và tài liệu dưới đây là ‘bản nháp chuẩn bị trước’.
+  준비할 서류: Giấy tờ cần chuẩn bị
+  올린 서류로: Dựa trên giấy tờ đã tải lên, đã đánh dấu
+  보유(올림) {n}개: '{n} mục ‘Đã có (đã tải lên)’'
+  를 체크했습니다.: .
+  나머지: Phần còn lại, bạn chỉ cần chuẩn bị
+  준비할 것 {n}개: '{n} mục ‘Cần chuẩn bị’'
+  만 준비하면 됩니다(원본은 따로 챙기세요).: ' (hãy giữ riêng bản gốc).'
+  관할 출입국이 요청한 서류를 우선 확인하세요.: Hãy ưu tiên kiểm tra các giấy tờ mà cơ quan xuất nhập cảnh có thẩm quyền đã yêu cầu.
+  아래 목록은 입력한 내용으로 정리한 준비 안내이며, 서류를 낸다고 결과가 정해지지는 않습니다.: Danh sách dưới đây là hướng dẫn chuẩn bị được sắp xếp từ nội dung bạn nhập; việc nộp giấy tờ không quyết định kết quả.
+  혐의(사실관계)를 다투는 중입니다 — 서류와 문서에는 확인된 사실만 적고, 인정하는 표현은 자동으로 넣지 않습니다. 교육·상담은 참석 사실만 표시합니다.: Bạn đang tranh chấp cáo buộc (sự thật) — trong giấy tờ và tài liệu chỉ ghi những sự thật đã được xác nhận, các câu thừa nhận sẽ không được tự động đưa vào. Khóa học và tư vấn chỉ ghi nhận việc tham gia.
+  교육·명령 카드: Thẻ khóa học và lệnh
+  프로그램명: Tên chương trình
+  '(입력: {name})': '(Đã nhập: {name})'
+  대상: Đối tượng
+  신청·확인처: Nơi đăng ký / xác nhận
+  '안내: {where}': 'Hướng dẫn: {where}'
+  확보할 증빙: Giấy tờ chứng minh cần có
+  이행 상태: Tình trạng thực hiện
+  참석 사실만 표시: Chỉ ghi nhận việc tham gia
+  미확보: Chưa có
+  '우선순위:': 'Thứ tự ưu tiên:'
+  아직 증빙이 없는 자료: Tài liệu chưa có giấy tờ chứng minh
+  아래는 지금 진행 중인 수사·재판에서 쓰는 서류입니다.: Dưới đây là các giấy tờ dùng cho cuộc điều tra hoặc phiên tòa đang diễn ra.
+  사범심사 제출 서류 목록이 아닙니다.: Đây không phải là danh sách giấy tờ nộp cho thẩm tra vi phạm.
+  같은 답을 문서에 연결: Liên kết cùng câu trả lời vào tài liệu
+  차량 이전등록·인도 완료: Đã sang tên và bàn giao xe
+  본인 반성문: Bản tường trình hối lỗi của bản thân
+  '''재발방지 조치''': ‘Biện pháp phòng ngừa tái phạm’
+  '{role} 탄원서': Đơn thỉnh nguyện của {role}
+  목록 내려받기: Tải danh sách về
+  다음 단계: Bước tiếp theo
+  반성문 쓰기: Viết bản tường trình hối lỗi
+  지금 입력한 사실을 가져와 확인·수정합니다: Lấy các sự thật vừa nhập để kiểm tra và chỉnh sửa
+  판결문으로 이어 쓰기(선택): Viết tiếp dựa trên bản án (không bắt buộc)
+  판결문·약식명령·처분결과 서류가 있으면 반성문 화면에서 불러와 칸 채우기를 도울 수 있습니다. 없어도 됩니다 — 파일은 서버로 보내지 않습니다: Nếu có bản án, lệnh xử lý rút gọn (약식명령) hoặc giấy tờ kết quả xử lý, bạn có thể mở chúng ở màn hình bản tường trình hối lỗi để giúp điền các ô. Không có cũng được — tệp không được gửi lên máy chủ
+  '{roles}에게 링크 보내기': Gửi liên kết cho {roles}
+  마지막 수정 후 {n}일이 지나 이 기기에 저장돼 있던 입력을 자동으로 지웠습니다.: Đã quá {n} ngày kể từ lần sửa cuối cùng nên nội dung nhập lưu trên thiết bị này đã tự động bị xóa.
+  이전에 쓰던 내용이 이 기기에 있습니다: Trên thiết bị này có nội dung bạn đã viết trước đó
+  '마지막 수정: {at}. 이어서 쓰거나, 이 기기에 저장된 내용을 지우고 새로 시작할 수 있습니다. 마지막 수정 후 {n}일이 지나면 자동으로 지워집니다.': 'Lần sửa cuối: {at}. Bạn có thể viết tiếp, hoặc xóa nội dung đã lưu trên thiết bị này và bắt đầu lại. Sau {n} ngày kể từ lần sửa cuối cùng, nội dung sẽ tự động bị xóa.'
+  ? 새로 시작하면 이 기기에 있던 탄원 링크 관리 기록도 지워져 이 기기에서 링크 목록을 다시 볼 수 없습니다. 서버에 있는 링크·탄원서는 14일 뒤 자동으로 지워집니다. 지금 바로 지우려면 [이어서 쓰기]를 누른 뒤 탄원서 요청 화면에서 [지금 모두 삭제]를 눌러 주세요.
+  : Nếu bắt đầu lại, lịch sử quản lý liên kết thỉnh nguyện trên thiết bị này cũng bị xóa và bạn sẽ không xem lại được danh sách liên kết trên thiết bị này. Liên kết và đơn thỉnh nguyện trên máy chủ sẽ tự động bị xóa sau 14 ngày. Nếu muốn xóa ngay, hãy nhấn [Viết tiếp], rồi nhấn [Xóa tất cả ngay] ở màn hình yêu cầu đơn thỉnh nguyện.
+  이전에 쓰던 내용 이어서 쓰기: Viết tiếp nội dung đã viết trước đó
+  새로 시작(이 기기 저장분 지움): Bắt đầu lại (xóa nội dung lưu trên thiết bị này)
+  1) 내가 인정하거나 직접 확인한 사실: 1) Sự thật mà tôi thừa nhận hoặc đã trực tiếp xác nhận
+  한두 줄이면 됩니다. 직접 확인한 것만.: Một hai dòng là đủ. Chỉ ghi những gì đã trực tiếp xác nhận.
+  '예: 2026-10-03 밤 회식 뒤 제 차를 운전, 단속에 걸림': 'Ví dụ: Tối 2026-10-03, sau bữa liên hoan tôi đã lái xe của mình và bị kiểm tra bắt giữ'
+  2) 이 일로 생긴 피해나 위험을 어떻게 생각하나요: 2) Bạn nghĩ thế nào về thiệt hại hoặc nguy hiểm mà việc này gây ra
+  한두 줄이면 됩니다.: Một hai dòng là đủ.
+  '예: 사고가 났다면 다른 사람이 크게 다칠 수 있었음': 'Ví dụ: Nếu xảy ra tai nạn, người khác có thể đã bị thương nặng'
+  3) 피해를 회복하거나 바로잡기 위해 언제 무엇을 했나요: 3) Bạn đã làm gì và khi nào để khắc phục thiệt hại hoặc sửa sai
+  이미 한 일만, 한두 줄.: Chỉ những việc đã làm, một hai dòng.
+  '예: 11-20 피해 금액 반환': 'Ví dụ: Ngày 11-20 đã trả lại số tiền thiệt hại'
+  4) 다시 일어나지 않도록 실제로 바꾼 것: 4) Những gì đã thực sự thay đổi để việc này không xảy ra nữa
+  '예: 통근버스로 출퇴근, 차 열쇠는 아내가 보관': 'Ví dụ: Đi làm bằng xe buýt đưa đón của công ty, chìa khóa xe do vợ giữ'
+  5) 앞으로 할 조치와 기한: 5) Biện pháp sẽ thực hiện và thời hạn
+  '예: 12월 안에 교통안전교육 받을 예정': 'Ví dụ: Dự định tham gia khóa giáo dục an toàn giao thông trong tháng 12'
+  6) 한국에서 가족 돌봄·치료·직장·학업 등 구체적인 사정: 6) Hoàn cảnh cụ thể tại Hàn Quốc như chăm sóc gia đình, điều trị, công việc, học tập
+  '예: 초등학생 딸 둘 양육, 아내 혼자 돌보기 어려움': 'Ví dụ: Đang nuôi hai con gái học tiểu học, vợ khó chăm sóc một mình'
+  AI 작성본은 형사절차가 끝난 뒤 반성문 이용권을 결제하면 만들어집니다. 지금은 기본 서식 미리 준비 초안만 볼 수 있습니다.: Bản do AI viết sẽ được tạo khi bạn thanh toán gói sử dụng bản tường trình hối lỗi sau khi thủ tục hình sự kết thúc. Hiện tại chỉ xem được bản nháp chuẩn bị trước theo mẫu cơ bản.
+  AI 작성본은 반성문 이용권 결제 후 자동으로 만들어집니다. 지금은 기본 서식 초안만 볼 수 있습니다(위 ‘완성본 이용권’).: Bản do AI viết sẽ tự động được tạo sau khi thanh toán gói sử dụng bản tường trình hối lỗi. Hiện tại chỉ xem được bản nháp theo mẫu cơ bản (xem ‘Gói sử dụng bản hoàn chỉnh’ ở trên).
+  본인 반성문 쓰기: Viết bản tường trình hối lỗi của bản thân
+  외국인등록증 뒷면: Mặt sau thẻ đăng ký người nước ngoài
+  판결문: Bản án
+  서류에서 읽은 값 {n}곳을 채웠습니다. 노란 표시가 붙은 칸을 확인해 주세요.: Đã điền {n} chỗ bằng giá trị đọc từ giấy tờ. Vui lòng kiểm tra các ô có đánh dấu màu vàng.
+  맞는지 확인해 주세요.: Vui lòng kiểm tra xem có đúng không.
+  반성문: Bản tường trình hối lỗi
+  필요서류 확인에서 입력한 사실을 가져와 확인·수정한 뒤 한국어 반성문을 만듭니다. 입력하지 않은 사실은 문서에 들어가지 않습니다.: Lấy các sự thật đã nhập ở phần kiểm tra giấy tờ cần chuẩn bị, kiểm tra và chỉnh sửa, rồi tạo bản tường trình hối lỗi bằng tiếng Hàn. Những sự thật bạn không nhập sẽ không được đưa vào tài liệu.
+  필요서류 확인에서 올린 서류로 이미 채운 값이 있습니다: Đã có các giá trị được điền từ giấy tờ tải lên ở phần kiểm tra giấy tờ cần chuẩn bị
+  ' — 제출처: {v}': ' — Nơi nộp: {v}'
+  ' · 이름: {v}': ' · Tên: {v}'
+  더 올릴 서류가 없으면 아래 ‘서류 없이 직접 입력하기’를 누르세요.: Nếu không còn giấy tờ nào cần tải lên, hãy nhấn ‘Tự nhập, không dùng giấy tờ’ bên dưới.
+  — 등록증·판결문 등을 올리면 아래 칸이 채워집니다: — Nếu tải lên thẻ đăng ký, bản án, v.v., các ô bên dưới sẽ được điền sẵn
+  2단계 — 서류에서 읽어 채운 칸 {n}곳을 확인해 주세요(‘맞아요’ 또는 직접 고치기). 확인 전에는 완성본을 내려받을 수 없습니다.: Bước 2 — Vui lòng kiểm tra {n} ô đã được điền từ giấy tờ (nhấn ‘Đúng vậy’ hoặc tự sửa). Trước khi kiểm tra, bạn không thể tải về bản hoàn chỉnh.
+  관할 출입국이 요청한 서류를 우선 확인하세요. 반성문은 사정을 설명하는 서류이며 결과를 정하지 않습니다.: Hãy ưu tiên kiểm tra các giấy tờ mà cơ quan xuất nhập cảnh có thẩm quyền đã yêu cầu. Bản tường trình hối lỗi là giấy tờ giải thích hoàn cảnh, không quyết định kết quả.
+  입력은 이 기기(브라우저)에만 저장되며 마지막 수정 후 {n}일이 지나면 자동으로 지워집니다.: Nội dung nhập chỉ được lưu trên thiết bị này (trình duyệt) và sẽ tự động bị xóa sau {n} ngày kể từ lần sửa cuối cùng.
+  처분서 원본으로 처분 이름·기한을 확인했고, 상담 안내를 보았습니다.: Tôi đã kiểm tra tên quyết định xử lý và thời hạn trên bản gốc quyết định xử lý, và đã xem hướng dẫn tư vấn.
+  처분서 기한 확인을 먼저 해 주세요. 확인하면 반성문 작성 화면이 열립니다.: Vui lòng kiểm tra thời hạn trong quyết định xử lý trước. Sau khi kiểm tra, màn hình viết bản tường trình hối lỗi sẽ mở ra.
+  문서는 ‘미리 준비 초안’으로만 만들 수 있습니다.: Tài liệu chỉ có thể được tạo dưới dạng ‘bản nháp chuẩn bị trước’.
+  가져온 내용 확인: Kiểm tra nội dung đã lấy về
+  필요서류 확인에서 입력한 내용이 없습니다.: Không có nội dung nào được nhập ở phần kiểm tra giấy tờ cần chuẩn bị.
+  을 먼저 하면 칸이 자동으로 채워집니다.: ' — nếu làm bước này trước, các ô sẽ được tự động điền.'
+  '사건 유형:': 'Loại vụ việc:'
+  '형사절차 결과:': 'Kết quả thủ tục hình sự:'
+  '사실관계:': 'Sự thật:'
+  '확인된 조치:': 'Biện pháp đã xác nhận:'
+  '예정:': 'Dự định:'
+  조치 문장은 필요서류 확인에서 고른 상태(완료·진행 중·예정)대로만 들어갑니다. 바꾸려면: Các câu về biện pháp chỉ được đưa vào đúng theo trạng thái bạn đã chọn ở phần kiểm tra giấy tờ cần chuẩn bị (đã hoàn thành, đang thực hiện, dự định). Muốn thay đổi, hãy sửa ở mục
+  에서 고쳐 주세요.: .
+  반영한 판결·처분 정보: Thông tin bản án / quyết định xử lý đã đưa vào
+  사건번호: Số vụ án
+  법원·기관: Tòa án / cơ quan
+  선고(결정·처분)일: Ngày tuyên án (ngày quyết định / ngày xử lý)
+  죄명: Tội danh
+  주문: Phần quyết định (주문)
+  확정 여부: Đã có hiệu lực hay chưa
+  필요서류 확인의 형사절차 결과를 아직 고르지 않았거나 ‘진행 중’으로 골랐습니다. 판결·처분이 나왔다면: Bạn chưa chọn kết quả thủ tục hình sự ở phần kiểm tra giấy tờ cần chuẩn bị, hoặc đã chọn ‘Đang tiến hành’. Nếu đã có bản án hoặc quyết định xử lý, hãy sửa mục
+  형사절차 결과: Kết quả thủ tục hình sự
+  를 고쳐 주세요. 판결 사실은 ‘판결에서 인정된 사실’로만 따로 적히고, 본인이 인정한 문장으로 바뀌지 않습니다.: . Sự thật trong bản án chỉ được ghi riêng là ‘Sự thật được bản án công nhận’, không bị đổi thành câu do bạn tự thừa nhận.
+  판결 정보 빼기: Bỏ thông tin bản án
+  형사절차가 아직 진행 중입니다 — 작성 방식 고르기: Thủ tục hình sự vẫn đang tiến hành — hãy chọn cách viết
+  수사·재판 중에는 혐의를 인정하는 문장을 자동으로 넣지 않고, 문서는 ‘미리 준비 초안’으로만 만듭니다. 작성 방식을 골라 주세요.: Trong thời gian điều tra hoặc xét xử, các câu thừa nhận cáo buộc sẽ không được tự động đưa vào, và tài liệu chỉ được tạo dưới dạng ‘bản nháp chuẩn bị trước’. Vui lòng chọn cách viết.
+  본인이 확인한 사실만 작성: Chỉ viết những sự thật do bản thân đã xác nhận
+  사실관계 정리 후 검토(초안만): Sắp xếp sự thật rồi xem xét (chỉ bản nháp)
+  제출처와 본인 정보: Nơi nộp và thông tin cá nhân
+  '제출처(예: ○○출입국·외국인사무소장)': 'Nơi nộp (ví dụ: Trưởng Văn phòng Xuất nhập cảnh ○○ (○○출입국·외국인사무소장))'
+  비우면 '관할 출입국·외국인관서장'으로 적힙니다. 위에서 관서를 고르면 자동으로 채워집니다.: Nếu để trống, sẽ ghi là ‘Thủ trưởng cơ quan xuất nhập cảnh có thẩm quyền’. Nếu chọn cơ quan ở trên, ô này sẽ được điền tự động.
+  이름: Tên
+  연락처(선택): Số liên lạc (không bắt buộc)
+  신분증에서 불러온 값(이 화면에만 있음): Giá trị lấy từ giấy tờ tùy thân (chỉ có trên màn hình này)
+  '성별:': 'Giới tính:'
+  '체류기간:': 'Thời hạn lưu trú:'
+  화면 미리보기에서 번호 뒷자리 가리기: Che phần đuôi các số trong phần xem trước trên màn hình
+  내려받는 문서에서도 번호 뒷자리 가리기(출력 뒤 직접 적기): Che phần đuôi các số cả trong tài liệu tải về (tự ghi tay sau khi in)
+  번호는 저장하지 않으므로 새로고침하거나 화면을 닫으면 사라집니다. 번호는 필수가 아닙니다.: Các số không được lưu lại nên sẽ biến mất khi tải lại trang hoặc đóng màn hình. Các số không bắt buộc.
+  불러온 번호 지우기: Xóa các số đã lấy về
+  외국인등록번호는 넣지 않아도 됩니다. 비워 두면 출력한 뒤 직접 적는 칸으로 나옵니다(1단계에서 등록증을 올리면 이 화면에서만 쓰고 저장하지 않습니다).: Không cần điền số đăng ký người nước ngoài. Nếu để trống, tài liệu sẽ có ô để bạn tự ghi tay sau khi in (nếu tải thẻ đăng ký lên ở bước 1, số chỉ được dùng trên màn hình này và không được lưu lại).
+  반성문 질문: Câu hỏi cho bản tường trình hối lỗi
+  입력한 언어: Ngôn ngữ đã nhập
+  한국어: Tiếng Hàn
+  그 밖의 언어(한국어 문장은 직접 옮겨야 함): Ngôn ngữ khác (câu tiếng Hàn phải tự chuyển ngữ)
+  제출 문서는 한국어로 만들어집니다. 기본 서식에서는 한국어가 아닌 문장이 〔번역 필요〕로 표시되고, 미리보기의 ‘AI 작성본’은 한국어 문장으로 옮겨 씁니다(뜻이 같은지 꼭 확인).: Tài liệu nộp được tạo bằng tiếng Hàn. Trong mẫu cơ bản, các câu không phải tiếng Hàn được đánh dấu 〔Cần dịch〕; còn ‘Bản do AI viết’ trong phần xem trước sẽ chuyển các câu đó sang tiếng Hàn (nhất định phải kiểm tra xem nghĩa có giống nhau không).
+  판결에서 인정된 사실(요약): Sự thật được bản án công nhận (tóm tắt)
+  판결(처분)서가 인정한 사실입니다. 문서에는 ‘판결(처분)서에서 인정된 사실’로 따로 적히고, 아래 1)의 ‘내가 인정하거나 직접 확인한 사실’과 구분됩니다. AI 문장 다듬기에는 보내지 않습니다.: Đây là các sự thật mà bản án (quyết định xử lý) đã công nhận. Trong tài liệu, chúng được ghi riêng là ‘Sự thật được bản án (quyết định xử lý) công nhận’, tách biệt với mục 1) ‘Sự thật mà tôi thừa nhận hoặc đã trực tiếp xác nhận’ bên dưới. Phần này không được gửi đi để AI chỉnh câu.
+  작성일(비우면 오늘 날짜): Ngày viết (nếu để trống sẽ là ngày hôm nay)
+  '예: 2026년 12월 1일': 'Ví dụ: ngày 1 tháng 12 năm 2026'
+  한국어가 아닌 문장이 있습니다({list}). 기본 서식에는 〔번역 필요〕로 표시됩니다. 미리보기의 ‘AI 작성본’이 한국어 문장으로 옮겨 쓰며, 직접 옮겨도 됩니다.: Có câu không phải tiếng Hàn ({list}). Trong mẫu cơ bản, chúng được đánh dấu 〔Cần dịch〕. ‘Bản do AI viết’ trong phần xem trước sẽ chuyển chúng sang tiếng Hàn; bạn cũng có thể tự chuyển ngữ.
+  미리보기: Xem trước
+  (초안): (bản nháp)
+  (최종본): (bản cuối cùng)
+  고치기 끝: Sửa xong
+  문장 직접 고치기: Tự sửa câu
+  고친 문장 되돌리기: Khôi phục câu đã sửa
+  문단 {i}: Đoạn {i}
+  서류에서 읽어 채운 칸 {n}곳을 위에서 확인하면 완성본을 내려받을 수 있습니다.: Sau khi bạn kiểm tra ở trên {n} ô đã được điền từ giấy tờ, bạn có thể tải về bản hoàn chỉnh.
+  내용을 직접 읽고 사실과 같음을 확인했습니다(최종본으로 내려받기): Tôi đã tự đọc nội dung và xác nhận đúng với sự thật (tải về dưới dạng bản cuối cùng)
+  ' — ''사실관계 정리 후 검토''는 초안만 가능합니다': ' — Cách viết ‘Sắp xếp sự thật rồi xem xét’ chỉ tạo được bản nháp'
+  완성본(Word·PDF)을 내려받으면 디지털 콘텐츠 특성상 반성문 이용권은 환불되지 않습니다.: Nếu tải về bản hoàn chỉnh (Word, PDF), do đặc thù của nội dung số nên gói sử dụng bản tường trình hối lỗi sẽ không được hoàn tiền.
+  서명은 출력한 뒤 본인이 직접 합니다. 이 도구는 출입국에 자동으로 제출하지 않습니다.: Bạn tự ký tên sau khi in. Công cụ này không tự động nộp cho cơ quan xuất nhập cảnh.
+  필요서류 확인·반성문·탄원 요청 기록이 함께 지워집니다.: Nội dung kiểm tra giấy tờ cần chuẩn bị, bản tường trình hối lỗi và lịch sử yêu cầu đơn thỉnh nguyện sẽ cùng bị xóa.
+  이용권을 확인하지 못했습니다. 잠시 뒤 다시 눌러 주세요.: Không kiểm tra được gói sử dụng. Vui lòng nhấn lại sau ít phút.
+  형사절차가 끝난 뒤 완성본을 받을 수 있습니다: Có thể nhận bản hoàn chỉnh sau khi thủ tục hình sự kết thúc
+  완성본(Word·PDF) 받기: Nhận bản hoàn chỉnh (Word, PDF)
+  지금은 위 미리보기(미리 준비 초안)만 볼 수 있습니다. 처분·판결이 나오면 필요서류 확인에서 형사절차 결과를 고친 뒤 이용권을 결제하세요.: Hiện tại chỉ xem được phần xem trước ở trên (bản nháp chuẩn bị trước). Khi đã có quyết định xử lý hoặc bản án, hãy sửa kết quả thủ tục hình sự ở phần kiểm tra giấy tờ cần chuẩn bị rồi thanh toán gói sử dụng.
+  지금 보이는 것은 ‘초안 — 결제 후 완성본’ 미리보기입니다. 반성문 이용권을 결제하면 AI 작성본과 초안 표시 없는 완성본을 내려받을 수 있습니다.: Những gì bạn đang thấy là bản xem trước ‘Bản nháp — bản hoàn chỉnh sau khi thanh toán’. Khi thanh toán gói sử dụng bản tường trình hối lỗi, bạn có thể tải về bản do AI viết và bản hoàn chỉnh không có dấu bản nháp.
+  완성본 받기 — 이용권 결제: Nhận bản hoàn chỉnh — thanh toán gói sử dụng
+  '다음: 탄원서 요청': 'Tiếp theo: Yêu cầu đơn thỉnh nguyện'
+  서버에 임시 저장한 답변이 있으면 그 내용은 그대로 남습니다(지우려면 아래 [내 답변 지금 삭제]).: Nếu có câu trả lời đã lưu tạm trên máy chủ, nội dung đó vẫn được giữ nguyên (muốn xóa, hãy dùng [Xóa ngay câu trả lời của tôi] bên dưới).
+  링크가 올바르지 않습니다. 받은 링크 전체를 그대로 열어 주세요.: Liên kết không đúng. Vui lòng mở nguyên vẹn toàn bộ liên kết đã nhận.
+  이 링크는 만료되었거나 폐기되었습니다. 요청한 분에게 새 링크를 받아 주세요.: Liên kết này đã hết hạn hoặc đã bị hủy. Vui lòng xin liên kết mới từ người đã nhờ bạn.
+  지금은 열 수 없습니다. 잠시 뒤 다시 시도해 주세요.: Hiện không mở được. Vui lòng thử lại sau ít phút.
+  탄원서 작성: Viết đơn thỉnh nguyện
+  탄원서 작성 — {role}: Viết đơn thỉnh nguyện — {role}
+  이름과 생년월일을 적고 확인란에 표시해 주세요.: Vui lòng ghi họ tên, ngày sinh và đánh dấu vào ô xác nhận.
+  신청인에게 보냈습니다. 내용을 바꾸면 다시 확인·공유해야 신청인에게 반영됩니다.: Đã gửi cho người nộp đơn. Nếu thay đổi nội dung, bạn phải xác nhận và chia sẻ lại thì người nộp đơn mới nhận được nội dung mới.
+  임시 저장했습니다. 신청인에게는 다시 확인·공유하기 전까지 이전 문안이 보입니다.: Đã lưu tạm. Cho đến khi bạn xác nhận và chia sẻ lại, người nộp đơn vẫn thấy nội dung trước đó.
+  임시 저장했습니다.: Đã lưu tạm.
+  저장하지 못했습니다. 작성 내용은 이 기기에 남아 있으니 잠시 뒤 다시 눌러 주세요.: Không lưu được. Nội dung đang viết vẫn còn trên thiết bị này, vui lòng nhấn lại sau ít phút.
+  내 답변을 지금 삭제할까요? 서버에 임시 저장·공유된 내 탄원서와 이 기기에 남은 작성 내용이 바로 지워집니다.: Xóa ngay câu trả lời của bạn? Đơn thỉnh nguyện của bạn đã lưu tạm hoặc đã chia sẻ trên máy chủ và nội dung còn lại trên thiết bị này sẽ bị xóa ngay.
+  내 답변을 삭제했습니다. 서버와 이 기기에 내 작성 내용이 남아 있지 않습니다.: Đã xóa câu trả lời của bạn. Trên máy chủ và thiết bị này không còn nội dung nào bạn đã viết.
+  님이 탄원서를 부탁했습니다.: ' đã nhờ bạn viết đơn thỉnh nguyện.'
+  작성 중인 답변은 이 기기(브라우저)에도 저장되며 마지막 수정 후 {n}일이 지나면 이 기기에서 자동으로 지워집니다.: Câu trả lời đang viết cũng được lưu trên thiết bị này (trình duyệt) và sẽ tự động bị xóa khỏi thiết bị này sau {n} ngày kể từ lần sửa cuối cùng.
+  직접 보거나 기록으로 확인한 사실과 전해 들은 사실을 나눠 적어 주세요. 이 화면에서는 신청인의 반성문이나 다른 사람의 답변을 볼 수 없습니다. 서명은 출력 뒤 직접 합니다.: Hãy ghi tách riêng những sự thật bạn trực tiếp thấy hoặc xác nhận qua hồ sơ với những điều bạn chỉ nghe kể lại. Trên màn hình này bạn không xem được bản tường trình hối lỗi của người nộp đơn hay câu trả lời của người khác. Bạn tự ký tên sau khi in.
+  작성자 정보: Thông tin người viết
+  나는 신청인의: Quan hệ của tôi với người nộp đơn
+  요청받은 유형이 맞지 않으면 바꿀 수 있습니다. 바꾸면 아래 질문도 바뀝니다.: Nếu loại được yêu cầu không đúng, bạn có thể đổi. Khi đổi, các câu hỏi bên dưới cũng thay đổi.
+  성명: Họ tên
+  이름·생년월일·연락처는 AI 문장 작성에 보내지 않습니다. 신분증 번호는 적지 않습니다.: Họ tên, ngày sinh và số liên lạc không được gửi đi để AI viết câu. Không ghi số giấy tờ tùy thân.
+  질문: Câu hỏi
+  임시 저장: Lưu tạm
+  직접 읽고 사실과 같음을 확인했습니다. 이 문안을 신청인에게 보냅니다.: Tôi đã tự đọc và xác nhận đúng với sự thật. Tôi gửi nội dung này cho người nộp đơn.
+  신청인에게 보내기: Gửi cho người nộp đơn
+  신청인에게 보냄 — 출력·서명은 신청인이 문서를 받아 안내합니다.: Đã gửi cho người nộp đơn — việc in và ký tên sẽ được người nộp đơn hướng dẫn sau khi nhận tài liệu.
+  보낸 뒤 이 기기에 남은 작성 내용이 필요 없으면 지워도 됩니다.: Sau khi gửi, nếu không còn cần nội dung đang lưu trên thiết bị này, bạn có thể xóa.
+  이 기기에 남은 내 작성 내용을 지웠습니다(신청인에게 보낸 문안은 그대로).: Đã xóa nội dung bạn viết còn trên thiết bị này (nội dung đã gửi cho người nộp đơn vẫn giữ nguyên).
+  내 답변 지우기: Xóa câu trả lời của tôi
+  서버에 임시 저장·공유한 내 탄원서는 14일 뒤 자동으로 지워집니다. 지금 바로 지울 수도 있습니다(신청인에게 공유한 문안도 함께 지워집니다).: Đơn thỉnh nguyện của bạn đã lưu tạm hoặc đã chia sẻ trên máy chủ sẽ tự động bị xóa sau 14 ngày. Bạn cũng có thể xóa ngay bây giờ (nội dung đã chia sẻ cho người nộp đơn cũng bị xóa theo).
+  내 답변 지금 삭제: Xóa ngay câu trả lời của tôi
+  사실 하나씩 적고, 어떻게 알게 되었는지 골라 주세요.: Hãy ghi từng sự thật một và chọn bạn biết điều đó bằng cách nào.
+  어떻게 알았나요: Bạn biết bằng cách nào
+  빼기: Bỏ
+  사실 추가: Thêm sự thật
+  ' (필수)': ' (bắt buộc)'
+  한국어가 아닌 글은 기본 서식에 〔번역 필요〕로 표시됩니다. 미리보기의 ‘AI 작성본’은 한국어로 옮겨 씁니다.: Văn bản không phải tiếng Hàn sẽ được đánh dấu 〔Cần dịch〕 trong mẫu cơ bản. ‘Bản do AI viết’ trong phần xem trước sẽ chuyển sang tiếng Hàn.
+  준비 필요: Cần chuẩn bị
+  처분서를 받으셨다면 기한부터 확인하세요: Nếu đã nhận quyết định xử lý, hãy kiểm tra thời hạn trước tiên
+  '처분 이름:': 'Tên quyết định xử lý:'
+  입력 안 함: Chưa nhập
+  '받은 날:': 'Ngày nhận:'
+  '처분서에 적힌 기한:': 'Thời hạn ghi trong quyết định xử lý:'
+  위 값은 직접 입력한 내용입니다. 실제 기한·처분 내용은 처분서 원본으로 꼭 다시 확인하세요. 기한이 지나면 할 수 있는 일이 줄어들 수 있습니다.: Các giá trị trên là nội dung bạn tự nhập. Nhất định phải kiểm tra lại thời hạn và nội dung xử lý thực tế trên bản gốc quyết định xử lý. Nếu quá thời hạn, những việc bạn có thể làm có thể bị thu hẹp.
+  【초안】 제출 전 내용을 확인하세요.: 【Bản nháp】 Hãy kiểm tra nội dung trước khi nộp.
+  '확인 필요:': 'Cần kiểm tra:'
+  글꼴을 받지 못해 글꼴 없이 만들었습니다(한글은 컴퓨터 기본 글꼴로 보입니다).: Không tải được phông chữ nên tài liệu được tạo không kèm phông chữ (chữ Hàn sẽ hiển thị bằng phông chữ mặc định của máy tính).
+  Word 파일을 만들지 못했습니다. 작성 내용은 그대로 남아 있으니 다시 눌러 주세요.: Không tạo được tệp Word. Nội dung đã viết vẫn còn nguyên, vui lòng nhấn lại.
+  PDF 를 만들지 못했습니다. 작성 내용은 그대로 남아 있으니 다시 누르거나 Word 로 내려받아 주세요.: Không tạo được tệp PDF. Nội dung đã viết vẫn còn nguyên, vui lòng nhấn lại hoặc tải về dạng Word.
+  Word 내려받기: Tải về Word
+  PDF 내려받기: Tải về PDF
+  이 기기에 저장된 입력을 지울까요?: Xóa nội dung nhập đã lưu trên thiết bị này?
+  내려받은 파일은 그대로 남습니다. 다른 사람과 함께 쓰는 기기라면 지우는 것이 안전합니다.: Các tệp đã tải về vẫn được giữ nguyên. Nếu đây là thiết bị dùng chung với người khác, xóa đi sẽ an toàn hơn.
+  나중에: Để sau
+  이 기기에 저장된 입력을 지웠습니다. 지금 화면의 내용은 새로고침하거나 닫으면 사라지며, 이 화면에서 더 고쳐도 기기에 저장하지 않습니다.: Đã xóa nội dung nhập lưu trên thiết bị này. Nội dung trên màn hình hiện tại sẽ biến mất khi tải lại trang hoặc đóng lại, và dù bạn sửa thêm trên màn hình này thì cũng không được lưu vào thiết bị.
+  오늘 AI 문장 작성 한도를 넘었습니다.: Hôm nay đã vượt hạn mức viết câu bằng AI.
+  AI 작성본은 이용권 결제 후 쓸 수 있습니다.: Bản do AI viết chỉ dùng được sau khi thanh toán gói sử dụng.
+  지금은 AI 문장 작성을 쓸 수 없습니다.: Hiện không thể dùng chức năng viết câu bằng AI.
+  문장 정리를 하지 못했습니다(시험용 실패).: Không sắp xếp được câu (lỗi thử nghiệm).
+  '{err} 입력한 내용으로 기본 서식을 채웠습니다. 작성한 내용은 그대로 남아 있습니다.': '{err} Đã điền mẫu cơ bản bằng nội dung bạn nhập. Nội dung đã viết vẫn còn nguyên.'
+  문장 정리를 하지 못했습니다.: Không sắp xếp được câu.
+  사범심사 준비 서류 목록: Danh sách giấy tờ chuẩn bị cho thẩm tra vi phạm xuất nhập cảnh (사범심사)
+  관할 출입국이 요청한 서류를 우선 확인하세요. 이 목록은 입력한 내용으로 만든 준비 안내이며 결과를 약속하지 않습니다.: Hãy ưu tiên kiểm tra các giấy tờ mà cơ quan xuất nhập cảnh có thẩm quyền đã yêu cầu. Danh sách này là hướng dẫn chuẩn bị được tạo từ nội dung bạn nhập và không hứa hẹn về kết quả.
+  선택한 사건 유형: Loại vụ việc đã chọn
+  (공식 죄명이 아닐 수 있음): (có thể không phải tội danh chính thức)
+  혐의(사실관계)를 다투는 중 — 서류와 문서에는 확인된 사실만 적고, 인정하는 표현은 넣지 않습니다.: Đang tranh chấp cáo buộc (sự thật) — trong giấy tờ và tài liệu chỉ ghi những sự thật đã được xác nhận, không đưa vào các câu thừa nhận.
+  '입증할 사실: {x}': 'Sự thật cần chứng minh: {x}'
+  '발급·확보 방법: {x}': 'Cách xin cấp / cách có được: {x}'
+  '대체자료: {x}': 'Tài liệu thay thế: {x}'
+  '활용: {x}': 'Cách dùng: {x}'
+  '프로그램: {x}': 'Chương trình: {x}'
+  '대상: {x}': 'Đối tượng: {x}'
+  '신청·확인처: {x}': 'Nơi đăng ký / xác nhận: {x}'
+  '안내: {x}': 'Hướng dẫn: {x}'
+  '확보할 증빙: {x}': 'Giấy tờ chứng minh cần có: {x}'
+  '이행 상태: {x}': 'Tình trạng thực hiện: {x}'
+  혐의를 다투는 중 — 참석 사실만 표시: Đang tranh chấp cáo buộc — chỉ ghi nhận việc tham gia
+  '{role} 탄원서 — {ask}': Đơn thỉnh nguyện của {role} — {ask}
+  '처분서: {name} · 받은 날 {recv} · 적힌 기한 {due} — 입력한 값이므로 처분서 원본과 꼭 대조하세요.': 'Quyết định xử lý: {name} · Ngày nhận {recv} · Thời hạn ghi {due} — đây là giá trị bạn tự nhập, nhất định phải đối chiếu với bản gốc quyết định xử lý.'
+  (이름 미입력): (chưa nhập tên)
+  (미입력): (chưa nhập)
+  한국어 문장: Câu tiếng Hàn
+  올린 서류: Giấy tờ đã tải lên
+  예정 — {x}: Dự định — {x}
+  보유(올림) — {x}: Đã có (đã tải lên) — {x}
+  통지서에서 요구한 자료: Tài liệu được yêu cầu trong thông báo
+  통지서에 적힌 요청 자료: Tài liệu yêu cầu ghi trong thông báo
+  통지서에 적힌 방법·기한 그대로: Đúng theo cách thức và thời hạn ghi trong thông báo
+  공통 서류: Giấy tờ chung
+  체류 사정({x}) 소명: Giải trình hoàn cảnh lưu trú ({x})
+  자녀 양육 소명: Giải trình việc nuôi con
+  체류 사정 — 가족: Hoàn cảnh lưu trú — gia đình
+  체류 사정 — 자녀 {x}: Hoàn cảnh lưu trú — con {x}
+  사건별 — {x}: Theo vụ việc — {x}
+  출입국·체류 위반 — {x}: Vi phạm xuất nhập cảnh và lưu trú — {x}
+  형사절차용 참고 — 사범심사 제출 서류 아님: Tham khảo cho thủ tục hình sự — không phải giấy tờ nộp cho thẩm tra vi phạm
+  사건 이름을 모르는 경우: Trường hợp không biết tên vụ việc
+  받은 서류(출석요구서·통지서·문자) 전부: Toàn bộ giấy tờ đã nhận (giấy yêu cầu có mặt, thông báo, tin nhắn)
+  어떤 사건으로 조사·재판을 받는지: Bạn đang bị điều tra hoặc xét xử vì vụ việc gì
+  받은 그대로 모아 상담 때 함께 확인: Gom lại đúng như đã nhận để cùng kiểm tra khi tư vấn
+  그 밖의 사건 — {x}: Vụ việc khác — {x}
+  사건 관련 받은 서류와 경위 메모: Giấy tờ đã nhận liên quan đến vụ việc và ghi chú diễn biến
+  사건 내용과 진행 상황: Nội dung vụ việc và tình hình tiến triển
+  받은 서류를 모으고 날짜순으로 정리: Gom các giấy tờ đã nhận và sắp xếp theo thứ tự ngày
+  '{n}번째 자녀': Con thứ {n}
+  참석·이행 확인서 발급 가능 여부를 기관에 문의: Hỏi cơ quan liên quan xem có thể cấp giấy xác nhận tham gia / thực hiện hay không
+  이행 상태 미입력: Chưa nhập tình trạng thực hiện
+  사건 설명에 우선 준비: Chuẩn bị trước để giải thích vụ việc
+  외국인등록증(앞면): Thẻ đăng ký người nước ngoài (mặt trước)
+  외국인등록증(뒷면 — 체류지): Thẻ đăng ký người nước ngoài (mặt sau — nơi cư trú)
+  약식명령: Lệnh xử lý rút gọn (약식명령)
+  처분결과 통지서·증명서(공소청·옛 검찰청): Thông báo / giấy chứng nhận kết quả xử lý (Viện Công tố (공소청, trước đây là Viện Kiểm sát))
+  불송치 결정 통지서(수사결과 통지): Thông báo quyết định không chuyển hồ sơ (불송치) (thông báo kết quả điều tra)
+  즉결심판 서류: Giấy tờ xét xử nhanh (즉결심판)
+  벌금 납부 영수증: Biên lai nộp tiền phạt
+  출입국 출석요구서: Giấy yêu cầu có mặt của cơ quan xuất nhập cảnh
+  출입국 보완(추가 서류) 요청서: Yêu cầu bổ sung (giấy tờ bổ sung) của cơ quan xuất nhập cảnh
+  출입국 처분서(결정서): Quyết định xử lý (quyết định) của cơ quan xuất nhập cảnh
+  교육 이수 확인서·이수증: Giấy xác nhận / chứng nhận hoàn thành khóa học
+  교육 예약·신청 확인: Xác nhận đặt lịch / đăng ký khóa học
+  재직증명서: Giấy chứng nhận đang làm việc (재직증명서)
+  사업자등록증명: Giấy chứng nhận đăng ký kinh doanh (사업자등록증명)
+  본인 재학증명서: Giấy chứng nhận đang đi học của bản thân (재학증명서)
+  가족관계증명서: Giấy chứng nhận quan hệ gia đình (가족관계증명서)
+  자녀 재학(원)증명서: Giấy chứng nhận đang đi học / đang đi nhà trẻ của con
+  자동차 매매계약서: Hợp đồng mua bán ô tô
+  자동차등록원부: Sổ đăng ký ô tô (자동차등록원부)
+  보험금 지급 확인: Xác nhận chi trả tiền bảo hiểm
+  합의서: Văn bản thỏa thuận hòa giải
+  자원봉사 확인서: Giấy xác nhận hoạt động tình nguyện
+  기부금 영수증·기부 확인서: Biên lai quyên góp / giấy xác nhận quyên góp
+  그 밖의 서류: Giấy tờ khác
+  처분결과 서류에 적힌 처분: Quyết định ghi trong giấy tờ kết quả xử lý
+  불기소 이유: Lý do không khởi tố
+  교육이수조건부 여부: Có kèm điều kiện hoàn thành khóa học hay không
+  조건 문구가 있을 때만: Chỉ khi có câu ghi điều kiện
+  처분일: Ngày xử lý
+  불송치 결정 통지: Thông báo quyết định không chuyển hồ sơ (불송치)
+  경찰 단계 종결 방식: Cách kết thúc ở giai đoạn cảnh sát
+  결정일: Ngày quyết định
+  즉결심판: Xét xử nhanh (즉결심판)
+  선고일: Ngày tuyên án
+  약식명령일(확정일을 알면 고침): Ngày ra lệnh xử lý rút gọn (sửa lại nếu biết ngày có hiệu lực)
+  지금 상황: Tình huống hiện tại
+  출석요구서: Giấy yêu cầu có mặt
+  통지서 제목: Tiêu đề thông báo
+  출석하라고 적힌 날: Ngày được yêu cầu có mặt
+  통지서 날짜(받은 날과 다르면 고침): Ngày ghi trên thông báo (sửa lại nếu khác ngày nhận)
+  통지서를 보낸 관서(제출처 후보): Cơ quan đã gửi thông báo (nơi nộp dự kiến)
+  보완 요청서: Yêu cầu bổ sung hồ sơ
+  서류 보완 기한: Thời hạn bổ sung giấy tờ
+  처분서: Quyết định xử lý
+  처분 이름: Tên quyết định xử lý
+  처분서를 보낸 관서(제출처 후보): Cơ quan đã gửi quyết định xử lý (nơi nộp dự kiến)
+  처분서에 적힌 기한: Thời hạn ghi trong quyết định xử lý
+  처분서 제목: Tiêu đề quyết định xử lý
+  교육 이행 상태: Tình trạng thực hiện khóa học
+  이수증·확인서 — '이수함 · 확인서 있음': Giấy chứng nhận / xác nhận hoàn thành — ‘Đã hoàn thành · có giấy xác nhận’
+  과정명: Tên khóa học
+  이수일: Ngày hoàn thành
+  예약·신청 확인 — 이수한 것이 아님: Xác nhận đặt lịch / đăng ký — chưa phải là đã hoàn thành
+  예약일: Ngày đặt lịch
+  재학증명서(본인): Giấy chứng nhận đang đi học (bản thân)
+  가족관계증명서 — 배우자가 아니면 버림: Giấy chứng nhận quan hệ gia đình — bỏ nếu không phải là vợ/chồng
+  본인 차 처리 상태: Tình trạng xử lý xe của bản thân
+  매매계약서만으로는 이전 완료가 아닙니다: Chỉ có hợp đồng mua bán thì chưa phải là đã sang tên xong
+  인도·이전등록 예정일: Ngày dự định bàn giao / sang tên
+  등록원부에 적힌 기록 그대로: Đúng như ghi trong sổ đăng ký ô tô
+  보험 접수: Tiếp nhận bảo hiểm
+  보험금 지급: Chi trả tiền bảo hiểm
+  지급 완료 문구가 있을 때만: Chỉ khi có câu ghi đã chi trả xong
+  피해자와 합의: Hòa giải với người bị hại
+  합의서 작성 — 합의금 이행은 따로 확인: Đã lập văn bản thỏa thuận hòa giải — việc trả tiền hòa giải cần xác nhận riêng
+  자원봉사 경력: Quá trình hoạt động tình nguyện
+  봉사 기관: Cơ quan / tổ chức tình nguyện
+  기부 기록: Hồ sơ quyên góp
+  기부처: Nơi nhận quyên góp
+  무혐의·불기소: Không có tội / không khởi tố
+  기소유예: Tạm hoãn khởi tố (기소유예)
+  벌금(약식명령 포함): Tiền phạt (kể cả lệnh xử lý rút gọn (약식명령))
+  선고유예: Hoãn tuyên án (선고유예)
+  집행유예: Án treo (집행유예)
+  실형: Án tù giam (실형)
+  경찰 단계에서 끝남: Kết thúc ở giai đoạn cảnh sát
+  혐의없음: Không có căn cứ cáo buộc (혐의없음)
+  죄가안됨: Không cấu thành tội phạm (죄가안됨)
+  공소권없음: Không có quyền khởi tố (공소권없음)
+  교육이수조건부 기소유예: Tạm hoãn khởi tố kèm điều kiện hoàn thành khóa học (교육이수조건부 기소유예)
+  불송치 결정: Quyết định không chuyển hồ sơ (불송치)
+  정식재판 판결: Bản án xét xử chính thức
+  출석 요구(출석 통지)를 받음: Đã nhận yêu cầu có mặt (thông báo có mặt)
+  추가 서류 제출 요청을 받음: Đã nhận yêu cầu nộp thêm giấy tờ
+  처분서(결정서)를 받음: Đã nhận quyết định xử lý (quyết định)
+  출국명령: Lệnh xuất cảnh (출국명령)
+  강제퇴거명령: Lệnh trục xuất (강제퇴거명령)
+  출국권고: Khuyến cáo xuất cảnh (출국권고)
+  체류기간 연장 불허가: Không cho phép gia hạn thời hạn lưu trú
+  체류허가 취소: Hủy giấy phép lưu trú
+  통고처분(범칙금): Quyết định xử phạt thông báo (통고처분) (tiền phạt vi phạm)
+  이수함 · 이수증·확인서 있음: Đã hoàn thành · có giấy chứng nhận / xác nhận hoàn thành
+  예약·신청만 함(아직 안 받음): Mới đặt lịch / đăng ký (chưa tham gia)
+  직장: Công việc
+  사업: Kinh doanh
+  학업: Học tập
+  자녀 양육: Nuôi con
+  배우자: Vợ/chồng
+  매매계약만 함(이전·인도 전): Mới ký hợp đồng mua bán (chưa sang tên, chưa bàn giao)
+  이전등록·인도까지 끝남: Đã sang tên và bàn giao xong
+  폐차하고 말소등록함: Đã hủy xe và xóa đăng ký
+  접수함: Đã tiếp nhận
+  지급 끝남: Đã chi trả xong
+  합의서를 작성함: Đã lập văn bản thỏa thuận hòa giải
+  있음: Có
+  글자 읽는 중: Đang đọc chữ
+  글자 인식 도구 준비 중: Đang chuẩn bị công cụ nhận dạng chữ
+  준비 중: Đang chuẩn bị
+  사진 여는 중: Đang mở ảnh
+  글자 읽는 중 ({i}/{n}쪽): Đang đọc chữ (trang {i}/{n})
+  숫자 확인 중 ({i}/{n}쪽): Đang kiểm tra chữ số (trang {i}/{n})
+  숫자 확인 중: Đang kiểm tra chữ số
+  PDF 여는 중: Đang mở PDF
+  PDF 글자 읽는 중 ({i}/{n}쪽): Đang đọc chữ trong PDF (trang {i}/{n})
+  여권 MRZ: MRZ hộ chiếu
+  MRZ 검사 숫자 맞음: Số kiểm tra MRZ khớp
+  MRZ 검사 숫자 안 맞음 — 꼭 확인: Số kiểm tra MRZ không khớp — nhất định phải kiểm tra
+  등록증 글자: Chữ trên thẻ đăng ký
+  등록번호 앞 6자리에서 계산: Tính từ 6 chữ số đầu của số đăng ký
+  등록번호 7번째 자리에서 계산: Tính từ chữ số thứ 7 của số đăng ký
+  등록증 글자 — 카드와 한 자리씩 대조: Chữ trên thẻ đăng ký — đối chiếu từng chữ số với thẻ
+  죄명(공소사실 요지): Tội danh (tóm tắt sự thật bị truy tố)
+  주문(형량·처분): Phần quyết định (mức án / xử lý)
+  확정 여부 표시: Dấu hiệu đã có hiệu lực
+  글자 인식이 숫자를 잘못 읽었을 수 있습니다(연도 자릿수·월·일 범위) — 원본과 대조해 ‘고침’으로 바로잡아 주세요: Công cụ nhận dạng chữ có thể đã đọc sai chữ số (số chữ số của năm, phạm vi tháng / ngày) — hãy đối chiếu với bản gốc và sửa lại bằng ‘Sửa’
+  찾지 못함: Không tìm thấy
+  사건 연도가 맞지 않습니다 — 원본과 대조해 고쳐 주세요: Năm của vụ án không hợp lý — hãy đối chiếu với bản gốc và sửa lại
+  확정 표시를 찾지 못함 — 확정증명원으로 확인하세요: Không tìm thấy dấu hiệu đã có hiệu lực — hãy kiểm tra bằng giấy chứng nhận bản án đã có hiệu lực (확정증명원)
+  번역 중…: Đang dịch…
+  한국어 제출본 문단 {n} 고치기: Sửa đoạn {n} của bản nộp tiếng Hàn
+  번역본 문단 {n} 고치기: Sửa đoạn {n} của bản dịch
+  한국어로 옮기는 중…: Đang chuyển sang tiếng Hàn…
+  저장하고 한국어 제출본에 반영: Lưu và cập nhật vào bản nộp tiếng Hàn
+  저장: Lưu
+  고친 문장은 AI가 한국어 제출본 문장으로 옮깁니다. 저장한 뒤 한국어 쪽 문장을 꼭 확인하세요.: AI sẽ chuyển câu bạn đã sửa thành câu trong bản nộp tiếng Hàn. Sau khi lưu, nhất định phải kiểm tra câu ở phần tiếng Hàn.
+  저장하면 이 문단의 번역도 자동으로 다시 만듭니다.: Khi lưu, bản dịch của đoạn này cũng sẽ tự động được tạo lại.
+  문단 {n} 고치기: Sửa đoạn {n}
+  고치기: Sửa
+  문서 고르기: Chọn tài liệu
+  한국어 제출본: Bản nộp tiếng Hàn
+  '{lang} 확인용': Bản {lang} để tham khảo
+  한국어 제출본 — 출입국에 내는 문서: Bản nộp tiếng Hàn — tài liệu nộp cho cơ quan xuất nhập cảnh
+  '{lang} 확인용 번역 — 제출용 아님': Bản dịch {lang} để tham khảo — không dùng để nộp
+  확인용 번역을 만드는 중입니다(보통 10~30초).: Đang tạo bản dịch để tham khảo (thường mất 10~30 giây).
+  번역을 만들지 못했습니다: Không tạo được bản dịch
+  일부 문단이 번역되지 않았습니다. 다시 시도해 주세요.: Một số đoạn chưa được dịch. Vui lòng thử lại.
+  한국어 제출본은 그대로 쓸 수 있습니다.: Bản nộp tiếng Hàn vẫn dùng được như bình thường.
+  번역 다시 시도: Thử dịch lại
+  고급 AI(Claude)를 쓸 수 없어 무료 AI로 번역했습니다. 번역이 덜 정확할 수 있습니다.: Không dùng được AI cao cấp (Claude) nên đã dịch bằng AI miễn phí. Bản dịch có thể kém chính xác hơn.
+  확인용 번역은 한국어 제출본이 정해지면 자동으로 만들어집니다.: Bản dịch để tham khảo sẽ tự động được tạo khi bản nộp tiếng Hàn đã được hoàn tất.
+  '번역 AI 사용: {calls}회 · 토큰 입력 {input} / 출력 {output}': 'Sử dụng AI dịch: {calls} lần · token đầu vào {input} / đầu ra {output}'
+  ① 한국어 제출본(출입국에 내는 문서)과 ② 작성자 언어 확인용 번역본(제출용 아님, 무료 동봉)을 받을 수 있습니다.: Bạn có thể nhận ① bản nộp tiếng Hàn (tài liệu nộp cho cơ quan xuất nhập cảnh) và ② bản dịch để tham khảo bằng ngôn ngữ của người viết (không dùng để nộp, gửi kèm miễn phí).
+  확인용 번역 — 서류를 낼 때는 한국어 목록을 쓰세요: Bản dịch để tham khảo — khi nộp giấy tờ, hãy dùng danh sách tiếng Hàn
+  ① 한국어 목록 — 상담·서류 발급 때 보여 주는 용: ① Danh sách tiếng Hàn — dùng để đưa ra khi tư vấn hoặc khi xin cấp giấy tờ
+  한국어 목록: Danh sách tiếng Hàn
+  ② {lang} 목록 — 확인용: ② Danh sách {lang} — để tham khảo
+  '{lang} 목록': Danh sách {lang}
+  AI가 한국어 제출본을 다 쓰면 확인용 번역을 바로 만듭니다.: Khi AI viết xong bản nộp tiếng Hàn, bản dịch để tham khảo sẽ được tạo ngay.
+  '{lang}로 편하게 적으세요. AI가 한국어 제출본을 쓰고, 같은 내용을 {lang} 확인용 번역본으로 함께 드립니다(번역본은 제출용이 아닙니다).': Hãy thoải mái viết bằng {lang}. AI sẽ viết bản nộp tiếng Hàn và gửi kèm bản dịch {lang} để tham khảo có cùng nội dung (bản dịch không dùng để nộp).
+  확인용 번역본은 형사절차가 끝나고 반성문 이용권을 결제하면 완성본과 함께 만들어집니다.: Bản dịch để tham khảo sẽ được tạo cùng với bản hoàn chỉnh khi thủ tục hình sự đã kết thúc và bạn thanh toán gói sử dụng bản tường trình hối lỗi.
+  확인용 번역본은 반성문 이용권 결제 후 AI 작성본과 함께 만들어집니다(무료 동봉).: Bản dịch để tham khảo được tạo cùng với bản do AI viết sau khi thanh toán gói sử dụng bản tường trình hối lỗi (gửi kèm miễn phí).
+  ① 한국어 제출본 — 출입국에 내는 문서: ① Bản nộp tiếng Hàn — tài liệu nộp cho cơ quan xuất nhập cảnh
+  ② {lang} 확인용 번역본 — 제출용 아님(무료 동봉): ② Bản dịch {lang} để tham khảo — không dùng để nộp (gửi kèm miễn phí)
+  내용을 이해하고 확인하는 용도입니다. 출입국에는 한국어 제출본만 내세요.: Dùng để hiểu và kiểm tra nội dung. Chỉ nộp bản nộp tiếng Hàn cho cơ quan xuất nhập cảnh.
+  번역이 끝나면 여기에서 내려받을 수 있습니다.: Khi dịch xong, bạn có thể tải về tại đây.
+  작성 언어: Ngôn ngữ viết
+  다른 언어로 쓰려면 언어를 고르세요. 한국어 제출본과 그 언어 확인용 번역본이 함께 만들어집니다.: Nếu muốn viết bằng ngôn ngữ khác, hãy chọn ngôn ngữ. Bản nộp tiếng Hàn và bản dịch để tham khảo bằng ngôn ngữ đó sẽ được tạo cùng lúc.
+  '{lang}로 적으면 AI가 한국어 제출본을 쓰고, 같은 내용을 {lang} 확인용 번역본으로 보여 줍니다(번역본은 제출용이 아닙니다).': Nếu bạn viết bằng {lang}, AI sẽ viết bản nộp tiếng Hàn và hiển thị bản dịch {lang} để tham khảo có cùng nội dung (bản dịch không dùng để nộp).
+  확인용 번역이 끝난 뒤 보내면 신청인도 번역본을 함께 받습니다.: Nếu gửi sau khi bản dịch để tham khảo đã xong, người nộp đơn cũng sẽ nhận được bản dịch kèm theo.
+  탄원서: Đơn thỉnh nguyện
+  확인한 사건 경과: Diễn biến vụ việc đã xác nhận
+  피해·위험에 대한 인식: Nhận thức về thiệt hại và nguy hiểm
+  피해 회복·시정을 위해 한 일: Những việc đã làm để khắc phục thiệt hại và sửa sai
+  실제로 시행한 재발방지 조치: Các biện pháp phòng ngừa tái phạm đã thực sự thực hiện
+  앞으로의 계획: Kế hoạch sắp tới
+  체류 유지 요청: Đề nghị cho tiếp tục lưu trú
+  본인 정보: Thông tin cá nhân
+  탄원인 정보: Thông tin người viết đơn thỉnh nguyện
+  판결·처분 정보: Thông tin bản án / quyết định xử lý
+  1. 신청인과의 관계: 1. Quan hệ với người nộp đơn
+  2. 제가 직접 확인한 사실: 2. Những sự thật tôi đã trực tiếp xác nhận
+  3. 신청인이 출국하면 생기는 영향: 3. Ảnh hưởng nếu người nộp đơn phải xuất cảnh
+  4. 출입국에 드리는 부탁: 4. Lời đề nghị gửi tới cơ quan xuất nhập cảnh
+  연락처: Số liên lạc
+  신청인: Người nộp đơn
+  탄원인: Người viết đơn thỉnh nguyện
+  신청인과의 관계: Quan hệ với người nộp đơn
+  신청인 국적: Quốc tịch của người nộp đơn
+  신청인 생년월일: Ngày sinh của người nộp đơn
+  신청인 여권번호: Số hộ chiếu của người nộp đơn
+  신청인 외국인등록번호: Số đăng ký người nước ngoài của người nộp đơn
+  작성일: Ngày viết
+  작성자: Người viết
+  (서명): (Ký tên)
+  제출용 아님 — 확인용 번역: Không dùng để nộp — bản dịch để tham khảo
+  번역 안 됨: Chưa dịch
+  이름 자리 빠짐: Thiếu chỗ ghi tên
+  출입국 사범심사 전문 행정사의 실무 노하우를 AI에 담았습니다.: Kinh nghiệm thực tế của hành chính sư chuyên về thẩm tra vi phạm xuất nhập cảnh, được đưa vào AI.
+  ? 저는 출입국 사범심사를 전문으로 다루는 행정사로서, 그동안 다양한 사건을 맡으며 쌓은 경험을 AI의 질문과 작성 기준에 반영했습니다. 사건 유형과 본인의 상황을 입력하면 어떤 서류를 준비해야 하는지, 반성문과 탄원서에 어떤 사실을 담아야 하는지 구체적으로 안내합니다.
+  : Là hành chính sư chuyên xử lý thẩm tra vi phạm xuất nhập cảnh, tôi đã đưa kinh nghiệm tích lũy từ nhiều vụ việc vào câu hỏi và tiêu chuẩn soạn thảo của AI. Khi bạn nhập loại vụ việc và hoàn cảnh của mình, công cụ sẽ hướng dẫn cụ thể cần chuẩn bị giấy tờ gì và cần đưa những sự thật nào vào bản tường trình hối lỗi và đơn thỉnh nguyện.
+  실제로 한 피해 회복과 재발 방지 노력, 한국에 계속 체류해야 하는 사정이 출입국 담당자에게 구체적으로 전달되도록, 본인의 이야기와 이를 뒷받침하는 자료를 연결해 반성문과 탄원서 초안을 작성해 드립니다.: Để cán bộ xuất nhập cảnh hiểu rõ những nỗ lực khắc phục thiệt hại và phòng ngừa tái phạm mà bạn đã thực sự làm, cũng như lý do bạn cần tiếp tục lưu trú tại Hàn Quốc, chúng tôi kết nối câu chuyện của bạn với các giấy tờ chứng minh để soạn bản nháp bản tường trình hối lỗi và đơn thỉnh nguyện.
+  필요서류 안내 + 반성문·탄원서 작성: Hướng dẫn giấy tờ + soạn bản tường trình và đơn thỉnh nguyện
+  문서 1장 11,000원: 11.000 won mỗi văn bản
+  반성문 1장 · 탄원서는 작성자 1명당 1장 · 외국어 이용 시 번역본 무료 동봉 · 필요서류 확인은 무료: Bản tường trình 1 văn bản · đơn thỉnh nguyện 1 văn bản cho mỗi người viết · dùng ngoại ngữ được kèm bản dịch miễn phí · kiểm tra giấy tờ cần thiết miễn phí
+  내 사건·상황에 맞는 필요서류 목록: Danh sách giấy tờ theo vụ việc và hoàn cảnh của bạn
+  반성문 초안: Bản nháp bản tường trình hối lỗi
+  가족·동료 탄원서 초안: Bản nháp đơn thỉnh nguyện của gia đình, đồng nghiệp
+  입력하지 않아 일반 문장으로 채웠습니다 — 고치면 더 설득력 있어집니다. (Word·PDF 에는 표시되지 않습니다): Do bạn chưa nhập nên đã điền bằng câu chung — sửa lại sẽ thuyết phục hơn. (Không hiển thị trong Word/PDF)
+  점선 밑줄: Gạch chân chấm
+  재발방지를 위한 다짐: Cam kết phòng ngừa tái phạm
+rules:
+  완료 · 증빙 있음: Đã hoàn thành · có giấy tờ chứng minh
+  완료 · 증빙 아직 없음: Đã hoàn thành · chưa có giấy tờ chứng minh
+  일부만 함: Mới làm một phần
+  진행 중: Đang thực hiện
+  예정: Dự định
+  해당 없음: Không áp dụng
+  신청 전: Chưa đăng ký
+  받는 중: Đang tham gia
+  이수함 · 확인서 아직 없음: Đã hoàn thành · chưa có giấy xác nhận
+  출입국에서 아직 연락이 없어요: Cơ quan xuất nhập cảnh chưa liên lạc
+  출석 요구(출석 통지)를 받았어요: Tôi đã nhận yêu cầu có mặt (thông báo có mặt)
+  추가 서류 제출 요청을 받았어요: Tôi đã nhận yêu cầu nộp thêm giấy tờ
+  처분서(결정서)를 받았어요: Tôi đã nhận quyết định xử lý (quyết định)
+  잘 모르겠어요: Tôi không rõ
+  교통: Giao thông
+  폭력·대인: Bạo lực / xâm hại người khác
+  재산·금융·문서: Tài sản / tài chính / giấy tờ
+  성범죄·성매매: Tội phạm tình dục / mua bán dâm
+  마약·도박: Ma túy / cờ bạc
+  출입국·체류 위반: Vi phạm xuất nhập cảnh và lưu trú
+  받은 통지서·처분서의 제목: Tiêu đề của thông báo / quyết định xử lý đã nhận
+  통지서 맨 위 제목을 그대로 적어 주세요. 모르면 비워 두세요.: Hãy ghi nguyên văn tiêu đề ở trên cùng của thông báo. Nếu không biết, hãy để trống.
+  통지서를 받은 날: Ngày nhận thông báo
+  통지서에서 내라고 한 서류(적힌 대로): Giấy tờ được yêu cầu nộp trong thông báo (ghi đúng như trong thông báo)
+  한 줄에 하나씩. 결과표 맨 위에 그대로 나옵니다.: Mỗi dòng một giấy tờ. Sẽ hiện nguyên văn ở đầu bảng kết quả.
+  처분서에 적힌 처분 이름: Tên quyết định xử lý ghi trong quyết định xử lý
+  그 밖의 처분: Quyết định xử lý khác
+  처분서를 받은 날: Ngày nhận quyết định xử lý
+  처분서에 적힌 기한(출국 기한 등): Thời hạn ghi trong quyết định xử lý (thời hạn xuất cảnh, v.v.)
+  '지금 체류자격(예: E-9, F-6)': 'Tư cách lưu trú hiện tại (ví dụ: E-9, F-6)'
+  체류기간 만료일: Ngày hết thời hạn lưu trú
+  형사절차 결과는 어떻게 되었나요?: Kết quả thủ tục hình sự như thế nào?
+  사범심사는 수사·재판 등 형사절차가 모두 끝난 뒤 진행됩니다. 받은 처분·판결 서류에 적힌 결과를 고르세요. 항소·상고 중이면 '아직 재판 중'을 고르세요.: Thẩm tra vi phạm xuất nhập cảnh (사범심사) được tiến hành sau khi toàn bộ thủ tục hình sự như điều tra, xét xử đã kết thúc. Hãy chọn kết quả ghi trong giấy tờ quyết định xử lý hoặc bản án đã nhận. Nếu đang kháng cáo hoặc kháng nghị lên Tòa án tối cao, hãy chọn ‘Vẫn đang xét xử’.
+  무혐의·불기소(혐의없음·죄가안됨·공소권없음): Không có tội / không khởi tố (không có căn cứ cáo buộc, không cấu thành tội phạm, không có quyền khởi tố)
+  기소유예(교육이수조건부 포함): Tạm hoãn khởi tố (기소유예) (kể cả loại kèm điều kiện hoàn thành khóa học)
+  경찰 단계에서 끝남(불송치·즉결심판·훈방 등): Kết thúc ở giai đoạn cảnh sát (không chuyển hồ sơ (불송치), xét xử nhanh (즉결심판), nhắc nhở cho về (훈방), v.v.)
+  아직 수사 중: Vẫn đang điều tra
+  아직 재판 중(항소·상고 포함): Vẫn đang xét xử (kể cả kháng cáo, kháng nghị lên Tòa án tối cao)
+  잘 모르겠음: Không rõ
+  불기소 이유(통지서에 적힌 대로): Lý do không khởi tố (ghi đúng như trong thông báo)
+  모름: Không biết
+  기소유예에 교육 이수 조건이 붙었나요?: Tạm hoãn khởi tố có kèm điều kiện hoàn thành khóa học không?
+  조건 없음: Không có điều kiện
+  벌금은 어떻게 정해졌나요?: Tiền phạt được quyết định theo cách nào?
+  약식명령(법원에 가지 않고 서류로 받음): Lệnh xử lý rút gọn (약식명령) (nhận bằng giấy tờ, không phải ra tòa)
+  경찰 단계에서 어떻게 끝났나요?: Vụ việc kết thúc ở giai đoạn cảnh sát như thế nào?
+  불송치 결정(통지서를 받음): Quyết định không chuyển hồ sơ (불송치) (đã nhận thông báo)
+  훈방·그 밖의 종결: Nhắc nhở cho về (훈방) / kết thúc theo cách khác
+  처분·판결이 나온 날(확정일을 알면 확정일): Ngày có quyết định xử lý / bản án (nếu biết ngày có hiệu lực thì ghi ngày có hiệu lực)
+  예전에도 같은 종류의 사건이 있었나요?: Trước đây bạn đã từng có vụ việc cùng loại chưa?
+  없음: Không
+  예전에 출입국 처분(범칙금·출국명령 등)을 받은 적이 있나요?: Trước đây bạn đã từng bị cơ quan xuất nhập cảnh xử lý (tiền phạt vi phạm, lệnh xuất cảnh, v.v.) chưa?
+  예전 사건·처분을 간단히(언제, 무엇): Mô tả ngắn vụ việc / quyết định xử lý trước đây (khi nào, việc gì)
+  '예: 2023년 음주운전 벌금': 'Ví dụ: Năm 2023, bị phạt tiền vì lái xe khi say rượu'
+  사실관계를 다투는 부분이 있나요?: Có phần nào về sự thật mà bạn đang tranh chấp không?
+  없음 — 사실을 인정해요: Không — tôi thừa nhận sự thật
+  일부 다퉈요(역할·정도 등): Tranh chấp một phần (vai trò, mức độ, v.v.)
+  혐의 자체를 다퉈요: Tranh chấp chính cáo buộc
+  본인이 인정하거나 직접 확인한 사실: Sự thật mà bản thân thừa nhận hoặc đã trực tiếp xác nhận
+  언제·어디서·무엇을 — 직접 확인한 것만 적어 주세요.: Khi nào, ở đâu, đã làm gì — chỉ ghi những gì bạn đã trực tiếp xác nhận.
+  '예: 10-03 밤 회식 뒤 제 차 운전, 단속됨': 'Ví dụ: Tối 10-03, sau bữa liên hoan tôi lái xe của mình và bị kiểm tra bắt giữ'
+  다투는 사실(본인 기억과 다른 부분): Sự thật đang tranh chấp (phần khác với trí nhớ của bạn)
+  '예: 혈중알코올 수치가 기억과 다름': 'Ví dụ: Nồng độ cồn trong máu khác với những gì tôi nhớ'
+  판결·처분서에 적힌 사실이 본인 기억과 다르면 적어 주세요: Nếu sự thật ghi trong bản án / quyết định xử lý khác với trí nhớ của bạn, hãy ghi lại
+  피해를 입은 사람(또는 재산)이 있나요?: Có người (hoặc tài sản) bị thiệt hại không?
+  사람이 다쳤거나 피해를 입음: Có người bị thương hoặc bị thiệt hại
+  재산 피해만: Chỉ thiệt hại về tài sản
+  피해자 없음: Không có người bị hại
+  피해 회복(배상·사과·반환 등) 상태: Tình trạng khắc phục thiệt hại (bồi thường, xin lỗi, trả lại, v.v.)
+  피해 회복을 위해 언제 무엇을 했나요: Bạn đã làm gì và khi nào để khắc phục thiệt hại
+  잘못된 상태를 바로잡은 일(시정): Việc đã làm để sửa lại tình trạng sai phạm (khắc phục)
+  '예: 신고를 다시 했다, 일을 그만두었다': 'Ví dụ: Đã khai báo lại, đã nghỉ việc đó'
+  '예: 11-05 체류지 변경 신고': 'Ví dụ: Ngày 11-05 đã khai báo thay đổi nơi cư trú'
+  다시 일어나지 않도록 실제로 바꾼 것: Những gì đã thực sự thay đổi để việc này không xảy ra nữa
+  이미 한 일만 적어 주세요. 계획은 다음 칸에.: Chỉ ghi những việc đã làm. Kế hoạch hãy ghi ở ô tiếp theo.
+  '예: 통근버스로 출퇴근': 'Ví dụ: Đi làm bằng xe buýt đưa đón của công ty'
+  앞으로 할 조치와 기한: Biện pháp sẽ thực hiện và thời hạn
+  '예: 12월 교통안전교육 예정': 'Ví dụ: Dự định tham gia khóa giáo dục an toàn giao thông vào tháng 12'
+  처음 한국에 온 해: Năm lần đầu đến Hàn Quốc
+  '예: 2009': 'Ví dụ: 2009'
+  숫자 4자리. 문서에는 입력한 그대로 적힙니다.: 4 chữ số. Trong tài liệu sẽ ghi đúng như bạn nhập.
+  한국에서 지낸 기간(모두 합쳐 약 몇 년): Thời gian đã sống ở Hàn Quốc (cộng tất cả lại, khoảng bao nhiêu năm)
+  '예: 15': 'Ví dụ: 15'
+  숫자만. 문서에는 '약 ○년'으로 입력한 그대로 적힙니다.: Chỉ nhập số. Trong tài liệu sẽ ghi là ‘khoảng ○ năm’ đúng như bạn nhập.
+  그동안 출국하거나 해외에 오래 머문 적이 있나요?: Trong thời gian đó, bạn có từng xuất cảnh hoặc ở nước ngoài lâu không?
+  거의 출국하지 않음: Hầu như không xuất cảnh
+  짧게 다녀온 적만 있음: Chỉ đi ngắn ngày
+  해외에 오래 머문 적이 있음: Có từng ở nước ngoài lâu
+  오래 머문 기간과 사유: Thời gian ở lâu và lý do
+  '예: 2018년 6개월, 부친 병간호': 'Ví dụ: Năm 2018, 6 tháng, chăm sóc cha bị bệnh'
+  한국에 살고 있는 가족(해당 모두): Gia đình đang sống ở Hàn Quốc (chọn tất cả các mục đúng)
+  자녀: Con
+  부모: Cha mẹ
+  형제자매: Anh chị em
+  한국에 가족 없음: Không có gia đình ở Hàn Quốc
+  본국에 남아 있는 가족이 있나요?: Bạn có gia đình còn ở nước nhà không?
+  없음 — 가족이 모두 한국에 있음: Không — cả gia đình đều ở Hàn Quốc
+  본국에 남은 가족(관계만): Gia đình còn ở nước nhà (chỉ ghi quan hệ)
+  '예: 큰아버지': 'Ví dụ: Bác trai'
+  본국에 집·직장·재산 같은 생활 근거지가 있나요?: Ở nước nhà, bạn có nơi sinh sống như nhà, việc làm, tài sản không?
+  '''없음''은 문서에 본인 진술로 적힙니다. 확인할 수 있는 자료가 있으면 함께 준비하세요.': ‘Không có’ sẽ được ghi trong tài liệu như lời trình bày của bản thân. Nếu có tài liệu chứng minh được, hãy chuẩn bị kèm theo.
+  생활 근거지가 없다는 사정(아는 것만): Hoàn cảnh không có nơi sinh sống (chỉ ghi những gì bạn biết)
+  '예: 본국 집은 2015년에 팔았음': 'Ví dụ: Nhà ở nước nhà đã bán năm 2015'
+  공인된 기관에서 자원봉사한 경력이 있나요?: Bạn có từng làm tình nguyện ở cơ quan / tổ chức được công nhận không?
+  봉사한 기관(선택): Cơ quan / tổ chức nơi làm tình nguyện (không bắt buộc)
+  '예: ○○구 자원봉사센터': 'Ví dụ: Trung tâm tình nguyện quận ○○'
+  봉사 기간(선택): Thời gian tình nguyện (không bắt buộc)
+  '예: 2025년 3월부터': 'Ví dụ: Từ tháng 3 năm 2025'
+  횟수·시간(선택): Số lần / số giờ (không bắt buộc)
+  '예: 월 2회': 'Ví dụ: 2 lần mỗi tháng'
+  언제 시작했나요?: Bạn bắt đầu từ khi nào?
+  사건 전부터 지금까지 하고 있음: Đã làm từ trước vụ việc và vẫn đang làm
+  사건 이후 시작해 하고 있음: Bắt đầu sau vụ việc và vẫn đang làm
+  예전에 했음(지금은 하지 않음): Trước đây đã làm (hiện không còn làm)
+  기부한 기록이 있나요?: Bạn có hồ sơ quyên góp không?
+  기부처(선택): Nơi nhận quyên góp (không bắt buộc)
+  '예: 사회복지공동모금회': 'Ví dụ: Quỹ Cộng đồng Hàn Quốc (사회복지공동모금회)'
+  기부 기간·횟수(선택): Thời gian / số lần quyên góp (không bắt buộc)
+  '예: 2024년부터 매달': 'Ví dụ: Hằng tháng từ năm 2024'
+  기부 금액(선택 — 문서에만 그대로 적힘): Số tiền quyên góp (không bắt buộc — chỉ được ghi nguyên văn trong tài liệu)
+  피해 정도: Mức độ thiệt hại
+  가벼운 부상: Bị thương nhẹ
+  중한 부상: Bị thương nặng
+  사망: Tử vong
+  물건 피해만: Chỉ thiệt hại về đồ vật
+  보험 접수를 했나요?: Bạn đã báo bảo hiểm chưa?
+  안 함: Chưa báo
+  보험 없음: Không có bảo hiểm
+  보험금이 실제로 지급되었나요?: Tiền bảo hiểm đã thực sự được chi trả chưa?
+  일부 지급: Đã chi trả một phần
+  아직 지급 전: Chưa chi trả
+  보험으로 해결되지 않은 손해: Thiệt hại không được bảo hiểm giải quyết
+  '예: 위로금, 휴업 손해 — 아는 것만': 'Ví dụ: Tiền an ủi, thiệt hại do phải nghỉ việc — chỉ ghi những gì bạn biết'
+  '예: 휴업 손해 일부': 'Ví dụ: Một phần thiệt hại do phải nghỉ việc'
+  합의서를 쓴 것과 합의한 내용을 실제로 이행한 것은 다음 질문에서 따로 묻습니다.: Việc đã lập văn bản thỏa thuận hòa giải và việc đã thực sự thực hiện nội dung thỏa thuận sẽ được hỏi riêng ở câu tiếp theo.
+  말로 합의함(서류 없음): Đã thỏa thuận bằng lời (không có giấy tờ)
+  협의 중: Đang thương lượng
+  합의 못 함: Chưa hòa giải được
+  합의한 내용(합의금 지급 등)을 실제로 이행했나요?: Bạn đã thực sự thực hiện nội dung đã thỏa thuận (trả tiền hòa giải, v.v.) chưa?
+  모두 이행함: Đã thực hiện toàn bộ
+  일부 이행함(나눠 지급 중 등): Đã thực hiện một phần (đang trả dần, v.v.)
+  아직 이행 전: Chưa thực hiện
+  치료비·수리비를 직접 지급했나요?: Bạn đã tự trả tiền điều trị / tiền sửa chữa chưa?
+  보험과 별도로 본인이 낸 것만 고르세요.: Chỉ chọn khoản do chính bạn trả, ngoài phần bảo hiểm.
+  합의를 못 한 경우 법원 공탁을 했나요?: Nếu chưa hòa giải được, bạn đã ký quỹ tại tòa án (공탁) chưa?
+  사고 직후 신고·구호를 어떻게 했나요(시간 순서): Ngay sau tai nạn, bạn đã báo tin và cứu giúp như thế nào (theo thứ tự thời gian)
+  그 경위를 보여 줄 자료: Tài liệu cho thấy diễn biến đó
+  신고 통화 기록: Lịch sử cuộc gọi báo tin
+  블랙박스·CCTV: Camera hành trình / CCTV
+  목격자: Người làm chứng
+  병원 이송 기록: Hồ sơ chuyển đến bệnh viện
+  사건 때 운전한 차는 누구 명의인가요?: Xe bạn lái khi xảy ra vụ việc đứng tên ai?
+  본인: Bản thân
+  가족: Gia đình
+  회사: Công ty
+  렌터카·공유차: Xe thuê / xe dùng chung
+  리스 차량: Xe thuê dài hạn (리스)
+  그 밖의 사람: Người khác
+  본인 차를 처분했나요?: Bạn đã xử lý xe của mình chưa?
+  그대로 가지고 있음: Vẫn giữ nguyên
+  팔 예정(계약 전): Dự định bán (chưa ký hợp đồng)
+  매매대금을 받았나요?: Bạn đã nhận tiền bán xe chưa?
+  전부 받음: Đã nhận toàn bộ
+  일부 받음: Đã nhận một phần
+  아직: Chưa
+  리스·렌터카 계약을 끝내고 차를 반납했나요?: Bạn đã chấm dứt hợp đồng thuê dài hạn / thuê xe và trả xe chưa?
+  그 차의 보험을 변경·해지했나요?: Bạn đã thay đổi / hủy bảo hiểm của xe đó chưa?
+  지금 운전할 수 있는 차가 주변에 있나요?: Hiện tại xung quanh bạn có xe nào bạn có thể lái không?
+  회사차: Xe công ty
+  가족차: Xe của gia đình
+  회사차 배차에서 빠졌나요?: Bạn đã được loại khỏi việc phân công lái xe công ty chưa?
+  회사차 열쇠를 반납했나요?: Bạn đã trả chìa khóa xe công ty chưa?
+  운전하지 않는 업무로 바뀌었나요?: Bạn đã được chuyển sang công việc không phải lái xe chưa?
+  회사 조치(배차 제외 등)를 확인해 줄 사람: Người có thể xác nhận biện pháp của công ty (không phân công lái xe, v.v.)
+  인사담당자·대표가 확인해 주면 고용주 탄원서에 시행일을 넣을 수 있습니다.: Nếu cán bộ nhân sự hoặc người đại diện công ty xác nhận, có thể ghi ngày áp dụng vào đơn thỉnh nguyện của người sử dụng lao động.
+  인사담당자·대표가 확인해 줄 수 있음: Cán bộ nhân sự / người đại diện có thể xác nhận
+  현장 관리자만 알고 있음: Chỉ quản lý tại hiện trường biết
+  확인해 줄 사람이 없음: Không có ai xác nhận
+  그 가족차는 지금 누가 쓰나요: Xe gia đình đó hiện ai đang dùng
+  '예: 아내가 출퇴근용으로 씀': 'Ví dụ: Vợ dùng để đi làm'
+  가족차를 쓰지 않도록 한 조치(열쇠 보관 등): Biện pháp để không dùng xe của gia đình (giữ chìa khóa, v.v.)
+  '예: 가족차 열쇠는 아내가 보관': 'Ví dụ: Chìa khóa xe gia đình do vợ giữ'
+  운전하지 않고 출퇴근하기 시작한 날: Ngày bắt đầu đi làm mà không lái xe
+  교통카드 등은 이날 이후 사용내역을 준비합니다.: Chuẩn bị lịch sử sử dụng thẻ giao thông, v.v. từ ngày này trở đi.
+  지금 출퇴근하는 모습을 직접 본 동료가 있나요?: Có đồng nghiệp nào trực tiếp thấy cách bạn đi làm hiện nay không?
+  있음(같이 타거나 매일 봄): Có (đi cùng xe hoặc gặp hằng ngày)
+  업무상 운전을 그만두었나요?: Bạn đã thôi lái xe trong công việc chưa?
+  지금 출퇴근은 어떻게 하나요?: Hiện nay bạn đi làm bằng cách nào?
+  통근버스: Xe buýt đưa đón của công ty
+  대중교통(교통카드): Phương tiện công cộng (thẻ giao thông)
+  택시: Taxi
+  동료 차 동승: Đi nhờ xe đồng nghiệp
+  걷기·자전거: Đi bộ / xe đạp
+  그 밖의 방법: Cách khác
+  운전면허 상태: Tình trạng giấy phép lái xe
+  취소: Bị thu hồi
+  정지: Bị đình chỉ
+  유효: Còn hiệu lực
+  원래 면허 없음: Vốn không có giấy phép lái xe
+  음주 문제로 상담·치료를 받았나요?: Bạn đã được tư vấn / điều trị về vấn đề rượu bia chưa?
+  예전 사건 때 한 조치: Biện pháp đã thực hiện ở vụ việc trước
+  다시 운전하게 된 경위: Lý do bạn lại lái xe
+  이번에 새로 한 조치와 그 유지 기록: Biện pháp mới thực hiện lần này và ghi chép duy trì biện pháp đó
+  '예: 차 매각, 매일 통근버스': 'Ví dụ: Đã bán xe, đi xe buýt đưa đón hằng ngày'
+  분노조절 등 상담(교육은 위 '교육·명령'에서): Tư vấn như kiểm soát cơn giận (khóa học thì chọn ở mục ‘Khóa học và lệnh’ phía trên)
+  피해자(또는 보호 대상자)는 신청인과 어떤 관계인가요?: Người bị hại (hoặc người được bảo vệ) có quan hệ gì với người nộp đơn?
+  가족·직장동료가 피해자라면 그 사람에게 탄원서를 부탁하는 안내는 나오지 않습니다.: Nếu người bị hại là người trong gia đình hoặc đồng nghiệp, sẽ không hiện hướng dẫn nhờ người đó viết đơn thỉnh nguyện.
+  배우자·연인: Vợ/chồng / người yêu
+  그 밖의 가족·친척: Người khác trong gia đình / họ hàng
+  직장동료: Đồng nghiệp
+  직장 상사·고용주: Cấp trên / người sử dụng lao động
+  아는 사람(친구·이웃 등): Người quen (bạn bè, hàng xóm, v.v.)
+  모르는 사람: Người không quen biết
+  근무조·근무지를 바꾸는 등 상대방과 접촉을 줄이는 조치를 했나요?: Bạn đã thực hiện biện pháp giảm tiếp xúc với người kia như đổi ca, đổi nơi làm việc chưa?
+  같은 갈등이 반복되던 환경을 실제로 바꿨나요?: Bạn đã thực sự thay đổi môi trường từng khiến mâu thuẫn lặp lại chưa?
+  '예: 숙소·근무지 변경, 술자리 중단': 'Ví dụ: Đổi chỗ ở / nơi làm việc, bỏ các cuộc nhậu'
+  무엇을 어떻게 바꿨나요: Bạn đã thay đổi điều gì và thay đổi thế nào
+  '예: 숙소를 옮김': 'Ví dụ: Đã chuyển chỗ ở'
+  문제 된 글·게시물을 비공개·삭제하거나 정정했나요?: Bạn đã ẩn, xóa hoặc đính chính bài viết / nội dung bị coi là vi phạm chưa?
+  수사·재판에 필요한 사건 자료(원본·캡처)는 지우지 말고 보존하세요.: Đừng xóa các tài liệu của vụ việc (bản gốc, ảnh chụp màn hình) cần cho điều tra hoặc xét xử; hãy lưu giữ lại.
+  반복 게시를 막도록 계정 관리 방식을 바꿨나요?: Bạn đã thay đổi cách quản lý tài khoản để ngăn việc đăng bài lặp lại chưa?
+  업무 피해(영업 손실 등)에 대한 배상: Bồi thường thiệt hại trong kinh doanh (tổn thất doanh thu, v.v.)
+  받은 명령·조치(해당 모두): Lệnh / biện pháp đã nhận (chọn tất cả các mục đúng)
+  임시조치(접근·연락 금지 등): Biện pháp tạm thời (cấm tiếp cận, cấm liên lạc, v.v.)
+  잠정조치: Biện pháp tạm thời trong thời gian điều tra (잠정조치)
+  보호처분: Biện pháp bảo hộ (보호처분)
+  수강·이수명령: Lệnh tham gia khóa học / lệnh hoàn thành chương trình
+  보호관찰: Quản chế (보호관찰)
+  사회봉사명령: Lệnh lao động công ích (사회봉사명령)
+  치료명령: Lệnh điều trị (치료명령)
+  그 명령을 지키고 있나요?: Bạn có đang tuân thủ lệnh đó không?
+  피해자와 분리: Tách khỏi người bị hại
+  따로 살고 연락하지 않음: Sống riêng và không liên lạc
+  같이 살고 있음: Đang sống cùng nhau
+  주소·근무지·동선을 실제로 바꿨나요?: Bạn đã thực sự thay đổi địa chỉ, nơi làm việc, lộ trình đi lại chưa?
+  접근·연락 제한을 지키기 위해 바꾼 것만.: Chỉ ghi những thay đổi để tuân thủ việc hạn chế tiếp cận / liên lạc.
+  수사기관이 보존하라고 한 자료를 그대로 보존하고 있나요?: Bạn có đang giữ nguyên các tài liệu mà cơ quan điều tra yêu cầu lưu giữ không?
+  보존하고 있음: Đang lưu giữ
+  보존 지시를 받은 적 없음: Chưa từng nhận yêu cầu lưu giữ
+  사건 관련 자료는 스스로 지우지 마세요.: Đừng tự xóa các tài liệu liên quan đến vụ việc.
+  적법한 절차로 진행된 유포 차단·게시물 삭제의 공식 확인자료가 있나요?: Bạn có tài liệu xác nhận chính thức về việc chặn phát tán / xóa bài đăng được thực hiện theo thủ tục hợp pháp không?
+  있음(기관·플랫폼 확인서 등): Có (giấy xác nhận của cơ quan / nền tảng, v.v.)
+  요청해 진행 중: Đã yêu cầu và đang được xử lý
+  반환·변제: Trả lại / hoàn trả
+  물건을 돌려주고 받았다는 확인을 받았나요?: Bạn đã trả lại đồ vật và nhận xác nhận đã nhận lại chưa?
+  수령 확인 받음: Đã có xác nhận đã nhận
+  돌려줬지만 확인서 없음: Đã trả lại nhưng không có giấy xác nhận
+  아직 못 돌려줌: Chưa trả lại được
+  물건 아님(돈): Không phải đồ vật (là tiền)
+  아직 갚지 못한 금액이 있나요?: Còn khoản tiền nào chưa trả được không?
+  남아 있음: Vẫn còn
+  남은 금액 상환 계획(직접 적기): Kế hoạch trả số tiền còn lại (tự ghi)
+  '예: 12월부터 매달 나눠 갚기': 'Ví dụ: Trả dần hằng tháng từ tháng 12'
+  업무상 돈·물건·시스템 접근 권한이 회수되었나요?: Quyền tiếp cận tiền, đồ vật, hệ thống trong công việc của bạn đã bị thu hồi chưa?
+  문제 된 계좌·카드·계정 사용을 중단했나요?: Bạn đã ngừng sử dụng tài khoản ngân hàng / thẻ / tài khoản liên quan chưa?
+  금융기관의 지급정지·계좌·카드 조치가 있었나요?: Tổ chức tài chính có áp dụng biện pháp ngừng chi trả, biện pháp đối với tài khoản / thẻ không?
+  있음(확인 가능): Có (có thể xác nhận)
+  잘못된 서류를 바로잡았나요?(정정·재제출): Bạn đã sửa lại giấy tờ sai chưa? (đính chính / nộp lại)
+  영업·알선을 그만두었나요?: Bạn đã ngừng kinh doanh / môi giới chưa?
+  치료(병원·치료보호기관): Điều trị (bệnh viện, cơ sở điều trị bảo hộ)
+  교육·상담 프로그램은 위 '교육·명령'에서 고릅니다.: Chương trình giáo dục / tư vấn được chọn ở mục ‘Khóa học và lệnh’ phía trên.
+  어디서 언제부터 받았나요: Bạn được điều trị ở đâu, từ khi nào
+  '예: 10월부터 중독관리센터 주 1회': 'Ví dụ: Từ tháng 10, mỗi tuần 1 lần tại Trung tâm quản lý nghiện (중독관리센터)'
+  사건과 관련된 사람·장소·앱과의 연락·이용을 정리했나요?: Bạn đã cắt đứt liên lạc / việc sử dụng liên quan đến người, địa điểm, ứng dụng có liên quan đến vụ việc chưa?
+  무엇을 바꿨고 어떻게 유지하나요: Bạn đã thay đổi điều gì và duy trì thế nào
+  '예: 관련 앱 삭제, 연락처 정리': 'Ví dụ: Xóa ứng dụng liên quan, xóa số liên lạc'
+  본인의 사용(투약) 여부가 확인되었나요?: Việc bản thân bạn sử dụng (dùng thuốc) đã được xác nhận chưa?
+  확인된 경우에만 중독 상담·치료 자료를 안내합니다.: Chỉ khi đã được xác nhận, công cụ mới hướng dẫn tài liệu về tư vấn / điều trị nghiện.
+  사용이 확인됨: Đã được xác nhận là có sử dụng
+  사용하지 않음: Không sử dụng
+  다투는 중: Đang tranh chấp
+  전문기관에서 받은 검사 결과가 있나요?: Bạn có kết quả xét nghiệm của cơ quan chuyên môn không?
+  검사일과 검사 범위(기관이 적은 그대로): Ngày xét nghiệm và phạm vi xét nghiệm (ghi đúng như cơ quan ghi)
+  '예: 2026-11-10 소변 검사': 'Ví dụ: 2026-11-10 xét nghiệm nước tiểu'
+  도박 계정 이용 중단·금전관리(가족 관리 등) 조치를 했나요?: Bạn đã thực hiện biện pháp ngừng dùng tài khoản cờ bạc / quản lý tiền bạc (do gia đình quản lý, v.v.) chưa?
+  유지 기록(검사 결과·상담 기록 등): Ghi chép duy trì (kết quả xét nghiệm, hồ sơ tư vấn, v.v.)
+  도박장·사이트 운영을 멈췄나요?: Bạn đã ngừng điều hành sòng bạc / trang web cờ bạc chưa?
+  운영·정산 권한(계정·서버·계좌)을 끝냈나요?: Bạn đã chấm dứt quyền điều hành / quyết toán (tài khoản, máy chủ, tài khoản ngân hàng) chưa?
+  먼저 받은 판결문·처분통지서·통지서에 교육·명령이 적혀 있는지 확인했나요?: Trước hết, bạn đã kiểm tra xem trong bản án, thông báo quyết định xử lý hoặc thông báo đã nhận có ghi khóa học / lệnh nào không?
+  판결문의 '주문', 공소청(옛 검찰청) 처분통지의 '조건', 면허 처분 통지서를 보면 알 수 있습니다.: Bạn có thể biết bằng cách xem ‘phần quyết định’ (주문) trong bản án, ‘điều kiện’ trong thông báo quyết định xử lý của Viện Công tố (공소청, trước đây là Viện Kiểm sát) và thông báo xử lý giấy phép lái xe.
+  확인함 — 교육·명령이 적혀 있음: Đã kiểm tra — có ghi khóa học / lệnh
+  확인함 — 적혀 있지 않음: Đã kiểm tra — không có ghi
+  아직 판결문·통지서를 받지 못함: Chưa nhận được bản án / thông báo
+  아직 확인하지 않음: Chưa kiểm tra
+  교육·상담은 어떤 근거로 받나요(해당 모두): Bạn tham gia khóa học / tư vấn dựa trên căn cứ nào (chọn tất cả các mục đúng)
+  법원 명령(수강·이수·치료명령): Lệnh của tòa án (lệnh tham gia khóa học, lệnh hoàn thành chương trình, lệnh điều trị)
+  공소청(옛 검찰청) 처분 조건(조건부 기소유예 등): Điều kiện trong quyết định xử lý của Viện Công tố (공소청, trước đây là Viện Kiểm sát) (tạm hoãn khởi tố có điều kiện, v.v.)
+  면허 관련 교육 대상(특별교통안전교육): Đối tượng khóa học liên quan đến giấy phép lái xe (giáo dục an toàn giao thông đặc biệt (특별교통안전교육))
+  스스로 참여함(자발적): Tự nguyện tham gia
+  '[법원 명령] 과정명(적힌 그대로)': '[Lệnh của tòa án] Tên khóa học (ghi đúng như trong giấy tờ)'
+  모르면 비워 두세요. 실제 과정 이름만 적습니다.: Nếu không biết, hãy để trống. Chỉ ghi tên thật của khóa học.
+  '[법원 명령] 교육·집행 기관': '[Lệnh của tòa án] Cơ quan giảng dạy / thi hành'
+  '[법원 명령] 날짜(예약일 또는 이수일)': '[Lệnh của tòa án] Ngày (ngày đặt lịch hoặc ngày hoàn thành)'
+  '[법원 명령] 이행 상태': '[Lệnh của tòa án] Tình trạng thực hiện'
+  '[공소청(옛 검찰청) 처분 조건] 과정명(적힌 그대로)': '[Điều kiện trong quyết định xử lý của Viện Công tố (공소청, trước đây là Viện Kiểm sát)] Tên khóa học (ghi đúng như trong giấy tờ)'
+  '[공소청(옛 검찰청) 처분 조건] 교육·집행 기관': '[Điều kiện trong quyết định xử lý của Viện Công tố (공소청, trước đây là Viện Kiểm sát)] Cơ quan giảng dạy / thi hành'
+  '[공소청(옛 검찰청) 처분 조건] 날짜(예약일 또는 이수일)': '[Điều kiện trong quyết định xử lý của Viện Công tố (공소청, trước đây là Viện Kiểm sát)] Ngày (ngày đặt lịch hoặc ngày hoàn thành)'
+  '[공소청(옛 검찰청) 처분 조건] 이행 상태': '[Điều kiện trong quyết định xử lý của Viện Công tố (공소청, trước đây là Viện Kiểm sát)] Tình trạng thực hiện'
+  '[면허 관련 교육] 과정명(적힌 그대로)': '[Khóa học liên quan đến giấy phép lái xe] Tên khóa học (ghi đúng như trong giấy tờ)'
+  '[면허 관련 교육] 교육·집행 기관': '[Khóa học liên quan đến giấy phép lái xe] Cơ quan giảng dạy / thi hành'
+  '[면허 관련 교육] 날짜(예약일 또는 이수일)': '[Khóa học liên quan đến giấy phép lái xe] Ngày (ngày đặt lịch hoặc ngày hoàn thành)'
+  '[면허 관련 교육] 이행 상태': '[Khóa học liên quan đến giấy phép lái xe] Tình trạng thực hiện'
+  '[자발적 참여] 과정명(적힌 그대로)': '[Tự nguyện tham gia] Tên khóa học (ghi đúng như trong giấy tờ)'
+  '[자발적 참여] 교육·집행 기관': '[Tự nguyện tham gia] Cơ quan giảng dạy / thi hành'
+  '[자발적 참여] 날짜(예약일 또는 이수일)': '[Tự nguyện tham gia] Ngày (ngày đặt lịch hoặc ngày hoàn thành)'
+  '[자발적 참여] 이행 상태': '[Tự nguyện tham gia] Tình trạng thực hiện'
+  위반이 시작된 날(대략): Ngày bắt đầu vi phạm (khoảng)
+  위반이 끝난 날(계속 중이면 비워 두세요): Ngày kết thúc vi phạm (nếu vẫn đang tiếp diễn, hãy để trống)
+  가지고 있는 기록: Hồ sơ bạn đang có
+  근로계약서: Hợp đồng lao động
+  급여 내역: Bảng lương / lịch sử trả lương
+  신고·신청 접수증: Giấy biên nhận khai báo / đơn đăng ký
+  위반을 멈추거나 바로잡았나요?: Bạn đã ngừng hoặc khắc phục hành vi vi phạm chưa?
+  늦어진 이유(신고·출국 등): Lý do chậm trễ (khai báo, xuất cảnh, v.v.)
+  '예: 입원 치료로 기한을 넘김': 'Ví dụ: Quá hạn vì phải nằm viện điều trị'
+  그동안 한 신청·예약·문의: Các đơn đăng ký / đặt lịch / hỏi thông tin đã làm trong thời gian đó
+  신청·접수: Nộp đơn / tiếp nhận
+  방문 예약: Đặt lịch hẹn đến trực tiếp
+  전화·방문 문의: Hỏi qua điện thoại / đến hỏi trực tiếp
+  현재 체류 상태: Tình trạng lưu trú hiện tại
+  체류기간 안: Còn trong thời hạn lưu trú
+  체류기간 지남: Đã quá thời hạn lưu trú
+  출국 기한을 받음: Đã nhận thời hạn xuất cảnh
+  출입국 통지서·처분서: Thông báo / quyết định xử lý của cơ quan xuất nhập cảnh
+  무엇을 언제까지 요청받았는지: Bạn được yêu cầu làm gì và đến khi nào
+  받은 서류를 그대로 보관(사본 준비): Giữ nguyên giấy tờ đã nhận (chuẩn bị bản sao)
+  문자·우편 봉투 사진: Ảnh chụp tin nhắn / phong bì thư
+  여권·외국인등록증: Hộ chiếu và thẻ đăng ký người nước ngoài
+  본인·체류자격 확인: Xác nhận nhân thân và tư cách lưu trú
+  출석할 때 원본 지참: Mang theo bản gốc khi đến có mặt
+  사건 진행 상황 메모(사건 번호·담당 기관): Ghi chú tình hình tiến triển vụ việc (số vụ việc, cơ quan phụ trách)
+  형사절차가 어디까지 왔는지(형사절차용 — 사범심사 제출 서류 아님): Thủ tục hình sự đã tiến triển đến đâu (dùng cho thủ tục hình sự — không phải giấy tờ nộp cho thẩm tra vi phạm)
+  받은 문자·출석요구서를 보고 본인이 정리: Tự tổng hợp dựa trên tin nhắn và giấy yêu cầu có mặt đã nhận
+  판결문(판결등본): Bản án (bản sao bản án)
+  법원이 선고한 판결 내용: Nội dung bản án mà tòa án đã tuyên
+  선고한 법원 민원실에 판결등본 교부 신청(받은 판결문이 있으면 그 사본): Xin cấp bản sao bản án tại phòng tiếp dân của tòa án đã tuyên án (nếu đã nhận bản án thì dùng bản sao của bản đó)
+  판결확정증명원: Giấy chứng nhận bản án đã có hiệu lực
+  판결이 확정된 사실: Việc bản án đã có hiệu lực
+  형사사법포털(kics.go.kr) 제증명 신청의 '형사재판 확정증명' 또는 판결한 법원 민원실에서 확인: Kiểm tra qua mục ‘Chứng nhận bản án hình sự đã có hiệu lực’ (형사재판 확정증명) trong phần xin cấp giấy chứng nhận của Cổng thông tin tư pháp hình sự (형사사법포털, kics.go.kr), hoặc tại phòng tiếp dân của tòa án đã xét xử
+  형사재판 확정증명(형사사법포털): Chứng nhận bản án hình sự đã có hiệu lực (형사재판 확정증명) (Cổng thông tin tư pháp hình sự (형사사법포털))
+  약식명령등본(확정 여부 확인): Bản sao lệnh xử lý rút gọn (kiểm tra đã có hiệu lực hay chưa)
+  약식명령으로 정해진 벌금과 확정 여부: Số tiền phạt được ấn định bằng lệnh xử lý rút gọn (약식명령) và việc đã có hiệu lực hay chưa
+  받은 약식명령 원본 보관 또는 법원 민원실에 등본 신청 — 확정되었는지도 함께 확인: Giữ bản gốc lệnh xử lý rút gọn đã nhận, hoặc xin cấp bản sao tại phòng tiếp dân của tòa án — đồng thời kiểm tra xem đã có hiệu lực chưa
+  벌금을 낸 사실: Việc đã nộp tiền phạt
+  납부 때 받은 영수증 보관(없으면 공소청(옛 검찰청) 징수 담당에 확인): Giữ biên lai nhận được khi nộp (nếu không có, hãy hỏi bộ phận thu tiền phạt của Viện Công tố (공소청, trước đây là Viện Kiểm sát))
+  계좌이체 내역: Lịch sử chuyển khoản
+  즉결심판 결과 서류: Giấy tờ kết quả xét xử nhanh
+  즉결심판으로 정해진 결과: Kết quả được quyết định qua xét xử nhanh (즉결심판)
+  받은 즉결심판 서류 보관(없으면 즉결심판을 청구한 경찰서에 확인): Giữ giấy tờ xét xử nhanh đã nhận (nếu không có, hãy hỏi đồn cảnh sát đã yêu cầu xét xử nhanh)
+  공소청(옛 검찰청)의 불기소·기소유예 처분결과 통지서 또는 처분결과 증명서: Thông báo kết quả xử lý hoặc giấy chứng nhận kết quả xử lý không khởi tố / tạm hoãn khởi tố của Viện Công tố (trước đây là Viện Kiểm sát)
+  불기소·기소유예 처분 결과: Kết quả xử lý không khởi tố / tạm hoãn khởi tố (기소유예)
+  받은 처분결과 통지서 보관. 증명서는 형사사법포털(kics.go.kr) 제증명 신청의 '사건처분결과 증명'으로 신청해 가까운 공소청에서 받거나 공소청 민원실에서 발급: Giữ thông báo kết quả xử lý đã nhận. Giấy chứng nhận thì đăng ký qua mục ‘Chứng nhận kết quả xử lý vụ việc’ (사건처분결과 증명) trong phần xin cấp giấy chứng nhận của Cổng thông tin tư pháp hình sự (형사사법포털, kics.go.kr) rồi nhận tại Viện Công tố (공소청) gần nhất, hoặc xin cấp tại phòng tiếp dân của Viện Công tố (공소청)
+  처분결과 통지서: Thông báo kết quả xử lý
+  교육 이수 확인서(교육이수조건부 기소유예): Giấy xác nhận hoàn thành khóa học (tạm hoãn khởi tố kèm điều kiện hoàn thành khóa học)
+  기소유예 조건인 교육을 마친 사실: Việc đã hoàn thành khóa học là điều kiện của tạm hoãn khởi tố (기소유예)
+  교육을 실시한 기관에서 발급: Do cơ quan tổ chức khóa học cấp
+  교육 출석 기록: Hồ sơ điểm danh khóa học
+  불송치 결정 통지서(수사결과 통지서 — 불송치): Thông báo quyết định không chuyển hồ sơ (thông báo kết quả điều tra — không chuyển hồ sơ)
+  경찰이 사건을 송치하지 않기로 결정한 사실: Việc cảnh sát đã quyết định không chuyển hồ sơ vụ việc sang Viện Công tố
+  받은 통지서 보관(없으면 담당 경찰서에 문의): Giữ thông báo đã nhận (nếu không có, hãy hỏi đồn cảnh sát phụ trách)
+  형사사법포털(kics.go.kr) 통지서 조회 화면: Màn hình tra cứu thông báo trên Cổng thông tin tư pháp hình sự (형사사법포털, kics.go.kr)
+  경찰 단계 종결 경위 메모(담당 경찰서·날짜): Ghi chú diễn biến kết thúc ở giai đoạn cảnh sát (đồn cảnh sát phụ trách, ngày)
+  경찰 단계에서 사건이 어떻게 끝났는지: Vụ việc đã kết thúc như thế nào ở giai đoạn cảnh sát
+  받은 문자·서류를 보고 본인이 정리: Tự tổng hợp dựa trên tin nhắn và giấy tờ đã nhận
+  받은 형사절차 서류(통지서·판결문·문자) 전부: Toàn bộ giấy tờ thủ tục hình sự đã nhận (thông báo, bản án, tin nhắn)
+  형사절차가 어떤 결과로 끝났는지: Thủ tục hình sự đã kết thúc với kết quả nào
+  받은 서류를 모아 결과(불기소·기소유예·벌금·판결 등)를 확인 — 모르면 상담 때 함께 확인: Gom các giấy tờ đã nhận và kiểm tra kết quả (không khởi tố, tạm hoãn khởi tố, tiền phạt, bản án, v.v.) — nếu không biết, hãy cùng kiểm tra khi tư vấn
+  공소장·재판 진행 자료: Cáo trạng và tài liệu về tiến trình xét xử
+  재판에서 다투는 내용과 진행 상황: Nội dung đang tranh chấp tại phiên tòa và tình hình tiến triển
+  법원에서 받은 서류 보관: Giữ các giấy tờ đã nhận từ tòa án
+  사건 진행 메모: Ghi chú tiến trình vụ việc
+  본인 반성문(이 도구로 작성): Bản tường trình hối lỗi của bản thân (viết bằng công cụ này)
+  사건 경위·회복·재발방지·체류 사정: Diễn biến vụ việc, khắc phục thiệt hại, phòng ngừa tái phạm, hoàn cảnh lưu trú
+  이 도구 '반성문 쓰기'에서 작성 후 직접 서명: Viết ở mục ‘Viết bản tường trình hối lỗi’ của công cụ này rồi tự ký tên
+  가족·지인 탄원서(이 도구로 요청): Đơn thỉnh nguyện của gia đình, người quen (yêu cầu bằng công cụ này)
+  주변 사람이 직접 본 변화와 출국 시 영향: Những thay đổi mà người xung quanh trực tiếp thấy và ảnh hưởng nếu bạn phải xuất cảnh
+  이 도구 '탄원서 요청'에서 링크를 보내 작성자가 직접 확인·서명: Gửi liên kết ở mục ‘Yêu cầu đơn thỉnh nguyện’ của công cụ này để người viết tự xác nhận và ký tên
+  피해자와 합의한 사실: Việc đã hòa giải với người bị hại
+  합의 때 작성한 원본(사본 준비): Bản gốc lập khi hòa giải (chuẩn bị bản sao)
+  합의 내용이 담긴 문자·이체 내역: Tin nhắn / lịch sử chuyển khoản có nội dung hòa giải
+  공탁서: Giấy chứng nhận ký quỹ tại tòa án
+  합의를 못 했지만 피해 회복을 위해 공탁한 사실: Việc đã ký quỹ tại tòa án (공탁) để khắc phục thiệt hại dù chưa hòa giải được
+  법원 공탁소에서 공탁 후 받은 공탁서(형사공탁은 피해자 인적사항 없이 가능): Giấy chứng nhận ký quỹ (공탁서) nhận được sau khi ký quỹ tại phòng ký quỹ của tòa án (ký quỹ hình sự có thể làm mà không cần thông tin nhân thân của người bị hại)
+  배상·변제 이체 내역: Lịch sử chuyển khoản bồi thường / hoàn trả
+  실제로 돈을 건넨 날과 대상: Ngày thực tế đã đưa tiền và người nhận
+  은행 앱·창구에서 거래내역 발급: Xin cấp sao kê giao dịch qua ứng dụng ngân hàng hoặc tại quầy
+  영수증·확인서: Biên lai / giấy xác nhận
+  남은 금액 상환 계획서: Bản kế hoạch trả số tiền còn lại
+  남은 손해를 어떻게 갚을지: Bạn sẽ trả phần thiệt hại còn lại như thế nào
+  본인이 작성(상환 날짜·방법): Tự viết (ngày trả, cách trả)
+  보험 사고 접수·보험금 지급 확인: Xác nhận tiếp nhận sự cố bảo hiểm và chi trả tiền bảo hiểm
+  보험 처리와 실제 지급 여부: Việc xử lý bảo hiểm và tiền đã thực sự được chi trả hay chưa
+  가입한 보험사 고객센터·앱에서 발급: Xin cấp qua tổng đài hoặc ứng dụng của công ty bảo hiểm đã tham gia
+  보험사 안내 문자: Tin nhắn thông báo của công ty bảo hiểm
+  보험 밖 손해 정리 메모: Ghi chú tổng hợp thiệt hại ngoài phạm vi bảo hiểm
+  보험으로 해결되지 않은 손해와 처리 계획: Thiệt hại không được bảo hiểm giải quyết và kế hoạch xử lý
+  본인이 작성: Tự viết
+  신고·구호 경위 자료: Tài liệu về diễn biến báo tin và cứu giúp
+  사고 직후 신고·구호를 한 시점: Thời điểm báo tin và cứu giúp ngay sau tai nạn
+  통신사 통화 기록, 블랙박스·CCTV 사본, 병원 이송 기록: Lịch sử cuộc gọi của nhà mạng, bản sao camera hành trình / CCTV, hồ sơ chuyển đến bệnh viện
+  목격자 확인서: Giấy xác nhận của người làm chứng
+  차를 팔기로 계약한 사실: Việc đã ký hợp đồng bán xe
+  계약 때 받은 원본(매매업자·상대방): Bản gốc nhận được khi ký hợp đồng (từ đại lý mua bán xe hoặc người mua)
+  계약 문자·이체 내역: Tin nhắn về hợp đồng / lịch sử chuyển khoản
+  이전등록 확인 자료(자동차등록원부 등): Tài liệu xác nhận đã sang tên (sổ đăng ký ô tô, v.v.)
+  차가 다른 사람 명의로 넘어간 사실: Việc xe đã chuyển sang đứng tên người khác
+  정부24 또는 시·군·구청 차량등록 담당에서 자동차등록원부 발급: Xin cấp sổ đăng ký ô tô (자동차등록원부) qua Chính phủ 24 (정부24) hoặc tại bộ phận đăng ký xe của Ủy ban nhân dân thành phố / quận / huyện
+  새 소유자 명의 자동차등록증 사본: Bản sao giấy đăng ký ô tô đứng tên chủ sở hữu mới
+  매매대금 받은 내역: Lịch sử nhận tiền bán xe
+  차값을 실제로 받은 사실: Việc đã thực sự nhận tiền bán xe
+  은행 거래내역: Sao kê giao dịch ngân hàng
+  영수증: Biên lai
+  차량·열쇠 인도 확인(인수증 등): Xác nhận bàn giao xe và chìa khóa (biên bản nhận xe, v.v.)
+  차를 실제로 넘겨준 사실: Việc đã thực sự giao xe
+  인도 때 받은 인수증, 매매업자 확인: Biên bản nhận xe nhận được khi bàn giao, xác nhận của đại lý mua bán xe
+  인도 장면 사진·문자: Ảnh / tin nhắn lúc bàn giao
+  운전업무 제외·직무 변경 확인서(회사): Giấy xác nhận không giao việc lái xe / thay đổi công việc (của công ty)
+  회사가 실제로 한 조치와 시행일: Biện pháp công ty đã thực sự thực hiện và ngày áp dụng
+  회사(대표자·인사담당자)가 작성·날인: Do công ty (người đại diện / cán bộ nhân sự) lập và đóng dấu
+  사내 공지·배차표: Thông báo nội bộ / bảng phân công xe
+  면허처분 통지서·운전경력증명서: Thông báo xử lý giấy phép lái xe / giấy chứng nhận quá trình lái xe
+  면허 상태(취소·정지 등)와 지금 운전할 수 없는 사실: Tình trạng giấy phép lái xe (bị thu hồi, bị đình chỉ, v.v.) và việc hiện nay bạn không thể lái xe
+  받은 통지서 보관, 운전경력증명서는 경찰서 민원실·정부24에서 발급: Giữ thông báo đã nhận; giấy chứng nhận quá trình lái xe (운전경력증명서) xin cấp tại phòng tiếp dân của đồn cảnh sát hoặc qua Chính phủ 24 (정부24)
+  이전 사건 이후 조치와 새 조치의 유지 기록: Ghi chép duy trì các biện pháp sau vụ việc trước và các biện pháp mới
+  이번에는 무엇이 다르고 어떻게 유지하는지: Lần này có gì khác và bạn duy trì thế nào
+  본인이 날짜별로 정리 + 관련 증빙: Tự tổng hợp theo ngày + giấy tờ chứng minh liên quan
+  피해 정도 정리(진단 기간 등, 수사 서류로 알게 된 범위): Tổng hợp mức độ thiệt hại (thời gian điều trị theo chẩn đoán, v.v., trong phạm vi biết được qua giấy tờ điều tra)
+  받은 수사·재판 서류에 적힌 내용으로 정리: Tổng hợp theo nội dung ghi trong giấy tờ điều tra / xét xử đã nhận
+  상담·교육 이수 확인: Xác nhận hoàn thành tư vấn / khóa học
+  분노조절·상담·교육을 받은 사실: Việc đã tham gia kiểm soát cơn giận, tư vấn, khóa học
+  상담 기관에서 발급: Do cơ quan tư vấn cấp
+  예약·출석 문자: Tin nhắn đặt lịch / điểm danh
+  환경 변화 증빙(숙소 이전·근무지 변경 등): Giấy tờ chứng minh thay đổi môi trường (chuyển chỗ ở, đổi nơi làm việc, v.v.)
+  갈등이 반복되던 환경을 실제로 바꾼 사실: Việc đã thực sự thay đổi môi trường từng khiến mâu thuẫn lặp lại
+  임대차계약서, 회사 확인서 등: Hợp đồng thuê nhà, giấy xác nhận của công ty, v.v.
+  게시물 비공개·삭제 또는 정정 확인: Xác nhận đã ẩn, xóa hoặc đính chính bài đăng
+  문제 된 글을 비공개·삭제·정정한 사실: Việc đã ẩn, xóa hoặc đính chính bài viết bị coi là vi phạm
+  조치 후 화면 캡처(날짜 보이게) — 사건 자료 원본은 보존: Ảnh chụp màn hình sau khi xử lý (thấy rõ ngày) — bản gốc tài liệu vụ việc vẫn phải lưu giữ
+  법원·수사기관 명령 결정문(임시조치·잠정조치·보호처분 등): Quyết định về lệnh của tòa án hoặc cơ quan điều tra (biện pháp tạm thời, biện pháp tạm thời trong thời gian điều tra, biện pháp bảo hộ, v.v.)
+  받은 명령의 내용과 기간: Nội dung và thời hạn của lệnh đã nhận
+  받은 결정문 보관: Giữ quyết định đã nhận
+  명령 이행 자료: Tài liệu về việc thực hiện lệnh
+  명령을 지키고 있다는 사실: Việc bạn đang tuân thủ lệnh
+  보호관찰소·상담소 이수 확인, 거주지 분리 자료(임대차계약서 등): Xác nhận hoàn thành của văn phòng quản chế (보호관찰소) hoặc trung tâm tư vấn, tài liệu chứng minh đã ở riêng (hợp đồng thuê nhà, v.v.)
+  업무 권한 회수 확인(회사): Xác nhận thu hồi quyền hạn trong công việc (của công ty)
+  돈·물건·시스템에 다시 접근할 수 없게 된 사실: Việc bạn không thể tiếp cận lại tiền, đồ vật, hệ thống
+  회사 확인서: Giấy xác nhận của công ty
+  계좌·카드 해지 또는 사용 중단 확인: Xác nhận đã hủy hoặc ngừng sử dụng tài khoản ngân hàng / thẻ
+  문제 된 수단을 더 쓰지 않는 사실: Việc bạn không còn sử dụng phương tiện liên quan đến vi phạm
+  은행·카드사에서 해지 확인서 발급: Xin cấp giấy xác nhận hủy tại ngân hàng / công ty thẻ
+  앱 화면 캡처: Ảnh chụp màn hình ứng dụng
+  영업 중단 자료(폐업 사실증명 등): Tài liệu ngừng kinh doanh (giấy chứng nhận đã đóng cửa kinh doanh, v.v.)
+  알선·영업을 그만둔 사실: Việc đã ngừng môi giới / kinh doanh
+  홈택스·세무서 폐업사실증명: Giấy chứng nhận đã đóng cửa kinh doanh (폐업사실증명) qua Hometax (홈택스) hoặc cơ quan thuế
+  치료·상담 이수 자료: Tài liệu hoàn thành điều trị / tư vấn
+  치료·상담·교육을 받고 있다는 사실: Việc bạn đang được điều trị, tư vấn, giáo dục
+  치료보호기관·상담 기관(한국마약퇴치운동본부, 한국도박문제예방치유원 등)에서 발급: Do cơ sở điều trị bảo hộ hoặc cơ quan tư vấn cấp (Tổng hội Phòng chống Ma túy Hàn Quốc (한국마약퇴치운동본부), Viện Phòng ngừa và Chữa trị Vấn đề Cờ bạc Hàn Quốc (한국도박문제예방치유원), v.v.)
+  예약·출석 기록: Hồ sơ đặt lịch / điểm danh
+  유지 기록(검사 결과·상담 기록): Ghi chép duy trì (kết quả xét nghiệm, hồ sơ tư vấn)
+  다시 하지 않고 있다는 사실이 이어진다는 점: Việc bạn tiếp tục không tái phạm
+  치료·상담 기관 기록: Hồ sơ của cơ quan điều trị / tư vấn
+  환경 변화 자료(연락처 정리·앱 이용 중단·이사 등): Tài liệu về thay đổi môi trường (xóa số liên lạc, ngừng dùng ứng dụng, chuyển nhà, v.v.)
+  사건과 관련된 사람·장소·앱과의 연결을 정리한 사실: Việc đã cắt đứt mối liên hệ với người, địa điểm, ứng dụng liên quan đến vụ việc
+  본인 정리 + 관련 증빙: Tự tổng hợp + giấy tờ chứng minh liên quan
+  운영 중단 자료: Tài liệu ngừng điều hành
+  도박장·사이트 운영을 멈춘 사실: Việc đã ngừng điều hành sòng bạc / trang web cờ bạc
+  폐업사실증명, 서버·도메인 해지 자료: Giấy chứng nhận đã đóng cửa kinh doanh (폐업사실증명), tài liệu hủy máy chủ / tên miền
+  근로계약서·급여 내역: Hợp đồng lao động và lịch sử trả lương
+  실제로 일한 곳과 기간: Nơi bạn thực sự làm việc và thời gian làm việc
+  회사에서 받은 계약서, 은행 급여 입금 내역: Hợp đồng nhận từ công ty, lịch sử nhận lương qua ngân hàng
+  근로소득 원천징수영수증(홈택스): Biên lai khấu trừ thuế thu nhập từ tiền lương (근로소득 원천징수영수증) (Hometax (홈택스))
+  허가·신고 접수 자료: Tài liệu tiếp nhận giấy phép / khai báo
+  어떤 허가·신고를 했고 무엇이 빠졌는지: Bạn đã xin giấy phép / khai báo gì và còn thiếu gì
+  하이코리아 신청 내역, 출입국 접수증: Lịch sử đăng ký trên HiKorea (하이코리아), giấy biên nhận của cơ quan xuất nhập cảnh
+  시정 신고·신청 접수증: Giấy biên nhận khai báo / đơn khắc phục vi phạm
+  위반을 바로잡은 날짜: Ngày đã khắc phục vi phạm
+  출입국·외국인관서 또는 하이코리아 접수 내역: Lịch sử tiếp nhận của cơ quan xuất nhập cảnh (출입국·외국인관서) hoặc HiKorea (하이코리아)
+  일을 그만둔 자료(퇴사 확인 등): Tài liệu chứng minh đã nghỉ việc (xác nhận nghỉ việc, v.v.)
+  허가 없는 근무를 멈춘 날짜: Ngày đã ngừng làm việc không có giấy phép
+  회사 퇴사 확인서, 마지막 급여 내역: Giấy xác nhận nghỉ việc của công ty, lịch sử trả lương lần cuối
+  초청·제출 서류 사본과 경위 정리: Bản sao giấy tờ mời / giấy tờ đã nộp và bản tổng hợp diễn biến
+  어떤 서류가 어떻게 제출되었는지: Giấy tờ nào đã được nộp và nộp như thế nào
+  보관 사본 + 본인 경위서: Bản sao đang lưu giữ + bản tường trình diễn biến của bản thân
+  가족들의 외국인등록사실증명 또는 체류 자료(가족관계 확인서류와 함께): Giấy chứng nhận đăng ký người nước ngoài hoặc tài liệu lưu trú của các thành viên gia đình (kèm giấy tờ xác nhận quan hệ gia đình)
+  가족이 한국에 함께 살고 있는 사실: Việc gia đình đang cùng sống ở Hàn Quốc
+  외국 국적 가족은 외국인등록사실증명 등 체류 자료, 한국 국적 가족은 주민등록등본 — 가족관계는 가족관계증명서 또는 본국 발급 서류(번역): 'Thành viên gia đình có quốc tịch nước ngoài: tài liệu lưu trú như giấy chứng nhận đăng ký người nước ngoài (외국인등록사실증명); thành viên gia đình có quốc tịch Hàn Quốc: bản sao sổ đăng ký cư trú (주민등록등본) — quan hệ gia đình chứng minh bằng giấy chứng nhận quan hệ gia đình (가족관계증명서) hoặc giấy tờ do nước nhà cấp (kèm bản dịch)'
+  본국 생활 근거지에 관한 본인 진술과 확인 가능한 자료: Lời trình bày của bản thân về nơi sinh sống ở nước nhà và tài liệu có thể xác nhận
+  본국에 집·직장·재산 같은 생활 근거지가 없다는 사정: Hoàn cảnh không có nơi sinh sống như nhà, việc làm, tài sản ở nước nhà
+  '본인이 사정을 적어 서명(반성문 ''체류 유지 요청''에 함께 적힘) + 확인할 수 있는 자료가 있으면 함께(예: 본국 집 매각 서류). 확인되지 않는 사실은 단정하지 않습니다': 'Tự viết hoàn cảnh và ký tên (được ghi cùng trong phần ‘Đề nghị cho tiếp tục lưu trú’ của bản tường trình hối lỗi) + nếu có tài liệu có thể xác nhận thì nộp kèm (ví dụ: giấy tờ bán nhà ở nước nhà). Những sự thật chưa được xác nhận sẽ không được khẳng định chắc chắn'
+  자원봉사 활동 확인서: Giấy xác nhận hoạt động tình nguyện
+  공인된 기관에서 실제로 봉사한 기간·횟수: Thời gian và số lần thực sự làm tình nguyện tại cơ quan / tổ chức được công nhận
+  1365 자원봉사포털 '자원봉사 실적확인서 발급' 또는 사회복지자원봉사인증관리(VMS) '실적인증서 발급'에서 출력: In từ mục ‘Cấp giấy xác nhận thành tích tình nguyện’ (자원봉사 실적확인서 발급) của Cổng thông tin tình nguyện 1365 (1365 자원봉사포털) hoặc mục ‘Cấp giấy chứng nhận thành tích’ (실적인증서 발급) của Hệ thống quản lý chứng nhận tình nguyện phúc lợi xã hội (VMS)
+  봉사한 기관의 확인서: Giấy xác nhận của cơ quan / tổ chức nơi làm tình nguyện
+  기부금 영수증 또는 기부처가 발급한 기부 확인서: Biên lai quyên góp hoặc giấy xác nhận quyên góp do nơi nhận quyên góp cấp
+  실제로 기부한 사실과 기간: Việc đã thực sự quyên góp và thời gian quyên góp
+  기부한 단체에 발급 요청: Đề nghị tổ chức đã nhận quyên góp cấp
+  홈택스 연말정산 간소화 기부금 내역(기부단체가 전자기부금영수증을 발급했거나 자료를 낸 경우에만 조회됨): Lịch sử quyên góp trong dịch vụ quyết toán thuế cuối năm giản lược của Hometax (홈택스) (chỉ tra cứu được khi tổ chức nhận quyên góp đã cấp biên lai quyên góp điện tử hoặc đã nộp dữ liệu)
+  가족관계 서류: Giấy tờ về quan hệ gia đình
+  한국에 있는 가족과의 관계: Quan hệ với các thành viên gia đình ở Hàn Quốc
+  한국 국적 가족은 가족관계증명서·혼인관계증명서(대법원 전자가족관계등록시스템·주민센터), 외국 국적 가족은 본국 발급 서류+번역: 'Thành viên gia đình có quốc tịch Hàn Quốc: giấy chứng nhận quan hệ gia đình (가족관계증명서), giấy chứng nhận quan hệ hôn nhân (혼인관계증명서) (Hệ thống đăng ký quan hệ gia đình điện tử của Tòa án tối cao (대법원 전자가족관계등록시스템) hoặc trung tâm hành chính phường (주민센터)); thành viên gia đình có quốc tịch nước ngoài: giấy tờ do nước nhà cấp + bản dịch'
+  외국인등록 사실증명(가족): Giấy chứng nhận đăng ký người nước ngoài (외국인등록 사실증명) (của gia đình)
+  병원 동행·돌봄·간병 기록: Ghi chép về đưa đi bệnh viện / chăm sóc / chăm bệnh
+  누가 얼마나 자주 돌보는지: Ai chăm sóc và thường xuyên đến mức nào
+  병원 동행 기록, 간병 일지: Ghi chép đưa đi bệnh viện, nhật ký chăm bệnh
+  본인 치료 진료확인서: Giấy xác nhận khám chữa bệnh của bản thân
+  본인이 한국에서 치료를 받고 있는 사실: Việc bản thân đang được điều trị tại Hàn Quốc
+  진료 병원에서 발급: Do bệnh viện nơi khám chữa bệnh cấp
+  재직증명서·근로소득 원천징수영수증: Giấy chứng nhận đang làm việc và biên lai khấu trừ thuế thu nhập từ tiền lương
+  직장과 근무 기간, 소득: Nơi làm việc, thời gian làm việc và thu nhập
+  회사 발급, 원천징수영수증은 홈택스에서도 발급: Do công ty cấp; biên lai khấu trừ thuế cũng có thể xin cấp qua Hometax (홈택스)
+  급여 입금 내역: Lịch sử nhận lương
+  사업자등록증명·납세증명서: Giấy chứng nhận đăng ký kinh doanh và giấy chứng nhận nộp thuế
+  사업을 실제로 하고 세금을 낸 사실: Việc thực sự kinh doanh và đã nộp thuế
+  홈택스 또는 세무서에서 발급: Xin cấp qua Hometax (홈택스) hoặc tại cơ quan thuế
+  부가가치세 신고 자료: Tài liệu khai thuế giá trị gia tăng
+  재학증명서·성적증명서: Giấy chứng nhận đang đi học và bảng điểm
+  한국에서 학업 중인 사실: Việc đang học tập tại Hàn Quốc
+  학교에서 발급: Do nhà trường cấp
+  판결문·명령서 중 수강·이수·치료명령 부분: Phần lệnh tham gia khóa học / hoàn thành chương trình / điều trị trong bản án hoặc văn bản lệnh
+  법원이 부과한 교육·치료의 종류와 시간: Loại hình và số giờ giáo dục / điều trị mà tòa án đã áp đặt
+  받은 판결문(약식명령)에서 해당 부분 표시: Đánh dấu phần liên quan trong bản án (lệnh xử lý rút gọn (약식명령)) đã nhận
+  약식명령등본·판결등본: Bản sao lệnh xử lý rút gọn (약식명령등본) / bản sao bản án (판결등본)
+  공소청(옛 검찰청) 처분통지 또는 조건 안내 문서: Thông báo quyết định xử lý hoặc văn bản hướng dẫn điều kiện của Viện Công tố (trước đây là Viện Kiểm sát)
+  기소유예에 붙은 교육 조건과 기한: Điều kiện về khóa học và thời hạn kèm theo tạm hoãn khởi tố (기소유예)
+  받은 처분통지서·안내문 보관(없으면 담당 공소청(옛 검찰청)에 문의): Giữ thông báo quyết định xử lý / văn bản hướng dẫn đã nhận (nếu không có, hãy hỏi Viện Công tố (공소청, trước đây là Viện Kiểm sát) phụ trách)
+  집행기관의 이행 확인자료(보호관찰소 등): Tài liệu xác nhận việc thực hiện của cơ quan thi hành (văn phòng quản chế, v.v.)
+  명령받은 교육·치료를 실제로 이행한 날짜와 시간: Ngày và số giờ thực sự thực hiện giáo dục / điều trị theo lệnh
+  관할 보호관찰소 또는 명령서에 적힌 집행기관에 이행 확인 요청: Đề nghị văn phòng quản chế (보호관찰소) có thẩm quyền hoặc cơ quan thi hành ghi trong văn bản lệnh xác nhận việc thực hiện
+  출석 안내 문자·일정표: Tin nhắn thông báo có mặt / lịch trình
+  교육 이수증·참석 확인서: Giấy chứng nhận hoàn thành khóa học / giấy xác nhận tham gia
+  교육을 실제로 받은 사실과 날짜: Việc đã thực sự tham gia khóa học và ngày tham gia
+  교육 기관에서 발급(발급 여부는 기관에 확인): Do cơ quan giảng dạy cấp (hãy hỏi cơ quan xem có cấp hay không)
+  예약·출석 문자, 수강 영수증: Tin nhắn đặt lịch / điểm danh, biên lai học phí
+  교육 예약·신청 내역: Lịch sử đặt lịch / đăng ký khóa học
+  교육을 신청했고 받을 날짜가 정해진 사실(아직 이수 전): Việc đã đăng ký khóa học và đã có ngày tham gia (chưa hoàn thành)
+  예약 화면 캡처·신청 확인 문자: Ảnh chụp màn hình đặt lịch / tin nhắn xác nhận đăng ký
+  보호관찰·사회봉사 이행자료: Tài liệu thực hiện quản chế / lao động công ích
+  보호관찰 준수·사회봉사 시간 이행: Việc tuân thủ quản chế và thực hiện số giờ lao động công ích
+  관할 보호관찰소에서 확인: Xác nhận tại văn phòng quản chế (보호관찰소) có thẩm quyền
+  폐차인수증명서와 말소등록 확인자료: Giấy chứng nhận tiếp nhận xe hủy và tài liệu xác nhận xóa đăng ký
+  차를 폐차해 더 이상 운전할 수 없는 사실: Việc đã hủy xe và không thể lái xe đó nữa
+  폐차장에서 받은 폐차인수증명서, 말소 사실은 자동차등록원부로 확인: Giấy chứng nhận tiếp nhận xe hủy (폐차인수증명서) nhận từ cơ sở hủy xe; việc xóa đăng ký xác nhận qua sổ đăng ký ô tô (자동차등록원부)
+  리스·렌터카 계약 종료 및 차량 반납 확인서: Giấy xác nhận chấm dứt hợp đồng thuê dài hạn / thuê xe và trả xe
+  빌린 차를 반납해 쓰지 않는 사실: Việc đã trả xe thuê và không sử dụng nữa
+  리스·렌터카 회사에서 발급: Do công ty cho thuê dài hạn / cho thuê xe cấp
+  반납 확인 문자·정산 내역: Tin nhắn xác nhận trả xe / bảng quyết toán
+  해당 차량 보험 변경·해지 자료: Tài liệu thay đổi / hủy bảo hiểm của xe liên quan
+  그 차 보험에서 빠진 사실: Việc bạn đã được loại khỏi bảo hiểm của xe đó
+  가입한 보험사 고객센터·앱: Tổng đài hoặc ứng dụng của công ty bảo hiểm đã tham gia
+  배차권한 해제·열쇠 반환 기록: Ghi chép thu hồi quyền phân công lái xe / trả chìa khóa
+  회사차를 더 이상 쓸 수 없게 된 날짜: Ngày bạn không còn được dùng xe công ty
+  회사 배차 담당·차량 관리대장: Bộ phận phân công xe của công ty / sổ quản lý xe
+  사내 메일·공지: Email / thông báo nội bộ
+  변경된 근무표: Bảng phân ca đã thay đổi
+  운전 없는 업무·근무로 바뀐 사실: Việc đã chuyển sang công việc / ca làm không lái xe
+  회사 근무표 사본: Bản sao bảng phân ca của công ty
+  회사 통근버스 이용 확인: Xác nhận sử dụng xe buýt đưa đón của công ty
+  통근버스로 출퇴근하는 사실: Việc đi làm bằng xe buýt đưa đón
+  회사(총무·인사)에서 확인서 발급: Công ty (bộ phận hành chính / nhân sự) cấp giấy xác nhận
+  통근버스 탑승 명단: Danh sách người đi xe buýt đưa đón
+  동료 동승 확인: Xác nhận đi nhờ xe đồng nghiệp
+  동료 차에 같이 타고 출퇴근하는 사실: Việc đi làm bằng cách đi nhờ xe đồng nghiệp
+  동승하는 동료의 확인서: Giấy xác nhận của đồng nghiệp cho đi nhờ xe
+  교통카드·택시 이용내역(바뀐 날 이후): Lịch sử sử dụng thẻ giao thông / taxi (từ ngày thay đổi trở đi)
+  운전 대신 대중교통·택시를 쓰는 사실: Việc dùng phương tiện công cộng / taxi thay cho lái xe
+  카드사·교통카드 앱, 택시 앱 결제 내역 — 운전을 그만둔 날 이후 기간으로: Lịch sử thanh toán trên ứng dụng công ty thẻ / thẻ giao thông, ứng dụng taxi — cho khoảng thời gian từ ngày thôi lái xe trở đi
+  근무시간 조정자료: Tài liệu điều chỉnh giờ làm việc
+  대중교통·통근버스에 맞춰 근무시간을 바꾼 사실: Việc đã đổi giờ làm việc cho phù hợp với phương tiện công cộng / xe buýt đưa đón
+  회사 확인서·근무표: Giấy xác nhận của công ty / bảng phân ca
+  가족차 현재 사용자·열쇠 관리 확인: Xác nhận người đang dùng xe gia đình và người giữ chìa khóa
+  가족차를 누가 쓰고 열쇠를 누가 관리하는지: Ai dùng xe gia đình và ai giữ chìa khóa
+  가족 확인서, 보험 운전자 범위 변경 자료(바뀐 경우): Giấy xác nhận của gia đình, tài liệu thay đổi phạm vi người lái trong bảo hiểm (nếu đã thay đổi)
+  사고 기록(교통사고 사실확인원 등): Hồ sơ tai nạn (giấy xác nhận sự thật tai nạn giao thông, v.v.)
+  사고 일시·장소와 처리 내용: Ngày giờ, địa điểm tai nạn và nội dung xử lý
+  사고를 처리한 경찰서 민원실: Phòng tiếp dân của đồn cảnh sát đã xử lý tai nạn
+  보험사 사고 접수 내역: Lịch sử tiếp nhận tai nạn của công ty bảo hiểm
+  치료비·수리비 지급증빙: Chứng từ chi trả tiền điều trị / tiền sửa chữa
+  보험 외에 본인이 실제로 낸 치료비·수리비: Tiền điều trị / tiền sửa chữa bản thân thực sự đã trả ngoài phần bảo hiểm
+  이체 내역·영수증: Lịch sử chuyển khoản / biên lai
+  합의 이행자료(합의금 지급 내역 등): Tài liệu thực hiện thỏa thuận hòa giải (lịch sử trả tiền hòa giải, v.v.)
+  합의서에 적은 내용을 실제로 이행한 사실: Việc đã thực sự thực hiện nội dung ghi trong văn bản thỏa thuận hòa giải
+  이체 내역·수령 확인: Lịch sử chuyển khoản / xác nhận đã nhận
+  음주 문제 상담·치료 참석·치료 확인자료: Tài liệu xác nhận tham gia tư vấn / điều trị vấn đề rượu bia
+  음주 문제로 상담·치료를 받은 사실: Việc đã được tư vấn / điều trị về vấn đề rượu bia
+  상담·치료 기관에서 발급: Do cơ quan tư vấn / điều trị cấp
+  출석요구서·사건 진행 자료: Giấy yêu cầu có mặt / tài liệu về tiến trình vụ việc
+  수사가 어디까지 왔는지: Cuộc điều tra đã tiến triển đến đâu
+  받은 출석요구서·문자 보관: Giữ giấy yêu cầu có mặt và tin nhắn đã nhận
+  쟁점 관련 자료(처방전·투약기록 등): Tài liệu liên quan đến điểm tranh chấp (đơn thuốc, hồ sơ dùng thuốc, v.v.)
+  다투는 부분과 관련된 사실: Sự thật liên quan đến phần đang tranh chấp
+  병원·약국에서 발급(있는 경우만): Do bệnh viện / nhà thuốc cấp (chỉ khi có)
+  전문기관 검사 결과(검사일·검사 범위 표시): Kết quả xét nghiệm của cơ quan chuyên môn (ghi rõ ngày xét nghiệm, phạm vi xét nghiệm)
+  전문기관이 실시한 검사 결과: Kết quả xét nghiệm do cơ quan chuyên môn thực hiện
+  검사한 기관에서 발급 — 제출에 적절한지 먼저 상담: Do cơ quan đã xét nghiệm cấp — hãy tư vấn trước xem có phù hợp để nộp không
+  상담·재활 참여 확인자료(초기상담·출석·프로그램): Tài liệu xác nhận tham gia tư vấn / phục hồi (tư vấn ban đầu, điểm danh, chương trình)
+  상담·재활에 실제로 참여한 사실과 이후 참여 기록: Việc đã thực sự tham gia tư vấn / phục hồi và hồ sơ tham gia sau đó
+  이용한 기관(함께한걸음센터 등)에 어떤 문서를 발급하는지 확인 후 요청: Hỏi cơ quan đã sử dụng (Trung tâm Hamkke Hangeoleum (함께한걸음센터), v.v.) xem họ cấp loại giấy tờ nào rồi đề nghị cấp
+  치료·재활 계획과 이행자료: Kế hoạch điều trị / phục hồi và tài liệu thực hiện
+  앞으로의 치료 일정과 지금까지 이행한 내용: Lịch điều trị sắp tới và những gì đã thực hiện đến nay
+  치료·재활 기관 발급: Do cơ quan điều trị / phục hồi cấp
+  본인의 역할을 확인할 사건자료: Tài liệu vụ việc để xác nhận vai trò của bản thân
+  사건에서 본인이 맡은 역할(다투는 경우): Vai trò của bản thân trong vụ việc (trường hợp đang tranh chấp)
+  받은 사건 서류에서 확인: Kiểm tra trong giấy tờ vụ việc đã nhận
+  거주·근무 동선 변경 자료: Tài liệu thay đổi nơi ở / nơi làm việc / lộ trình đi lại
+  접근 제한을 지키려고 주소·근무지·동선을 바꾼 사실: Việc đã thay đổi địa chỉ, nơi làm việc, lộ trình đi lại để tuân thủ hạn chế tiếp cận
+  임대차계약서, 전입 신고, 회사 확인서: Hợp đồng thuê nhà, khai báo chuyển đến, giấy xác nhận của công ty
+  수사기관 지시에 따른 자료 보존 메모: Ghi chú về việc lưu giữ tài liệu theo chỉ thị của cơ quan điều tra
+  사건 자료를 지우지 않고 보존하고 있는 사실: Việc đang lưu giữ, không xóa tài liệu của vụ việc
+  수사기관 지시 내용과 보존 방법을 본인이 정리: Tự tổng hợp nội dung chỉ thị của cơ quan điều tra và cách lưu giữ
+  적법한 유포 차단·게시물 삭제의 공식 확인자료: Tài liệu xác nhận chính thức về việc chặn phát tán / xóa bài đăng hợp pháp
+  적법한 절차로 유포가 차단·삭제된 사실: Việc phát tán đã được chặn / xóa theo thủ tục hợp pháp
+  삭제·차단을 처리한 기관·플랫폼의 확인서: Giấy xác nhận của cơ quan / nền tảng đã xử lý việc xóa / chặn
+  관련 업무·공간·계정 권한 종료 증빙: Giấy tờ chứng minh chấm dứt quyền đối với công việc / địa điểm / tài khoản liên quan
+  알선·운영에 쓰인 업무·공간·계정을 정리한 사실: Việc đã chấm dứt công việc, địa điểm, tài khoản dùng cho việc môi giới / điều hành
+  폐업사실증명, 임대차 해지, 계정 해지 확인: Giấy chứng nhận đã đóng cửa kinh doanh (폐업사실증명), chấm dứt hợp đồng thuê, xác nhận hủy tài khoản
+  물건 반환·수령확인: Trả lại đồ vật / xác nhận đã nhận
+  가져간 물건을 돌려준 사실: Việc đã trả lại đồ vật đã lấy
+  받은 사람의 수령 확인서: Giấy xác nhận đã nhận của người nhận
+  반환 문자: Tin nhắn về việc trả lại
+  분할 지급계획과 실제 입금내역: Kế hoạch trả góp và lịch sử chuyển tiền thực tế
+  남은 금액을 계획대로 갚고 있는 사실: Việc đang trả số tiền còn lại theo kế hoạch
+  계획서 + 은행 이체 내역: Bản kế hoạch + lịch sử chuyển khoản ngân hàng
+  피해자별 확인된 피해액과 지급내역: Số tiền thiệt hại đã xác nhận và lịch sử chi trả cho từng người bị hại
+  피해자마다 확인된 피해와 실제로 갚은 내용: Thiệt hại đã xác nhận của từng người bị hại và số tiền thực sự đã trả
+  피해자별로 이체 내역 정리: Tổng hợp lịch sử chuyển khoản theo từng người bị hại
+  금융기관의 지급정지·계좌·카드 조치 확인: Xác nhận biện pháp ngừng chi trả / đối với tài khoản / thẻ của tổ chức tài chính
+  문제 된 계좌·카드에 취해진 조치: Biện pháp đã áp dụng đối với tài khoản / thẻ liên quan
+  해당 은행·카드사에서 확인서 발급: Xin cấp giấy xác nhận tại ngân hàng / công ty thẻ liên quan
+  기존 메시지와 거래 기록: Tin nhắn và hồ sơ giao dịch trước đây
+  사건 당시 주고받은 메시지와 거래 흐름: Tin nhắn trao đổi và dòng giao dịch vào thời điểm xảy ra vụ việc
+  메시지 캡처·거래내역(지우지 말고 보존): Ảnh chụp tin nhắn / lịch sử giao dịch (đừng xóa, hãy lưu giữ)
+  기존 제출본과 실제 발급기관 확인자료: Bản đã nộp trước đây và tài liệu xác nhận của cơ quan cấp thực tế
+  어떤 서류가 제출됐고 진짜 서류는 무엇인지: Giấy tờ nào đã được nộp và giấy tờ thật là gì
+  보관 사본 + 실제 발급기관 확인: Bản sao đang lưu giữ + xác nhận của cơ quan cấp thực tế
+  작성·전달 경위 정리: Tổng hợp diễn biến lập và chuyển giấy tờ
+  서류가 어떻게 만들어지고 전달됐는지: Giấy tờ đã được lập và chuyển giao như thế nào
+  본인이 날짜순으로 정리: Tự tổng hợp theo thứ tự ngày
+  사용 중단·정정·철회 접수자료와 정당한 대체서류: Tài liệu tiếp nhận việc ngừng sử dụng / đính chính / rút lại và giấy tờ thay thế hợp lệ
+  잘못된 서류를 거둬들이고 바른 서류로 바꾼 사실: Việc đã thu hồi giấy tờ sai và thay bằng giấy tờ đúng
+  접수 기관의 접수증, 다시 발급받은 서류: Giấy biên nhận của cơ quan tiếp nhận, giấy tờ đã được cấp lại
+  도박문제 상담·치유 프로그램 참여 확인자료: Tài liệu xác nhận tham gia chương trình tư vấn / chữa trị vấn đề cờ bạc
+  도박문제 상담·치유 프로그램에 실제로 참여한 사실: Việc đã thực sự tham gia chương trình tư vấn / chữa trị vấn đề cờ bạc
+  한국도박문제예방치유원(헬프라인 1336) 등 이용 기관에 발급 가능 여부 확인: Hỏi cơ quan đã sử dụng như Viện Phòng ngừa và Chữa trị Vấn đề Cờ bạc Hàn Quốc (한국도박문제예방치유원) (đường dây hỗ trợ 1336) xem có thể cấp giấy tờ hay không
+  도박 계정 이용 중단·채무·금전관리 조치 자료: Tài liệu về biện pháp ngừng dùng tài khoản cờ bạc / xử lý nợ / quản lý tiền bạc
+  도박 계정을 끊고 돈 관리를 바꾼 사실: Việc đã cắt bỏ tài khoản cờ bạc và thay đổi cách quản lý tiền bạc
+  계정 해지 화면, 가족 금전관리 확인, 채무 정리 계획: Màn hình hủy tài khoản, xác nhận gia đình quản lý tiền bạc, kế hoạch xử lý nợ
+  운영·정산 권한 종료 자료: Tài liệu chấm dứt quyền điều hành / quyết toán
+  운영을 멈춘 날과 권한을 끝낸 사실: Ngày ngừng điều hành và việc đã chấm dứt quyền hạn
+  서버·도메인·계좌 해지 자료: Tài liệu hủy máy chủ / tên miền / tài khoản ngân hàng
+  영업·업무 피해 회복 자료: Tài liệu khắc phục thiệt hại trong kinh doanh / công việc
+  업무방해 등으로 생긴 피해를 회복한 사실: Việc đã khắc phục thiệt hại phát sinh do cản trở công việc, v.v.
+  배상 이체 내역, 피해자 확인: Lịch sử chuyển khoản bồi thường, xác nhận của người bị hại
+  달라진 생활·근무 기록: Ghi chép về sinh hoạt / công việc đã thay đổi
+  사건 환경과 관련해 생활·근무가 바뀐 사실: Việc sinh hoạt / công việc đã thay đổi liên quan đến môi trường xảy ra vụ việc
+  근무표, 회사 확인서, 이사 자료: Bảng phân ca, giấy xác nhận của công ty, tài liệu chuyển nhà
+  계정 관리 방식 변경 자료: Tài liệu thay đổi cách quản lý tài khoản
+  반복 게시를 막도록 계정 관리를 바꾼 사실: Việc đã thay đổi cách quản lý tài khoản để ngăn đăng bài lặp lại
+  계정 설정 화면 캡처(사건 자료는 보존): Ảnh chụp màn hình cài đặt tài khoản (tài liệu vụ việc vẫn phải lưu giữ)
+  상대방과 업무상 접촉을 줄인 조치 자료: Tài liệu về biện pháp giảm tiếp xúc với người kia trong công việc
+  근무조·근무지 변경 등 실제 시행한 조치: Biện pháp đã thực sự áp dụng như đổi ca, đổi nơi làm việc
+  최초·최종 근무일 자료: Tài liệu về ngày làm việc đầu tiên và cuối cùng
+  허가 없이 일한 기간: Thời gian đã làm việc không có giấy phép
+  근로계약서·급여·출퇴근 기록: Hợp đồng lao động, bảng lương, hồ sơ chấm công
+  이후 적법한 근무허가 관련 자료: Tài liệu liên quan đến giấy phép làm việc hợp pháp sau đó
+  지금은 허가 범위 안에서 일하거나 일하지 않는 사실: Việc hiện nay bạn chỉ làm việc trong phạm vi được phép, hoặc không làm việc
+  하이코리아 허가 내역, 새 근로계약서: Lịch sử cấp phép trên HiKorea (하이코리아), hợp đồng lao động mới
+  기존 신청·예약·문의 내역: Lịch sử đơn đăng ký / đặt lịch / hỏi thông tin trước đây
+  기한 안에 하려고 했던 신청·문의: Đơn đăng ký / hỏi thông tin mà bạn đã định làm trong thời hạn
+  하이코리아 신청 내역, 방문 예약 화면, 통화 기록: Lịch sử đăng ký trên HiKorea (하이코리아), màn hình đặt lịch hẹn đến trực tiếp, lịch sử cuộc gọi
+  실제 이사·입퇴사일 자료: Tài liệu về ngày thực tế chuyển nhà / vào làm / nghỉ việc
+  신고해야 했던 일이 생긴 날: Ngày phát sinh việc phải khai báo
+  임대차계약서, 입·퇴사 확인서: Hợp đồng thuê nhà, giấy xác nhận vào làm / nghỉ việc
+  지연 사유에 관한 자료: Tài liệu về lý do chậm trễ
+  기한을 넘긴 이유: Lý do quá thời hạn
+  진단서·입원 기록 등 사유에 맞는 자료: Tài liệu phù hợp với lý do như giấy chẩn đoán, hồ sơ nằm viện
+  재학증명서(초·중·고·대학): Giấy chứng nhận đang đi học (tiểu học, trung học cơ sở, trung học phổ thông, đại học)
+  자녀가 한국 학교에 다니는 사실: Việc con đang đi học tại trường ở Hàn Quốc
+  다니는 학교에서 발급(정부24 온라인 발급 가능 여부는 학교·정부24에서 확인): Do trường con đang học cấp (có thể xin cấp trực tuyến qua Chính phủ 24 (정부24) hay không thì hãy hỏi nhà trường hoặc Chính phủ 24)
+  유치원 재학증명서: Giấy chứng nhận đang học mẫu giáo
+  자녀가 한국 유치원에 다니는 사실: Việc con đang học tại trường mẫu giáo ở Hàn Quốc
+  유치원에서 발급: Do trường mẫu giáo cấp
+  어린이집 재원확인서: Giấy xác nhận đang đi nhà trẻ
+  자녀가 어린이집에 다니는 사실: Việc con đang đi nhà trẻ
+  어린이집에서 발급: Do nhà trẻ cấp
+  가족관계증명서 또는 출생증명서: Giấy chứng nhận quan hệ gia đình hoặc giấy khai sinh
+  신청인과 자녀의 부모·자녀 관계: Quan hệ cha mẹ – con giữa người nộp đơn và con
+  한국 국적 자녀는 가족관계증명서, 외국 국적 자녀는 출생증명서(번역): 'Con có quốc tịch Hàn Quốc: giấy chứng nhận quan hệ gia đình (가족관계증명서); con có quốc tịch nước ngoài: giấy khai sinh (kèm bản dịch)'
+  실제 함께 사는 주소 자료: Tài liệu về địa chỉ thực tế đang sống cùng nhau
+  자녀와 같은 집에 사는 사실: Việc sống cùng nhà với con
+  외국인등록 사실증명(체류지), 주민등록등본(한국 국적 가족): Giấy chứng nhận đăng ký người nước ngoài (외국인등록 사실증명) (nơi cư trú), bản sao sổ đăng ký cư trú (주민등록등본) (thành viên gia đình có quốc tịch Hàn Quốc)
+  임대차계약서: Hợp đồng thuê nhà
+  전학·졸업·시험 일정 확인자료: Tài liệu xác nhận lịch chuyển trường / tốt nghiệp / thi cử
+  곧 있을 전학·졸업·시험 일정: Lịch chuyển trường / tốt nghiệp / thi cử sắp tới
+  학교 안내문·학사 일정: Thông báo của trường / lịch học
+  등하원 기록: Ghi chép đưa đón con
+  신청인이 실제로 등하원을 맡는 사실: Việc người nộp đơn thực sự đảm nhận việc đưa đón con
+  어린이집·유치원 등하원 기록, 앱 알림 캡처: Ghi chép đưa đón của nhà trẻ / trường mẫu giáo, ảnh chụp thông báo trên ứng dụng
+  보호자 등록 확인: Xác nhận đăng ký là người giám hộ
+  신청인이 보호자로 등록된 사실: Việc người nộp đơn được đăng ký là người giám hộ
+  어린이집·유치원·학교에 확인 요청: Đề nghị nhà trẻ / trường mẫu giáo / nhà trường xác nhận
+  학교·어린이집 연락내역: Lịch sử liên lạc với trường / nhà trẻ
+  학교·어린이집과 주로 연락하는 사람이 신청인인 사실: Việc người nộp đơn là người chủ yếu liên lạc với trường / nhà trẻ
+  알림장·문자·앱 캡처: Ảnh chụp sổ liên lạc / tin nhắn / ứng dụng
+  양육 일정표: Lịch chăm sóc con
+  하루·한 주 돌봄을 누가 맡는지: Ai đảm nhận việc chăm sóc trong ngày / trong tuần
+  병원 동행 기록: Ghi chép đưa đi bệnh viện
+  신청인이 병원에 데려가는 사실: Việc người nộp đơn đưa con đi bệnh viện
+  진료 영수증·진료확인서(보호자 표시): Biên lai khám bệnh / giấy xác nhận khám chữa bệnh (có ghi người giám hộ)
+  배우자의 근무시간 자료: Tài liệu về giờ làm việc của vợ/chồng
+  배우자가 낮에 돌보기 어려운 사정: Hoàn cảnh vợ/chồng khó chăm sóc con vào ban ngày
+  배우자 재직증명서·근무표: Giấy chứng nhận đang làm việc (재직증명서) / bảng phân ca của vợ/chồng
+  실제 역할을 설명하는 배우자·보호자 확인서: Giấy xác nhận của vợ/chồng / người giám hộ giải thích vai trò thực tế
+  집에서 누가 무엇을 맡는지: Ở nhà ai đảm nhận việc gì
+  배우자·보호자가 작성(탄원서로 대신 가능): Do vợ/chồng / người giám hộ viết (có thể thay bằng đơn thỉnh nguyện)
+  친권·양육권·면접교섭 판결·조정조서: Bản án / biên bản hòa giải về quyền nuôi con, quyền thăm nom
+  법원이 정한 양육·만남 관계: Quan hệ nuôi con và thăm nom do tòa án quyết định
+  받은 판결문·조정조서(있는 경우): Bản án / biên bản hòa giải (조정조서) đã nhận (nếu có)
+  양육비 지급내역: Lịch sử chi trả tiền cấp dưỡng nuôi con
+  양육비를 실제로 보내는 사실: Việc thực sự gửi tiền cấp dưỡng nuôi con
+  이체 내역: Lịch sử chuyển khoản
+  실제 만남·돌봄 기록: Ghi chép thực tế về gặp gỡ và chăm sóc
+  따로 사는 자녀를 실제로 만나고 돌보는 사실: Việc thực sự gặp gỡ và chăm sóc con đang sống riêng
+  사진·메시지·일정 기록: Ảnh / tin nhắn / ghi chép lịch trình
+  현재 함께 사는 사람과 대체 보호자 유무 정리: Tổng hợp về người hiện đang sống cùng và việc có người giám hộ thay thế hay không
+  신청인이 없으면 누가 돌볼 수 있는지: Nếu không có người nộp đơn thì ai có thể chăm sóc
+  본인 작성: Tự viết
+  자녀 진단서·의료진 소견(필요한 범위): Giấy chẩn đoán / ý kiến của bác sĩ về con (trong phạm vi cần thiết)
+  치료나 특별한 돌봄이 필요한 상태: Tình trạng cần điều trị hoặc chăm sóc đặc biệt
+  치료·재활 일정: Lịch điều trị / phục hồi chức năng
+  정기적인 치료·재활 일정: Lịch điều trị / phục hồi chức năng định kỳ
+  병원·치료기관 일정표: Lịch của bệnh viện / cơ sở điều trị
+  임신확인서·출산예정일·진료 일정: Giấy xác nhận mang thai, ngày dự sinh, lịch khám thai
+  배우자의 임신과 출산 예정: Việc vợ/chồng đang mang thai và dự kiến sinh con
+  산부인과에서 발급: Do khoa sản cấp
+  출산 전후 돌봄 계획: Kế hoạch chăm sóc trước và sau sinh
+  출산 전후 신청인이 맡을 돌봄: Việc chăm sóc mà người nộp đơn sẽ đảm nhận trước và sau sinh
+  진단서·간병 필요 소견: Giấy chẩn đoán / ý kiến về việc cần chăm bệnh
+  간병이 필요한 가족의 상태: Tình trạng của thành viên gia đình cần được chăm bệnh
+  진료 병원에서 발급(가족 동의 필요): Do bệnh viện nơi khám chữa bệnh cấp (cần sự đồng ý của thành viên gia đình đó)
+  장애인증명서: Giấy chứng nhận người khuyết tật (장애인증명서)
+  치료·수술 일정: Lịch điều trị / phẫu thuật
+  앞으로 있을 치료·수술: Việc điều trị / phẫu thuật sắp tới
+  병원 예약 안내: Thông báo lịch hẹn của bệnh viện
+  다른 가족·간병인을 구하기 어려운 사정 정리: Tổng hợp hoàn cảnh khó tìm được người nhà khác / người chăm bệnh
+  신청인 대신 간병할 사람이 없는 이유: Lý do không có ai chăm bệnh thay người nộp đơn
+  본인 작성 + 관련 자료: Tự viết + tài liệu liên quan
+  소득금액증명·급여명세: Giấy chứng nhận thu nhập / bảng lương
+  신청인이 버는 소득: Thu nhập mà người nộp đơn kiếm được
+  홈택스·세무서(소득금액증명), 회사(급여명세): Hometax (홈택스) / cơ quan thuế (giấy chứng nhận thu nhập (소득금액증명)), công ty (bảng lương)
+  생활비·교육비·의료비 지급내역: Lịch sử chi trả sinh hoạt phí / học phí / chi phí y tế
+  가족 생활비를 실제로 내는 사실: Việc thực sự chi trả sinh hoạt phí cho gia đình
+  이체·카드 내역: Lịch sử chuyển khoản / thẻ
+  정기 송금내역: Lịch sử chuyển tiền định kỳ
+  가족에게 정기적으로 돈을 보내는 사실: Việc gửi tiền định kỳ cho gia đình
+  은행·송금업체 내역: Lịch sử của ngân hàng / công ty chuyển tiền
+  부양가족 확인서: Giấy xác nhận của người phụ thuộc
+  부양가족이 실제로 받는 지원: Sự hỗ trợ mà người phụ thuộc thực sự nhận được
+  부양가족이 작성(탄원서로 대신 가능): Do người phụ thuộc viết (có thể thay bằng đơn thỉnh nguyện)
+  2026년 10월 2일 공소청 출범 전에 옛 검찰청에서 받은 처분 서류도 같은 서류로 냅니다: Giấy tờ xử lý nhận từ Viện Kiểm sát cũ trước khi Viện Công tố (공소청) ra đời vào ngày 2 tháng 10 năm 2026 cũng được nộp như giấy tờ tương tự
+  실제로 한 활동만 — 사건 이후 시작했다면 그 사실 그대로: Chỉ những hoạt động đã thực sự làm — nếu bắt đầu sau vụ việc thì ghi đúng như vậy
+  아직 이수 전 — 이수하면 이수증·확인서로 보완: Chưa hoàn thành — khi hoàn thành, hãy bổ sung giấy chứng nhận / giấy xác nhận hoàn thành
+  자녀 양육(자녀별로 입력): Nuôi con (nhập riêng cho từng con)
+  배우자 임신·출산 예정: Vợ/chồng đang mang thai / sắp sinh
+  별거·이혼·한부모 가정: Ly thân / ly hôn / gia đình đơn thân
+  부모·배우자 간병: Chăm bệnh cha mẹ / vợ/chồng
+  부모 부양: Phụng dưỡng cha mẹ
+  가족 생계 부담: Gánh nặng mưu sinh của gia đình
+  본인 치료: Điều trị của bản thân
+  그 밖의 사정: Hoàn cảnh khác
+  자녀 구분: Phân biệt con
+  '예: 첫째 딸': 'Ví dụ: Con gái đầu'
+  나이: Tuổi
+  '예: 9세': 'Ví dụ: 9 tuổi'
+  한국에서 학교·어린이집에 다니나요: Con có đang đi học ở trường hoặc nhà trẻ tại Hàn Quốc không
+  초·중·고: Tiểu học / trung học cơ sở / trung học phổ thông
+  대학: Đại học
+  유치원: Mẫu giáo
+  어린이집: Nhà trẻ
+  다니지 않음(집에서 돌봄): Không đi học (chăm sóc tại nhà)
+  외국에 삶: Sống ở nước ngoài
+  전학·졸업·시험을 앞두고 있나요: Con có sắp chuyển trường, tốt nghiệp hoặc thi cử không
+  누구와 함께 사나요: Con sống với ai
+  본인·배우자와 함께: Với bản thân và vợ/chồng
+  본인과(배우자 없이): Với bản thân (không có vợ/chồng)
+  배우자와(본인은 따로 삶): Với vợ/chồng (bản thân sống riêng)
+  다른 부모와(이혼·별거): Với cha/mẹ còn lại (ly hôn / ly thân)
+  그 밖의 사람과: Với người khác
+  이 아이를 주로 돌보는 사람: Người chủ yếu chăm sóc con này
+  둘이 나눠서: Hai người chia nhau
+  본인이 맡는 돌봄(해당 모두): Việc chăm sóc do bản thân đảm nhận (chọn tất cả các mục đúng)
+  등하원·등하교: Đưa đón đi nhà trẻ / đi học
+  식사·숙제·재우기: Bữa ăn, bài tập, cho ngủ
+  병원 동행: Đưa đi bệnh viện
+  학교·어린이집 연락: Liên lạc với trường / nhà trẻ
+  양육비·생활비: Tiền cấp dưỡng nuôi con / sinh hoạt phí
+  정해진 날 만나 돌봄(면접교섭): Gặp và chăm sóc vào ngày đã định (thăm nom)
+  치료·재활 동행: Đưa đi điều trị / phục hồi chức năng
+  치료나 특별한 돌봄이 필요한가요: Con có cần điều trị hoặc chăm sóc đặc biệt không
+  필요함: Cần
+  아님: Không
+  내가 출국하면 이 아이에게 생기는 변화: Thay đổi xảy ra với con nếu tôi xuất cảnh
+  '예: 등원시킬 사람이 없어 배우자가 일을 줄여야 함': 'Ví dụ: Không có ai đưa con đến nhà trẻ nên vợ/chồng phải giảm giờ làm'
+  본인이 주로 아이를 돌보는 사정: Hoàn cảnh bản thân là người chủ yếu chăm sóc con
+  판결·조정조서가 있는 경우만: Chỉ khi có bản án / biên bản hòa giải
+  법원 명령: Lệnh của tòa án
+  공소청(옛 검찰청) 처분 조건: Điều kiện trong quyết định xử lý của Viện Công tố (공소청, trước đây là Viện Kiểm sát)
+  면허 관련 교육: Khóa học liên quan đến giấy phép lái xe
+  자발적 참여: Tự nguyện tham gia
+  특별교통안전교육: Giáo dục an toàn giao thông đặc biệt
+  운전면허 정지·취소 처분을 받은 사람, 벌점이 있는 운전자: Người bị xử lý đình chỉ / thu hồi giấy phép lái xe, người lái xe có điểm phạt
+  한국도로교통공단 안전운전 통합민원(safedriving.or.kr) · 고객센터 1577-1120: Dịch vụ dân sự tổng hợp về an toàn lái xe của Cơ quan Giao thông Đường bộ Hàn Quốc (한국도로교통공단 안전운전 통합민원, safedriving.or.kr) · Tổng đài 1577-1120
+  교육 이수 확인서(공단 안전운전 통합민원에서 발급 방법 확인). 아직 교육 전이면 예약 내역·참석 예정일: Giấy xác nhận hoàn thành khóa học (xem cách xin cấp trên Dịch vụ dân sự tổng hợp về an toàn lái xe của Cơ quan). Nếu chưa tham gia khóa học thì nộp lịch sử đặt lịch / ngày dự định tham gia
+  판결문에 적힌 수강명령(음주운전 등): Lệnh tham gia khóa học ghi trong bản án (lái xe khi say rượu, v.v.)
+  판결·약식명령에서 수강명령을 받은 사람: Người nhận lệnh tham gia khóa học trong bản án / lệnh xử lý rút gọn (약식명령)
+  판결문에 적힌 집행기관(보통 관할 보호관찰소): Cơ quan thi hành ghi trong bản án (thường là văn phòng quản chế (보호관찰소) có thẩm quyền)
+  판결문 해당 부분 + 집행기관의 이행 확인자료: Phần liên quan trong bản án + tài liệu xác nhận việc thực hiện của cơ quan thi hành
+  성폭력 재범예방 수강명령 또는 성폭력 치료프로그램 이수명령: Lệnh tham gia khóa học phòng ngừa tái phạm bạo lực tình dục hoặc lệnh hoàn thành chương trình điều trị bạo lực tình dục
+  판결에서 수강·이수명령을 받은 사람: Người nhận lệnh tham gia khóa học / hoàn thành chương trình trong bản án
+  판결문 해당 부분 + 집행기관 이행 확인자료: Phần liên quan trong bản án + tài liệu xác nhận việc thực hiện của cơ quan thi hành
+  스토킹 재범예방 수강명령 또는 스토킹 치료프로그램 이수명령: Lệnh tham gia khóa học phòng ngừa tái phạm đeo bám, theo dõi (stalking) hoặc lệnh hoàn thành chương trình điều trị đeo bám, theo dõi (stalking)
+  가정폭력 재범예방 수강명령: Lệnh tham gia khóa học phòng ngừa tái phạm bạo lực gia đình
+  판결·보호처분에서 수강명령을 받은 사람: Người nhận lệnh tham gia khóa học trong bản án / biện pháp bảo hộ (보호처분)
+  결정문·판결문에 적힌 집행기관: Cơ quan thi hành ghi trong quyết định / bản án
+  결정문·판결문 해당 부분 + 집행기관 이행 확인자료: Phần liên quan trong quyết định / bản án + tài liệu xác nhận việc thực hiện của cơ quan thi hành
+  판결문에 적힌 수강·이수·치료명령(마약류): Lệnh tham gia khóa học / hoàn thành chương trình / điều trị ghi trong bản án (ma túy)
+  판결에서 수강·이수·치료명령이나 보호관찰을 받은 사람: Người nhận lệnh tham gia khóa học / hoàn thành chương trình / điều trị hoặc quản chế trong bản án
+  판결문·명령서에 적힌 집행기관: Cơ quan thi hành ghi trong bản án / văn bản lệnh
+  판결문·명령서, 교육·치료 일정과 출석·완료 확인자료, 해당 시 보호관찰 이행자료: Bản án / văn bản lệnh, lịch giáo dục / điều trị và tài liệu xác nhận điểm danh / hoàn thành, tài liệu thực hiện quản chế (nếu có)
+  판결문에 적힌 수강·이수명령: Lệnh tham gia khóa học / hoàn thành chương trình ghi trong bản án
+  판결에서 교육 명령을 받은 사람: Người nhận lệnh giáo dục trong bản án
+  교육이수조건부 기소유예 재활교육: Giáo dục phục hồi theo tạm hoãn khởi tố kèm điều kiện hoàn thành khóa học
+  검사가 교육 이수를 조건으로 기소유예한 사람: Người được công tố viên tạm hoãn khởi tố (기소유예) với điều kiện hoàn thành khóa học
+  처분통지에 적힌 실시기관 — 함께한걸음센터 등 · 전화상담 1342(용기한걸음센터): Cơ quan thực hiện ghi trong thông báo quyết định xử lý — Trung tâm Hamkke Hangeoleum (함께한걸음센터), v.v. · Tư vấn qua điện thoại 1342 (Trung tâm Yonggi Hangeoleum (용기한걸음센터))
+  공소청(옛 검찰청) 처분통지·조건 안내 문서, 지정 재활교육 이행 확인자료, 완료일과 교육기관: Thông báo quyết định xử lý / văn bản hướng dẫn điều kiện của Viện Công tố (공소청, trước đây là Viện Kiểm sát), tài liệu xác nhận đã thực hiện khóa giáo dục phục hồi được chỉ định, ngày hoàn thành và cơ quan giảng dạy
+  조건부 기소유예 교육(성매매 재범방지교육): Khóa học theo tạm hoãn khởi tố có điều kiện (giáo dục phòng ngừa tái phạm mua bán dâm)
+  교육 이수를 조건으로 기소유예된 사람: Người được tạm hoãn khởi tố (기소유예) với điều kiện hoàn thành khóa học
+  처분통지에 적힌 실시기관: Cơ quan thực hiện ghi trong thông báo quyết định xử lý
+  처분통지 문서 + 교육 이행 확인자료: Văn bản thông báo quyết định xử lý + tài liệu xác nhận đã thực hiện khóa học
+  공소청(옛 검찰청) 처분에 붙은 교육 조건: Điều kiện về khóa học kèm theo quyết định xử lý của Viện Công tố (trước đây là Viện Kiểm sát)
+  처분통지에 교육 조건이 적힌 사람: Người có điều kiện về khóa học ghi trong thông báo quyết định xử lý
+  처분통지·조건 안내 문서 + 이행 확인자료: Thông báo quyết định xử lý / văn bản hướng dẫn điều kiện + tài liệu xác nhận việc thực hiện
+  마약류 초기상담·개별상담·재활 프로그램: Chương trình tư vấn ban đầu / tư vấn cá nhân / phục hồi về ma túy
+  스스로 상담·재활을 시작한 사람과 가족: Người tự bắt đầu tư vấn / phục hồi và gia đình của họ
+  실제 이용 기관 — 함께한걸음센터 등 · 전화상담 1342(용기한걸음센터): Cơ quan thực tế đã sử dụng — Trung tâm Hamkke Hangeoleum (함께한걸음센터), v.v. · Tư vấn qua điện thoại 1342 (Trung tâm Yonggi Hangeoleum (용기한걸음센터))
+  초기상담·출석·프로그램 참여 확인자료, 치료·재활 계획, 후속 참여 기록: Tài liệu xác nhận tư vấn ban đầu / điểm danh / tham gia chương trình, kế hoạch điều trị / phục hồi, hồ sơ tham gia tiếp theo
+  도박문제 상담·치유 프로그램: Chương trình tư vấn / chữa trị vấn đề cờ bạc
+  도박 문제로 상담·치유를 받으려는 사람과 가족: Người muốn được tư vấn / chữa trị vì vấn đề cờ bạc và gia đình của họ
+  한국도박문제예방치유원(kcgp.or.kr) · 헬프라인 국번없이 1336: Viện Phòng ngừa và Chữa trị Vấn đề Cờ bạc Hàn Quốc (한국도박문제예방치유원, kcgp.or.kr) · Đường dây hỗ trợ 1336 (gọi không cần mã vùng)
+  실제 참여한 상담·치유 프로그램 확인자료: Tài liệu xác nhận chương trình tư vấn / chữa trị đã thực sự tham gia
+  스스로 받은 예방교육·상담(실제 과정명 그대로): Giáo dục phòng ngừa / tư vấn tự nguyện tham gia (ghi đúng tên thật của khóa học)
+  스스로 교육·상담에 참여한 사람: Người tự nguyện tham gia khóa học / tư vấn
+  실제로 다닌 기관(회사 정기 교육·민간 온라인 교육이면 그 이름 그대로): Cơ quan đã thực sự theo học (nếu là khóa đào tạo định kỳ của công ty hoặc khóa học trực tuyến tư nhân thì ghi đúng tên đó)
+  과정명·기관·일자·참석자료: Tên khóa học, cơ quan, ngày, tài liệu điểm danh
+  스스로 받은 교육·상담(실제 과정명 그대로): Khóa học / tư vấn tự nguyện tham gia (ghi đúng tên thật của khóa học)
+  실제로 다닌 기관: Cơ quan đã thực sự theo học
+  매매계약만 한 경우 '매각 진행 중'으로 보고, 이전등록이 끝나면 등록자료로 보완: Nếu mới chỉ ký hợp đồng mua bán thì coi là ‘đang bán’; khi sang tên xong thì bổ sung bằng tài liệu đăng ký
+  자동차등록원부로 이전등록 확인 — 반성문 '재발방지 조치'에 연결: Xác nhận đã sang tên bằng sổ đăng ký ô tô (자동차등록원부) — liên kết với phần ‘Biện pháp phòng ngừa tái phạm’ trong bản tường trình hối lỗi
+  이전등록이 끝나면 발급해 보완: Khi sang tên xong thì xin cấp và bổ sung
+  매각 진행 중 — 이전 완료 후 준비할 자료: Đang bán — tài liệu cần chuẩn bị sau khi sang tên xong
+  인도 후 준비: Chuẩn bị sau khi bàn giao
+  운전업무 제외·직무 변경을 실제로 시행한 날짜가 적혀야 함 — 인사담당자가 확인하면 고용주 탄원서에 연결: Phải ghi ngày thực sự áp dụng việc không giao lái xe / thay đổi công việc — nếu cán bộ nhân sự xác nhận thì liên kết với đơn thỉnh nguyện của người sử dụng lao động
+  직접 본 동료가 있으면 동료 탄원서에 연결: Nếu có đồng nghiệp trực tiếp thấy thì liên kết với đơn thỉnh nguyện của đồng nghiệp
+  보험 접수와 실제 보험금 지급을 나눠 표시: Ghi tách riêng việc tiếp nhận bảo hiểm và việc thực sự chi trả tiền bảo hiểm
+  합의서 작성 — 이행 여부는 아래 '합의 이행자료'로 따로: Đã lập văn bản thỏa thuận hòa giải — việc đã thực hiện hay chưa được ghi riêng ở mục ‘Tài liệu thực hiện thỏa thuận hòa giải’ bên dưới
+  합의 내용을 이행한 뒤 이체 내역으로 보완: Sau khi thực hiện nội dung thỏa thuận, bổ sung bằng lịch sử chuyển khoản
+  접근·연락 제한 준수 — 피해자에게 직접·다른 사람을 통해 연락하지 않음: Tuân thủ hạn chế tiếp cận / liên lạc — không liên lạc với người bị hại, dù trực tiếp hay qua người khác
+  받은 사람에게 수령 확인을 받아 보완: Bổ sung bằng xác nhận đã nhận từ người nhận
+  지우지 말고 보존: Đừng xóa, hãy lưu giữ
+  다투는 부분과 관련된 자료만: Chỉ tài liệu liên quan đến phần đang tranh chấp
+  검사일과 검사 범위를 함께 표시: Ghi cùng ngày xét nghiệm và phạm vi xét nghiệm
+  본인 역할과 판단이 확정됐는지: Vai trò của bản thân và phán quyết đã có hiệu lực hay chưa
+  사용·의존이 확인된 경우에만: Chỉ khi đã xác nhận việc sử dụng / lệ thuộc
+  실제로 참여한 경우 — 아래 교육 카드와 같은 자료: Trường hợp đã thực sự tham gia — tài liệu giống như thẻ khóa học bên dưới
+  실제 운영 중단일이 보이게: Thấy rõ ngày thực sự ngừng điều hành
+  판결이나 명령 이행 내역: Lịch sử thực hiện bản án hoặc lệnh
+  확인된 피해의 회복: Khắc phục thiệt hại đã được xác nhận
+  체류기간 초과: Quá thời hạn lưu trú
+  허가 없이 일함(무허가 취업): Làm việc không có giấy phép (lao động không phép)
+  허가 범위 밖 근무(근무처·업무): Làm việc ngoài phạm vi được phép (nơi làm việc / công việc)
+  변경 신고를 하지 않음: Không khai báo thay đổi
+  허위초청·허위자료 제출: Mời giả mạo / nộp tài liệu giả
+  직접 봤어요: Tôi đã trực tiếp thấy
+  기록으로 확인했어요: Tôi đã xác nhận qua hồ sơ
+  전해 들었어요: Tôi nghe người khác kể lại
+  신분증 번호는 적지 않습니다.: Không ghi số giấy tờ tùy thân.
+  '예: 중국': 'Ví dụ: Trung Quốc'
+  신청인의 어머니인가요, 아버지인가요: Bạn là mẹ hay cha của người nộp đơn
+  어머니: Mẹ
+  아버지: Cha
+  신청인과 함께 사나요: Bạn có sống cùng người nộp đơn không
+  함께 삶: Sống cùng
+  따로 삶: Sống riêng
+  사는 곳(시·도): Nơi sống (tỉnh / thành phố)
+  '예: 경기도': 'Ví dụ: Gyeonggi-do'
+  한국에 살고 있나요: Bạn có đang sống ở Hàn Quốc không
+  한국에 삶: Sống ở Hàn Quốc
+  한국 밖에 삶: Sống ngoài Hàn Quốc
+  체류자격(아는 대로): Tư cách lưu trú (theo những gì bạn biết)
+  '예: F-1': 'Ví dụ: F-1'
+  신청인이 나를 부양하나요: Người nộp đơn có phụng dưỡng / nuôi dưỡng bạn không
+  부양함: Có phụng dưỡng
+  일부 부양함: Phụng dưỡng một phần
+  혼인한 시기: Thời điểm kết hôn
+  '예: 2015년 5월': 'Ví dụ: Tháng 5 năm 2015'
+  자녀 수(숫자): Số con (nhập số)
+  '예: 2': 'Ví dụ: 2'
+  나의 직업: Nghề nghiệp của tôi
+  '예: 식당 조리': 'Ví dụ: Đầu bếp nhà hàng'
+  신청인과의 정확한 관계: Quan hệ chính xác với người nộp đơn
+  아들: Con trai
+  딸: Con gái
+  형·오빠: Anh trai
+  누나·언니: Chị gái
+  동생: Em
+  그 밖의 가족(직접 입력): Người thân khác trong gia đình (tự nhập)
+  관계(직접 입력): Quan hệ (tự nhập)
+  '예: 사촌 형': 'Ví dụ: Anh họ'
+  직장 이름: Tên nơi làm việc
+  '예: ○○산업': 'Ví dụ: Công ty ○○ Industry'
+  나의 부서·직책: Bộ phận / chức vụ của tôi
+  '예: 생산1팀 반장': 'Ví dụ: Tổ trưởng tổ sản xuất 1'
+  함께 근무하기 시작한 때(연월): Thời điểm bắt đầu làm việc cùng nhau (năm, tháng)
+  '예: 2022년 3월': 'Ví dụ: Tháng 3 năm 2022'
+  함께 일하는 형태: Hình thức làm việc cùng nhau
+  같은 팀: Cùng tổ
+  같은 교대조: Cùng ca
+  같은 현장·건물: Cùng công trường / tòa nhà
+  그 밖의 형태: Hình thức khác
+  회사 이름: Tên công ty
+  사업자 등록: Đăng ký kinh doanh
+  법인: Pháp nhân
+  개인사업자: Hộ kinh doanh cá thể
+  사업자 등록 없음: Không có đăng ký kinh doanh
+  업종: Ngành nghề
+  '예: 자동차 부품 제조': 'Ví dụ: Sản xuất linh kiện ô tô'
+  나의 직책: Chức vụ của tôi
+  인사담당자: Cán bộ nhân sự
+  현장 관리자: Quản lý tại hiện trường
+  그 밖의 직책: Chức vụ khác
+  신청인 채용일: Ngày tuyển dụng người nộp đơn
+  신청인이 맡은 업무: Công việc người nộp đơn đảm nhận
+  '예: 생산라인 검사': 'Ví dụ: Kiểm tra trên dây chuyền sản xuất'
+  신청인의 고용 형태: Hình thức tuyển dụng của người nộp đơn
+  정규직: Nhân viên chính thức
+  계약직: Nhân viên hợp đồng
+  일용직: Lao động thời vụ (làm theo ngày)
+  회사에 확인할 수 있는 기록(인사·근태 등)이 있나요: Có hồ sơ nào công ty có thể xác nhận (nhân sự, chấm công, v.v.) không
+  어떻게 아는 사이인가요(해당 모두): Hai người quen nhau như thế nào (chọn tất cả các mục đúng)
+  동향 친구: Bạn đồng hương
+  교회·종교단체: Nhà thờ / tổ chức tôn giáo
+  동호회: Câu lạc bộ
+  이웃: Hàng xóm
+  학교: Trường học
+  직접 입력: Tự nhập
+  '예: 같은 고향 모임': 'Ví dụ: Hội đồng hương'
+  알고 지낸 기간: Thời gian quen biết
+  '예: 2019년부터 약 6년': 'Ví dụ: Khoảng 6 năm, từ năm 2019'
+  얼마나 자주 만나거나 함께 일하나요: Bạn gặp hoặc làm việc cùng người nộp đơn thường xuyên đến mức nào
+  '예: 같은 집에서 매일': 'Ví dụ: Ở cùng nhà, gặp hằng ngày'
+  사건 이후 달라진 행동 — 직접 보거나 기록으로 확인한 것: Hành vi đã thay đổi sau vụ việc — những gì bạn trực tiếp thấy hoặc xác nhận qua hồ sơ
+  '예: 사건 뒤 매일 통근버스를 탐': 'Ví dụ: Sau vụ việc, ngày nào cũng đi xe buýt đưa đón'
+  신청인이 출국하면 누구에게 어떤 영향이 있나요(구체적으로): Nếu người nộp đơn xuất cảnh, ai sẽ chịu ảnh hưởng gì (cụ thể)
+  '예: 제 병원 동행을 해 줄 사람이 없음': 'Ví dụ: Không còn ai đưa tôi đi bệnh viện'
+  출입국에 바라는 점: Điều mong muốn gửi tới cơ quan xuất nhập cảnh
+  결과를 단정하는 표현 대신 사정을 살펴 달라는 부탁으로 적어 주세요.: Thay vì những câu khẳng định trước kết quả, hãy viết như một lời đề nghị xem xét hoàn cảnh.
+  '예: 가족 사정을 살펴 주시기 바람': 'Ví dụ: Kính mong cơ quan xem xét hoàn cảnh gia đình'
+  신청인에게서 받는 부양(집안일·장보기 등): Sự phụng dưỡng nhận được từ người nộp đơn (việc nhà, đi chợ, v.v.)
+  '예: 장보기, 집안일': 'Ví dụ: Đi chợ, việc nhà'
+  실제로 받는 생활비 — 얼마나 자주, 어디에 쓰나요: Tiền sinh hoạt thực tế nhận được — bao lâu một lần, dùng vào việc gì
+  금액보다 빈도와 쓰임을 적어 주세요.: Hãy ghi mức độ thường xuyên và mục đích sử dụng thay vì số tiền.
+  '예: 매달 1번, 월세와 약값': 'Ví dụ: Mỗi tháng 1 lần, tiền thuê nhà và tiền thuốc'
+  병원 동행 — 얼마나 자주, 어떤 진료인가요: Đưa đi bệnh viện — bao lâu một lần, khám chữa bệnh gì
+  '예: 한 달에 두 번, 무릎 치료': 'Ví dụ: Hai lần một tháng, điều trị đầu gối'
+  간병·돌봄 — 얼마나 자주, 무엇을 도와주나요: Chăm bệnh / chăm sóc — bao lâu một lần, giúp những việc gì
+  '예: 주 3번, 목욕과 식사 준비': 'Ví dụ: 3 lần một tuần, tắm rửa và chuẩn bị bữa ăn'
+  신청인 대신 돌봐 줄 사람이 있나요: Có ai có thể chăm sóc thay người nộp đơn không
+  '예: 다른 자녀는 외국에 삶': 'Ví dụ: Những người con khác sống ở nước ngoài'
+  함께 생활하는 모습(주거·일과): Cuộc sống chung (nhà ở, sinh hoạt hằng ngày)
+  '예: 같은 집, 맞벌이': 'Ví dụ: Cùng nhà, cả hai vợ chồng cùng đi làm'
+  자녀 양육을 어떻게 나눠 하나요: Hai người chia nhau việc nuôi con như thế nào
+  '예: 아이 등하원은 남편 담당': 'Ví dụ: Chồng phụ trách đưa đón con'
+  생활비는 어떻게 마련하나요: Tiền sinh hoạt được lo liệu như thế nào
+  '예: 둘이 같이 벎': 'Ví dụ: Cả hai cùng kiếm tiền'
+  신청인이 출국하면 바뀌는 일상: Cuộc sống hằng ngày sẽ thay đổi thế nào nếu người nộp đơn xuất cảnh
+  '예: 아이 등하원할 사람이 없음': 'Ví dụ: Không còn ai đưa đón con'
+  성인 자녀·그 밖의 가족: Con đã trưởng thành / người thân khác trong gia đình
+  신청인이 실제로 하는 돌봄·생계 지원: Sự chăm sóc / hỗ trợ sinh kế mà người nộp đơn thực sự đang làm
+  '예: 아버지 투석 병원 동행': 'Ví dụ: Đưa cha đi bệnh viện chạy thận'
+  대신할 가족이 있나요(없다면 이유): Có người thân nào khác làm thay được không (nếu không có thì vì sao)
+  '예: 형제 없음': 'Ví dụ: Không có anh chị em'
+  직접 본 변화(통근 수단 변경·운전 업무 중단 등): Những thay đổi bạn trực tiếp thấy (đổi phương tiện đi làm, thôi lái xe trong công việc, v.v.)
+  '예: 매일 회사 셔틀로 출근하는 것을 봄': 'Ví dụ: Tôi thấy anh ấy ngày nào cũng đi làm bằng xe đưa đón của công ty'
+  고용주·인사담당자: Người sử dụng lao động / cán bộ nhân sự
+  직무 변경·배차 제외를 시행한 날짜: Ngày áp dụng việc thay đổi công việc / không phân công lái xe
+  실제로 시행한 날짜만 적어 주세요.: Chỉ ghi ngày thực sự áp dụng.
+  '예: 2026-10-10 배차 제외': 'Ví dụ: 2026-10-10 không phân công lái xe'
+  확인할 수 있는 회사 기록(배차표·인사발령 등): Hồ sơ của công ty có thể xác nhận (bảng phân công xe, quyết định điều động nhân sự, v.v.)
+  '예: 배차표, 인사발령 공문': 'Ví dụ: Bảng phân công xe, công văn điều động nhân sự'
+  체류가 끊기면 업무에 생기는 영향: Ảnh hưởng đến công việc nếu việc lưu trú bị gián đoạn
+  '예: 숙련 검사자 1명 공백': 'Ví dụ: Thiếu 1 nhân viên kiểm tra lành nghề'
+  친구·지인: Bạn bè / người quen
+  실제로 함께하거나 확인한 조치: Các biện pháp bạn đã thực sự cùng làm hoặc đã xác nhận
+  '예: 상담센터에 같이 감': 'Ví dụ: Đã cùng đi đến trung tâm tư vấn'
+  앞으로 계속 도울 수 있는 일: Những việc bạn có thể tiếp tục giúp đỡ sau này
+  '예: 출퇴근 차량 동승': 'Ví dụ: Cho đi nhờ xe khi đi làm'
+  피해자(보호 대상자)와 같은 관계의 탄원인 유형은 목록에서 뺐습니다. 그 사람에게 직접 또는 다른 사람을 통해 탄원서·합의를 부탁하지 마세요.: Các loại người viết đơn thỉnh nguyện có cùng quan hệ với người bị hại (người được bảo vệ) đã được bỏ khỏi danh sách. Đừng nhờ người đó viết đơn thỉnh nguyện hoặc hòa giải, dù trực tiếp hay qua người khác.
+  회사차 배차 제외·열쇠 반납·직무 변경을 시행한 날짜(인사 기록으로 확인되는 것만): Ngày áp dụng việc không phân công lái xe công ty / trả chìa khóa / thay đổi công việc (chỉ những gì xác nhận được qua hồ sơ nhân sự)
+  배차 제외: Không phân công lái xe
+  신청인이 통근버스·동승으로 출퇴근하는 모습(직접 본 것만): Việc người nộp đơn đi làm bằng xe buýt đưa đón / đi nhờ xe (chỉ những gì bạn trực tiếp thấy)
+  통근 방식: Cách đi làm
+  신청인에게서 실제로 받는 생활비·병원 동행·간병의 빈도와 내용: Mức độ thường xuyên và nội dung tiền sinh hoạt, việc đưa đi bệnh viện, chăm bệnh mà bạn thực sự nhận được từ người nộp đơn
+  부양·간병: Phụng dưỡng / chăm bệnh
+  신청인이 한국에서 생활한 기간과 가족이 한국에 함께 사는 사정(아는 것만): Thời gian người nộp đơn đã sống ở Hàn Quốc và hoàn cảnh gia đình cùng sống ở Hàn Quốc (chỉ những gì bạn biết)
+  체류 경력·가족: Quá trình lưu trú / gia đình
+  신청인의 자원봉사 활동(직접 보거나 기록으로 확인한 것만): Hoạt động tình nguyện của người nộp đơn (chỉ những gì bạn trực tiếp thấy hoặc xác nhận qua hồ sơ)
+  자원봉사: Tình nguyện
+  자녀별로 신청인이 맡는 돌봄(등하원·병원 동행 등)과 신청인이 출국하면 바뀌는 일: Việc chăm sóc mà người nộp đơn đảm nhận cho từng con (đưa đón, đưa đi bệnh viện, v.v.) và những gì sẽ thay đổi nếu người nộp đơn xuất cảnh
+  자녀 돌봄: Chăm sóc con
+  피해자에게 탄원서를 부탁하거나 직접 연락하지 마세요. 접근·연락 제한 명령이 있으면 반드시 지켜야 합니다.: Đừng nhờ người bị hại viết đơn thỉnh nguyện hoặc trực tiếp liên lạc với họ. Nếu có lệnh hạn chế tiếp cận / liên lạc thì nhất định phải tuân thủ.
+  서울출입국·외국인청: Cục Xuất nhập cảnh Seoul (서울출입국·외국인청)
+  부산출입국·외국인청: Cục Xuất nhập cảnh Busan (부산출입국·외국인청)
+  인천출입국·외국인청: Cục Xuất nhập cảnh Incheon (인천출입국·외국인청)
+  수원출입국·외국인청: Cục Xuất nhập cảnh Suwon (수원출입국·외국인청)
+  제주출입국·외국인청: Cục Xuất nhập cảnh Jeju (제주출입국·외국인청)
+  서울남부출입국·외국인사무소: Văn phòng Xuất nhập cảnh Nam Seoul (서울남부출입국·외국인사무소)
+  안산출입국·외국인사무소: Văn phòng Xuất nhập cảnh Ansan (안산출입국·외국인사무소)
+  대구출입국·외국인사무소: Văn phòng Xuất nhập cảnh Daegu (대구출입국·외국인사무소)
+  대전출입국·외국인사무소: Văn phòng Xuất nhập cảnh Daejeon (대전출입국·외국인사무소)
+  여수출입국·외국인사무소: Văn phòng Xuất nhập cảnh Yeosu (여수출입국·외국인사무소)
+  양주출입국·외국인사무소: Văn phòng Xuất nhập cảnh Yangju (양주출입국·외국인사무소)
+  울산출입국·외국인사무소: Văn phòng Xuất nhập cảnh Ulsan (울산출입국·외국인사무소)
+  광주출입국·외국인사무소: Văn phòng Xuất nhập cảnh Gwangju (광주출입국·외국인사무소)
+  창원출입국·외국인사무소: Văn phòng Xuất nhập cảnh Changwon (창원출입국·외국인사무소)
+  전주출입국·외국인사무소: Văn phòng Xuất nhập cảnh Jeonju (전주출입국·외국인사무소)
+  춘천출입국·외국인사무소: Văn phòng Xuất nhập cảnh Chuncheon (춘천출입국·외국인사무소)
+  청주출입국·외국인사무소: Văn phòng Xuất nhập cảnh Cheongju (청주출입국·외국인사무소)
+  서울출입국·외국인청 세종로출장소: Chi nhánh Sejong-ro thuộc Cục Xuất nhập cảnh Seoul (서울출입국·외국인청 세종로출장소)
+  부산출입국·외국인청 김해출장소: Chi nhánh Gimhae thuộc Cục Xuất nhập cảnh Busan (부산출입국·외국인청 김해출장소)
+  수원출입국·외국인청 평택출장소: Chi nhánh Pyeongtaek thuộc Cục Xuất nhập cảnh Suwon (수원출입국·외국인청 평택출장소)
+  대구출입국·외국인사무소 구미출장소: Chi nhánh Gumi thuộc Văn phòng Xuất nhập cảnh Daegu (대구출입국·외국인사무소 구미출장소)
+  대구출입국·외국인사무소 포항출장소: Chi nhánh Pohang thuộc Văn phòng Xuất nhập cảnh Daegu (대구출입국·외국인사무소 포항출장소)
+  대전출입국·외국인사무소 서산출장소: Chi nhánh Seosan thuộc Văn phòng Xuất nhập cảnh Daejeon (대전출입국·외국인사무소 서산출장소)
+  대전출입국·외국인사무소 천안출장소: Chi nhánh Cheonan thuộc Văn phòng Xuất nhập cảnh Daejeon (대전출입국·외국인사무소 천안출장소)
+  대전출입국·외국인사무소 당진출장소: Chi nhánh Dangjin thuộc Văn phòng Xuất nhập cảnh Daejeon (대전출입국·외국인사무소 당진출장소)
+  여수출입국·외국인사무소 광양출장소: Chi nhánh Gwangyang thuộc Văn phòng Xuất nhập cảnh Yeosu (여수출입국·외국인사무소 광양출장소)
+  양주출입국·외국인사무소 고양출장소: Chi nhánh Goyang thuộc Văn phòng Xuất nhập cảnh Yangju (양주출입국·외국인사무소 고양출장소)
+  광주출입국·외국인사무소 목포출장소: Chi nhánh Mokpo thuộc Văn phòng Xuất nhập cảnh Gwangju (광주출입국·외국인사무소 목포출장소)
+  창원출입국·외국인사무소 통영출장소: Chi nhánh Tongyeong thuộc Văn phòng Xuất nhập cảnh Changwon (창원출입국·외국인사무소 통영출장소)
+  창원출입국·외국인사무소 사천출장소: Chi nhánh Sacheon thuộc Văn phòng Xuất nhập cảnh Changwon (창원출입국·외국인사무소 사천출장소)
+  창원출입국·외국인사무소 거제출장소: Chi nhánh Geoje thuộc Văn phòng Xuất nhập cảnh Changwon (창원출입국·외국인사무소 거제출장소)
+  전주출입국·외국인사무소 군산출장소: Chi nhánh Gunsan thuộc Văn phòng Xuất nhập cảnh Jeonju (전주출입국·외국인사무소 군산출장소)
+  춘천출입국·외국인사무소 동해출장소: Chi nhánh Donghae thuộc Văn phòng Xuất nhập cảnh Chuncheon (춘천출입국·외국인사무소 동해출장소)
+  춘천출입국·외국인사무소 속초출장소: Chi nhánh Sokcho thuộc Văn phòng Xuất nhập cảnh Chuncheon (춘천출입국·외국인사무소 속초출장소)
+  관할 확인 필요 — 하이코리아(hikorea.go.kr) 기관 안내에서 주소지 관할 관서를 확인해 주세요.: Cần kiểm tra cơ quan có thẩm quyền — vui lòng tra cứu cơ quan có thẩm quyền đối với nơi cư trú của bạn trong mục hướng dẫn cơ quan trên HiKorea (하이코리아, hikorea.go.kr).
