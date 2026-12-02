@@ -104,7 +104,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // LAW-PUB-1201(보스 msg 8788) 사범심사 준비 도구 3쪽 → LAW-I18N-PROD-1202(보스 9047·9048) 5개 언어. 탄원인 write·관리 admin 은 noindex 라 제외.
   const RP_LOCALES = ["ko", "en", "zh", "ja", "vi"] as const; // = app/[locale]/review-prep/meta.ts RP_LOCALES
   for (const locale of RP_LOCALES) {
-    for (const page of ["/review-prep", "/review-prep/statement", "/review-prep/petition"]) {
+    for (const page of ["/review-prep", "/review-prep/statement", "/review-prep/petition", "/review-prep/samples"]) { // LAW-SAMPLE-1202: 견본 모음
       entries.push({
         url: `${baseUrl}/${locale}${page}`,
         ...(PAGE_LASTMOD[page] ? { lastModified: new Date(PAGE_LASTMOD[page]) } : {}),

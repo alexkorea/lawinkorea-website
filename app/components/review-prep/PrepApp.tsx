@@ -5,6 +5,7 @@ import { RULES, evalCond, caseQuestionPlan, buildChecklist, needsVictimWarning, 
 import { loadPrep, savePrep, clearAll, clearApp, appSavedAt, pauseSaving, KEEP_DAYS, sessionChosen, markChosen } from "../../lib/review-prep/store";
 import { DocIntake } from "./DocIntake";
 import Intro from "./Intro";
+import SampleGallery from "./SampleGallery";
 import { JurisPicker } from "./JurisPicker";
 import { applyIntakeToPrep, intakeOf, confirmFromDoc } from "../../lib/review-prep/intake";
 import { useResume } from "./Resume";
@@ -91,6 +92,7 @@ export default function PrepApp() {
       <h1>{t("사범심사 준비 도구 — 필요서류 확인")}</h1>
       <p className="rp-lead">{t("내 상황을 고르면 준비할 서류를 정리해, 반성문이나 탄원서를 결제할 때 한 묶음으로 함께 드립니다. 질문 답하기와 반성문·탄원서 초안 미리보기는 결제 전에도 할 수 있습니다.")}</p>
       <Intro />
+      <SampleGallery lang={getLang()} variant="all" />
       <div className="rp-tools">
         <a className="rp-tool" href={langPath("/review-prep")}><b>{t("① 필요서류 확인")}</b>{t("상황·사건 유형별 준비 서류")}</a>
         <a className="rp-tool" href={langPath("/review-prep/statement")}><b>{t("② 반성문 쓰기")}</b>{t("입력한 사실로 한국어 문서 만들기")}</a>

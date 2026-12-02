@@ -9,6 +9,7 @@ import { ChecklistBundle } from "./ChecklistBundle";
 import { loadPrep, savePrep, loadOwner, saveOwner, loadStmt, clearApp, appSavedAt, pauseSaving, KEEP_DAYS, sessionChosen, markChosen, type OwnerRef } from "../../lib/review-prep/store";
 import { DocIntake } from "./DocIntake";
 import Intro from "./Intro";
+import SampleGallery from "./SampleGallery";
 import { applyIntakeToPrep, intakeOf } from "../../lib/review-prep/intake";
 import { useResume } from "./Resume";
 import type { JMeta } from "../../lib/review-prep/compose";
@@ -171,6 +172,7 @@ export default function PetitionApp() {
       <h1>{t("가족·지인에게 탄원서 부탁하기")}</h1>
       <p className="rp-lead">{t("탄원인 유형을 고르면 작성자별 링크가 만들어집니다. 링크를 복사해 직접 보내 주세요. 작성자가 직접 쓰고 확인한 탄원서만 여기서 내려받을 수 있습니다.")}</p>
       <Intro />
+      <SampleGallery lang={getLang()} variant="one" only="petition-coworker" />
       {phase === "intake" ? (
         <DocIntake page="pet" selfName={name} onSkip={() => { markChosen("intake.pet"); setPhase("form"); }}
           already={name ? <p className="rp-banner ok" data-rp="intake-already">{t("이미 채운 신청인 이름: {name}. 더 올릴 서류가 없으면 아래 ‘서류 없이 직접 입력하기’를 누르세요.", { name })}</p> : undefined}

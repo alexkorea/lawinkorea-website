@@ -194,6 +194,7 @@ fs.writeFileSync(
         "/review-prep/fonts/*", // LAW-SABEOM-1201: 문서 글꼴·PDF 라이브러리는 정적 파일 — 워커로 보내면 [locale] 로 잡혀 404
         "/review-prep/vendor/*",
         "/review-prep/ocr/*", // LAW-UPLOAD-1201: 브라우저 안 OCR(tesseract.js·언어 데이터) — 정적 파일
+        "/review-prep/samples/*", // LAW-SAMPLE-1202: 완성 견본 이미지(webp) — 정적 파일
       ],
     },
     null,

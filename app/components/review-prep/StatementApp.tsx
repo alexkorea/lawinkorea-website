@@ -5,6 +5,7 @@ import { emptyPrep, selectedCases, optLabel, isPending, isFinalOutcome, noticeBu
 import { loadPrep, savePrep, loadStmt, saveStmt, clearApp, appSavedAt, pauseSaving, KEEP_DAYS, sessionChosen, markChosen } from "../../lib/review-prep/store";
 import { DocIntake } from "./DocIntake";
 import Intro from "./Intro";
+import SampleGallery from "./SampleGallery";
 import { JurisPicker } from "./JurisPicker";
 import { applyIntakeToPrep, intakeOf, type IntakeOut } from "../../lib/review-prep/intake";
 import { officeById, officeTo, OFFICES } from "../../lib/review-prep/juris";
@@ -182,6 +183,7 @@ export default function StatementApp() {
       <p className="rp-lead">{t("필요서류 확인에서 입력한 사실을 가져와 확인·수정한 뒤 한국어 반성문을 만듭니다. 입력하지 않은 사실은 문서에 들어가지 않습니다.")}</p>
       {resume.note}
       <Intro />
+      <SampleGallery lang={getLang()} variant="one" only="statement-dui" />
       {phase === "intake" ? (
         <DocIntake page="stmt" selfName={I.name} onApply={(o) => { applyIntake(o); }} onSkip={() => { markChosen("intake.stmt"); setPhase("form"); }}
           already={(I.name || I.office) ? <p className="rp-banner ok" data-rp="intake-already">{t("필요서류 확인에서 올린 서류로 이미 채운 값이 있습니다")}{I.office ? t(" — 제출처: {v}", { v: I.office }) : ""}{I.name ? t(" · 이름: {v}", { v: I.name }) : ""}. {t("더 올릴 서류가 없으면 아래 ‘서류 없이 직접 입력하기’를 누르세요.")}</p> : undefined} />
