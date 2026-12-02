@@ -72,10 +72,10 @@ export const CATALOG_UI: Record<RecoLocale, {
   },
   zh: {
     title: "全部办理业务一览",
-    lead: "汇总Vision行政士事务所办理的出入境行政业务，列出正式名称、管辖机关与适用对象。点击业务名称即可进入详细说明页面。",
+    lead: "汇总飞展行政士事务所办理的出入境行政业务，列出正式名称、管辖机关与适用对象。点击业务名称即可进入详细说明页面。",
     colName: "正式名称", colAgency: "管辖机关", colTarget: "适用对象", colLink: "相关页面",
     linkLabel: "查看详情", aboutLink: "事务所简介", contactLink: "预约咨询", updated: "最后更新",
-    listName: "Vision行政士事务所 全部办理业务一览",
+    listName: "飞展行政士事务所 全部办理业务一览",
   },
   ja: {
     title: "取扱業務一覧",

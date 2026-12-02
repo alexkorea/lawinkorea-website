@@ -570,7 +570,7 @@ export const FOOTER: Record<
       { h: "企业客户", items: ["E-7 / E-9 咨询", "外籍员工事犯应对", "企业顾问合约", "合规审查"] },
       { h: "客户支持", items: ["隐私政策", "服务条款", "办公位置", "企业信息"] },
     ],
-    copyright: "© 2026 Vision Administrative Office (Law in Korea). 版权所有。",
+    copyright: "© 2026 飞展行政士事务所 (Law in Korea). 版权所有。",
   },
   ja: {
     disclaimer:

@@ -54,7 +54,7 @@ const OG_ALT: Record<string, string> = {
   vi: "Law in Korea · Xem xét vi phạm xuất nhập cảnh",
 };
 /** 다시 그린 언어의 캐시 무효화 값(파일명 고정이라 엣지가 옛 바이트를 준다) — LAW-JA-NAME 10-28 ja 상호 行政士. */
-const OG_VER: Record<string, string> = { ko: "20261203", en: "20261203", zh: "20261203", ja: "20261203", vi: "20261203" }; // LAW-OPERATOR-1203 상호 교체로 5언어 다시 그림
+const OG_VER: Record<string, string> = { ko: "20261203", en: "20261203", zh: "20261203b", ja: "20261203", vi: "20261203" }; // LAW-OPERATOR-1203 상호 교체로 5언어 다시 그림, 1203B zh 飞展 로 zh 만 다시 그림
 export function siteOgImages(rawLocale: string) {
   const l = (LOCALES as readonly string[]).includes(rawLocale) ? rawLocale : "ko";
   return [{ url: `${SITE.url}/og/site-${l}.jpg${OG_VER[l] ? `?v=${OG_VER[l]}` : ""}`, width: 1200, height: 630, alt: OG_ALT[l] }];
@@ -102,7 +102,7 @@ export const PAGE_SEO: Record<string, Record<Locale, Seo>> = {
     zh: {
       title: "事务所介绍 — 韩国出入境事犯审查专业行政士",
       description:
-        "Vision行政士事务所位于首尔中区，专注于外国人出入境事犯审查应对。介绍我们的专业领域——酒驾、刑事案件、非法就业、出境命令等居留危机应对，以及四种语言的咨询体系。",
+        "飞展行政士事务所位于首尔中区，专注于外国人出入境事犯审查应对。介绍我们的专业领域——酒驾、刑事案件、非法就业、出境命令等居留危机应对，以及四种语言的咨询体系。",
     },
     ja: {
       title: "事務所紹介 — 韓国出入国事犯審査の専門行政士",
@@ -129,7 +129,7 @@ export const PAGE_SEO: Record<string, Record<Locale, Seo>> = {
     zh: {
       title: "主要应对案例 — 事犯审查·出境命令处理实例",
       description:
-        "整理Vision行政士事务所支援的出入境事犯审查应对案例。涵盖酒驾、刑事案件立案、许可外就业、超期滞留自愿出境等实际处理流程与争议点，均已匿名化重构。",
+        "整理飞展行政士事务所支援的出入境事犯审查应对案例。涵盖酒驾、刑事案件立案、许可外就业、超期滞留自愿出境等实际处理流程与争议点，均已匿名化重构。",
     },
     ja: {
       title: "主な対応事例 — 事犯審査・出国命令の処理実例",
@@ -181,9 +181,9 @@ export const PAGE_SEO: Record<string, Record<Locale, Seo>> = {
         "Every service Vision Administrative Office handles — offense review, fines, departure orders, deportation orders, entry bans and visa denials.",
     },
     zh: {
-      title: "全部办理业务一览 — Vision行政士事务所",
+      title: "全部办理业务一览 — 飞展行政士事务所",
       description:
-        "汇总Vision行政士事务所办理的出入境违规审查、罚款、出国命令、出国劝告、强制出境、入境禁止、签证拒签应对等业务，列出正式名称、管辖机关与适用对象。",
+        "汇总飞展行政士事务所办理的出入境违规审查、罚款、出国命令、出国劝告、强制出境、入境禁止、签证拒签应对等业务，列出正式名称、管辖机关与适用对象。",
     },
     ja: {
       title: "取扱業務一覧 — ビジョン行政士事務所",
@@ -264,7 +264,7 @@ export const PAGE_SEO: Record<string, Record<Locale, Seo>> = {
     zh: {
       title: "咨询进行程序 — 从受理到事犯审查陪同",
       description:
-        "Vision行政士事务所的咨询按初步诊断、资料整理、说明书撰写、出席模拟、事犯审查陪同、结果通知后续应对的顺序进行。为您介绍各阶段需准备的内容与所需时间。",
+        "飞展行政士事务所的咨询按初步诊断、资料整理、说明书撰写、出席模拟、事犯审查陪同、结果通知后续应对的顺序进行。为您介绍各阶段需准备的内容与所需时间。",
     },
     ja: {
       title: "相談進行手続き — 受付から事犯審査の同行まで",

@@ -40,7 +40,7 @@ const MENU_LABEL: Record<string, { open: string; close: string; lang: string }> 
 const BRAND_BY_LOCALE: Record<string, string> = {
   ko: COMPANY.brandKo,
   en: "Vision · Law in Korea",
-  zh: "Vision行政士事务所",
+  zh: "飞展行政士事务所",
   ja: "ビジョン行政士事務所",
   vi: "Vision · Law in Korea",
 };

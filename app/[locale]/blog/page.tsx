@@ -32,7 +32,7 @@ const HEADER_TEXT: Record<LocaleParam, { eyebrow: string; title: string; subtitl
     eyebrow: "博客 · 深度解析",
     title: "韩国出入境事犯审查 — 实战指南",
     subtitle:
-      "面向在韩外国人的酒驾、刑事案件、毒品调查、非法就业及签证危机应对实务。由首尔Vision行政士事务所撰写。",
+      "面向在韩外国人的酒驾、刑事案件、毒品调查、非法就业及签证危机应对实务。由首尔飞展行政士事务所撰写。",
     cta: "申请咨询 →",
     ctaLead: "读完仍不确定自己的情况属于哪一种？请带上收到的文件申请咨询。",
   },

@@ -311,7 +311,7 @@ const ORDER: Record<L, Doc> = {
       { t: "收到出境命令书后该做什么", path: "/situations/departure-order-received" },
       { t: "强制驱逐命令", path: "/dispositions/deportation-order" },
     ],
-    s3: "Vision行政士事务所能提供的帮助",
+    s3: "飞展行政士事务所能提供的帮助",
     p3: "我们为收到出境命令的人提供以下支持：",
     services: [
       "确认并整理出境命令书上的期限、条件和履约保证金",
@@ -586,7 +586,7 @@ const RECOMMENDATION: Record<L, Doc> = {
       { t: "强制驱逐命令", path: "/dispositions/deportation-order" },
       { t: "处分类型比较", path: "/dispositions" },
     ],
-    s3: "Vision行政士事务所能提供的帮助",
+    s3: "飞展行政士事务所能提供的帮助",
     p3: "我们为收到出境建议的人提供以下支持：",
     services: [
       "确认并整理出境建议书上的事由和期限",
