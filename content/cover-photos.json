@@ -125,5 +125,7 @@
   "police-case-referral-immigration-offense": { "pexels_id": 7715198, "author": "Kindel Media",
     "alt": { "ko": "수첩에 내용을 적는 경찰관", "en": "Police officer writing notes on a notepad", "zh": "在记事本上记录的警察", "ja": "メモ帳に書き込む警察官", "vi": "Cảnh sát viên ghi chép vào sổ tay" } },
   "nationality-loss-stay-status-grant-60-days": { "pexels_id": 41303886, "author": "Ivan B",
-    "alt": { "ko": "해 질 무렵 산과 고층 건물이 보이는 서울 도심 풍경", "en": "Seoul skyline with mountains and high-rise buildings at sunset", "zh": "日落时分群山与高楼环绕的首尔市景", "ja": "夕暮れの山並みと高層ビルが見えるソウルの街並み", "vi": "Toàn cảnh Seoul với núi và nhà cao tầng lúc hoàng hôn" } }
+    "alt": { "ko": "해 질 무렵 산과 고층 건물이 보이는 서울 도심 풍경", "en": "Seoul skyline with mountains and high-rise buildings at sunset", "zh": "日落时分群山与高楼环绕的首尔市景", "ja": "夕暮れの山並みと高層ビルが見えるソウルの街並み", "vi": "Toàn cảnh Seoul với núi và nhà cao tầng lúc hoàng hôn" } },
+  "biometric-fingerprint-face-data-refusal-stay": { "pexels_id": 17155842, "author": "panumas nikhomkhai",
+    "alt": { "ko": "벽에 설치된 지문 인식기에 손가락을 대는 모습", "en": "A finger placed on a wall-mounted fingerprint scanner", "zh": "手指按在墙上的指纹识别器上", "ja": "壁に設置された指紋認証機に指を当てる様子", "vi": "Ngón tay đặt lên máy quét vân tay gắn trên tường" } }
 }
