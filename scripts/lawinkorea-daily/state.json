@@ -649,6 +649,19 @@
       ],
       "at": "2026-12-04T10:01:10.812Z",
       "batch": "BANK-1129 (맥4, 맥7 지시 BLOG-LAW-BANK-1129)"
+    },
+    {
+      "slug": "crime-victim-stay-extension-special-rule",
+      "date": "2026-12-05",
+      "locales": [
+        "ko",
+        "en",
+        "zh",
+        "ja",
+        "vi"
+      ],
+      "at": "2026-12-05T10:01:07.120Z",
+      "batch": "BANK-1129 (맥4, 맥7 지시 BLOG-LAW-BANK-1129)"
     }
   ],
   "rejected": []

@@ -131,5 +131,7 @@
   "immigration-fact-finding-investigation-stay-application": { "pexels_id": 1682334, "author": "Juan Pablo Serrano",
     "alt": { "ko": "현관문으로 이어지는 아파트 안쪽 복도", "en": "Apartment hallway leading to a closed front door", "zh": "通向紧闭大门的公寓走廊", "ja": "閉じた玄関ドアへ続くマンションの廊下", "vi": "Hành lang căn hộ dẫn tới cửa ra vào đang đóng" } },
   "prison-release-immigration-handover-deportation": { "pexels_id": 16131778, "author": "Maia Fotografia",
-    "alt": { "ko": "철창문이 열려 있는 텅 빈 교정시설 복도", "en": "Empty corridor in a correctional facility with an open barred gate", "zh": "铁栅门敞开的空荡荡的监所走廊", "ja": "鉄格子の扉が開いた無人の刑務所の廊下", "vi": "Hành lang trống trong trại giam với cánh cửa song sắt đang mở" } }
+    "alt": { "ko": "철창문이 열려 있는 텅 빈 교정시설 복도", "en": "Empty corridor in a correctional facility with an open barred gate", "zh": "铁栅门敞开的空荡荡的监所走廊", "ja": "鉄格子の扉が開いた無人の刑務所の廊下", "vi": "Hành lang trống trong trại giam với cánh cửa song sắt đang mở" } },
+  "crime-victim-stay-extension-special-rule": { "pexels_id": 7279060, "author": "MART  PRODUCTION",
+    "alt": { "ko": "커튼 사이 밝은 창가에 서서 밖을 바라보는 여성의 뒷모습", "en": "Back view of a woman standing at a bright window between dark curtains", "zh": "站在深色窗帘之间明亮窗边向外望的女性背影", "ja": "暗いカーテンの間の明るい窓辺に立ち外を見る女性の後ろ姿", "vi": "Bóng lưng người phụ nữ đứng bên khung cửa sổ sáng giữa hai tấm rèm tối" } }
 }
