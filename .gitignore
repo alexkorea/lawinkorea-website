@@ -52,3 +52,6 @@ app/data/page-lastmod.generated.ts
 
 # DEPLOY-FAIL-ALERT(2026-12-06): 블로그 본문 JSON — scripts/build-blog-data.mjs 생성물
 /public/_post-body/
+# LAW-DAILY-1206(2026-12-06): 앱용 본문 없는 메타 — prebuild(scripts/build-blog-data.mjs) 가 매번 생성.
+# 추적하면 일일 발행(run.mjs)이 blog-posts-data.ts 만 커밋해 19:00 배포가 '미커밋 변경'으로 보류된다.
+/app/data/blog-posts-meta.ts
