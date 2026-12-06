@@ -3,10 +3,12 @@ import type { Metadata } from "next";
 import { pageMetadata } from "../../lib/seo";
 import { ORG_ID, WEBSITE_ID, breadcrumbSchema, inLanguage } from "../../lib/schema";
 import { SITE } from "../../lib/constants";
+// DEPLOY-FAIL-ALERT(12-06): import 순서를 RecoBlock.tsx 와 같게(PAGE_LASTMOD → reco → types) — 순서가 다르면 Turbopack 이
+// 같은 단위 원고(약 2 MiB)를 담은 서버 청크를 이 페이지용으로 한 벌 더 만든다(handler.mjs 번들 크기).
+import { PAGE_LASTMOD } from "../../data/page-lastmod.generated";
 import { getReco, type RecoLocale } from "../../lib/reco";
 import { UNIT_KEYS, UNIT_PATH } from "../../lib/reco/types";
 import { CATALOG_UI, agencyOf } from "../../lib/reco/catalog";
-import { PAGE_LASTMOD } from "../../data/page-lastmod.generated";
 import { codeWrapPage } from "../../lib/visa-code"; // CODEWRAP-1124
 
 /**

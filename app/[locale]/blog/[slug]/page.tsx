@@ -2,7 +2,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ACCENT, COMPANY, SITE } from "../../../lib/constants";
-import { getBlogPostData, getBlogPostsByLocale, getLocalesForSlug } from "../../../data/blog-posts-data";
+import { getBlogPostData, getBlogPostsByLocale, getLocalesForSlug } from "../../../data/blog-posts-meta"; // 본문 없는 목록판(번들 크기, DEPLOY-FAIL-ALERT)
+import { getPostBody } from "../../../lib/post-body";
 import { alternatesFor } from "../../../lib/seo";
 import { EXTERNAL_HEADING, EXT_LINKS_FOLD_SLUGS, splitExternalLinksWithFaq } from "../../../lib/external-links";
 import { breadcrumbSchema, faqSchema, inLanguage, ORG_ID, PERSON_ID } from "../../../lib/schema";
@@ -158,6 +159,9 @@ async function LocaleBlogPost({ params }: { params: Promise<Params> }) {
   const t = CTA_TEXT[locale as LocaleParam];
   const post = getBlogPostData(slug, locale);
   if (!post) notFound();
+  const body = await getPostBody(locale, slug);
+  if (!body) notFound();
+  const { html: contentHtml, faq } = body;
 
   const localePosts = getBlogPostsByLocale(locale);
   // 내부링크: 프론트매터 related 우선, 부족하면 같은 언어의 다른 글로 3건 채운다 (고아 페이지 0)
@@ -170,7 +174,7 @@ async function LocaleBlogPost({ params }: { params: Promise<Params> }) {
   const related = [...relatedBySlug, ...fallback].slice(0, 3);
   // EYE1027-FIX — 본문 외부 링크는 글 맨 끝으로(체류시간 원칙)
   // QA1103-FIX 4 — FAQ 답변 속 글자 주소도 같이 뺀다(화면·FAQPage 동일 글자).
-  const { html: bodyHtml, faq: postFaq, links: externalLinks } = splitExternalLinksWithFaq(post.contentHtml, post.faq, locale);
+  const { html: bodyHtml, faq: postFaq, links: externalLinks } = splitExternalLinksWithFaq(contentHtml, faq, locale);
 
   return (
     <main style={{ background: ACCENT.bg, minHeight: "100vh" }}>

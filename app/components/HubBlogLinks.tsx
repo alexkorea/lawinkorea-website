@@ -1,5 +1,5 @@
 import { isValidElement, cloneElement, type ReactElement, type ReactNode } from "react";
-import { getBlogPostData } from "../data/blog-posts-data";
+import { getBlogPostData } from "../data/blog-posts-meta";
 import { withCodeWrap } from "../lib/visa-code"; // CODEWRAP-1124
 
 /**

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getBlogPostsByLocale } from "../../data/blog-posts-data";
+import { getBlogPostsByLocale } from "../../data/blog-posts-meta";
 import { ACCENT } from "../../lib/constants";
 import { alternatesFor, ogFor } from "../../lib/seo";
 import { breadcrumbSchema } from "../../lib/schema";

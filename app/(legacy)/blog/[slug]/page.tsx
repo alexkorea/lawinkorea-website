@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ACCENT, COMPANY, SITE } from "../../../lib/constants";
 import { HREFLANG } from "../../../lib/seo";
-import BLOG_POSTS_DATA, { getBlogPostData, getBlogPostsByLocale } from "../../../data/blog-posts-data";
+import { getBlogPostData, getBlogPostsByLocale } from "../../../data/blog-posts-meta"; // 본문 없는 목록판(번들 크기, DEPLOY-FAIL-ALERT)
+import { getPostBody } from "../../../lib/post-body";
 import SiteHeader from "../../../components/SiteHeader";
 import SiteFooter from "../../../components/SiteFooter";
 
@@ -56,6 +57,9 @@ export default async function BlogPost({ params }: { params: Promise<Params> }) 
   const { slug } = await params;
   const post = getBlogPostData(slug, "ko");
   if (!post) notFound();
+  const body = await getPostBody("ko", slug);
+  if (!body) notFound();
+  const { html: contentHtml, faq } = body;
 
   const related = getBlogPostsByLocale("ko").filter((p) => p.slug !== slug).slice(0, 3);
 
@@ -82,14 +86,14 @@ export default async function BlogPost({ params }: { params: Promise<Params> }) 
           }),
         }}
       />
-      {post.faq && post.faq.length > 0 && (
+      {faq && faq.length > 0 && (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "FAQPage",
-              mainEntity: post.faq.map((q) => ({
+              mainEntity: faq.map((q) => ({
                 "@type": "Question",
                 name: q.q,
                 acceptedAnswer: { "@type": "Answer", text: q.a },
@@ -194,7 +198,7 @@ export default async function BlogPost({ params }: { params: Promise<Params> }) 
 
         <div
           className="post-body"
-          dangerouslySetInnerHTML={{ __html: post.contentHtml }}
+          dangerouslySetInnerHTML={{ __html: contentHtml }}
           style={{
             fontSize: 16,
             lineHeight: 1.8,
@@ -202,7 +206,7 @@ export default async function BlogPost({ params }: { params: Promise<Params> }) 
           }}
         />
 
-        {post.faq && post.faq.length > 0 && (
+        {faq && faq.length > 0 && (
           <section
             style={{
               marginTop: 64,
@@ -224,7 +228,7 @@ export default async function BlogPost({ params }: { params: Promise<Params> }) 
               자주 묻는 질문
             </h2>
             <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-              {post.faq.map((q, i) => (
+              {faq.map((q, i) => (
                 <details
                   key={i}
                   style={{
