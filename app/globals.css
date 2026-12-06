@@ -717,6 +717,12 @@ main > section > div:first-child:not([class*="hero"]):not([class*="full"]) {
   .site-nav .site-nav-link { padding: 0 8px; }
   .site-nav .site-nav-link.is-active::after { left: 8px; right: 8px; }
 }
+/* QA-1206-FIX 2(맥7 2026-12-06): EN 1440 헤더에서 로고 'Vision · Law in Korea'·'Home' 이 붙고 'Blog' 가 EN 버튼에 닿았다
+   (메뉴 9칸 813px > 자리 763px 넘침). EN 은 '벌금기준'을 Fines 로 줄이고 칸 안쪽 여백 6px — 로고·언어 버튼과 16px 이상 띄운다. */
+@media (min-width: 1280px) {
+  html:lang(en) .site-nav .site-nav-link { padding: 0 6px; }
+  html:lang(en) .site-nav .site-nav-link.is-active::after { left: 6px; right: 6px; }
+}
 
 /* CODEWRAP-1124: 체류자격 코드(F-4 등) 하이픈 뒤 줄바꿈 금지 — app/lib/visa-code.tsx 가 감싼다 */
 .vc { white-space: nowrap; }

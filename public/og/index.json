@@ -5247,7 +5247,8 @@
    "title": "크루즈 상륙허가 위반",
    "site_name": "lawinkorea.com",
    "generated_at": "2026-11-29T10:06:25.710Z",
-   "version": "1.4"
+   "version": "1.4",
+   "card1280": "98eb9b34"
   },
   "en/cruise-shore-leave-permit-violation-penalty": {
    "hash": "05c6cdebe601f6987cb65b81e7667873a83a899a498d7311afd9265442e3d09c",
@@ -5265,7 +5266,8 @@
    "title": "Cruise shore leave violations",
    "site_name": "lawinkorea.com",
    "generated_at": "2026-11-29T10:06:26.188Z",
-   "version": "1.4"
+   "version": "1.4",
+   "card1280": "7a6e3de9"
   },
   "zh/cruise-shore-leave-permit-violation-penalty": {
    "hash": "f018cc0f5fcb78ee07151c75a819c9fad5eb8947de00e4c1c0a9215cd5eeb460",
@@ -5283,7 +5285,8 @@
    "title": "邮轮上岸许可违规",
    "site_name": "lawinkorea.com",
    "generated_at": "2026-11-29T10:06:26.738Z",
-   "version": "1.4"
+   "version": "1.4",
+   "card1280": "58f36471"
   },
   "ja/cruise-shore-leave-permit-violation-penalty": {
    "hash": "13e3f62105f573423a247722fe37349b596756753304940cdbb0a9bc24f7e2c1",
@@ -5301,7 +5304,8 @@
    "title": "クルーズ上陸許可の違反",
    "site_name": "lawinkorea.com",
    "generated_at": "2026-11-29T10:06:27.262Z",
-   "version": "1.4"
+   "version": "1.4",
+   "card1280": "c4a76553"
   },
   "vi/cruise-shore-leave-permit-violation-penalty": {
    "hash": "e7fc54ef23df19c54ffdfff731d67d1047db910e686f68b6590125e42647bb97",
@@ -5319,7 +5323,8 @@
    "title": "Vi phạm giấy phép lên bờ du thuyền",
    "site_name": "lawinkorea.com",
    "generated_at": "2026-11-29T10:06:27.742Z",
-   "version": "1.4"
+   "version": "1.4",
+   "card1280": "0e329f8b"
   },
   "ko/police-case-referral-immigration-offense": {
    "hash": "6404284ef02d3ea03c710acb5a70795d6b54c46e7a1ccceb16901095932b4cb8",

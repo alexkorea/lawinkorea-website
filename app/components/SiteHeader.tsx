@@ -12,7 +12,7 @@ type NavKey = "home" | "review" | "fines" | "cases" | "process" | "blog";
 
 const NAV_BY_LOCALE: Record<string, Record<NavKey, string>> = {
   ko: { home: "홈", review: "사범심사", fines: "벌금기준", cases: "사례", process: "절차", blog: "블로그" },
-  en: { home: "Home", review: "Offense Review", fines: "Fine Standards", cases: "Cases", process: "Process", blog: "Blog" },
+  en: { home: "Home", review: "Offense Review", fines: "Fines", /* QA-1206-FIX 2: 1440 헤더 겹침 — "Fine Standards" 줄임 */ cases: "Cases", process: "Process", blog: "Blog" },
   zh: { home: "首页", review: "事犯审查", fines: "罚款标准", cases: "案例", process: "流程", blog: "博客" },
   ja: { home: "ホーム", review: "事犯審査", fines: "罰金基準", cases: "事例", process: "手続き", blog: "ブログ" },
   vi: { home: "Trang chủ", review: "Xem xét vi phạm", fines: "Mức phạt", cases: "Trường hợp", process: "Quy trình", blog: "Blog" },

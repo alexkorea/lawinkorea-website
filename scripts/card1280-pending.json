@@ -1,10 +1,4 @@
 {
-  "note": "LAW-IMG-1130(11-30) 승인 대기 — 지시 4편 밖. cruise-shore-leave(11-29 발행)도 같은 800px 카드 상태지만 범위 확장은 승인 후(보스 msg 3144). 승인되면 render-card-1280 후 이 목록에서 뺄 것.",
-  "keys": [
-    "ko/cruise-shore-leave-permit-violation-penalty",
-    "en/cruise-shore-leave-permit-violation-penalty",
-    "zh/cruise-shore-leave-permit-violation-penalty",
-    "ja/cruise-shore-leave-permit-violation-penalty",
-    "vi/cruise-shore-leave-permit-violation-penalty"
-  ]
+  "note": "QA-1206-FIX(맥7 2026-12-06) 3번 — cruise-shore-leave 1280w 생성 완료(mad 0)로 예외 비움. 새 예외는 사유와 함께 승인 후에만 추가.",
+  "keys": []
 }
