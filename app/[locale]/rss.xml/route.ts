@@ -1,4 +1,4 @@
-import BLOG_POSTS_DATA from '../../data/blog-posts-data'
+import BLOG_POSTS_DATA from '../../data/blog-posts-meta' // 본문 없는 목록판(번들 크기, QA-1206-FIX)
 import { SITE } from '../../lib/constants'
 import { buildRss, RSS_HEADERS } from '../../lib/rss'
 import { RSS_TITLE, rssPath } from '../../lib/rss-meta'

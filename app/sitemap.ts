@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import BLOG_POSTS_DATA, { getLocalesForSlug } from "./data/blog-posts-data";
+import BLOG_POSTS_DATA, { getLocalesForSlug } from "./data/blog-posts-meta"; // 본문 없는 목록판(번들 크기, QA-1206-FIX)
 import { PAGE_LASTMOD } from "./data/page-lastmod.generated";
 import { hreflangOf } from "./lib/seo";
 
