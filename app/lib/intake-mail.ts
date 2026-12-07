@@ -8,7 +8,7 @@
 // 금지: 금액 표현, 성공 보장 표현("반드시", "100%", "보장"), 그리고 운영 주체가
 // 행정사사무소이므로 법조 직역·법률사무소 계열 표현(금지어 목록은 scripts/seo-gate.mjs BANNED_TERMS).
 
-import { COMPANY, SITE } from "./constants";
+import { COMPANY, SITE, officeName as officeNameL, repName } from "./constants";
 
 export const MAIL_LOCALES = ["ko", "en", "zh", "ja", "vi"] as const;
 export type MailLocale = (typeof MAIL_LOCALES)[number];
@@ -89,7 +89,7 @@ const L: Record<MailLocale, Copy> = {
     hours: COMPANY.hoursKo,
   },
   en: {
-    subject: (n) => `[Received] Consultation request from ${n} — ${COMPANY.nameKo}`,
+    subject: (n) => `[Received] Consultation request from ${n} — ${officeNameL("en")}`,
     greeting: (n) => `Dear ${n},`,
     intro: `We have received your consultation request. Please find the full details of your submission below.`,
     detailsTitle: "Your submission",
@@ -115,12 +115,12 @@ const L: Record<MailLocale, Copy> = {
       nationality: "Nationality",
       visa: "Visa status",
     },
-    officeName: `${COMPANY.nameKo} (licensed administrative office, Korea)`,
-    officeDesc: `Principal administrative agent ${COMPANY.representative} · ${COMPANY.addressEn}`,
+    officeName: `${officeNameL("en")} (licensed administrative office, Korea)`,
+    officeDesc: `Principal administrative agent ${repName("en")} · ${COMPANY.addressEn}`,
     hours: COMPANY.hoursEn,
   },
   zh: {
-    subject: (n) => `[已受理] ${n} 的咨询申请已收到 — ${COMPANY.nameKo}`,
+    subject: (n) => `[已受理] ${n} 的咨询申请已收到 — ${officeNameL("zh")}`,
     greeting: (n) => `${n} 您好，`,
     intro: `您的咨询申请已成功受理。请核对以下受理内容。`,
     detailsTitle: "受理内容",
@@ -146,12 +146,12 @@ const L: Record<MailLocale, Copy> = {
       nationality: "国籍",
       visa: "签证类型",
     },
-    officeName: `${COMPANY.nameKo}（韩国行政士事务所）`,
-    officeDesc: `代表行政士 ${COMPANY.representative} · ${COMPANY.addressEn}`,
+    officeName: `${officeNameL("zh")}（韩国）`,
+    officeDesc: `代表行政士 ${repName("zh")} · ${COMPANY.addressEn}`,
     hours: COMPANY.hoursZh,
   },
   ja: {
-    subject: (n) => `[受付完了] ${n} 様のご相談申込を受け付けました — ${COMPANY.nameKo}`,
+    subject: (n) => `[受付完了] ${n} 様のご相談申込を受け付けました — ${officeNameL("ja")}`,
     greeting: (n) => `${n} 様`,
     intro: `ご相談のお申込を受け付けました。受付内容は下記のとおりです。`,
     detailsTitle: "受付内容",
@@ -177,12 +177,12 @@ const L: Record<MailLocale, Copy> = {
       nationality: "国籍",
       visa: "在留資格",
     },
-    officeName: `${COMPANY.nameKo}（韓国 行政士事務所）`,
-    officeDesc: `代表行政士 ${COMPANY.representative} · ${COMPANY.addressEn}`,
+    officeName: `${officeNameL("ja")}（韓国）`,
+    officeDesc: `代表行政士 ${repName("ja")} · ${COMPANY.addressEn}`,
     hours: COMPANY.hoursJa,
   },
   vi: {
-    subject: (n) => `[Đã tiếp nhận] Yêu cầu tư vấn của ${n} — ${COMPANY.nameKo}`,
+    subject: (n) => `[Đã tiếp nhận] Yêu cầu tư vấn của ${n} — ${officeNameL("vi")}`,
     greeting: (n) => `Kính gửi ${n},`,
     intro: `Chúng tôi đã tiếp nhận yêu cầu tư vấn của bạn. Vui lòng kiểm tra toàn bộ nội dung đã tiếp nhận bên dưới.`,
     detailsTitle: "Nội dung đã tiếp nhận",
@@ -208,8 +208,8 @@ const L: Record<MailLocale, Copy> = {
       nationality: "Quốc tịch",
       visa: "Tình trạng visa",
     },
-    officeName: `${COMPANY.nameKo} (văn phòng hành chính sĩ, Hàn Quốc)`,
-    officeDesc: `Hành chính sĩ đại diện ${COMPANY.representative} · ${COMPANY.addressEn}`,
+    officeName: `${officeNameL("vi")} (Hàn Quốc)`,
+    officeDesc: `Hành chính sĩ đại diện ${repName("vi")} · ${COMPANY.addressEn}`,
     hours: COMPANY.hoursEn,
   },
 };

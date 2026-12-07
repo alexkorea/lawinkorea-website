@@ -137,7 +137,7 @@ function SiteFooter__Raw() {
 
       {/* 사업자 표시 — 전 페이지·전 언어 공통, 값은 lib/constants.ts COMPANY 단일 원천(배포 게이트가 존재를 검사, 맥7 2026-10-03) */}
       <div style={{ borderTop: "1px solid #1e2d47", padding: "16px 24px 0", textAlign: "center" as const, fontSize: 12, color: "#94a3b8", lineHeight: 1.7 }}>
-        {t.bizName} {officeName(locale)} · {t.bizRep} {repName(locale)} · {t.bizNo} {COMPANY.bizRegNo}
+        {t.bizName} {officeName(locale)} · {t.bizRep} {repName(locale)} · {t.bizNo} <span style={{ whiteSpace: "nowrap" }}>{COMPANY.bizRegNo}</span>{/* LAW-L10N-1207B: zh 390 줄갈림 방지 */}
         {/* LAW-L10N-1207 — 외국어 쪽 한국어 공식명은 이 보조 한 줄(작은 글씨)에만 */}
         {officeKoLine(locale) && <div lang="ko" data-ko-official="" style={{ fontSize: 11, color: "#7c8aa0" }}>{officeKoLine(locale)}</div>}
       </div>

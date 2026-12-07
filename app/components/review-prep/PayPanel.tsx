@@ -6,7 +6,7 @@
 //  · LAW-PAY-1202(보스 9073·9074): 필요서류 목록은 무료가 아니라 반성문·탄원서와 한 묶음(결제 후 함께 제공). 전화번호 선택. 증빙 발행 문구 없음.
 //  · 탄원인 화면(write)에서는 이 컴포넌트를 쓰지 않는다(탄원인은 결제와 무관).
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { COMPANY } from "../../lib/constants";
+import { COMPANY, officeName, repName, officeKoLine } from "../../lib/constants";
 import { t, N_, getLang, LANG_NAME } from "../../lib/review-prep/i18n";
 import { loadPayRefs, savePayRefs, payApi, summarize, won, PRICE_FALLBACK, type PayCfg, type PayOrder, type PayRef, type PubOrder } from "../../lib/review-prep/pay";
 
@@ -68,8 +68,10 @@ export function PayNotices({ keepYears = 5, pendingDays = 14 }: { keepYears?: nu
         <p className="rp-small" style={{ margin: 0 }}>{t("주문하면 위 목적으로 입금자명과 전화번호(적은 경우)를 보관합니다. 동의하지 않으면 주문하지 않으셔도 됩니다.")}</p>
       </details>
       <div className="rp-small" data-rp="biz-info">
-        {t("상호")} {COMPANY.nameKo} · {t("대표")} {COMPANY.representative} · {t("사업자등록번호")} {COMPANY.bizRegNo}<br />
+        {/* LAW-L10N-1207B: 외국어 화면은 현지어 상호·대표 + 한국어 공식명 보조 줄 */}
+        {t("상호")} {officeName(getLang())} · {t("대표")} {repName(getLang())} · {t("사업자등록번호")} {COMPANY.bizRegNo}<br />
         {t("주소")} {COMPANY.addressKo} · {t("전화")} {COMPANY.phone}
+        {officeKoLine(getLang()) && <><br /><span lang="ko" data-ko-official="">{officeKoLine(getLang())}</span></>}
       </div>
     </>
   );

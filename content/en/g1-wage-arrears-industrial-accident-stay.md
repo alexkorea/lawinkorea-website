@@ -99,6 +99,6 @@ Permission to work must be obtained in advance; it cannot be obtained after you 
 
 ## 8. What an administrative agent can do
 
-At Vision Administrative Office (비전행정사사무소) we prepare and submit G-1 change and extension applications, draft statements and written opinions that explain your circumstances, organize evidence such as complaints, medical certificates and lawsuit documents, and translate documents. Representing you in the labor complaint, acting for you in a lawsuit, and defense in investigations or criminal trials are outside an administrative agent's scope, and we do not handle them.
+At Vision Administrative Office we prepare and submit G-1 change and extension applications, draft statements and written opinions that explain your circumstances, organize evidence such as complaints, medical certificates and lawsuit documents, and translate documents. Representing you in the labor complaint, acting for you in a lawsuit, and defense in investigations or criminal trials are outside an administrative agent's scope, and we do not handle them.
 
 If your stay is running short, contact us before all the documents are ready. Phone 02-309-3107, email help@lawinkorea.com, consultation hours weekdays 09:30~17:30.

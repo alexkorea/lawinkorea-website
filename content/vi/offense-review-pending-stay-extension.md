@@ -106,6 +106,6 @@ Rốt cuộc, "đợt gia hạn này có được không" và "3 năm, 5 năm sa
 
 ## Hành chính sĩ có thể giúp gì
 
-Văn phòng hành chính sĩ Vision (비전행정사사무소) hỗ trợ soạn và nộp hồ sơ như gia hạn lưu trú, soạn bản giải trình/ý kiến nêu rõ diễn biến vi phạm, sắp xếp và dịch tài liệu chứng minh. Việc bào chữa và đại diện trong điều tra và xét xử hình sự nằm ngoài phạm vi nghiệp vụ của hành chính sĩ nên chúng tôi không thực hiện.
+Văn phòng Hành chính sĩ Vision hỗ trợ soạn và nộp hồ sơ như gia hạn lưu trú, soạn bản giải trình/ý kiến nêu rõ diễn biến vi phạm, sắp xếp và dịch tài liệu chứng minh. Việc bào chữa và đại diện trong điều tra và xét xử hình sự nằm ngoài phạm vi nghiệp vụ của hành chính sĩ nên chúng tôi không thực hiện.
 
 Nếu ngày hết hạn đã gần mà lại có điều tra chồng lên, nên bắt đầu bằng việc cùng tính lại các mốc ngày. Điện thoại 02-309-3107, email help@lawinkorea.com. Giờ tư vấn: các ngày trong tuần 09:30~17:30.

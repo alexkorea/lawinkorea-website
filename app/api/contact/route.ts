@@ -19,6 +19,8 @@ const NOTION_API = "https://api.notion.com/v1/pages";
 // 발신 주소는 Resend 에 검증된 도메인이어야 한다. lawinkorea.com 은 미검증이라
 // 그대로 쓰면 403 validation_error 로 전부 실패한다. 검증되면 주소만 바꾼다.
 const MAIL_FROM = "비전행정사사무소 <noreply@ko-visas.com>";
+// LAW-L10N-1207B: 외국어로 접수한 고객 확인메일만 영문 공통 표시명. 관리자 알림·ko 고객 메일은 MAIL_FROM 그대로.
+const MAIL_FROM_INTL = "Vision Administrative Office <noreply@ko-visas.com>";
 const NOTIFY_EMAIL = "5000meter@gmail.com";
 
 // Resend 단일 발송기. 실패는 삼키지 않고 false 로 알린다 —
@@ -28,6 +30,7 @@ async function sendMail(opts: {
   subject: string;
   html: string;
   replyTo?: string;
+  from?: string;
 }): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
   if (!key) {
@@ -39,7 +42,7 @@ async function sendMail(opts: {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        from: MAIL_FROM,
+        from: opts.from ?? MAIL_FROM,
         to: [opts.to],
         subject: opts.subject,
         html: opts.html,
@@ -90,7 +93,7 @@ async function sendCustomerEmail(
   if (!customerEmail) return false;
   const { subject, html } = customerConfirmMail(data, locale, receivedAt);
   // 고객에게 보이는 회신 주소는 대외 표기 이메일(help@lawinkorea.com)로 — 개인 Gmail 주소 노출 금지(LAW-V1b 7).
-  return sendMail({ to: customerEmail, subject, html, replyTo: COMPANY.email });
+  return sendMail({ to: customerEmail, subject, html, replyTo: COMPANY.email, from: locale === "ko" ? MAIL_FROM : MAIL_FROM_INTL });
 }
 
 function rt(text: unknown) {

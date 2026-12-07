@@ -13,19 +13,19 @@ const TEXT: Record<L, { title: string; body: string }> = {
   },
   en: {
     title: "Confidentiality of your consultation",
-    body: "The Korean Certified Administrative Agents Act (행정사법) provides that a certified administrative agent, or a person who was one (including current or former office staff), must not disclose to others, without justifiable grounds, any facts learned in the course of their duties. The certified administrative agents and staff of 비전행정사사무소 (Vision Administrative Office) are subject to this legal duty.",
+    body: "The Korean Certified Administrative Agents Act (행정사법) provides that a certified administrative agent, or a person who was one (including current or former office staff), must not disclose to others, without justifiable grounds, any facts learned in the course of their duties. The certified administrative agents and staff of Vision Administrative Office are subject to this legal duty.",
   },
   ja: {
     title: "ご相談内容の秘密保持",
-    body: "韓国の行政士法の秘密厳守規定は、行政士または行政士であった者（行政士の事務職員または事務職員であった者を含む）が、正当な理由なく職務上知り得た事実を他人に漏らしてはならないと定めています。비전행정사사무소（ビジョン）の行政士と事務職員も、この法的義務を負っています。",
+    body: "韓国の行政士法の秘密厳守規定は、行政士または行政士であった者（行政士の事務職員または事務職員であった者を含む）が、正当な理由なく職務上知り得た事実を他人に漏らしてはならないと定めています。ビジョン行政士事務所の行政士と事務職員も、この法的義務を負っています。",
   },
   zh: {
     title: "咨询内容的保密",
-    body: "韩国《行政士法》的保守秘密规定：行政士或曾任行政士的人（包括行政士的事务职员或曾任事务职员的人）无正当理由不得向他人泄露因职务而知悉的事实。飞展行政士事务所（비전행정사사무소）的行政士和事务职员同样负有这一法定义务。",
+    body: "韩国《行政士法》的保守秘密规定：行政士或曾任行政士的人（包括行政士的事务职员或曾任事务职员的人）无正当理由不得向他人泄露因职务而知悉的事实。飞展行政士事务所的行政士和事务职员同样负有这一法定义务。",
   },
   vi: {
     title: "Bảo mật nội dung tư vấn",
-    body: "Luật Hành chính sư Hàn Quốc (행정사법) quy định nghĩa vụ giữ bí mật: hành chính sư hoặc người từng là hành chính sư (bao gồm nhân viên văn phòng hiện tại hoặc trước đây của hành chính sư) không được tiết lộ cho người khác, khi không có lý do chính đáng, những sự việc biết được trong khi thực hiện nhiệm vụ. Hành chính sư và nhân viên của 비전행정사사무소 (Vision) cũng có nghĩa vụ pháp lý này.",
+    body: "Luật Hành chính sư Hàn Quốc (행정사법) quy định nghĩa vụ giữ bí mật: hành chính sư hoặc người từng là hành chính sư (bao gồm nhân viên văn phòng hiện tại hoặc trước đây của hành chính sư) không được tiết lộ cho người khác, khi không có lý do chính đáng, những sự việc biết được trong khi thực hiện nhiệm vụ. Hành chính sư và nhân viên của Văn phòng Hành chính sĩ Vision cũng có nghĩa vụ pháp lý này.",
   },
 };
 

@@ -119,7 +119,7 @@ For permanent residence (F-5) in the long run, a person whose normal marriage co
 4. Gather documents by reason: court papers and evidence of fault for divorce, the relevant certificates for death or disappearance.
 5. If proving the other side's fault is hard, also weigh the housekeeping settlement and child-raising routes.
 
-## 9. What Vision Administrative Office (비전행정사사무소) can do
+## 9. What Vision Administrative Office can do
 
 We prepare and submit applications for extension of stay and change of status, draft written statements and opinions explaining the circumstances of the breakdown, and organize and translate supporting documents. Representing or defending you in divorce litigation or in a criminal investigation or trial is not the work of an administrative agent, so we do not take it on.
 

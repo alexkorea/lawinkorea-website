@@ -1,12 +1,13 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { alternatesFor, ogFor } from "../../lib/seo";
-import { COMPANY, ACCENT, officeName } from "../../lib/constants";
+import { COMPANY, ACCENT, officeName, repName, officeKoLine } from "../../lib/constants";
 import { breadcrumbSchema } from "../../lib/schema";
 import { codeWrapPage } from "../../lib/visa-code"; // CODEWRAP-1124
 
 // QA01-FIX3(맥7 2026-10-05) — "Coming soon" 자리에 정식 개인정보 처리방침(5언어).
-// 운영 주체 = NAS team-relay/brand_registry.md 브랜드 E(비전행정사사무소). 외국어 사무소명은 Boss 미확정이라 국문 그대로 쓴다.
+// 운영 주체 = NAS team-relay/brand_registry.md 브랜드 E(한국어 공식명 COMPANY.nameKo).
+// LAW-L10N-1207B: 외국어 쪽은 현지어 상호·대표(OFFICE_L10N) + 운영 주체 목록 아래 보조 한 줄(한국어 공식명)만.
 // 수집 항목 = ContactForm 실제 필드(name·email·contact·caseType·nationality·message) + /api/contact 가 남기는 User-Agent.
 // 보유기간 1년 = ContactForm 동의 문구와 같아야 한다. 위탁·국외 이전 = /api/contact 가 실제로 부르는 Resend·Notion,
 // 관리자 알림 수신함(Gmail), 호스팅(Cloudflare), 방문 통계(Google Analytics, HtmlShell).
@@ -14,13 +15,16 @@ import { codeWrapPage } from "../../lib/visa-code"; // CODEWRAP-1124
 const VALID_LOCALES = ["ko", "en", "ja", "zh", "vi"] as const;
 type L = (typeof VALID_LOCALES)[number];
 
-type Section = { h: string; p?: string[]; list?: string[]; table?: { head: string[]; rows: string[][] } };
+type Section = { h: string; p?: string[]; list?: string[]; table?: { head: string[]; rows: string[][] }; koOfficial?: boolean };
 type Doc = { title: string; description: string; intro: string; sections: Section[]; effective: string };
 
 const EMAIL = COMPANY.email;
 const PHONE = COMPANY.phone;
 const NAME = COMPANY.nameKo;
 const REP = COMPANY.representative;
+// 외국어 쪽 상호·대표(LAW-L10N-1207B)
+const N = { en: officeName("en"), ja: officeName("ja"), zh: officeName("zh"), vi: officeName("vi") };
+const R = { en: repName("en"), ja: repName("ja"), zh: repName("zh"), vi: repName("vi") };
 const BIZ = COMPANY.bizRegNo;
 const ADDR_KO = "서울특별시 중구 퇴계로 324, 3층(광희동2가, 성우빌딩)";
 const ADDR_EN = COMPANY.addressEn;
@@ -53,9 +57,9 @@ const DOCS: Record<L, Doc> = {
   en: {
     title: "Privacy Policy",
     description: `How ${officeName("en")} handles the personal information you send through the consultation form: items collected, purpose, 1-year retention, your rights and contact.`,
-    intro: `${NAME} ("the Office"), which operates lawinkorea.com, publishes this Privacy Policy under Korea's Personal Information Protection Act to protect your personal information and handle related requests promptly.`,
+    intro: `${N.en} ("the Office"), which operates lawinkorea.com, publishes this Privacy Policy under Korea's Personal Information Protection Act to protect your personal information and handle related requests promptly.`,
     sections: [
-      { h: "1. Operator", list: [`Name: ${NAME}`, `Representative administrative agent: ${REP}`, `Business registration no.: ${BIZ}`, `Address: ${ADDR_EN}`, `Phone: ${PHONE}`, `Email: ${EMAIL}`] },
+      { h: "1. Operator", list: [`Name: ${N.en}`, `Representative administrative agent: ${R.en}`, `Business registration no.: ${BIZ}`, `Address: ${ADDR_EN}`, `Phone: ${PHONE}`, `Email: ${EMAIL}`], koOfficial: true },
       { h: "2. Purpose of processing", p: ["We process personal information only for the purposes below and will ask for separate consent if the purpose changes."], list: ["Receiving and replying to consultation requests (phone, email, messenger)", "Explaining services and reviewing whether we can take on your matter", "Sending a confirmation email for your request"] },
       { h: "3. Items processed", list: ["Consultation form (required): name, contact (at least one of email or phone number), description of your situation", "Consultation form (optional): case type, nationality", "Collected automatically: browser information (User-Agent) of the request, analytics cookies (section 8)"], p: ["Please include sensitive details such as criminal records only to the extent necessary. We do not ask for resident registration or passport numbers in the form."] },
       { h: "4. Retention period", p: ["Kept for 1 year after the consultation ends, then destroyed, unless a law requires longer retention. If you engage us after the consultation, retention for that work follows the separate agreement."] },
@@ -70,16 +74,16 @@ const DOCS: Record<L, Doc> = {
       { h: "7. Destruction", p: ["When the retention period ends or the purpose is achieved, we destroy the information without delay: electronic files are deleted so they cannot be recovered, and paper documents are shredded or incinerated."] },
       { h: "8. Cookies and analytics", p: ["We use Google Analytics cookies to understand how the site is used. You can refuse cookies in your browser settings; the consultation form still works if you do."] },
       { h: "9. Your rights", p: ["You may at any time ask to access, correct, delete or stop the processing of your personal information, or withdraw consent. Contact us by phone or email below and we will act without delay. A legal representative may also make the request."] },
-      { h: "10. Privacy officer and contact", list: [`Privacy officer: ${REP} (representative administrative agent)`, `Phone: ${PHONE}`, `Email: ${EMAIL}`], p: ["You can also contact the Korea Personal Information Infringement Report Center (118, privacy.kisa.or.kr) or the Personal Information Dispute Mediation Committee (1833-6972, www.kopico.go.kr)."] },
+      { h: "10. Privacy officer and contact", list: [`Privacy officer: ${R.en} (representative administrative agent)`, `Phone: ${PHONE}`, `Email: ${EMAIL}`], p: ["You can also contact the Korea Personal Information Infringement Report Center (118, privacy.kisa.or.kr) or the Personal Information Dispute Mediation Committee (1833-6972, www.kopico.go.kr)."] },
     ],
     effective: "This policy takes effect on October 5, 2026.",
   },
   ja: {
     title: "プライバシーポリシー",
     description: `${officeName("ja")}（lawinkorea.com）が相談フォームで受け取る個人情報の項目、利用目的、保有期間（相談終了後1年）、委託と国外移転、ご本人の権利とお問い合わせ先をご案内します。`,
-    intro: `lawinkorea.com を運営する${NAME}（以下「事務所」）は、韓国「個人情報保護法」に基づき、利用者の個人情報を保護し関連するご要望に迅速に対応するため、次のとおりプライバシーポリシーを公開します。`,
+    intro: `lawinkorea.com を運営する${N.ja}（以下「事務所」）は、韓国「個人情報保護法」に基づき、利用者の個人情報を保護し関連するご要望に迅速に対応するため、次のとおりプライバシーポリシーを公開します。`,
     sections: [
-      { h: "1. 運営者", list: [`名称: ${NAME}`, `代表行政士: ${REP}`, `事業者登録番号: ${BIZ}`, `住所: ${ADDR_EN}`, `電話: ${PHONE}`, `メール: ${EMAIL}`] },
+      { h: "1. 運営者", list: [`名称: ${N.ja}`, `代表行政士: ${R.ja}`, `事業者登録番号: ${BIZ}`, `住所: ${ADDR_EN}`, `電話: ${PHONE}`, `メール: ${EMAIL}`], koOfficial: true },
       { h: "2. 個人情報の処理目的", p: ["事務所は次の目的にのみ個人情報を処理し、目的が変わる場合は別途同意をいただきます。"], list: ["ご相談の受付と回答（電話・メール・メッセンジャー）", "ご相談内容に応じた業務のご案内と受任の検討", "受付確認メールの送信"] },
       { h: "3. 処理する個人情報の項目", list: ["相談フォーム（必須）: お名前、連絡先（メールまたは電話番号のいずれか1つ以上）、状況の説明", "相談フォーム（任意）: 事件の種類、国籍", "自動収集: 送信したブラウザの情報（User-Agent）、アクセス解析用クッキー（8項）"], p: ["犯罪経歴などの機微な内容は必要な範囲でのみご記入ください。外国人登録番号・旅券番号はフォームでお受けしません。"] },
       { h: "4. 保有・利用期間", p: ["相談終了後1年間保管した後に破棄します。ただし関係法令で保存が求められる場合はその期間保管します。相談後に業務をご依頼いただいた場合、その業務に必要な期間は別途の契約に従います。"] },
@@ -94,16 +98,16 @@ const DOCS: Record<L, Doc> = {
       { h: "7. 個人情報の破棄", p: ["保有期間の終了や目的の達成後は遅滞なく破棄します。電子ファイルは復元できない方法で削除し、紙の書類は裁断または焼却します。"] },
       { h: "8. クッキーとアクセス解析", p: ["サイトの利用状況を把握するため Google Analytics のクッキーを使用します。ブラウザの設定でクッキーを拒否でき、拒否しても相談フォームはそのままご利用いただけます。"] },
       { h: "9. ご本人の権利と行使方法", p: ["ご本人はいつでも個人情報の閲覧、訂正・削除、処理停止、同意の撤回を求めることができます。下記の連絡先へお電話またはメールでご請求いただければ遅滞なく対応します。法定代理人を通じたご請求も可能です。"] },
-      { h: "10. 個人情報保護責任者とお問い合わせ先", list: [`個人情報保護責任者: ${REP}（代表行政士）`, `電話: ${PHONE}`, `メール: ${EMAIL}`], p: ["個人情報侵害申告センター（局番なし118、privacy.kisa.or.kr）、個人情報紛争調停委員会（1833-6972、www.kopico.go.kr）にもご相談いただけます。"] },
+      { h: "10. 個人情報保護責任者とお問い合わせ先", list: [`個人情報保護責任者: ${R.ja}（代表行政士）`, `電話: ${PHONE}`, `メール: ${EMAIL}`], p: ["個人情報侵害申告センター（局番なし118、privacy.kisa.or.kr）、個人情報紛争調停委員会（1833-6972、www.kopico.go.kr）にもご相談いただけます。"] },
     ],
     effective: "本ポリシーは2026年10月5日から施行します。",
   },
   zh: {
     title: "隐私政策",
     description: `${officeName("zh")}（lawinkorea.com）通过咨询表单收集的个人信息项目、使用目的、保留期限（咨询结束后1年）、委托处理与境外转移、信息主体的权利及联系方式。`,
-    intro: `运营 lawinkorea.com 的${NAME}（以下简称"事务所"）依据韩国《个人信息保护法》，为保护用户个人信息并及时处理相关诉求，公开本隐私政策如下。`,
+    intro: `运营 lawinkorea.com 的${N.zh}（以下简称"事务所"）依据韩国《个人信息保护法》，为保护用户个人信息并及时处理相关诉求，公开本隐私政策如下。`,
     sections: [
-      { h: "1. 运营主体", list: [`名称: ${NAME}`, `代表行政士: ${REP}`, `营业执照号: ${BIZ}`, `地址: ${ADDR_EN}`, `电话: ${PHONE}`, `邮箱: ${EMAIL}`] },
+      { h: "1. 运营主体", list: [`名称: ${N.zh}`, `代表行政士: ${R.zh}`, `营业执照号: ${BIZ}`, `地址: ${ADDR_EN}`, `电话: ${PHONE}`, `邮箱: ${EMAIL}`], koOfficial: true },
       { h: "2. 个人信息处理目的", p: ["事务所仅为以下目的处理个人信息，目的变更时将另行征得同意。"], list: ["受理并回复咨询（电话、邮件、即时通讯）", "根据咨询内容说明业务并评估是否受理", "发送咨询受理确认邮件"] },
       { h: "3. 处理的个人信息项目", list: ["咨询表单（必填）: 姓名、联系方式（邮箱或电话至少一项）、情况说明", "咨询表单（选填）: 案件类型、国籍", "自动收集: 提交时的浏览器信息（User-Agent）、访问统计 Cookie（第8条）"], p: ["犯罪记录等敏感内容请仅在必要范围内填写。表单不收集外国人登录证号码、护照号码。"] },
       { h: "4. 保留及使用期限", p: ["咨询结束后保存1年后销毁。但相关法律要求保存的，按该期限保存。咨询后委托办理业务的，该业务所需期限依另行签订的合同。"] },
@@ -118,16 +122,16 @@ const DOCS: Record<L, Doc> = {
       { h: "7. 个人信息的销毁", p: ["保留期限届满或处理目的达成后立即销毁。电子文件以无法恢复的方式删除，纸质文件粉碎或焚烧。"] },
       { h: "8. Cookie 与访问统计", p: ["为了解网站使用情况，本站使用 Google Analytics Cookie。您可以在浏览器设置中拒绝 Cookie，拒绝后仍可正常使用咨询表单。"] },
       { h: "9. 信息主体的权利及行使方式", p: ["您可随时要求查阅、更正、删除、停止处理个人信息或撤回同意。请通过下方电话或邮箱提出，事务所将立即处理。也可通过法定代理人提出。"] },
-      { h: "10. 个人信息保护负责人及联系方式", list: [`个人信息保护负责人: ${REP}（代表行政士）`, `电话: ${PHONE}`, `邮箱: ${EMAIL}`], p: ["也可咨询韩国个人信息侵害举报中心（拨打118，privacy.kisa.or.kr）或个人信息纠纷调解委员会（1833-6972，www.kopico.go.kr）。"] },
+      { h: "10. 个人信息保护负责人及联系方式", list: [`个人信息保护负责人: ${R.zh}（代表行政士）`, `电话: ${PHONE}`, `邮箱: ${EMAIL}`], p: ["也可咨询韩国个人信息侵害举报中心（拨打118，privacy.kisa.or.kr）或个人信息纠纷调解委员会（1833-6972，www.kopico.go.kr）。"] },
     ],
     effective: "本政策自2026年10月5日起施行。",
   },
   vi: {
     title: "Chính sách bảo mật",
     description: `Cách ${officeName("vi")} xử lý thông tin cá nhân gửi qua biểu mẫu tư vấn: mục thu thập, mục đích, thời hạn lưu 1 năm, quyền của bạn và đầu mối liên hệ.`,
-    intro: `${NAME} ("Văn phòng"), đơn vị vận hành lawinkorea.com, công bố Chính sách bảo mật này theo Luật Bảo vệ thông tin cá nhân của Hàn Quốc để bảo vệ thông tin cá nhân của người dùng và xử lý kịp thời các yêu cầu liên quan.`,
+    intro: `${N.vi} ("Văn phòng"), đơn vị vận hành lawinkorea.com, công bố Chính sách bảo mật này theo Luật Bảo vệ thông tin cá nhân của Hàn Quốc để bảo vệ thông tin cá nhân của người dùng và xử lý kịp thời các yêu cầu liên quan.`,
     sections: [
-      { h: "1. Đơn vị vận hành", list: [`Tên: ${NAME}`, `Hành chính sĩ đại diện: ${REP}`, `Số đăng ký kinh doanh: ${BIZ}`, `Địa chỉ: ${ADDR_EN}`, `Điện thoại: ${PHONE}`, `Email: ${EMAIL}`] },
+      { h: "1. Đơn vị vận hành", list: [`Tên: ${N.vi}`, `Hành chính sĩ đại diện: ${R.vi}`, `Số đăng ký kinh doanh: ${BIZ}`, `Địa chỉ: ${ADDR_EN}`, `Điện thoại: ${PHONE}`, `Email: ${EMAIL}`], koOfficial: true },
       { h: "2. Mục đích xử lý", p: ["Văn phòng chỉ xử lý thông tin cá nhân cho các mục đích dưới đây và sẽ xin đồng ý riêng nếu mục đích thay đổi."], list: ["Tiếp nhận và trả lời yêu cầu tư vấn (điện thoại, email, ứng dụng nhắn tin)", "Giới thiệu dịch vụ và xem xét khả năng nhận việc", "Gửi email xác nhận đã tiếp nhận yêu cầu"] },
       { h: "3. Thông tin được xử lý", list: ["Biểu mẫu tư vấn (bắt buộc): họ tên, liên hệ (ít nhất một trong email hoặc số điện thoại), mô tả tình huống", "Biểu mẫu tư vấn (tùy chọn): loại vụ việc, quốc tịch", "Tự động thu thập: thông tin trình duyệt khi gửi (User-Agent), cookie thống kê truy cập (mục 8)"], p: ["Vui lòng chỉ ghi nội dung nhạy cảm như tiền án ở mức cần thiết. Biểu mẫu không yêu cầu số đăng ký người nước ngoài hay số hộ chiếu."] },
       { h: "4. Thời hạn lưu giữ", p: ["Lưu 1 năm sau khi kết thúc tư vấn rồi hủy, trừ khi pháp luật yêu cầu lưu lâu hơn. Nếu bạn ủy thác công việc sau khi tư vấn, thời hạn cho công việc đó theo hợp đồng riêng."] },
@@ -142,7 +146,7 @@ const DOCS: Record<L, Doc> = {
       { h: "7. Hủy thông tin", p: ["Khi hết thời hạn lưu hoặc đạt mục đích, Văn phòng hủy ngay: tệp điện tử được xóa theo cách không thể khôi phục, giấy tờ được cắt hủy hoặc đốt."] },
       { h: "8. Cookie và thống kê truy cập", p: ["Website dùng cookie Google Analytics để nắm tình hình sử dụng. Bạn có thể từ chối cookie trong cài đặt trình duyệt; biểu mẫu tư vấn vẫn dùng được bình thường."] },
       { h: "9. Quyền của bạn", p: ["Bạn có thể yêu cầu xem, sửa, xóa, ngừng xử lý thông tin cá nhân hoặc rút lại sự đồng ý bất cứ lúc nào. Hãy liên hệ qua điện thoại hoặc email dưới đây, Văn phòng sẽ xử lý ngay. Người đại diện theo pháp luật cũng có thể yêu cầu thay bạn."] },
-      { h: "10. Người phụ trách bảo vệ thông tin cá nhân và liên hệ", list: [`Người phụ trách: ${REP} (hành chính sĩ đại diện)`, `Điện thoại: ${PHONE}`, `Email: ${EMAIL}`], p: ["Bạn cũng có thể liên hệ Trung tâm khai báo xâm phạm thông tin cá nhân (118, privacy.kisa.or.kr) hoặc Ủy ban hòa giải tranh chấp thông tin cá nhân (1833-6972, www.kopico.go.kr)."] },
+      { h: "10. Người phụ trách bảo vệ thông tin cá nhân và liên hệ", list: [`Người phụ trách: ${R.vi} (hành chính sĩ đại diện)`, `Điện thoại: ${PHONE}`, `Email: ${EMAIL}`], p: ["Bạn cũng có thể liên hệ Trung tâm khai báo xâm phạm thông tin cá nhân (118, privacy.kisa.or.kr) hoặc Ủy ban hòa giải tranh chấp thông tin cá nhân (1833-6972, www.kopico.go.kr)."] },
     ],
     effective: "Chính sách này có hiệu lực từ ngày 5 tháng 10 năm 2026.",
   },
@@ -185,6 +189,9 @@ async function Page({ params }: { params: Promise<{ locale: string }> }) {
             <ul style={{ ...pStyle, paddingLeft: 22, listStyle: "disc" }}>
               {s.list.map((t) => <li key={t} style={{ margin: "4px 0" }}>{t}</li>)}
             </ul>
+          )}
+          {s.koOfficial && officeKoLine(locale) && (
+            <p lang="ko" data-ko-official="" style={{ fontSize: 12, color: ACCENT.textMuteSoft, margin: "4px 0 0" }}>{officeKoLine(locale)}</p>
           )}
           {s.table && (
             <div style={{ overflowX: "auto" }}>
