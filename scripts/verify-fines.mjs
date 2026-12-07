@@ -64,6 +64,16 @@ if (!BASE) {
   process.exit(failed ? 1 : 0);
 }
 
+const PL = await import("/Users/mac4/tools/live-budget/prodlock.mjs");
+// CALL-CAP-LOCK-1208(맥7): 운영 주소는 거절(rc=7) — 운영 호출은 lb 경유·맥7 승인 필요. --live-lb=<승인ID> 면 lb 순차 ≤20. 로컬 주소는 전과 같다.
+const __ap = PL.refuseIfProd("law verify-fines", [BASE], { allowLb: true });
+const __sp = __ap ? PL.lbSampler("law-verify-fines", __ap) : null;
+const liveGet = async (u, init) => {
+  if (!__sp) return fetch(u, init);
+  let r; try { r = __sp.get(u); } catch (e) { if (e instanceof PL.LiveBlocked) { console.error(`${e.message} — 즉시 중단, 맥7 보고`); process.exit(3); } throw e; }
+  if (r.nobudget) { console.log(`(운영 예산·실행 상한 ${PL.RUN_CAP} — 표본 축소 통과)`); process.exit(0); }
+  return { status: r.status, ok: r.status >= 200 && r.status < 300, text: async () => r.body };
+};
 console.log(`── 3. 라이브 렌더 (${BASE}) ──`);
 const PATHS = ["/fines", "/offenses/immigration-fines"];
 const count = (html, re) => (html.match(re) || []).length;
@@ -74,7 +84,7 @@ for (const p of PATHS) {
     const url = `${BASE}/${l}${p}`;
     let html;
     try {
-      const res = await fetch(url, { headers: { "user-agent": "verify-fines" } });
+      const res = await liveGet(url, { headers: { "user-agent": "verify-fines" } });
       if (!res.ok) { fail(`${url} → HTTP ${res.status}`); continue; }
       html = await res.text();
     } catch (e) {

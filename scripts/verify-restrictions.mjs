@@ -40,6 +40,16 @@ console.log("entry-ban 항목", ebIds.length, JSON.stringify(srcCount(eb.EB_SECT
 console.log("visa-limit 항목", vlIds.length, JSON.stringify(srcCount(vl.VL_SECTIONS)));
 
 const target = process.argv[2] || ".next/server/app";
+const PL = await import("/Users/mac4/tools/live-budget/prodlock.mjs");
+// CALL-CAP-LOCK-1208(맥7): 운영 주소는 거절(rc=7) — 운영 호출은 lb 경유·맥7 승인 필요. --live-lb=<승인ID> 면 lb 순차 ≤20. 로컬 주소는 전과 같다.
+const __ap = PL.refuseIfProd("law verify-restrictions", [target], { allowLb: true });
+const __sp = __ap ? PL.lbSampler("law-verify-restrictions", __ap) : null;
+const liveGet = async (u, init) => {
+  if (!__sp) return fetch(u, init);
+  let r; try { r = __sp.get(u); } catch (e) { if (e instanceof PL.LiveBlocked) { console.error(`${e.message} — 즉시 중단, 맥7 보고`); process.exit(3); } throw e; }
+  if (r.nobudget) { console.log(`(운영 예산·실행 상한 ${PL.RUN_CAP} — 표본 축소 통과)`); process.exit(0); }
+  return { status: r.status, ok: r.status >= 200 && r.status < 300, text: async () => r.body };
+};
 const pages = [["entry-ban-periods", ebIds.length], ["visa-issuance-restrictions", vlIds.length]];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let first = true;
@@ -48,7 +58,7 @@ for (const [slug, want] of pages) for (const l of L) {
   if (/^https?:/.test(target)) {
     if (!first) await sleep(7000);
     first = false;
-    const r = await fetch(`${target}/${l}/${slug}`, { headers: { "user-agent": "lawinkorea-verify/1.0" } });
+    const r = await liveGet(`${target}/${l}/${slug}`, { headers: { "user-agent": "lawinkorea-verify/1.0" } });
     if (r.status !== 200) { bad.push(`${l}/${slug} HTTP ${r.status}`); continue; }
     html = await r.text();
   } else {

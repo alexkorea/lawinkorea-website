@@ -10,6 +10,8 @@ const require = createRequire("/Users/mac4/sites/f4visa-website/alexkorea-f4visa
 const puppeteer = require("puppeteer-core");
 
 const BASE = process.argv[2];
+// CALL-CAP-LOCK-1208(맥7): 운영 주소(헤드리스 전 쪽 로드)는 거절(rc=7) — 운영 호출은 lb 경유·맥7 승인 필요. 로컬 서버는 그대로.
+(await import("/Users/mac4/tools/live-budget/prodlock.mjs")).refuseIfProd("law qa-shots", [BASE || ""], { allowLb: false });
 const OUT = process.argv[3] || "/tmp/lawinkorea_shots";
 const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
