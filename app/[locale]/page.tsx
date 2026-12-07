@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { alternatesFor, siteOgImages } from "../lib/seo";
 import type { Metadata } from "next";
-import { SITE } from "../lib/constants";
+import { SITE, officeName } from "../lib/constants";
 import { faqSchema } from "../lib/schema";
 import ConfidentialityNote from "../components/ConfidentialityNote";
 import ContactChannels, { HoursNotice } from "../components/ContactChannels";
@@ -86,7 +86,7 @@ export async function generateMetadata({
       title: ogTitles[l],
       description: ogDescriptions[l],
       url: `${SITE.url}/${l}`,
-      siteName: "비전행정사사무소 | Law in Korea",
+      siteName: `${officeName(l)} | Law in Korea`, // LAW-L10N-1207 (ko 값 동일)
       locale: l,
       type: "website",
       images: siteOgImages(l),
