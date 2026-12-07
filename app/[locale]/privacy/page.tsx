@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { alternatesFor, ogFor } from "../../lib/seo";
-import { COMPANY, ACCENT } from "../../lib/constants";
+import { COMPANY, ACCENT, officeName } from "../../lib/constants";
 import { breadcrumbSchema } from "../../lib/schema";
 import { codeWrapPage } from "../../lib/visa-code"; // CODEWRAP-1124
 
@@ -52,7 +52,7 @@ const DOCS: Record<L, Doc> = {
   },
   en: {
     title: "Privacy Policy",
-    description: `How ${NAME} handles the personal information you send through the consultation form: items collected, purpose, 1-year retention, your rights and contact.`,
+    description: `How ${officeName("en")} handles the personal information you send through the consultation form: items collected, purpose, 1-year retention, your rights and contact.`,
     intro: `${NAME} ("the Office"), which operates lawinkorea.com, publishes this Privacy Policy under Korea's Personal Information Protection Act to protect your personal information and handle related requests promptly.`,
     sections: [
       { h: "1. Operator", list: [`Name: ${NAME}`, `Representative administrative agent: ${REP}`, `Business registration no.: ${BIZ}`, `Address: ${ADDR_EN}`, `Phone: ${PHONE}`, `Email: ${EMAIL}`] },
@@ -76,7 +76,7 @@ const DOCS: Record<L, Doc> = {
   },
   ja: {
     title: "プライバシーポリシー",
-    description: `${NAME}（lawinkorea.com）が相談フォームで受け取る個人情報の項目、利用目的、保有期間（相談終了後1年）、委託と国外移転、ご本人の権利とお問い合わせ先をご案内します。`,
+    description: `${officeName("ja")}（lawinkorea.com）が相談フォームで受け取る個人情報の項目、利用目的、保有期間（相談終了後1年）、委託と国外移転、ご本人の権利とお問い合わせ先をご案内します。`,
     intro: `lawinkorea.com を運営する${NAME}（以下「事務所」）は、韓国「個人情報保護法」に基づき、利用者の個人情報を保護し関連するご要望に迅速に対応するため、次のとおりプライバシーポリシーを公開します。`,
     sections: [
       { h: "1. 運営者", list: [`名称: ${NAME}`, `代表行政士: ${REP}`, `事業者登録番号: ${BIZ}`, `住所: ${ADDR_EN}`, `電話: ${PHONE}`, `メール: ${EMAIL}`] },
@@ -100,7 +100,7 @@ const DOCS: Record<L, Doc> = {
   },
   zh: {
     title: "隐私政策",
-    description: `${NAME}（lawinkorea.com）通过咨询表单收集的个人信息项目、使用目的、保留期限（咨询结束后1年）、委托处理与境外转移、信息主体的权利及联系方式。`,
+    description: `${officeName("zh")}（lawinkorea.com）通过咨询表单收集的个人信息项目、使用目的、保留期限（咨询结束后1年）、委托处理与境外转移、信息主体的权利及联系方式。`,
     intro: `运营 lawinkorea.com 的${NAME}（以下简称"事务所"）依据韩国《个人信息保护法》，为保护用户个人信息并及时处理相关诉求，公开本隐私政策如下。`,
     sections: [
       { h: "1. 运营主体", list: [`名称: ${NAME}`, `代表行政士: ${REP}`, `营业执照号: ${BIZ}`, `地址: ${ADDR_EN}`, `电话: ${PHONE}`, `邮箱: ${EMAIL}`] },
@@ -124,7 +124,7 @@ const DOCS: Record<L, Doc> = {
   },
   vi: {
     title: "Chính sách bảo mật",
-    description: `Cách ${NAME} xử lý thông tin cá nhân gửi qua biểu mẫu tư vấn: mục thu thập, mục đích, thời hạn lưu 1 năm, quyền của bạn và đầu mối liên hệ.`,
+    description: `Cách ${officeName("vi")} xử lý thông tin cá nhân gửi qua biểu mẫu tư vấn: mục thu thập, mục đích, thời hạn lưu 1 năm, quyền của bạn và đầu mối liên hệ.`,
     intro: `${NAME} ("Văn phòng"), đơn vị vận hành lawinkorea.com, công bố Chính sách bảo mật này theo Luật Bảo vệ thông tin cá nhân của Hàn Quốc để bảo vệ thông tin cá nhân của người dùng và xử lý kịp thời các yêu cầu liên quan.`,
     sections: [
       { h: "1. Đơn vị vận hành", list: [`Tên: ${NAME}`, `Hành chính sĩ đại diện: ${REP}`, `Số đăng ký kinh doanh: ${BIZ}`, `Địa chỉ: ${ADDR_EN}`, `Điện thoại: ${PHONE}`, `Email: ${EMAIL}`] },
@@ -152,7 +152,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const l = VALID_LOCALES.includes(locale as L) ? (locale as L) : "ko";
   return {
-    title: { absolute: `${DOCS[l].title} | ${NAME}` },
+    title: { absolute: `${DOCS[l].title} | ${officeName(l)}` },
     description: DOCS[l].description,
     alternates: alternatesFor(l, "/privacy"),
     openGraph: ogFor(l, "/privacy", { title: DOCS[l].title, description: DOCS[l].description }),

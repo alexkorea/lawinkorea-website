@@ -4,6 +4,7 @@
 // 법령에 없는 기간(통상 7~14일, 재입국 금지 6개월~수년)과 '불이행 시 바로 보호·강제퇴거' 문구는 쓰지 않는다.
 import { faqSchema } from "../../../lib/schema";
 import React from "react";
+import { officeName, officeAddress } from "../../../lib/constants"; // LAW-L10N-1207
 
 type L = "ko" | "en" | "ja" | "zh" | "vi";
 type Section = { h: string; p?: string; items?: string[]; ordered?: boolean };
@@ -69,8 +70,8 @@ function renderDoc(c: Doc, locale: string) {
 
         <div style={{ background: ACCENT.primary, color: "#fff", borderRadius: 10, padding: "28px 32px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" as const, gap: 18, marginBottom: 40 }}>
           <div>
-            <div style={{ fontWeight: 700, fontSize: 18, marginBottom: 6 }}>비전행정사사무소</div>
-            <div style={{ opacity: 0.9, fontSize: 15 }}>서울특별시 중구 퇴계로 324, 3층(광희동2가, 성우빌딩) · +82-2-309-3107</div>
+            <div style={{ fontWeight: 700, fontSize: 18, marginBottom: 6 }}>{officeName(locale)}</div>
+            <div style={{ opacity: 0.9, fontSize: 15 }}>{officeAddress(locale)} · +82-2-309-3107</div>
           </div>
           <a href={`/${locale}/contact`} style={{ background: "#fff", color: ACCENT.primary, padding: "11px 24px", borderRadius: 6, fontWeight: 700, fontSize: 14, textDecoration: "none", whiteSpace: "nowrap" as const }}>{c.cta}</a>
         </div>

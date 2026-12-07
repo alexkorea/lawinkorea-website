@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ACCENT, COMPANY } from "../lib/constants";
+import { ACCENT, COMPANY, officeName, repName, officeKoLine } from "../lib/constants";
 import { CATALOG_LINK_LABEL } from "../lib/reco/catalog";
 import { withCodeWrap } from "../lib/visa-code"; // CODEWRAP-1124
 import { PREP_LABEL } from "./SiteHeader"; // LAW-I18N-PROD-1202
@@ -21,7 +21,7 @@ const NAV: Record<string, {
     tel: "대표전화",
     hours: "운영시간",
     hoursVal: "평일 09:30 – 17:30",
-    copy: "비전행정사사무소 · Law in Korea. All rights reserved.",
+    copy: "Law in Korea. All rights reserved.",
     bizName: "상호", bizRep: "대표", bizNo: "사업자등록번호",
     // QA1014-FIX L2(맥7 2026-10-15) — 한국어 푸터 영문 제목·링크를 한국어로. 다른 언어는 기본값(영문) 유지
     menuTitle: "메뉴", servicesTitle: "주요 업무", privacy: "개인정보처리방침", terms: "이용약관",
@@ -33,7 +33,7 @@ const NAV: Record<string, {
     tel: "Phone",
     hours: "Hours",
     hoursVal: "Mon–Fri 09:30 – 17:30 KST",
-    copy: "비전행정사사무소 · Law in Korea. All rights reserved.",
+    copy: "Law in Korea. All rights reserved.",
     bizName: "Business name", bizRep: "Representative", bizNo: "Business Registration No.",
   },
   ja: {
@@ -43,7 +43,7 @@ const NAV: Record<string, {
     tel: "電話",
     hours: "営業時間",
     hoursVal: "平日 09:30 – 17:30 KST",
-    copy: "비전행정사사무소 · Law in Korea. All rights reserved.",
+    copy: "Law in Korea. All rights reserved.",
     bizName: "商号", bizRep: "代表", bizNo: "事業者登録番号",
   },
   zh: {
@@ -53,7 +53,7 @@ const NAV: Record<string, {
     tel: "电话",
     hours: "营业时间",
     hoursVal: "周一至周五 09:30 – 17:30 KST",
-    copy: "비전행정사사무소 · Law in Korea. All rights reserved.",
+    copy: "Law in Korea. All rights reserved.",
     bizName: "商号", bizRep: "代表", bizNo: "营业执照号码",
   },
   vi: {
@@ -63,7 +63,7 @@ const NAV: Record<string, {
     tel: "Điện thoại",
     hours: "Giờ làm việc",
     hoursVal: "Thứ 2–6: 09:30 – 17:30 KST",
-    copy: "비전행정사사무소 · Law in Korea. All rights reserved.",
+    copy: "Law in Korea. All rights reserved.",
     bizName: "Tên doanh nghiệp", bizRep: "Người đại diện", bizNo: "Số đăng ký kinh doanh",
   },
 };
@@ -80,7 +80,7 @@ function SiteFooter__Raw() {
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "48px 24px 32px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 40 }}>
         {/* 회사 정보 */}
         <div>
-          <div style={{ color: "#fff", fontWeight: 700, fontSize: 16, marginBottom: 12 }}>비전행정사사무소</div>
+          <div style={{ color: "#fff", fontWeight: 700, fontSize: 16, marginBottom: 12 }}>{officeName(locale)}</div>
           <div style={{ fontSize: 13, lineHeight: 1.7 }}>
             <div>{t.address}</div>
             <div>{t.addressDetail}</div>
@@ -137,10 +137,12 @@ function SiteFooter__Raw() {
 
       {/* 사업자 표시 — 전 페이지·전 언어 공통, 값은 lib/constants.ts COMPANY 단일 원천(배포 게이트가 존재를 검사, 맥7 2026-10-03) */}
       <div style={{ borderTop: "1px solid #1e2d47", padding: "16px 24px 0", textAlign: "center" as const, fontSize: 12, color: "#94a3b8", lineHeight: 1.7 }}>
-        {t.bizName} {COMPANY.nameKo} · {t.bizRep} {COMPANY.representative} · {t.bizNo} {COMPANY.bizRegNo}
+        {t.bizName} {officeName(locale)} · {t.bizRep} {repName(locale)} · {t.bizNo} {COMPANY.bizRegNo}
+        {/* LAW-L10N-1207 — 외국어 쪽 한국어 공식명은 이 보조 한 줄(작은 글씨)에만 */}
+        {officeKoLine(locale) && <div lang="ko" data-ko-official="" style={{ fontSize: 11, color: "#7c8aa0" }}>{officeKoLine(locale)}</div>}
       </div>
       <div style={{ padding: "8px 24px 16px", textAlign: "center" as const, fontSize: 12, color: "#475569" }}>
-        © {t.copy}
+        © {officeName(locale)} · {t.copy}
         <span style={{ margin: "0 8px" }}>·</span>
         <Link href={`${base}/privacy`} style={{ color: "#475569", textDecoration: "none", display: "inline-block", padding: "6px 4px", margin: "-6px -4px" }}>{t.privacy ?? "Privacy"}</Link>
         <span style={{ margin: "0 8px" }}>·</span>

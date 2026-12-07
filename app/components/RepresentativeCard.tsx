@@ -1,4 +1,4 @@
-import { COMPANY } from "../lib/constants";
+import { COMPANY, officeName, repName } from "../lib/constants";
 import { withCodeWrap } from "../lib/visa-code"; // CODEWRAP-1124
 
 // 대표 프로필(LAW-V1b 4, 보스 msg 1808) — 소개 페이지·홈 담당자 영역 공통.
@@ -16,6 +16,8 @@ const TEXT: Record<L, { heading: string; role: string; bizName: string; rep: str
 
 export const REP_PHOTO = "/team/leewj-rep.jpg";
 export const REP_PHOTO_ALT = "이원중 대표 행정사";
+/** LAW-L10N-1207 — 외국어 쪽 사진 alt 는 그 언어 표기 */
+export const repPhotoAlt = (l: string) => (l === "ko" ? REP_PHOTO_ALT : `${repName(l)} — ${TEXT[(l in TEXT ? l : "en") as L].role}`);
 
 function RepresentativeCard__Raw({ locale, showHeading = true }: { locale: L; showHeading?: boolean }) {
   const t = TEXT[locale];
@@ -25,7 +27,7 @@ function RepresentativeCard__Raw({ locale, showHeading = true }: { locale: L; sh
       <div style={{ display: "flex", gap: 20, alignItems: "center", flexWrap: "wrap", border: "1px solid #e2e8f0", borderRadius: 10, background: "#fff", padding: 20 }}>
         <img
           src={REP_PHOTO}
-          alt={REP_PHOTO_ALT}
+          alt={repPhotoAlt(locale)}
           width={120}
           height={120}
           loading="lazy"
@@ -34,9 +36,9 @@ function RepresentativeCard__Raw({ locale, showHeading = true }: { locale: L; sh
         />
         <div style={{ minWidth: 0 }}>
           <p style={{ margin: "0 0 2px", fontSize: 13, color: "#1e4a8a", fontWeight: 700 }}>{t.role}</p>
-          <p style={{ margin: "0 0 8px", fontSize: 20, color: "#0a1628", fontWeight: 700 }}>{COMPANY.representative}</p>
+          <p style={{ margin: "0 0 8px", fontSize: 20, color: "#0a1628", fontWeight: 700 }}>{repName(locale)}</p>
           <p style={{ margin: 0, fontSize: 13, color: "#475569", lineHeight: 1.7 }}>
-            {t.bizName} {COMPANY.nameKo} · {t.rep} {COMPANY.representative}
+            {t.bizName} {officeName(locale)} · {t.rep} {repName(locale)}
             <br />
             {t.bizNo} {COMPANY.bizRegNo}
           </p>

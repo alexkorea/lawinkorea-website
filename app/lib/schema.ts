@@ -1,4 +1,4 @@
-import { COMPANY, SITE } from "./constants";
+import { COMPANY, SITE, officeName, repName } from "./constants";
 import type { Locale } from "./content";
 import { hreflangOf } from "./seo";
 
@@ -70,15 +70,14 @@ const REP_JOB_TITLE: Record<string, string> = {
   vi: "Hành chính sĩ · Giám đốc",
 };
 
-// 대표 행정사 = 이원중(운영 주체 비전행정사사무소 = brand_registry 브랜드 A, 보스 msg 9473 LAW-OPERATOR-1203).
-// 외국어 표기(로마자·한자·가타카나)는 Boss 확정 대기 — 임의 생성 금지이므로
-// 확정 전까지 전 로케일에서 검증된 한글 표기를 그대로 쓴다.
+// 대표 행정사 = 이원중. LAW-L10N-1207(맥7): 외국어 쪽은 언어 표기(constants OFFICE_L10N) 가 name,
+// 한국어 공식 표기는 alternateName 으로만.
 const REP_NAME: Record<string, string> = {
-  ko: "이원중",
-  en: "이원중",
-  zh: "이원중",
-  ja: "이원중",
-  vi: "이원중",
+  ko: repName("ko"),
+  en: repName("en"),
+  zh: repName("zh"),
+  ja: repName("ja"),
+  vi: repName("vi"),
 };
 
 /** Person(대표 행정사) — STANDARD §2 / §3 저자 표기 */
@@ -87,18 +86,16 @@ export function personSchema(locale: string) {
     "@type": "Person",
     "@id": PERSON_ID,
     name: REP_NAME[locale] ?? REP_NAME.ko,
+    ...(locale !== "ko" && REP_NAME[locale] ? { alternateName: COMPANY.representative } : {}),
     jobTitle: REP_JOB_TITLE[locale] ?? REP_JOB_TITLE.ko,
     worksFor: { "@id": ORG_ID },
     url: `${SITE.url}/${locale}/about`,
     // 대표 사진 — visaskorea.com 공식 사진(보스 msg 1808). 자격번호·경력(hasCredential)은 넣지 않는다.
     image: `${SITE.url}/team/leewj-rep.jpg`,
     knowsLanguage: ["ko", "en", "zh", "ja", "vi"],
-    knowsAbout: [
-      "출입국사범심사",
-      "Immigration offense review (Korea)",
-      "체류자격 변경·연장",
-      "출국명령·강제퇴거 이의신청",
-    ],
+    knowsAbout: locale === "ko"
+      ? ["출입국사범심사", "Immigration offense review (Korea)", "체류자격 변경·연장", "출국명령·강제퇴거 이의신청"]
+      : ["Immigration offense review (Korea)", "Change and extension of stay status", "Departure order and deportation objections"],
   };
 }
 
@@ -133,6 +130,14 @@ export function serviceSchema(locale: string) {
   };
 }
 
+const ORG_DESC: Record<string, string> = {
+  ko: "출입국사범심사·비자 연장·출국명령·입국금지 해제 상담 행정사사무소.",
+  en: "Administrative agent office in Seoul for immigration offense review, visa extension, departure orders and entry ban removal.",
+  zh: "位于首尔的行政士事务所，提供出入境事犯审查、签证延期、出境命令及解除禁止入境咨询。",
+  ja: "ソウルの行政士事務所。出入国事犯審査・ビザ延長・出国命令・入国禁止解除のご相談。",
+  vi: "Văn phòng hành chính sĩ tại Seoul: tư vấn xem xét vi phạm xuất nhập cảnh, gia hạn thị thực, lệnh xuất cảnh và gỡ lệnh cấm nhập cảnh.",
+};
+
 /** 사이트 전역 @graph — Organization / Person / Service / WebSite */
 export function siteGraph(locale: Locale | string) {
   return {
@@ -150,9 +155,11 @@ export function siteGraph(locale: Locale | string) {
         // 행정사사무소는 LegalService(법률사무소) 가 아니다 — 법조 직역 오해 소지 차단(맥7 20260922-1455)
         "@type": ["Organization", "ProfessionalService"],
         "@id": ORG_ID,
-        name: COMPANY.brandKo,
-        // 사이트 브랜드명 Law in Korea 유지 + 영문 사무소명(보스 msg 9473 LAW-OPERATOR-1203).
-        alternateName: ["Law in Korea", "Vision Administrative Office"],
+        // LAW-L10N-1207: name 은 페이지 언어 표기, 한국어 공식명은 alternateName(ko 쪽은 기존 그대로).
+        name: locale === "ko" ? COMPANY.brandKo : officeName(String(locale)),
+        alternateName: locale === "ko"
+          ? ["Law in Korea", "Vision Administrative Office"]
+          : ["Law in Korea", COMPANY.nameKo, ...(locale === "en" ? [] : [COMPANY.nameEn])],
         url: SITE.url,
         // AI-RECO-1103 9절: 정사각 512 PNG(불투명) + image
         logo: { "@type": "ImageObject", url: `${SITE.url}/logo-512.png`, width: 512, height: 512 },
@@ -160,24 +167,21 @@ export function siteGraph(locale: Locale | string) {
         image: `${SITE.url}/og/site-ko.jpg?v=20261203`,
         telephone: COMPANY.phoneIntl,
         email: COMPANY.consultEmail,
+        // 등기·등록 상호 = 한국어 공식명(값 그대로)
         legalName: COMPANY.nameKo,
         taxID: COMPANY.bizRegNo,
         // 옛 루트 레이아웃 ProfessionalService 블록에만 있던 description 을 여기로 병합(I3b 명세 문안).
-        description: "출입국사범심사·비자 연장·출국명령·입국금지 해제 상담 행정사사무소.",
+        description: ORG_DESC[String(locale)] ?? ORG_DESC.ko,
         // 개업 2018(비전행정사사무소, 보스 msg 9473 LAW-OPERATOR-1203). 옛 msg 1869 삭제는 옛 운영 주체 기준이었다.
         foundingDate: "2018",
         // founder = 대표 행정사 이원중(I3b 명세 최종 노드, 맥7 2026-10-03).
         employee: { "@id": PERSON_ID },
         // 같은 Person(#representative) 을 다시 선언하지 않도록 @id 참조만 둔다(이름은 Person 노드에 있다).
         founder: { "@id": PERSON_ID },
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "퇴계로 324, 3층(광희동2가, 성우빌딩)",
-          addressLocality: "중구",
-          addressRegion: "서울특별시",
-          postalCode: "04614",
-          addressCountry: "KR",
-        },
+        // 주소 값 동일, 외국어 쪽은 로마자 표기(LAW-L10N-1207)
+        address: locale === "ko"
+          ? { "@type": "PostalAddress", streetAddress: "퇴계로 324, 3층(광희동2가, 성우빌딩)", addressLocality: "중구", addressRegion: "서울특별시", postalCode: "04614", addressCountry: "KR" }
+          : { "@type": "PostalAddress", streetAddress: "3F Sungwoo Bldg, 324 Toegye-ro", addressLocality: "Jung-gu", addressRegion: "Seoul", postalCode: "04614", addressCountry: "KR" },
         contactPoint: [
           {
             "@type": "ContactPoint",
@@ -190,14 +194,9 @@ export function siteGraph(locale: Locale | string) {
         ],
         areaServed: { "@type": "Country", name: "South Korea" },
         availableLanguage: [...COMPANY.availableLanguage],
-        knowsAbout: [
-          "출입국사범심사",
-          "출국명령",
-          "강제퇴거",
-          "입국금지 해제",
-          "과태료·범칙금",
-          "비자 연장",
-        ],
+        knowsAbout: locale === "ko"
+          ? ["출입국사범심사", "출국명령", "강제퇴거", "입국금지 해제", "과태료·범칙금", "비자 연장"]
+          : ["Immigration offense review", "Departure order", "Deportation", "Entry ban removal", "Immigration fines", "Visa extension"],
         openingHoursSpecification: {
           "@type": "OpeningHoursSpecification",
           dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],

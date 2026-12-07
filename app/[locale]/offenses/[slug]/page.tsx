@@ -8,6 +8,7 @@ import { withReco } from "../../../components/RecoBlock";
 import { heroPhotoFor, withHero } from "../../../components/DetailHero";
 import type { UnitKey } from "../../../lib/reco/types";
 import { codeWrapPage } from "../../../lib/visa-code"; // CODEWRAP-1124
+import { officeName, officeAddress } from "../../../lib/constants"; // LAW-L10N-1207
 
 const VALID_LOCALES = ["ko", "en", "ja", "zh", "vi"] as const;
 type L = (typeof VALID_LOCALES)[number];
@@ -325,8 +326,8 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
 
             <div style={{ background: ACCENT.primary, color: "#fff", borderRadius: 10, padding: "28px 32px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" as const, gap: 18, marginBottom: 40 }}>
               <div>
-                <div style={{ fontWeight: 700, fontSize: 18, marginBottom: 6 }}>비전행정사사무소</div>
-                <div style={{ opacity: 0.9, fontSize: 15 }}>서울특별시 중구 퇴계로 324, 3층(광희동2가, 성우빌딩) · +82-2-309-3107</div>
+                <div style={{ fontWeight: 700, fontSize: 18, marginBottom: 6 }}>{officeName(locale)}</div>
+                <div style={{ opacity: 0.9, fontSize: 15 }}>{officeAddress(locale)} · +82-2-309-3107</div>
               </div>
               <a href={`/${locale}/contact`} style={{ background: "#fff", color: ACCENT.primary, padding: "11px 24px", borderRadius: 6, fontWeight: 700, fontSize: 14, textDecoration: "none", whiteSpace: "nowrap" as const }}>{c.cta}</a>
             </div>
@@ -575,7 +576,7 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
             <p style={{ color: ACCENT.muted, lineHeight: 1.75, marginBottom: 14 }}>{c.p3}</p>
             <ul style={{ paddingLeft: 22, marginBottom: 32 }}>{c.services.map((svc, i) => <li key={i} style={{ color: ACCENT.muted, marginBottom: 8, lineHeight: 1.65 }}>{svc}</li>)}</ul>
             <div style={{ background: ACCENT.primary, color: "#fff", borderRadius: 10, padding: "28px 32px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" as const, gap: 18, marginBottom: 40 }}>
-              <div><div style={{ fontWeight: 700, fontSize: 18, marginBottom: 6 }}>비전행정사사무소</div><div style={{ opacity: 0.9, fontSize: 15 }}>서울특별시 중구 퇴계로 324, 3층(광희동2가, 성우빌딩) · +82-2-309-3107</div></div>
+              <div><div style={{ fontWeight: 700, fontSize: 18, marginBottom: 6 }}>{officeName(locale)}</div><div style={{ opacity: 0.9, fontSize: 15 }}>{officeAddress(locale)} · +82-2-309-3107</div></div>
               <a href={`/${locale}/contact`} style={{ background: "#fff", color: ACCENT.primary, padding: "11px 24px", borderRadius: 6, fontWeight: 700, fontSize: 14, textDecoration: "none", whiteSpace: "nowrap" as const }}>{c.cta}</a>
             </div>
             {/* FAQPage — 화면에 그리는 같은 c.faqs 배열에서 생성(1:1, I3b 2026-10-03) */}
@@ -638,7 +639,7 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
             <p style={{ color: ACCENT.muted, lineHeight: 1.75, marginBottom: 14 }}>{c.p3}</p>
             <ul style={{ paddingLeft: 22, marginBottom: 32 }}>{c.services.map((svc, i) => <li key={i} style={{ color: ACCENT.muted, marginBottom: 8, lineHeight: 1.65 }}>{svc}</li>)}</ul>
             <div style={{ background: ACCENT.primary, color: "#fff", borderRadius: 10, padding: "28px 32px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" as const, gap: 18, marginBottom: 40 }}>
-              <div><div style={{ fontWeight: 700, fontSize: 18, marginBottom: 6 }}>비전행정사사무소</div><div style={{ opacity: 0.9, fontSize: 15 }}>서울특별시 중구 퇴계로 324, 3층(광희동2가, 성우빌딩) · +82-2-309-3107</div></div>
+              <div><div style={{ fontWeight: 700, fontSize: 18, marginBottom: 6 }}>{officeName(locale)}</div><div style={{ opacity: 0.9, fontSize: 15 }}>{officeAddress(locale)} · +82-2-309-3107</div></div>
               <a href={`/${locale}/contact`} style={{ background: "#fff", color: ACCENT.primary, padding: "11px 24px", borderRadius: 6, fontWeight: 700, fontSize: 14, textDecoration: "none", whiteSpace: "nowrap" as const }}>{c.cta}</a>
             </div>
             {/* FAQPage — 화면에 그리는 같은 c.faqs 배열에서 생성(1:1, I3b 2026-10-03) */}
@@ -686,7 +687,7 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
             <p style={{ color: ACCENT.muted, lineHeight: 1.75, marginBottom: 14 }}>{c.p3}</p>
             <ul style={{ paddingLeft: 22, marginBottom: 32 }}>{c.services.map((svc, i) => <li key={i} style={{ color: ACCENT.muted, marginBottom: 8, lineHeight: 1.65 }}>{svc}</li>)}</ul>
             <div style={{ background: ACCENT.primary, color: "#fff", borderRadius: 10, padding: "28px 32px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" as const, gap: 18, marginBottom: 40 }}>
-              <div><div style={{ fontWeight: 700, fontSize: 18, marginBottom: 6 }}>비전행정사사무소</div><div style={{ opacity: 0.9, fontSize: 15 }}>서울특별시 중구 퇴계로 324, 3층(광희동2가, 성우빌딩) · +82-2-309-3107</div></div>
+              <div><div style={{ fontWeight: 700, fontSize: 18, marginBottom: 6 }}>{officeName(locale)}</div><div style={{ opacity: 0.9, fontSize: 15 }}>{officeAddress(locale)} · +82-2-309-3107</div></div>
               <a href={`/${locale}/contact`} style={{ background: "#fff", color: ACCENT.primary, padding: "11px 24px", borderRadius: 6, fontWeight: 700, fontSize: 14, textDecoration: "none", whiteSpace: "nowrap" as const }}>{c.cta}</a>
             </div>
             {/* FAQPage — 화면에 그리는 같은 c.faqs 배열에서 생성(1:1, I3b 2026-10-03) */}
@@ -734,7 +735,7 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
             <p style={{ color: ACCENT.muted, lineHeight: 1.75, marginBottom: 14 }}>{c.p3}</p>
             <ul style={{ paddingLeft: 22, marginBottom: 32 }}>{c.services.map((svc, i) => <li key={i} style={{ color: ACCENT.muted, marginBottom: 8, lineHeight: 1.65 }}>{svc}</li>)}</ul>
             <div style={{ background: ACCENT.primary, color: "#fff", borderRadius: 10, padding: "28px 32px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" as const, gap: 18, marginBottom: 40 }}>
-              <div><div style={{ fontWeight: 700, fontSize: 18, marginBottom: 6 }}>비전행정사사무소</div><div style={{ opacity: 0.9, fontSize: 15 }}>서울특별시 중구 퇴계로 324, 3층(광희동2가, 성우빌딩) · +82-2-309-3107</div></div>
+              <div><div style={{ fontWeight: 700, fontSize: 18, marginBottom: 6 }}>{officeName(locale)}</div><div style={{ opacity: 0.9, fontSize: 15 }}>{officeAddress(locale)} · +82-2-309-3107</div></div>
               <a href={`/${locale}/contact`} style={{ background: "#fff", color: ACCENT.primary, padding: "11px 24px", borderRadius: 6, fontWeight: 700, fontSize: 14, textDecoration: "none", whiteSpace: "nowrap" as const }}>{c.cta}</a>
             </div>
             {/* FAQPage — 화면에 그리는 같은 c.faqs 배열에서 생성(1:1, I3b 2026-10-03) */}
@@ -782,7 +783,7 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
             <p style={{ color: ACCENT.muted, lineHeight: 1.75, marginBottom: 14 }}>{c.p3}</p>
             <ul style={{ paddingLeft: 22, marginBottom: 32 }}>{c.services.map((svc, i) => <li key={i} style={{ color: ACCENT.muted, marginBottom: 8, lineHeight: 1.65 }}>{svc}</li>)}</ul>
             <div style={{ background: ACCENT.primary, color: "#fff", borderRadius: 10, padding: "28px 32px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" as const, gap: 18, marginBottom: 40 }}>
-              <div><div style={{ fontWeight: 700, fontSize: 18, marginBottom: 6 }}>비전행정사사무소</div><div style={{ opacity: 0.9, fontSize: 15 }}>서울특별시 중구 퇴계로 324, 3층(광희동2가, 성우빌딩) · +82-2-309-3107</div></div>
+              <div><div style={{ fontWeight: 700, fontSize: 18, marginBottom: 6 }}>{officeName(locale)}</div><div style={{ opacity: 0.9, fontSize: 15 }}>{officeAddress(locale)} · +82-2-309-3107</div></div>
               <a href={`/${locale}/contact`} style={{ background: "#fff", color: ACCENT.primary, padding: "11px 24px", borderRadius: 6, fontWeight: 700, fontSize: 14, textDecoration: "none", whiteSpace: "nowrap" as const }}>{c.cta}</a>
             </div>
             {/* FAQPage — 화면에 그리는 같은 c.faqs 배열에서 생성(1:1, I3b 2026-10-03) */}
@@ -830,7 +831,7 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
             <p style={{ color: ACCENT.muted, lineHeight: 1.75, marginBottom: 14 }}>{c.p3}</p>
             <ul style={{ paddingLeft: 22, marginBottom: 32 }}>{c.services.map((svc, i) => <li key={i} style={{ color: ACCENT.muted, marginBottom: 8, lineHeight: 1.65 }}>{svc}</li>)}</ul>
             <div style={{ background: ACCENT.primary, color: "#fff", borderRadius: 10, padding: "28px 32px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" as const, gap: 18, marginBottom: 40 }}>
-              <div><div style={{ fontWeight: 700, fontSize: 18, marginBottom: 6 }}>비전행정사사무소</div><div style={{ opacity: 0.9, fontSize: 15 }}>서울특별시 중구 퇴계로 324, 3층(광희동2가, 성우빌딩) · +82-2-309-3107</div></div>
+              <div><div style={{ fontWeight: 700, fontSize: 18, marginBottom: 6 }}>{officeName(locale)}</div><div style={{ opacity: 0.9, fontSize: 15 }}>{officeAddress(locale)} · +82-2-309-3107</div></div>
               <a href={`/${locale}/contact`} style={{ background: "#fff", color: ACCENT.primary, padding: "11px 24px", borderRadius: 6, fontWeight: 700, fontSize: 14, textDecoration: "none", whiteSpace: "nowrap" as const }}>{c.cta}</a>
             </div>
             {/* FAQPage — 화면에 그리는 같은 c.faqs 배열에서 생성(1:1, I3b 2026-10-03) */}
@@ -878,7 +879,7 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
             <p style={{ color: ACCENT.muted, lineHeight: 1.75, marginBottom: 14 }}>{c.p3}</p>
             <ul style={{ paddingLeft: 22, marginBottom: 32 }}>{c.services.map((svc, i) => <li key={i} style={{ color: ACCENT.muted, marginBottom: 8, lineHeight: 1.65 }}>{svc}</li>)}</ul>
             <div style={{ background: ACCENT.primary, color: "#fff", borderRadius: 10, padding: "28px 32px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" as const, gap: 18, marginBottom: 40 }}>
-              <div><div style={{ fontWeight: 700, fontSize: 18, marginBottom: 6 }}>비전행정사사무소</div><div style={{ opacity: 0.9, fontSize: 15 }}>서울특별시 중구 퇴계로 324, 3층(광희동2가, 성우빌딩) · +82-2-309-3107</div></div>
+              <div><div style={{ fontWeight: 700, fontSize: 18, marginBottom: 6 }}>{officeName(locale)}</div><div style={{ opacity: 0.9, fontSize: 15 }}>{officeAddress(locale)} · +82-2-309-3107</div></div>
               <a href={`/${locale}/contact`} style={{ background: "#fff", color: ACCENT.primary, padding: "11px 24px", borderRadius: 6, fontWeight: 700, fontSize: 14, textDecoration: "none", whiteSpace: "nowrap" as const }}>{c.cta}</a>
             </div>
             {/* FAQPage — 화면에 그리는 같은 c.faqs 배열에서 생성(1:1, I3b 2026-10-03) */}
@@ -926,7 +927,7 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
             <p style={{ color: ACCENT.muted, lineHeight: 1.75, marginBottom: 14 }}>{c.p3}</p>
             <ul style={{ paddingLeft: 22, marginBottom: 32 }}>{c.services.map((svc, i) => <li key={i} style={{ color: ACCENT.muted, marginBottom: 8, lineHeight: 1.65 }}>{svc}</li>)}</ul>
             <div style={{ background: ACCENT.primary, color: "#fff", borderRadius: 10, padding: "28px 32px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" as const, gap: 18, marginBottom: 40 }}>
-              <div><div style={{ fontWeight: 700, fontSize: 18, marginBottom: 6 }}>비전행정사사무소</div><div style={{ opacity: 0.9, fontSize: 15 }}>서울특별시 중구 퇴계로 324, 3층(광희동2가, 성우빌딩) · +82-2-309-3107</div></div>
+              <div><div style={{ fontWeight: 700, fontSize: 18, marginBottom: 6 }}>{officeName(locale)}</div><div style={{ opacity: 0.9, fontSize: 15 }}>{officeAddress(locale)} · +82-2-309-3107</div></div>
               <a href={`/${locale}/contact`} style={{ background: "#fff", color: ACCENT.primary, padding: "11px 24px", borderRadius: 6, fontWeight: 700, fontSize: 14, textDecoration: "none", whiteSpace: "nowrap" as const }}>{c.cta}</a>
             </div>
             {/* FAQPage — 화면에 그리는 같은 c.faqs 배열에서 생성(1:1, I3b 2026-10-03) */}
@@ -966,7 +967,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   }
   if (!COMING_SOON_SLUGS.includes(slug)) return {};
   return {
-    title: brandTitle(COMING_SOON[l].title + " · 비전행정사사무소"),
+    title: brandTitle(COMING_SOON[l].title + " · " + officeName(l)),
     robots: { index: false, follow: true, googleBot: { index: false, follow: true } },
   };
 }

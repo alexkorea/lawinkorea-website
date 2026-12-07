@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { pageMetadata } from "../../lib/seo";
 import { breadcrumbSchema, faqSchema } from "../../lib/schema";
-import { COMPANY } from "../../lib/constants";
+import { COMPANY, officeName, repName, officeKoLine } from "../../lib/constants";
 import ScopeBlock from "../../components/ScopeBlock";
 import HubBlogLinks from "../../components/HubBlogLinks";
 import RepresentativeCard from "../../components/RepresentativeCard";
@@ -234,8 +234,8 @@ async function Page({ params }: { params: Promise<{ locale: string }> }) {
       <section style={{ marginBottom: 48 }}>
         <h2 style={{ fontSize: 22, fontWeight: 700, color: "#0a1628", margin: "0 0 16px" }}>{info.title}</h2>
         <dl style={{ display: "grid", gridTemplateColumns: "minmax(96px, 36%) minmax(0, 1fr)", gap: "10px 20px", margin: 0, fontSize: 15, lineHeight: 1.6 }}>
-          <dt style={{ color: "#64748b" }}>{info.name}</dt><dd style={{ margin: 0, color: "#0a1628" }}>{COMPANY.nameKo}</dd>
-          <dt style={{ color: "#64748b" }}>{info.rep}</dt><dd style={{ margin: 0, color: "#0a1628" }}>{info.repValue}</dd>
+          <dt style={{ color: "#64748b" }}>{info.name}</dt><dd style={{ margin: 0, color: "#0a1628" }}>{officeName(l)}{officeKoLine(l) && <span lang="ko" data-ko-official="" style={{ display: "block", fontSize: 12, color: "#64748b" }}>{officeKoLine(l)}</span>}</dd>
+          <dt style={{ color: "#64748b" }}>{info.rep}</dt><dd style={{ margin: 0, color: "#0a1628" }}>{repName(l)}</dd>
           <dt style={{ color: "#64748b" }}>{info.addr}</dt><dd style={{ margin: 0, color: "#0a1628" }}>{ADDRESS[l]}</dd>
           <dt style={{ color: "#64748b" }}>{info.tel}</dt><dd style={{ margin: 0, color: "#0a1628" }}><a href={`tel:${COMPANY.phoneIntl}`} style={{ color: "#0056b3" }}>{l === "ko" ? COMPANY.phone : COMPANY.phoneIntl}</a></dd>
           <dt style={{ color: "#64748b" }}>{info.biz}</dt><dd style={{ margin: 0, color: "#0a1628" }}>{COMPANY.bizRegNo}</dd>

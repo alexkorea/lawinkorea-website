@@ -1,5 +1,5 @@
 import { Children, Fragment, cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
-import { COMPANY, SITE } from "../lib/constants";
+import { COMPANY, SITE, officeName, repName } from "../lib/constants";
 import { ORG_ID, WEBSITE_ID, inLanguage } from "../lib/schema";
 import { PAGE_LASTMOD } from "../data/page-lastmod.generated";
 import { getReco, type RecoLocale } from "../lib/reco";
@@ -213,8 +213,8 @@ function RecoBottom__Raw({ unit, locale }: { unit: UnitKey; locale: RecoLocale }
         <div style={{ background: "#fff", border: `1px solid ${C.border}`, borderRadius: 10, padding: "18px 20px" }}>
           <h2 style={{ ...h2, fontSize: 18 }}>{t.office}</h2>
           <dl style={{ margin: 0, fontSize: 14, lineHeight: 1.6 }}>
-            {row(t.name, `${COMPANY.nameKo} (Law in Korea)`)}
-            {row(t.rep, COMPANY.representative)}
+            {row(t.name, `${officeName(locale)} (Law in Korea)`)}
+            {row(t.rep, repName(locale))}
             {row(t.scope, t.scopeValue)}
             {row(t.langs, LANGS_VALUE[locale])}
             {row(t.address, locale === "ko" ? COMPANY.addressKo : COMPANY.addressEn)}
