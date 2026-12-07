@@ -38,11 +38,15 @@ related:
 ## 1. Tổng quan chế độ cấm nhập cảnh
 
 ### Quy định cấm nhập cảnh trong Luật Quản lý xuất nhập cảnh
-Bộ trưởng Bộ Tư pháp có thể cấm nhập cảnh đối với (tóm tắt):
-- Người nghiện chất ma túy, người có nguy cơ gây hại cho sức khỏe cộng đồng
-- Người có lý do đáng kể cho thấy có thể gây hại cho lợi ích quốc gia, an toàn công cộng, trật tự kinh tế, xã hội
-- Người bị trục xuất mà chưa qua 5 năm kể từ khi xuất cảnh
-- Các trường hợp tương tự khác mà Bộ trưởng Bộ Tư pháp thấy không phù hợp cho nhập cảnh
+Bộ trưởng Bộ Tư pháp có thể cấm nhập cảnh người nước ngoài thuộc một trong các trường hợp sau:
+- Người mắc bệnh truyền nhiễm, người nghiện chất ma túy hoặc người khác được cho là có thể gây hại cho sức khỏe cộng đồng
+- Người định nhập cảnh khi mang trái phép súng, dao kiếm, chất nổ...
+- Người có lý do xác đáng cho thấy có thể gây hại cho lợi ích của Hàn Quốc hoặc an toàn công cộng
+- Người có lý do xác đáng cho thấy có thể gây hại cho trật tự kinh tế, trật tự xã hội hoặc thuần phong mỹ tục
+- Người cần cứu trợ, như người khuyết tật tâm thần không có khả năng nhận thức và không có ai hỗ trợ việc lưu trú tại Hàn Quốc, hoặc người không đủ khả năng chi trả chi phí lưu trú tại Hàn Quốc
+- Người đã xuất cảnh theo lệnh trục xuất chưa đủ 5 năm
+- Người tham gia thảm sát, ngược đãi trong giai đoạn 1910–1945 theo chỉ thị hoặc liên kết với chính phủ Nhật Bản và các chính phủ liên quan
+- Những người tương tự khác mà Bộ trưởng Bộ Tư pháp cho là không phù hợp để nhập cảnh
 
 ### Thời hạn cấm nhập cảnh
 

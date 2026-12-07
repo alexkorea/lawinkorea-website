@@ -61,6 +61,8 @@ export type RecoSituation = {
   q: string;
   /** 결론 → 갈래(해당/비해당) → 서류 → 기간 순서의 답 */
   a: string;
+  /** 답 아래 글자 링크(선택, LAW-PAGES-1207B) — href 는 로케일 접두사 없이 "/entry-ban-periods" 형태 */
+  link?: { href: string; label: string };
 };
 
 export type RecoUnit = {

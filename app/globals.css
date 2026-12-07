@@ -729,6 +729,12 @@ main > section > div:first-child:not([class*="hero"]):not([class*="full"]) {
   html:lang(en) .site-nav .site-nav-link { padding: 0 6px; }
   html:lang(en) .site-nav .site-nav-link.is-active::after { left: 6px; right: 6px; }
 }
+/* LAW-PAGES-1207B(맥7 2026-12-07): VI 1280~1920 헤더 메뉴 827px > 자리 785px — 로고·'Trang chủ' 겹침, 'Blog' 잘림.
+   VI 는 '받은 처분'을 'Xử lý' 로 줄이고(nav-mega.ts) 칸 안쪽 여백 5px(6px 은 788px 로 3px 모자람). 글자 크기 16px 유지. */
+@media (min-width: 1280px) {
+  html:lang(vi) .site-nav .site-nav-link { padding: 0 5px; }
+  html:lang(vi) .site-nav .site-nav-link.is-active::after { left: 5px; right: 5px; }
+}
 
 /* CODEWRAP-1124: 체류자격 코드(F-4 등) 하이픈 뒤 줄바꿈 금지 — app/lib/visa-code.tsx 가 감싼다 */
 .vc { white-space: nowrap; }

@@ -2583,7 +2583,8 @@ export const RECO_EN: RecoLocaleData = {
         "id": "ban-period-unknown",
         "chip": "Checking ban length",
         "q": "Where can I find out how many years my entry ban to Korea lasts?",
-        "a": "The only entry ban ground with a period written directly in the law is 'a person for whom 5 years have not passed since leaving after a deportation order'; other grounds have no uniform period in the law. So rather than trusting the 'X years per violation' tables circulating online, you need to confirm the decision made about you. If you are abroad, ask the Korean mission where you will apply for a visa; if you are in Korea, ask the competent immigration office, bringing your passport details and past disposition documents. If your visa was denied, you can visit the mission and request a notice stating the reasons for denial."
+        "a": "The only entry ban ground with a period written directly in the law is 'a person for whom 5 years have not passed since leaving after a deportation order'; periods for other grounds are not set by the law but by Ministry of Justice practical standards (1, 2, 3, 5, 10 years or permanent, depending on overstay length, fines, sentence and similar factors) and can vary by case. So use the standards to see the likely range, then confirm the decision made about you. If you are abroad, ask the Korean mission where you will apply for a visa; if you are in Korea, ask the competent immigration office, bringing your passport details and past disposition documents. If your visa was denied, you can visit the mission and request a notice stating the reasons for denial.",
+        "link": { "href": "/entry-ban-periods", "label": "Korea entry ban periods" }
       },
       {
         "id": "five-years-after-deportation",

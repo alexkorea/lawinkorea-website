@@ -2583,7 +2583,8 @@ export const RECO_VI: RecoLocaleData = {
         "id": "ban-period-unknown",
         "chip": "Kiểm tra thời hạn cấm",
         "q": "Tôi có thể kiểm tra mình bị cấm nhập cảnh Hàn Quốc bao nhiêu năm ở đâu?",
-        "a": "Lý do cấm nhập cảnh được luật ghi trực tiếp thời hạn chỉ có 'người chưa quá 5 năm kể từ khi xuất cảnh theo lệnh trục xuất', còn các lý do khác thì luật không quy định thời hạn chung. Vì vậy, thay vì tin ngay các bảng 'vi phạm gì bị cấm mấy năm' lan truyền trên mạng, bạn cần xác nhận quyết định đối với chính mình. Nếu đang ở nước ngoài, hãy hỏi cơ quan đại diện ngoại giao nơi bạn sẽ xin thị thực; nếu đang ở Hàn Quốc, hãy hỏi Cơ quan Xuất nhập cảnh và Người nước ngoài có thẩm quyền, mang theo thông tin hộ chiếu và giấy tờ về các quyết định trước đây. Nếu bị từ chối thị thực, bạn có thể đến cơ quan đại diện ngoại giao để yêu cầu thông báo có ghi lý do từ chối."
+        "a": "Lý do cấm nhập cảnh được luật ghi trực tiếp thời hạn chỉ có 'người chưa quá 5 năm kể từ khi xuất cảnh theo lệnh trục xuất', còn thời hạn theo các lý do khác không do luật quy định mà theo tiêu chuẩn thực tiễn của Bộ Tư pháp (1, 2, 3, 5, 10 năm hoặc vĩnh viễn tùy thời gian ở quá hạn, mức phạt, án tù...) và có thể khác tùy từng trường hợp. Vì vậy, hãy xem bảng tiêu chuẩn để biết phạm vi gần đúng, rồi xác nhận quyết định đối với chính mình. Nếu đang ở nước ngoài, hãy hỏi cơ quan đại diện ngoại giao nơi bạn sẽ xin thị thực; nếu đang ở Hàn Quốc, hãy hỏi Cơ quan Xuất nhập cảnh và Người nước ngoài có thẩm quyền, mang theo thông tin hộ chiếu và giấy tờ về các quyết định trước đây. Nếu bị từ chối thị thực, bạn có thể đến cơ quan đại diện ngoại giao để yêu cầu thông báo có ghi lý do từ chối.",
+        "link": { "href": "/entry-ban-periods", "label": "Thời hạn cấm nhập cảnh" }
       },
       {
         "id": "five-years-after-deportation",

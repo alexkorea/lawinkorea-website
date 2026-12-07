@@ -54,7 +54,7 @@ The Immigration and Foreign Policy Headquarters ([immigration.go.kr](https://www
 
 ## How Entry-Ban Periods Are Decided
 
-The Immigration Act sets the grounds for an entry ban. The period for your case is decided by the Ministry of Justice, considering the length of the overstay and whether you left voluntarily or were deported, so check it with the immigration office.
+By law, a foreigner who left Korea under a deportation order less than 5 years ago falls under an entry-ban ground. Other periods, including those set by length of overstay, are not written into the law; they follow Ministry of Justice practical standards (1, 2, 3, 5, 10 years or permanent, depending on overstay length, fines, whether you left voluntarily and similar factors) and can vary by case. See [Korea entry ban periods](/en/entry-ban-periods) for the standards by reason, and check your own case with the immigration office before you leave.
 
 ## Voluntary Departure Procedure
 

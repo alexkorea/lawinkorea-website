@@ -37,12 +37,15 @@ For deported foreigners seeking re-entry to Korea, the first thing to know is: *
 ## 1. Korean Entry-Ban System
 
 ### Entry-ban provision of the Immigration Control Act
-Minister of Justice may bar entry of:
-- Deported foreigners returned to home country
-- Foreigners under departure order
-- Foreigners criminally penalized for immigration violations
-- Foreigners assessed as risk (drugs, violence, fraud)
-- Foreigners who entered with false statements
+The Minister of Justice may bar the entry of a foreigner who falls under any of the following:
+- A person with an infectious disease, a drug addict, or another person deemed likely to endanger public health
+- A person trying to enter while unlawfully carrying firearms, swords, explosives or similar items
+- A person for whom there are reasonable grounds to believe they may act against the interests of Korea or public safety
+- A person for whom there are reasonable grounds to believe they may harm economic or social order or public morals
+- A person in need of relief, such as a person with a mental disability who lacks judgment and has no one in Korea to assist their stay, or a person unable to pay for their stay in Korea
+- A person who left Korea under a deportation order less than 5 years ago
+- A person who took part in massacre or abuse between 1910 and 1945 under the direction of, or in league with, the Japanese government or allied governments
+- Any other comparable person whose entry the Minister of Justice deems inappropriate
 
 ### Ban Periods
 

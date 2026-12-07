@@ -61,8 +61,9 @@ Cục Chính sách xuất nhập cảnh và người nước ngoài ([immigratio
 
 ## Thời hạn cấm nhập cảnh
 
-Thời hạn cấm nhập cảnh đối với người quá hạn lưu trú không được ghi trực tiếp trong Luật Quản lý xuất nhập cảnh; việc có bị cấm hay không và thời hạn bao lâu phụ thuộc vào thời gian quá hạn, việc tự nguyện xuất cảnh hay bị phát hiện, và hoàn cảnh của từng trường hợp.
-Riêng người bị trục xuất thì không được nhập cảnh trong 5 năm kể từ khi xuất cảnh. Hãy kiểm tra với cơ quan xuất nhập cảnh trước khi rời đi.
+Luật quy định người xuất cảnh theo lệnh trục xuất chưa đủ 5 năm thuộc căn cứ cấm nhập cảnh.
+Các thời hạn khác, kể cả thời hạn theo thời gian quá hạn lưu trú, không ghi trong Luật mà theo tiêu chuẩn thực tiễn của Bộ Tư pháp (1, 2, 3, 5, 10 năm hoặc vĩnh viễn tùy thời gian ở quá hạn, tiền phạt, việc tự nguyện xuất cảnh...) và có thể khác tùy từng trường hợp.
+Xem tiêu chuẩn theo từng lý do tại [Thời hạn cấm nhập cảnh](/vi/entry-ban-periods), và hãy kiểm tra trường hợp của bạn với cơ quan xuất nhập cảnh trước khi rời đi.
 
 ## Trình tự xuất cảnh tự nguyện
 

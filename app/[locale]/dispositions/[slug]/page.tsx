@@ -329,6 +329,7 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
             "영구 금지: 국가 안보 위협, 심각한 반복 위반",
             "법에 정한 사유: 정신질환자, 마약 중독자, 테러 관련자 등",
           ],
+          std: { lead: "사유별 입국금지 기간(법률 사유와 실무 기준)과 사증발급인정서 발급 제한 기간은 기준표에서 찾아볼 수 있습니다.", ban: "입국금지 기간 기준", visa: "사증발급 제한 기준" },
           s2: "입국금지 확인 및 해제 절차",
           p2: "입국금지 여부를 확인하고 해제를 신청하는 절차는 다음과 같습니다.",
           steps: [
@@ -369,6 +370,7 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
             "Permanent ban: National security threat, serious repeated violations",
             "Statutory grounds: Mental illness, drug addiction, terrorism-related, etc.",
           ],
+          std: { lead: "Ban periods by reason (legal grounds and practical standards) and visa certificate restriction periods are listed in the standards tables.", ban: "Korea entry ban periods", visa: "Visa certificate restrictions" },
           s2: "Checking and Lifting an Entry Ban",
           p2: "The process for checking entry ban status and applying to lift it is as follows.",
           steps: [
@@ -409,6 +411,7 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
             "永久禁止：国家安保脅威、深刻な繰り返し違反",
             "法の定める事由：精神障害、麻薬中毒者、テロ関連者等",
           ],
+          std: { lead: "事由別の入国禁止期間（法律上の事由と実務基準）と査証発給認定書の発給制限期間は基準表で確認できます。", ban: "入国禁止期間の基準", visa: "査証発給制限基準" },
           s2: "入国禁止確認・解除手続き",
           p2: "入国禁止の確認および解除申請の手続きは以下の通りです。",
           steps: [
@@ -449,6 +452,7 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
             "永久禁止：威胁国家安全、严重反复违规",
             "法律规定的事由：精神疾病、吸毒成瘾者、恐怖主义相关等",
           ],
+          std: { lead: "各事由的禁止入境期间（法律事由与实务标准）以及签证发放认定书的发放限制期间，可在标准表中查找。", ban: "禁止入境期间标准", visa: "签证发放限制标准" },
           s2: "入境禁止确认及解除程序",
           p2: "确认入境禁止状态及申请解除的程序如下。",
           steps: [
@@ -489,6 +493,7 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
             "Cấm vĩnh viễn: Đe dọa an ninh quốc gia, vi phạm nghiêm trọng lặp đi lặp lại",
             "Các trường hợp luật quy định: Bệnh tâm thần, nghiện ma túy, liên quan khủng bố, v.v.",
           ],
+          std: { lead: "Thời hạn cấm nhập cảnh theo từng lý do (căn cứ luật định và tiêu chuẩn thực tiễn) và thời hạn hạn chế cấp giấy chứng nhận thị thực được nêu trong các bảng tiêu chuẩn.", ban: "Thời hạn cấm nhập cảnh", visa: "Hạn chế cấp thị thực" },
           s2: "Kiểm tra và dỡ bỏ lệnh cấm nhập cảnh",
           p2: "Quy trình kiểm tra tình trạng cấm nhập cảnh và nộp đơn xin dỡ bỏ như sau.",
           steps: [
@@ -531,6 +536,14 @@ const SLUG_CONTENT: Record<string, SlugContent> = {
             <ul style={{ paddingLeft: 22, marginBottom: 32 }}>
               {c.items1.map((item, i) => <li key={i} style={{ color: ACCENT.muted, marginBottom: 8, lineHeight: 1.65 }}>{item}</li>)}
             </ul>
+            {/* LAW-PAGES-1207B: 기준표 2쪽 링크 */}
+            <div data-std-links style={{ background: "#fff", border: `1px solid ${ACCENT.border}`, borderRadius: 10, padding: "16px 18px", marginTop: -12, marginBottom: 32 }}>
+              <p style={{ color: ACCENT.muted, lineHeight: 1.7, margin: "0 0 8px", fontSize: 15 }}>{c.std.lead}</p>
+              <p style={{ margin: 0, display: "flex", flexWrap: "wrap" as const, gap: "4px 20px", fontSize: 15 }}>
+                <a href={`/${locale}/entry-ban-periods`} style={{ color: ACCENT.primary, fontWeight: 600, display: "inline-flex", alignItems: "center", minHeight: 44 }}>{c.std.ban} →</a>
+                <a href={`/${locale}/visa-issuance-restrictions`} style={{ color: ACCENT.primary, fontWeight: 600, display: "inline-flex", alignItems: "center", minHeight: 44 }}>{c.std.visa} →</a>
+              </p>
+            </div>
 
             <h2 style={{ fontSize: 20, fontWeight: 700, color: ACCENT.navy, marginBottom: 14 }}>{c.s2}</h2>
             <p style={{ color: ACCENT.muted, lineHeight: 1.75, marginBottom: 14 }}>{c.p2}</p>

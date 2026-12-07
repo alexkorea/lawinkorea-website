@@ -9,7 +9,7 @@ export const MEGA_LABEL: Record<MegaLoc, Record<MegaGroupKey, string> & { all: s
   en: { offenses: "Offenses", dispositions: "Dispositions", all: "View all" },
   ja: { offenses: "事件の種類", dispositions: "受けた処分", all: "すべて見る" },
   zh: { offenses: "案件类型", dispositions: "所受处分", all: "查看全部" },
-  vi: { offenses: "Vụ việc", dispositions: "Quyết định", all: "Xem tất cả" },
+  vi: { offenses: "Vụ việc", dispositions: "Xử lý", /* LAW-PAGES-1207B: 1440 헤더 넘침 — 처분 목록 쪽 제목 "Các loại xử lý" 와 같은 말로 줄임 */ all: "Xem tất cả" },
 };
 
 export const MEGA_ITEMS: Record<MegaGroupKey, { slug: string; t: Record<MegaLoc, string> }[]> = {

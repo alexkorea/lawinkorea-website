@@ -188,6 +188,11 @@ function RecoBottom__Raw({ unit, locale }: { unit: UnitKey; locale: RecoLocale }
           <article key={s.id} id={s.id} style={{ scrollMarginTop: 90, background: "#fff", border: `1px solid ${C.border}`, borderRadius: 10, padding: "16px 18px", marginBottom: 12 }}>
             <h3 style={{ fontSize: 16, fontWeight: 700, color: C.navy, margin: "0 0 8px", lineHeight: 1.45 }}>{s.q}</h3>
             <p style={{ color: C.muted, lineHeight: 1.75, margin: 0, fontSize: 15 }}>{s.a}</p>
+            {s.link && (
+              <p style={{ margin: "8px 0 0", fontSize: 15, lineHeight: 1.6 }}>
+                <a href={hrefOf(s.link.href, locale)} style={{ color: C.primary, fontWeight: 600 }}>{s.link.label} →</a>
+              </p>
+            )}
           </article>
         ))}
       </section>
