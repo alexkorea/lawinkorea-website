@@ -140,6 +140,8 @@ Có thể nộp đơn xin dỡ bỏ lệnh cấm. Những điểm thường đư
 
 Kết quả phụ thuộc vào từng vụ việc.
 
+Theo tiêu chuẩn thực tiễn, vi phạm Luật quản lý ma túy có thể bị xếp vào diện cấm nhập cảnh từ 10 năm (vĩnh viễn) dù chỉ bị đình chỉ truy tố có điều kiện. Xem thời hạn theo từng lý do tại [Thời hạn cấm nhập cảnh](/vi/entry-ban-periods); thời hạn thực tế có thể khác tùy vụ việc.
+
 ## 8. Cách Vision hỗ trợ vụ việc ma túy
 
 ### Gói 4 bước

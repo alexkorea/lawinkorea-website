@@ -91,6 +91,8 @@ Trong cả hai trường hợp, Bộ trưởng có thể rút ngắn thời hạ
 
 **Nếu chủ sử dụng là người nước ngoài.** Người nước ngoài vi phạm quy định về tư cách lưu trú được phép làm việc thuộc diện bị trục xuất. Nghĩa là chủ doanh nghiệp người nước ngoài bị phát hiện thuê trái phép có thể bị xem xét cả tư cách lưu trú của chính mình, ngoài tiền phạt. Người có tư cách thường trú (F-5) không bị trục xuất, trừ các trường hợp ngoại lệ do luật quy định.
 
+Thời hạn hạn chế theo từng vi phạm, ngày bắt đầu tính và các giấy phép có thể bị hạn chế kèm theo (hoạt động ngoài tư cách lưu trú, thay đổi nơi làm việc) được tổng hợp tại [Hạn chế cấp giấy chứng nhận cấp thị thực](/vi/visa-issuance-restrictions).
+
 ## 5. Sau khi thuê người nước ngoài có phải khai báo gì không?
 
 Người thuê người nước ngoài có tư cách lao động phải khai báo với cơ quan xuất nhập cảnh khu vực **trong 15 ngày** khi (1) người lao động bị sa thải, nghỉ việc hoặc qua đời, (2) người lao động mất liên lạc, hoặc (3) nội dung quan trọng của hợp đồng lao động thay đổi. Vi phạm có thể bị phạt hành chính đến 2 triệu won; theo Nghị định thi hành Luật Quản lý Xuất nhập cảnh, mức chuẩn từ 100.000 won (dưới 3 tháng) đến 2 triệu won (từ 2 năm trở lên) (tính đến tháng 10/2026).

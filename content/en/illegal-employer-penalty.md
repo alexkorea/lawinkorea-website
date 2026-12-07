@@ -91,6 +91,8 @@ In both cases the Minister may shorten the period after considering the risk of 
 
 **If the employer is a foreign national.** A foreigner who breaches the work-status rules is subject to deportation. A foreign business owner caught hiring illegally may therefore face a review of his or her own stay in addition to the fine. A permanent resident (F-5) is not deported unless one of the exceptions set by law applies.
 
+The restriction period for each violation, when it starts, and the related limits on extra-status activity and workplace-change permits are set out in [visa issuance certificate restrictions](/en/visa-issuance-restrictions).
+
 ## 5. Are there reports an employer must file after hiring a foreigner?
 
 An employer of a foreign national with work-eligible status must report to the regional immigration office **within 15 days** when (1) the worker is dismissed, resigns or dies, (2) the worker's whereabouts become unknown, or (3) an important term of the employment contract changes. Failing to report can lead to an administrative fine of up to KRW 2 million; under the Immigration Act Enforcement Decree, the base amount runs from KRW 100,000 (under 3 months) to KRW 2 million (2 years or more) (as of October 2026).

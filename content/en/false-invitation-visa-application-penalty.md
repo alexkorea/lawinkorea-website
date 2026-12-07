@@ -61,6 +61,8 @@ Amounts can be reduced or increased within one half for age, circumstances, moti
 
 The Immigration Act makes a foreigner who violated the false invitation ban, or who entered through a false invitation that the ban prohibits, subject to deportation. A permanent resident is not deported except in the cases the law lists. A person who wants to leave at their own expense can be given a departure order, so see the [voluntary departure guide](/en/blog/foreigner-voluntary-departure-2026) and the [entry ban removal guide](/en/blog/entry-ban-removal). Grounds and length of any entry restriction depend on the case.
 
+An inviter punished for a false invitation can be barred from visa issuance certificates for 1 or 3 years depending on the penalty, and a foreigner involved in the false invitation can face an entry ban. See [visa issuance certificate restrictions](/en/visa-issuance-restrictions) and [Korea entry ban periods](/en/entry-ban-periods) for the periods.
+
 ## 4. How is it investigated?
 
 To prevent illegal entry by false invitation, immigration officers may visit people or businesses that arrange or broker invitations or international marriages, ask questions and request materials. Refusal without good reason is not allowed, and refusing or avoiding a request for books or materials can bring a fine of up to KRW 1 million (as of October 2026). If you are asked to appear, organize the facts and materials first, as in the [offense review guide](/en/blog/immigration-offense-review-guide).

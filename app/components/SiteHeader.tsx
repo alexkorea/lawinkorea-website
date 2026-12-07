@@ -29,6 +29,16 @@ const CTA_NAV: Record<string, string> = {
 /** 사범심사 준비 도구 메뉴 이름(LAW-I18N-PROD-1202) — 푸터도 같은 값을 쓴다. */
 export const PREP_LABEL: Record<string, string> = { ko: "사범심사 준비", en: "Review Prep", zh: "审查准备", ja: "審査準備", vi: "Chuẩn bị hồ sơ" };
 
+/** LAW-PAGES-1207(보스 10266·10268) — '벌금기준' 옆 기준표 묶음. 벌금기준 링크는 그대로 두고 옆 화살표로 연다. */
+const STANDARDS: Record<string, { more: string; items: { path: string; label: string }[] }> = {
+  ko: { more: "기준표 더 보기", items: [{ path: "/fines", label: "벌금기준(범칙금·과태료)" }, { path: "/entry-ban-periods", label: "입국금지 기간 기준" }, { path: "/visa-issuance-restrictions", label: "사증발급 제한 기준" }] },
+  en: { more: "More standards", items: [{ path: "/fines", label: "Fine standards" }, { path: "/entry-ban-periods", label: "Entry ban periods" }, { path: "/visa-issuance-restrictions", label: "Visa certificate restrictions" }] },
+  zh: { more: "更多标准", items: [{ path: "/fines", label: "罚款标准" }, { path: "/entry-ban-periods", label: "禁止入境期间标准" }, { path: "/visa-issuance-restrictions", label: "签证发放限制标准" }] },
+  ja: { more: "基準表をもっと見る", items: [{ path: "/fines", label: "罰金基準" }, { path: "/entry-ban-periods", label: "入国禁止期間の基準" }, { path: "/visa-issuance-restrictions", label: "査証発給制限基準" }] },
+  vi: { more: "Thêm bảng tiêu chuẩn", items: [{ path: "/fines", label: "Mức phạt" }, { path: "/entry-ban-periods", label: "Thời hạn cấm nhập cảnh" }, { path: "/visa-issuance-restrictions", label: "Hạn chế cấp thị thực" }] },
+};
+const STD_PATHS = ["/fines", "/entry-ban-periods", "/visa-issuance-restrictions"];
+
 const MENU_LABEL: Record<string, { open: string; close: string; lang: string }> = {
   ko: { open: "메뉴 열기", close: "메뉴 닫기", lang: "언어 선택" },
   en: { open: "Open menu", close: "Close menu", lang: "Select language" },
@@ -51,7 +61,7 @@ function SiteHeader__Raw() {
 
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
-  const [megaOpen, setMegaOpen] = useState<MegaGroupKey | null>(null);
+  const [megaOpen, setMegaOpen] = useState<MegaGroupKey | "standards" | null>(null);
   const langRef = useRef<HTMLDivElement>(null);
   const megaRef = useRef<HTMLDivElement>(null);
 
@@ -76,7 +86,12 @@ function SiteHeader__Raw() {
   const prep = PREP_LABEL[locale] ? { href: `/${locale}/review-prep`, match: "/review-prep", label: PREP_LABEL[locale] } : null;
 
   const isActive = (item: { key: NavKey; match: string }) =>
-    item.key === "home" ? new RegExp(item.match).test(pathname) : pathname.includes(item.match);
+    item.key === "home"
+      ? new RegExp(item.match).test(pathname)
+      : item.key === "fines"
+        ? STD_PATHS.some((p) => pathname.includes(p))
+        : pathname.includes(item.match);
+  const std = STANDARDS[locale] || STANDARDS.ko;
 
   // Close the drawer whenever the route changes.
   useEffect(() => {
@@ -140,6 +155,44 @@ function SiteHeader__Raw() {
           <nav className="site-nav" aria-label="Primary" ref={megaRef}>
             {items.map((item) => (
               <span key={item.key} style={{ display: "contents" }}>
+                {item.key === "fines" ? (
+                  <div
+                    className={`mega mega-std${megaOpen === "standards" ? " is-open" : ""}`}
+                    onMouseEnter={() => setMegaOpen("standards")}
+                    onMouseLeave={() => setMegaOpen((v) => (v === "standards" ? null : v))}
+                  >
+                    <Link
+                      href={item.href}
+                      className={`site-nav-link${isActive(item) ? " is-active" : ""}`}
+                      aria-current={pathname.includes("/fines") ? "page" : undefined}
+                    >
+                      {t[item.key]}
+                    </Link>
+                    <button
+                      type="button"
+                      className="mega-caret"
+                      aria-label={std.more}
+                      aria-expanded={megaOpen === "standards"}
+                      aria-controls="mega-standards"
+                      onClick={() => setMegaOpen((v) => (v === "standards" ? null : "standards"))}
+                    >
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                        <path d="M6 9l6 6 6-6" />
+                      </svg>
+                    </button>
+                    <div id="mega-standards" className="mega-panel" hidden={megaOpen !== "standards"}>
+                      <ul className="mega-list">
+                        {std.items.map((it) => (
+                          <li key={it.path}>
+                            <Link href={`${base}${it.path}`} className="mega-link" data-nav={`std${it.path}`}>
+                              {it.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                ) : (
                 <Link
                   href={item.href}
                   className={`site-nav-link${isActive(item) ? " is-active" : ""}`}
@@ -147,6 +200,7 @@ function SiteHeader__Raw() {
                 >
                   {t[item.key]}
                 </Link>
+                )}
                 {item.key === "review" && prep && (
                   <Link
                     href={prep.href}
@@ -278,6 +332,14 @@ function SiteHeader__Raw() {
               >
                 {t[item.key]}
               </Link>
+              {item.key === "fines" &&
+                std.items
+                  .filter((it) => it.path !== "/fines")
+                  .map((it) => (
+                    <Link key={it.path} href={`${base}${it.path}`} className="drawer-sublink drawer-std" data-nav={`std${it.path}`}>
+                      {it.label}
+                    </Link>
+                  ))}
               {item.key === "review" && prep && (
                 <Link
                   href={prep.href}

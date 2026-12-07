@@ -46,7 +46,7 @@ Bộ trưởng Bộ Tư pháp có thể cấm nhập cảnh đối với (tóm t
 
 ### Thời hạn cấm nhập cảnh
 
-Luật chỉ quy định trực tiếp rằng người bị trục xuất không được nhập cảnh trong 5 năm kể từ khi xuất cảnh. Thời hạn cấm theo các lý do khác không được ghi trực tiếp trong Luật và phụ thuộc vào từng trường hợp; hãy kiểm tra thông báo của cơ quan có thẩm quyền.
+Luật quy định người xuất cảnh theo lệnh trục xuất chưa đủ 5 năm thuộc căn cứ cấm nhập cảnh. Thời hạn theo các lý do khác không ghi trong Luật mà theo tiêu chuẩn thực tiễn của Bộ Tư pháp (1, 2, 3, 5, 10 năm hoặc vĩnh viễn tùy thời gian ở quá hạn, mức phạt, án tù...) và có thể khác tùy từng trường hợp. Xem tiêu chuẩn theo từng lý do tại [Thời hạn cấm nhập cảnh](/vi/entry-ban-periods); thời hạn của bạn hãy kiểm tra trong thông báo của cơ quan có thẩm quyền.
 
 ## 2. Những lý do có thể được xem xét
 

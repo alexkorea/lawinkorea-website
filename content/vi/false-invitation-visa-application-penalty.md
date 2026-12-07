@@ -61,6 +61,8 @@ Mức này có thể giảm hoặc tăng trong phạm vi một nửa tùy tuổi
 
 Luật Xuất nhập cảnh quy định người nước ngoài vi phạm quy định cấm mời giả, hoặc nhập cảnh nhờ hành vi mời giả mà quy định đó cấm, thuộc đối tượng buộc xuất cảnh. Người có tư cách vĩnh trú không bị buộc xuất cảnh trừ các trường hợp luật quy định. Người muốn tự nguyện xuất cảnh bằng chi phí của mình có thể được ra lệnh xuất cảnh, xem thêm [hướng dẫn tự nguyện xuất cảnh](/vi/blog/foreigner-voluntary-departure-2026) và [hướng dẫn gỡ lệnh cấm nhập cảnh](/vi/blog/entry-ban-removal). Lý do và thời hạn hạn chế nhập cảnh tùy từng vụ việc.
 
+Người mời bị xử phạt vì mời giả mạo có thể bị hạn chế cấp giấy chứng nhận cấp thị thực 1 hoặc 3 năm tùy mức phạt, và người nước ngoài liên quan có thể bị cấm nhập cảnh. Xem thời hạn tại [Hạn chế cấp giấy chứng nhận cấp thị thực](/vi/visa-issuance-restrictions) và [Thời hạn cấm nhập cảnh](/vi/entry-ban-periods).
+
 ## 4. Việc điều tra diễn ra thế nào?
 
 Để ngăn nhập cảnh trái phép do mời giả, công chức xuất nhập cảnh khi cần có thể đến gặp người hoặc cơ sở môi giới việc mời người nước ngoài hay kết hôn quốc tế, đặt câu hỏi và yêu cầu nộp tài liệu. Không được từ chối khi không có lý do chính đáng, từ chối hoặc né tránh yêu cầu nộp sổ sách, tài liệu có thể bị phạt hành chính đến 1 triệu won (tính đến tháng 10/2026). Nếu được yêu cầu ra trình diện, hãy sắp xếp sự việc và tài liệu trước như trong [hướng dẫn thẩm tra vi phạm](/vi/blog/immigration-offense-review-guide).

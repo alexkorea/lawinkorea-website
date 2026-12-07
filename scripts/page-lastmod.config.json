@@ -8,6 +8,8 @@
   "/immigration-offense-review",
   "/offenses",
   "/fines",
+  "/visa-issuance-restrictions",
+  "/entry-ban-periods",
   "/dispositions",
   "/visa-impact",
   "/process",
@@ -203,6 +205,16 @@
    "app/lib/reco/law-vi.ts",
    "app/lib/reco/types.ts",
    "app/lib/reco/catalog.ts"
+  ],
+  "/visa-issuance-restrictions": [
+   "app/lib/restrictions/visa-limit.ts",
+   "app/lib/restrictions/types.ts",
+   "app/components/RuleSections.tsx"
+  ],
+  "/entry-ban-periods": [
+   "app/lib/restrictions/entry-ban.ts",
+   "app/lib/restrictions/types.ts",
+   "app/components/RuleSections.tsx"
   ]
  }
 }

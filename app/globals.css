@@ -694,6 +694,12 @@ main > section > div:first-child:not([class*="hero"]):not([class*="full"]) {
   text-decoration: none;
 }
 .mega-trigger:focus-visible { outline: 2px solid #0056b3; outline-offset: 2px; }
+/* LAW-PAGES-1207 — '벌금기준' 링크 옆 화살표(기준표 묶음). 링크는 그대로, 화살표만 패널을 연다 */
+.mega-std { align-items: center; }
+.mega-caret { display: inline-flex; align-items: center; justify-content: center; width: 22px; min-height: 44px; margin-left: -6px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; border-radius: 6px; }
+.mega-std.is-open .mega-caret svg { transform: rotate(180deg); }
+.mega-caret:focus-visible { outline: 2px solid #0056b3; outline-offset: 2px; }
+.drawer-std { padding-left: 24px; font-size: 15px; }
 .drawer-group summary { cursor: pointer; list-style: none; justify-content: space-between; }
 .drawer-group summary::-webkit-details-marker { display: none; }
 .drawer-group summary::after { content: "+"; font-weight: 400; color: #43474e; }

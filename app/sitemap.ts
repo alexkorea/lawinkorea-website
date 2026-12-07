@@ -12,6 +12,8 @@ const pages = [
   "/immigration-offense-review",
   "/offenses",
   "/fines",
+  "/visa-issuance-restrictions", // LAW-PAGES-1207
+  "/entry-ban-periods", // LAW-PAGES-1207
   "/dispositions",
   "/visa-impact",
   "/process",

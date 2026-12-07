@@ -137,6 +137,8 @@ Applications to lift a ban can be filed, but **drug cases are reviewed strictly*
 
 Even with these factors, the result depends on the individual review.
 
+Under practical standards, a Narcotics Control Act violation can be classed for a ban of 10 years or more (permanent) even with only a suspended indictment. See [Korea entry ban periods](/en/entry-ban-periods) for periods by reason; the actual period can vary by case.
+
 ## 8. Vision Administrative Office's Drug-Case Protocol
 
 ### 4-step package

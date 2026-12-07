@@ -46,7 +46,7 @@ Minister of Justice may bar entry of:
 
 ### Ban Periods
 
-The period of an entry ban is decided by the Ministry of Justice for each case, and the period stated in your notice applies. When an application to lift the ban is reviewed, the reason for deportation, the circumstances and the time elapsed are considered.
+By law, a foreigner who left Korea under a deportation order less than 5 years ago falls under an entry-ban ground. Other periods are not written into the law; they follow Ministry of Justice practical standards (1, 2, 3, 5, 10 years or permanent, depending on overstay length, fines, sentence and similar factors) and can vary by case. See [Korea entry ban periods](/en/entry-ban-periods) for the standards by reason; the period stated in your own notice is what applies to you. When an application to lift the ban is reviewed, the reason for deportation, the circumstances and the time elapsed are considered.
 
 ## 2. Reasons Considered in the Review
 
