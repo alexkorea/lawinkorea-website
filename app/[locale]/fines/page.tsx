@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { withReco } from "../../components/RecoBlock";
-import { PageHero } from "../../components/DetailHero";
+import { PageHero, PageMid } from "../../components/DetailHero";
 import { alternatesFor, hreflangOf, OG_LOCALE, ogFor } from "../../lib/seo";
 import { SITE, ACCENT } from "../../lib/constants";
 import {
@@ -215,6 +215,7 @@ async function PageBody({ params }: { params: Promise<{ locale: string }> }) {
         <h2 style={{ fontSize: 18, fontWeight: 700, color: A.navy, margin: "0 0 14px" }}>{ui.sectionFine}</h2>
         {fines.map(card)}
 
+        <PageMid page="fines" locale={l} />
         <h2 style={{ fontSize: 18, fontWeight: 700, color: A.navy, margin: "32px 0 14px" }}>{ui.sectionPenalty}</h2>
         {penalties.map(card)}
 

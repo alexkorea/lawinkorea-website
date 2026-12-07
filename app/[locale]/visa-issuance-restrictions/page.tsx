@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { PageHero } from "../../components/DetailHero"; // ALLIMG-1207
 import type { Metadata } from "next";
 import { alternatesFor, hreflangOf, OG_LOCALE, ogFor } from "../../lib/seo";
 import { SITE } from "../../lib/constants";
@@ -90,6 +91,7 @@ async function Page({ params }: { params: Promise<{ locale: string }> }) {
           <span>{u("crumb")}</span>
         </nav>
 
+        <PageHero page="visa-issuance-restrictions" locale={l} />
         <h1 style={{ fontSize: "clamp(22px, 3.2vw, 34px)", fontWeight: 700, color: RA.navy, lineHeight: 1.3, margin: "0 0 10px" }}>{u("h1")}</h1>
         <div style={{ fontSize: 13, fontWeight: 600, color: RA.primary, marginBottom: 14 }}>{u("summary").replace("{n}", String(n))}</div>
         <p style={{ fontSize: 16, color: RA.muted, lineHeight: 1.75, margin: "0 0 20px" }}>{u("lead")}</p>

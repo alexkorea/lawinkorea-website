@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { PageHero } from "../../components/DetailHero"; // ALLIMG-1207
 import { alternatesFor, brandTitle, siteOgImages, ogFor } from "../../lib/seo";
 import type { Metadata } from "next";
 import { SITE } from "../../lib/constants";
@@ -76,6 +77,7 @@ async function Page({ params }: { params: Promise<{ locale: string }> }) {
   if (l !== "ko") {
     return (
       <main style={{ maxWidth: 800, margin: "0 auto", padding: "64px 24px" }}>
+        <PageHero page="dispositions" locale={l} />
         <h1 style={{ fontSize: 36, fontWeight: 700, color: "#0a1628" }}>{metaData[l].title}</h1>
         {HUB_INTRO[l] ? (
           <>
@@ -103,6 +105,8 @@ async function Page({ params }: { params: Promise<{ locale: string }> }) {
           <span>처분 유형별 대응</span>
         </nav>
       </div>
+
+      <PageHero page="dispositions" locale={l} maxWidth={948} />
 
       <section style={{ background: "#0a1628", color: "#fff", padding: "64px 24px 56px", marginTop: 24 }}>
         <div style={{ maxWidth: 900, margin: "0 auto" }}>
@@ -135,25 +139,27 @@ async function Page({ params }: { params: Promise<{ locale: string }> }) {
           <p style={{ fontSize: 14, color: "#64748b", marginBottom: 20 }}>아래는 일반적 이해를 돕기 위한 개요이며, 구체적 기준·기간·금액은 개별 사건과 공식 자료로 확인이 필요합니다.</p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 16 }}>
             {[
-              { t: "범칙금(통고처분)", d: "일정 위반에 대해 부과될 수 있는 금전적 처분의 하나입니다.", href: null },
-              { t: "과태료", d: "행정상 의무 위반에 부과될 수 있는 금전적 제재(형사 벌금과 다름).", href: null },
-              { t: "출국권고", d: "스스로 출국하도록 권고하는 처분입니다. 기한은 권고서 발급일부터 5일의 범위입니다.", href: "/ko/dispositions/departure-recommendation" },
-              { t: "출국명령", d: "출국을 명하는 처분으로, 기한과 재입국 영향을 확인해야 합니다.", href: "/ko/dispositions/departure-order" },
-              { t: "강제퇴거명령", d: "강제로 출국시키는 처분. 보호와 함께 이루어질 수 있습니다.", href: "/ko/dispositions/deportation-order" },
-              { t: "보호 및 보호의 일시해제", d: "강제퇴거 절차 중 신병 확보를 위한 처분입니다.", href: null },
-              { t: "체류기간 연장 불허 / 변경 불허", d: "신청에 대한 거부 처분. 재신청·구제 가능 여부를 확인합니다.", href: null },
-              { t: "사증발급거부", d: "비자(사증) 신청이 거부된 경우입니다. 거부 사유와 이의신청·재신청 방법을 확인합니다.", href: "/ko/dispositions/visa-denial" },
-              { t: "체류허가(자격) 취소", d: "이미 부여된 체류자격이 취소될 수 있는 처분입니다.", href: null },
-              { t: "입국금지", d: "재입국과 비자 신청에 영향을 줍니다.", href: "/ko/dispositions/entry-ban" },
+              { art: "fine-notice", t: "범칙금(통고처분)", d: "일정 위반에 대해 부과될 수 있는 금전적 처분의 하나입니다.", href: null },
+              { art: "admin-fine", t: "과태료", d: "행정상 의무 위반에 부과될 수 있는 금전적 제재(형사 벌금과 다름).", href: null },
+              { art: "departure-recommendation", t: "출국권고", d: "스스로 출국하도록 권고하는 처분입니다. 기한은 권고서 발급일부터 5일의 범위입니다.", href: "/ko/dispositions/departure-recommendation" },
+              { art: "departure-order", t: "출국명령", d: "출국을 명하는 처분으로, 기한과 재입국 영향을 확인해야 합니다.", href: "/ko/dispositions/departure-order" },
+              { art: "deportation-order", t: "강제퇴거명령", d: "강제로 출국시키는 처분. 보호와 함께 이루어질 수 있습니다.", href: "/ko/dispositions/deportation-order" },
+              { art: "detention", t: "보호 및 보호의 일시해제", d: "강제퇴거 절차 중 신병 확보를 위한 처분입니다.", href: null },
+              { art: "extension-denied", t: "체류기간 연장 불허 / 변경 불허", d: "신청에 대한 거부 처분. 재신청·구제 가능 여부를 확인합니다.", href: null },
+              { art: "visa-denial", t: "사증발급거부", d: "비자(사증) 신청이 거부된 경우입니다. 거부 사유와 이의신청·재신청 방법을 확인합니다.", href: "/ko/dispositions/visa-denial" },
+              { art: "permit-cancel", t: "체류허가(자격) 취소", d: "이미 부여된 체류자격이 취소될 수 있는 처분입니다.", href: null },
+              { art: "entry-ban", t: "입국금지", d: "재입국과 비자 신청에 영향을 줍니다.", href: "/ko/dispositions/entry-ban" },
             ].map((item) => (
               item.href ? (
                 <a key={item.t} href={item.href} style={{ display: "block", background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: "20px", textDecoration: "none" }}>
+                  <img src={`/cards/disp-${item.art}.svg`} width={320} height={140} alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "16 / 7", borderRadius: 6, marginBottom: 14 }} />
                   <p style={{ fontWeight: 600, color: "#0a1628", margin: "0 0 8px" }}>{item.t}</p>
                   <p style={{ fontSize: 13, color: "#64748b", margin: "0 0 12px", lineHeight: 1.6 }}>{item.d}</p>
                   <span style={{ fontSize: 13, color: "#2563eb" }}>자세히 보기 →</span>
                 </a>
               ) : (
                 <div key={item.t} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: "20px" }}>
+                  <img src={`/cards/disp-${item.art}.svg`} width={320} height={140} alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "16 / 7", borderRadius: 6, marginBottom: 14 }} />
                   <p style={{ fontWeight: 600, color: "#0a1628", margin: "0 0 8px" }}>{item.t}</p>
                   <p style={{ fontSize: 13, color: "#64748b", margin: 0, lineHeight: 1.6 }}>{item.d}</p>
                 </div>

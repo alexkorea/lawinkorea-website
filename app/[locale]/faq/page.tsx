@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { PageHero } from "../../components/DetailHero"; // ALLIMG-1207
 import type { Metadata } from "next";
 import { pageMetadata } from "../../lib/seo";
 import { breadcrumbSchema, faqSchema } from "../../lib/schema";
@@ -92,6 +93,7 @@ async function Page({ params }: { params: Promise<{ locale: string }> }) {
           __html: JSON.stringify(breadcrumbSchema(l, [{ name: c.title, path: "/faq" }])),
         }}
       />
+      <PageHero page="faq" locale={l} />
       <h1 style={{ fontSize: 36, fontWeight: 700, color: "#0a1628", marginBottom: 40 }}>{c.title}</h1>
       <div style={{ display: "grid", gap: 16 }}>
         {c.items.map((item, i) => (

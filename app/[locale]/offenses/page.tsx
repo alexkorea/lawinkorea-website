@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { PageHero } from "../../components/DetailHero"; // ALLIMG-1207
 import { alternatesFor, brandTitle, siteOgImages, ogFor } from "../../lib/seo";
 import type { Metadata } from "next";
 import { SITE } from "../../lib/constants";
@@ -59,6 +60,7 @@ async function Page({ params }: { params: Promise<{ locale: string }> }) {
   if (l !== "ko") {
     return (
       <main style={{ maxWidth: 800, margin: "0 auto", padding: "64px 24px" }}>
+        <PageHero page="offenses" locale={l} />
         <h1 style={{ fontSize: 36, fontWeight: 700, color: "#0a1628" }}>{metaData[l].title}</h1>
         <p style={{ color: "#64748b", marginTop: 16 }}>Content coming soon.</p>
       </main>

@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { PageHero } from "../../components/DetailHero"; // ALLIMG-1207
 import type { Metadata } from "next";
 import { pageMetadata } from "../../lib/seo";
 import { ORG_ID, WEBSITE_ID, breadcrumbSchema, inLanguage } from "../../lib/schema";
@@ -75,6 +76,7 @@ async function Page({ params }: { params: Promise<{ locale: string }> }) {
     <main style={{ maxWidth: 1100, margin: "0 auto", padding: "64px 24px" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema(l, [{ name: t.title, path: "/services" }])) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(page) }} />
+      <PageHero page="services" locale={l} />
       <h1 style={{ fontSize: 34, fontWeight: 700, color: C.navy, marginBottom: 12 }}>{t.title}</h1>
       {modified && (
         <p data-last-modified style={{ fontSize: 13, color: C.muted, margin: "0 0 12px" }}>

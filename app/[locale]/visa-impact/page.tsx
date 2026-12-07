@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { PageHero, PageMid } from "../../components/DetailHero"; // ALLIMG-1207
 import type { Metadata } from "next";
 import { withReco } from "../../components/RecoBlock";
 import { pageMetadata } from "../../lib/seo";
@@ -122,6 +123,7 @@ async function PageBody({ params }: { params: Promise<{ locale: string }> }) {
           __html: JSON.stringify(breadcrumbSchema(l, [{ name: c.title, path: "/visa-impact" }])),
         }}
       />
+      <PageHero page="visa-impact" locale={l} />
       <h1 style={{ fontSize: 36, fontWeight: 700, color: "#0a1628", marginBottom: 12 }}>{c.title}</h1>
       <p style={{ color: "#475569", fontSize: 17, lineHeight: 1.7, marginBottom: 40 }}>{c.sub}</p>
 
@@ -134,6 +136,7 @@ async function PageBody({ params }: { params: Promise<{ locale: string }> }) {
         ))}
       </div>
 
+      <PageMid page="visa-impact" locale={l} />
       <div style={{ background: "#f0f7ff", border: "1px solid #bdd7f7", borderRadius: 10, padding: "20px 24px", color: "#1e4a8a", fontSize: 15, lineHeight: 1.7 }}>
         {c.note}
       </div>

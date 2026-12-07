@@ -5,7 +5,7 @@ import { withReco, RecoTop } from "../../components/RecoBlock";
 import { SITE } from "../../lib/constants";
 import ScopeBlock from "../../components/ScopeBlock";
 import HubBlogLinks from "../../components/HubBlogLinks";
-import { PageHero } from "../../components/DetailHero";
+import { PageHero, PageMid } from "../../components/DetailHero";
 import { codeWrapPage } from "../../lib/visa-code"; // CODEWRAP-1124
 
 const VALID_LOCALES = ["ko", "en", "ja", "zh", "vi"] as const;
@@ -72,6 +72,7 @@ async function PageBody({ params }: { params: Promise<{ locale: string }> }) {
         <nav style={{ fontSize: 13, color: "#64748b", marginBottom: 32 }}>
           <a href={`/${l}`} style={{ color: "#2563eb", textDecoration: "none", display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: 44, minWidth: 24 }}>Home</a> &gt; Immigration Offense Review
         </nav>
+        <PageHero page="immigration-offense-review" locale={l} />
         <h1 style={{ fontSize: 36, fontWeight: 700, color: "#0a1628" }}>{metaData[l].title}</h1>
         {l === "zh" ? (
           /* R2 2026-10-03 — 통지 후 준비(ko·zh 홈 단계·FAQ 의 라이브 사실만) */
@@ -84,6 +85,7 @@ async function PageBody({ params }: { params: Promise<{ locale: string }> }) {
         ) : (
           <p style={{ color: "#64748b", marginTop: 16, marginBottom: 40 }}>Content coming soon.</p>
         )}
+        <PageMid page="immigration-offense-review" locale={l} />
         <ScopeBlock locale={l} />
         <HubBlogLinks hub="immigration-offense-review" locale={l} />
       </main>
@@ -190,6 +192,8 @@ async function PageBody({ params }: { params: Promise<{ locale: string }> }) {
             벌금, 기소유예, 집행유예, 실형 등 처분의 종류에 따라 검토 사항이 달라질 수 있습니다. 다만 "벌금이 일정 금액 이상이면 무조건 강제퇴거된다"는 식의 단정은 정확하지 않습니다. 처분 종류는 여러 검토 요소 중 하나이며, 사건 내용과 체류 상황이 함께 고려됩니다. 구체적 기준은 공개된 자료로 확인이 필요합니다.
           </p>
         </section>
+
+        <PageMid page="immigration-offense-review" locale={l} />
 
         {/* 출석 전 준비 */}
         <section style={{ marginBottom: 48 }}>

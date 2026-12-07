@@ -4,7 +4,7 @@ import { alternatesFor, brandTitle, ogFor } from "../../../lib/seo";
 import { faqSchema } from "../../../lib/schema";
 import type { Metadata } from "next";
 import { withReco } from "../../../components/RecoBlock";
-import { heroPhotoFor, withHero } from "../../../components/DetailHero";
+import { heroPhotoFor, PageMid, withHero, withMid } from "../../../components/DetailHero";
 import type { UnitKey } from "../../../lib/reco/types";
 import React from "react";
 import { DEPARTURE_ORDER, DEPARTURE_RECOMMENDATION } from "./departure";
@@ -895,7 +895,7 @@ async function Page({ params }: { params: Promise<{ locale: string; slug: string
   const content = SLUG_CONTENT[slug];
   if (content) {
     // AI-RECO-1103 12절: 단위 블록(핵심 답변·처리 업무·상황질문·용어·사무소·스키마) — 원고 app/lib/reco/law-<locale>.ts
-    const rendered = withHero(withReco(content.render(l, locale), slug as UnitKey, l), heroPhotoFor("dispositions", slug, l)); // QA1103-FIX 3 상단 히어로
+    const rendered = withMid(withHero(withReco(content.render(l, locale), slug as UnitKey, l), heroPhotoFor("dispositions", slug, l)), slug === "departure-recommendation" ? <PageMid key="allimg-mid" page={slug} locale={l} /> : null, 6); // ALLIMG-1207 긴 글 중간 사진 // QA1103-FIX 3 상단 히어로
     if (!HUB_POSTS[slug]) return <>{rendered}</>;
     return (
       <>

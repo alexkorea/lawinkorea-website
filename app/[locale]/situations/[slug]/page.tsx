@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { PageHero } from "../../../components/DetailHero"; // ALLIMG-1207
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { alternatesFor, brandTitle, ogFor } from "../../../lib/seo";
@@ -105,6 +106,7 @@ async function Page({ params }: { params: Promise<{ locale: string; slug: string
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema(l, [{ name: c.crumb, path: `/situations/${slug}` }])) }}
       />
       <div style={{ maxWidth: 800, margin: "0 auto", padding: "48px 24px 80px" }}>
+        <PageHero page={`situations/${slug}`} locale={l} />
         <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" as const, color: C.primary, marginBottom: 8 }}>{c.tag}</div>
         <h1 style={{ fontSize: "clamp(24px, 3.5vw, 34px)", fontWeight: 700, color: C.navy, lineHeight: 1.3, marginBottom: 16 }}>{c.h1}</h1>
         <p style={{ fontSize: 17, color: C.muted, lineHeight: 1.75, margin: 0, paddingBottom: 28, borderBottom: `1px solid ${C.border}` }}>{c.lead}</p>
