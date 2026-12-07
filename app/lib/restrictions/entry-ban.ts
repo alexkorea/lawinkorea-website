@@ -395,7 +395,7 @@ export const EB_UI: Record<string, T> = {
     ko: "받은 처분과 위반 내용을 바탕으로 예상되는 금지 기간과 해제 가능성을 비전행정사사무소가 먼저 짚어 드립니다.",
     en: "Vision Administrative Office will first go through the disposition and violation with you to estimate the likely ban period and the chances of having it lifted.",
     ja: "受けた処分と違反内容をもとに、予想される禁止期間と解除の可能性をビジョン行政士事務所がまず確認します。",
-    zh: "飞展行政士事务所将根据您收到的处分和违法内容，先为您梳理可能的禁止期间和解除可能性。",
+    zh: "飞展行政士事务所将先和您一起看清所受处分与违法情况，估计可能的禁止期间和解除可能性。",
     vi: "Vision sẽ cùng bạn xem xét quyết định xử lý và vi phạm để ước tính thời hạn cấm và khả năng được gỡ.",
   },
   ctaButton: { ko: "상담 신청", en: "Request a consultation", ja: "相談を申し込む", zh: "申请咨询", vi: "Đăng ký tư vấn" },

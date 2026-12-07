@@ -27,6 +27,8 @@ export function RuleSections({ sections, l, whenLabel }: { sections: RSection[];
     <>
       {sections.map((s) => {
         const tone = TONE[s.tone ?? "low"];
+        // 배지가 이름표(허가 종류)인 섹션은 '배지 위·글 아래'로 쌓는다(줄마다 들쭉날쭉 방지)
+        const stack = s.layout === "stack";
         return (
           <section
             key={s.id}
@@ -49,12 +51,13 @@ export function RuleSections({ sections, l, whenLabel }: { sections: RSection[];
                   data-rule-item={it.id}
                   style={{ borderTop: `1px solid ${RA.border}`, padding: "12px 0", scrollMarginTop: 90 }}
                 >
-                  <div style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
-                    {(it.badge ?? s.badge) ? (
+                  <div style={{ display: "flex", gap: stack ? 6 : 10, alignItems: "flex-start", flexDirection: stack ? "column" : "row" }}>
+                    {/* 섹션 머리에 기간 배지가 있으면 줄마다 되풀이하지 않는다. 긴 이름표 배지는 글 위에 쌓는다 */}
+                    {it.badge ? (
                       <span
                         style={{
                           flex: "0 0 auto",
-                          maxWidth: "42%",
+                          maxWidth: stack ? "100%" : "42%",
                           fontSize: 12.5,
                           fontWeight: 700,
                           padding: "3px 9px",
@@ -65,7 +68,7 @@ export function RuleSections({ sections, l, whenLabel }: { sections: RSection[];
                           overflowWrap: "anywhere",
                         }}
                       >
-                        {(it.badge ?? s.badge)![l]}
+                        {it.badge[l]}
                       </span>
                     ) : null}
                     <div style={{ flex: "1 1 auto", minWidth: 0 }}>

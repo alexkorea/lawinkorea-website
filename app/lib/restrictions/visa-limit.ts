@@ -39,6 +39,7 @@ export const VL_SECTIONS: RSection[] = [
   {
     id: "permits",
     tone: "info",
+    layout: "stack",
     title: {
       ko: "제한되는 허가 3가지",
       en: "Three permits that can be restricted",

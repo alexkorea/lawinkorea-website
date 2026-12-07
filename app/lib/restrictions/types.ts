@@ -23,6 +23,8 @@ export type RSection = {
   title: T;
   badge?: T;
   tone?: "high" | "mid" | "low" | "info";
+  /** "stack" = 배지를 글 위에(배지가 이름표일 때) */
+  layout?: "stack";
   intro?: T;
   items: RItem[];
 };
