@@ -675,6 +675,19 @@
       ],
       "at": "2026-12-06T10:01:01.406Z",
       "batch": "BANK-1129 (맥4, 맥7 지시 BLOG-LAW-BANK-1129)"
+    },
+    {
+      "slug": "illegal-entry-without-immigration-inspection-penalty",
+      "date": "2026-12-08",
+      "locales": [
+        "ko",
+        "en",
+        "zh",
+        "ja",
+        "vi"
+      ],
+      "at": "2026-12-08T10:06:28.959Z",
+      "batch": "BANK-1208 (맥4, 맥7 지시 BLOG-BANK-1208)"
     }
   ],
   "rejected": []

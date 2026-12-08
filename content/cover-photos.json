@@ -135,5 +135,7 @@
   "crime-victim-stay-extension-special-rule": { "pexels_id": 7279060, "author": "MART  PRODUCTION",
     "alt": { "ko": "커튼 사이 밝은 창가에 서서 밖을 바라보는 여성의 뒷모습", "en": "Back view of a woman standing at a bright window between dark curtains", "zh": "站在深色窗帘之间明亮窗边向外望的女性背影", "ja": "暗いカーテンの間の明るい窓辺に立ち外を見る女性の後ろ姿", "vi": "Bóng lưng người phụ nữ đứng bên khung cửa sổ sáng giữa hai tấm rèm tối" } },
   "border-closure-flight-suspension-stay-extension": { "pexels_id": 1716825, "author": "Josh Sorenson",
-    "alt": { "ko": "공항 통로 벽에 걸린 출발·도착 항공편 안내 전광판", "en": "Departure and arrival flight boards on an airport concourse wall", "zh": "机场通道墙上的出发与到达航班信息屏", "ja": "空港の通路の壁に並ぶ出発・到着便の案内表示板", "vi": "Bảng thông tin chuyến bay đi và đến trên tường hành lang sân bay" } }
+    "alt": { "ko": "공항 통로 벽에 걸린 출발·도착 항공편 안내 전광판", "en": "Departure and arrival flight boards on an airport concourse wall", "zh": "机场通道墙上的出发与到达航班信息屏", "ja": "空港の通路の壁に並ぶ出発・到着便の案内表示板", "vi": "Bảng thông tin chuyến bay đi và đến trên tường hành lang sân bay" } },
+  "illegal-entry-without-immigration-inspection-penalty": { "pexels_id": 5196263, "author": "jonathan Valerius",
+    "alt": { "ko": "철망 울타리 너머로 보이는 해 질 녘 바다와 멀리 떠 있는 배", "en": "Dusk sea with a distant boat seen through a chain-link fence", "zh": "透过铁丝网看到的黄昏海面和远处的船", "ja": "金網越しに見える夕暮れの海と遠くの船", "vi": "Biển lúc hoàng hôn và con thuyền ở xa nhìn qua hàng rào lưới thép" } }
 }
