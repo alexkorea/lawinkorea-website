@@ -1,0 +1,27 @@
+{
+ "order": 54,
+ "batch": "BANK-1208 (맥4, 맥7 지시 BLOG-BANK-1208)",
+ "pexels_id": 29598039,
+ "pexels_author": "Şeyhmus Kino",
+ "cover_alt": {
+  "ko": "어린 아이가 옆에 선 채 서류를 살펴보는 어머니",
+  "en": "A mother reading documents with her young child standing beside her",
+  "zh": "母亲在查看文件，年幼的孩子站在她身旁",
+  "ja": "幼い子どもがそばに立つ中で書類に目を通す母親",
+  "vi": "Người mẹ xem giấy tờ, đứa con nhỏ đứng bên cạnh"
+ },
+ "og_category": {
+  "ko": "체류허가",
+  "en": "Residence",
+  "zh": "居留许可",
+  "ja": "在留許可",
+  "vi": "Cư trú"
+ },
+ "imageTitle": {
+  "ko": "17세 미만 자녀 체류 신청은 부모가",
+  "en": "Stay applications for children under 17",
+  "zh": "未满17岁子女的居留申请由父母办理",
+  "ja": "17歳未満の子の在留申請は親が",
+  "vi": "Hồ sơ lưu trú của con dưới 17 tuổi"
+ }
+}

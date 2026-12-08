@@ -1,0 +1,27 @@
+{
+ "order": 52,
+ "batch": "BANK-1208 (맥4, 맥7 지시 BLOG-BANK-1208)",
+ "pexels_id": 5196263,
+ "pexels_author": "jonathan Valerius",
+ "cover_alt": {
+  "ko": "철망 울타리 너머로 보이는 해 질 녘 바다와 멀리 떠 있는 배",
+  "en": "Dusk sea with a distant boat seen through a chain-link fence",
+  "zh": "透过铁丝网看到的黄昏海面和远处的船",
+  "ja": "金網越しに見える夕暮れの海と遠くの船",
+  "vi": "Biển lúc hoàng hôn và con thuyền ở xa nhìn qua hàng rào lưới thép"
+ },
+ "og_category": {
+  "ko": "입국·출국",
+  "en": "Entry",
+  "zh": "入境·出境",
+  "ja": "入国・出国",
+  "vi": "Nhập cảnh·Xuất cảnh"
+ },
+ "imageTitle": {
+  "ko": "입국심사 없이 입국한 경우의 처벌",
+  "en": "Entering without immigration inspection",
+  "zh": "未经入境审查入境的处罚",
+  "ja": "入国審査を受けずに入国した場合",
+  "vi": "Nhập cảnh không qua kiểm tra xuất nhập cảnh"
+ }
+}
