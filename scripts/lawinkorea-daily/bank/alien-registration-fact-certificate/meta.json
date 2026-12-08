@@ -1,0 +1,27 @@
+{
+ "order": 57,
+ "batch": "BANK2-1208 (맥4, 맥7 지시 BLOG-BANK2-1208)",
+ "pexels_id": 8297818,
+ "pexels_author": "Mikhail Nilov",
+ "cover_alt": {
+  "ko": "사무실 프린터에서 막 출력된 서류를 꺼내는 사람",
+  "en": "A person taking a freshly printed document from an office printer",
+  "zh": "从办公室打印机里取出刚打印好的文件的人",
+  "ja": "オフィスのプリンターから印刷したばかりの書類を取り出す人",
+  "vi": "Người lấy tờ giấy vừa in ra từ máy in văn phòng"
+ },
+ "og_category": {
+  "ko": "외국인등록",
+  "en": "Registration",
+  "zh": "外国人登录",
+  "ja": "外国人登録",
+  "vi": "Đăng ký người nước ngoài"
+ },
+ "imageTitle": {
+  "ko": "등본 대신 외국인등록 사실증명",
+  "en": "Alien registration certificate of facts",
+  "zh": "代替誊本的外国人登录事实证明",
+  "ja": "謄本の代わりの外国人登録事実証明",
+  "vi": "Giấy chứng nhận đăng ký người nước ngoài"
+ }
+}
