@@ -1,0 +1,27 @@
+{
+ "order": 55,
+ "batch": "BANK2-1208 (맥4, 맥7 지시 BLOG-BANK2-1208)",
+ "pexels_id": 8730046,
+ "pexels_author": "Kampus Production",
+ "cover_alt": {
+  "ko": "실내에서 한 사람이 다른 사람에게 집 열쇠를 건네는 손",
+  "en": "Hands passing a house key from one person to another indoors",
+  "zh": "室内一人把房门钥匙递给另一人的双手",
+  "ja": "室内で一人がもう一人に家の鍵を手渡す手元",
+  "vi": "Bàn tay trao chìa khóa nhà cho người khác trong phòng"
+ },
+ "og_category": {
+  "ko": "체류지",
+  "en": "Place of stay",
+  "zh": "居留地",
+  "ja": "滞在地",
+  "vi": "Nơi lưu trú"
+ },
+ "imageTitle": {
+  "ko": "우리 집 외국인 체류지 확인하기",
+  "en": "Checking foreigners registered at an address",
+  "zh": "确认房屋的外国人居留地申报",
+  "ja": "建物の外国人滞在地を確認する",
+  "vi": "Kiểm tra người nước ngoài khai báo tại nhà"
+ }
+}
