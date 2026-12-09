@@ -109,11 +109,7 @@ function RecoTop__Raw({ unit, locale }: { unit: UnitKey; locale: RecoLocale }) {
   const t = UI[locale];
   return (
     <section id="reco-summary" data-reco-unit={unit} style={{ margin: "0 0 36px" }}>
-      {unitModified(unit) && (
-        <p data-last-modified style={{ fontSize: 13, color: C.muted, margin: "0 0 12px" }}>
-          {t.updated} <time dateTime={unitModified(unit)}>{unitModified(unit)}</time>
-        </p>
-      )}
+      {/* QA1208-FIX-1209 B(보스 10662): 화면 '최종 수정일' 표기 삭제 — 날짜는 JSON-LD dateModified·sitemap lastmod 에만 */}
       <p style={{ fontSize: 17, lineHeight: 1.8, color: "#1f2937", fontWeight: 500, margin: "0 0 28px", background: C.soft, borderLeft: `4px solid ${C.primary}`, padding: "16px 18px", borderRadius: 6 }}>
         {p.coreAnswer}
       </p>

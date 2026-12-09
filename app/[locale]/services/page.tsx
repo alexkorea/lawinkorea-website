@@ -78,11 +78,7 @@ async function Page({ params }: { params: Promise<{ locale: string }> }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(page) }} />
       <PageHero page="services" locale={l} />
       <h1 style={{ fontSize: 34, fontWeight: 700, color: C.navy, marginBottom: 12 }}>{t.title}</h1>
-      {modified && (
-        <p data-last-modified style={{ fontSize: 13, color: C.muted, margin: "0 0 12px" }}>
-          {t.updated} <time dateTime={modified}>{modified}</time>
-        </p>
-      )}
+      {/* QA1208-FIX-1209 B(보스 10662): 화면 '최종 수정일' 표기 삭제 — 날짜는 JSON-LD dateModified·sitemap lastmod 에만 */}
       <p style={{ color: C.muted, fontSize: 17, lineHeight: 1.8, marginBottom: 32 }}>{t.lead}</p>
       <div style={{ overflowX: "auto", marginBottom: 40 }}>
         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14.5, background: "#fff", minWidth: 760 }}>
