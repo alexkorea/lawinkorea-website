@@ -688,6 +688,19 @@
       ],
       "at": "2026-12-08T10:06:28.959Z",
       "batch": "BANK-1208 (맥4, 맥7 지시 BLOG-BANK-1208)"
+    },
+    {
+      "slug": "immigration-detention-center-family-visit",
+      "date": "2026-12-09",
+      "locales": [
+        "ko",
+        "en",
+        "zh",
+        "ja",
+        "vi"
+      ],
+      "at": "2026-12-09T10:06:55.831Z",
+      "batch": "BANK-1208 (맥4, 맥7 지시 BLOG-BANK-1208)"
     }
   ],
   "rejected": []
