@@ -701,6 +701,19 @@
       ],
       "at": "2026-12-09T10:06:55.831Z",
       "batch": "BANK-1208 (맥4, 맥7 지시 BLOG-BANK-1208)"
+    },
+    {
+      "slug": "minor-child-stay-application-parent-duty",
+      "date": "2026-12-10",
+      "locales": [
+        "ko",
+        "en",
+        "zh",
+        "ja",
+        "vi"
+      ],
+      "at": "2026-12-10T10:11:00.974Z",
+      "batch": "BANK-1208 (맥4, 맥7 지시 BLOG-BANK-1208)"
     }
   ],
   "rejected": []
