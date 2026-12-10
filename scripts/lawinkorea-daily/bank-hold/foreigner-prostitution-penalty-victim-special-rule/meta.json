@@ -1,5 +1,5 @@
 {
- "order": 60,
+ "order": 9999,
  "batch": "BANK6-1210 (맥4, 맥7 지시 BLOG-BANK6-1210)",
  "pexels_id": 26732101,
  "pexels_author": "Elina Volkova",
@@ -23,5 +23,6 @@
   "zh": "性交易的处罚与受害人特例",
   "ja": "売買春の処罰と被害者の特例",
   "vi": "Mua bán dâm: hình phạt và nạn nhân"
- }
+ },
+ "hold": "맥7 직접 검토 전 자동 발행 제외(BLOG-BANK6B-1210). 승인 시 bank/ 로 git mv — order 9999 라 은행 맨 뒤."
 }
