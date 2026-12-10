@@ -1,0 +1,27 @@
+{
+ "order": 60,
+ "batch": "BANK6-1210 (맥4, 맥7 지시 BLOG-BANK6-1210)",
+ "pexels_id": 26732101,
+ "pexels_author": "Elina Volkova",
+ "cover_alt": {
+  "ko": "네온 간판이 켜진 인적 없는 밤 골목",
+  "en": "A dimly lit, empty city alley at night with neon signs",
+  "zh": "亮着霓虹招牌、空无一人的夜间小巷",
+  "ja": "ネオン看板がともる人けのない夜の路地",
+  "vi": "Con hẻm vắng người về đêm với những biển hiệu đèn neon"
+ },
+ "og_category": {
+  "ko": "형사사건",
+  "en": "Criminal",
+  "zh": "刑事案件",
+  "ja": "刑事事件",
+  "vi": "Án hình sự"
+ },
+ "imageTitle": {
+  "ko": "성매매 처벌과 피해자 특례",
+  "en": "Prostitution: penalties and victim rules",
+  "zh": "性交易的处罚与受害人特例",
+  "ja": "売買春の処罰と被害者の特例",
+  "vi": "Mua bán dâm: hình phạt và nạn nhân"
+ }
+}
