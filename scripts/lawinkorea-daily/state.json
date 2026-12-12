@@ -727,6 +727,19 @@
       ],
       "at": "2026-12-11T10:11:55.500Z",
       "batch": "BANK2-1208 (맥4, 맥7 지시 BLOG-BANK2-1208)"
+    },
+    {
+      "slug": "deportation-destination-country-removal-costs",
+      "date": "2026-12-12",
+      "locales": [
+        "ko",
+        "en",
+        "zh",
+        "ja",
+        "vi"
+      ],
+      "at": "2026-12-12T10:09:34.111Z",
+      "batch": "BANK2-1208 (맥4, 맥7 지시 BLOG-BANK2-1208)"
     }
   ],
   "rejected": []

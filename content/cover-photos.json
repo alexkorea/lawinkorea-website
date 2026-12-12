@@ -143,5 +143,7 @@
   "minor-child-stay-application-parent-duty": { "pexels_id": 29598039, "author": "Şeyhmus Kino",
     "alt": { "ko": "어린 아이가 옆에 선 채 서류를 살펴보는 어머니", "en": "A mother reading documents with her young child standing beside her", "zh": "母亲在查看文件，年幼的孩子站在她身旁", "ja": "幼い子どもがそばに立つ中で書類に目を通す母親", "vi": "Người mẹ xem giấy tờ, đứa con nhỏ đứng bên cạnh" } },
   "foreigner-residence-confirmation-certificate": { "pexels_id": 8730046, "author": "Kampus Production",
-    "alt": { "ko": "실내에서 한 사람이 다른 사람에게 집 열쇠를 건네는 손", "en": "Hands passing a house key from one person to another indoors", "zh": "室内一人把房门钥匙递给另一人的双手", "ja": "室内で一人がもう一人に家の鍵を手渡す手元", "vi": "Bàn tay trao chìa khóa nhà cho người khác trong phòng" } }
+    "alt": { "ko": "실내에서 한 사람이 다른 사람에게 집 열쇠를 건네는 손", "en": "Hands passing a house key from one person to another indoors", "zh": "室内一人把房门钥匙递给另一人的双手", "ja": "室内で一人がもう一人に家の鍵を手渡す手元", "vi": "Bàn tay trao chìa khóa nhà cho người khác trong phòng" } },
+  "deportation-destination-country-removal-costs": { "pexels_id": 8828584, "author": "Lara Jameson",
+    "alt": { "ko": "세계 지도 위 여러 나라에 꽂힌 색색의 압정", "en": "Colored push pins marking several countries on a world map", "zh": "世界地图上标记多个国家的彩色图钉", "ja": "世界地図の複数の国に刺さった色とりどりの画びょう", "vi": "Những chiếc ghim màu đánh dấu nhiều quốc gia trên bản đồ thế giới" } }
 }
