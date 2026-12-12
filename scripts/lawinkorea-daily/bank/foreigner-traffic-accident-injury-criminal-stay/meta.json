@@ -1,0 +1,27 @@
+{
+ "order": 64,
+ "batch": "BANK7-1212 (맥4, 맥7 지시 BLOG-BANK7-1212)",
+ "pexels_id": 2265634,
+ "pexels_author": "Artyom Kulakov",
+ "cover_alt": {
+  "ko": "사고로 금이 가고 깨진 자동차 앞유리",
+  "en": "A car windshield cracked and shattered after an accident",
+  "zh": "事故后碎裂的汽车挡风玻璃",
+  "ja": "事故でひびが入り割れた車のフロントガラス",
+  "vi": "Kính chắn gió ô tô bị nứt vỡ sau tai nạn"
+ },
+ "og_category": {
+  "ko": "형사사건",
+  "en": "Criminal",
+  "zh": "刑事案件",
+  "ja": "刑事事件",
+  "vi": "Án hình sự"
+ },
+ "imageTitle": {
+  "ko": "교통사고 처벌과 체류 영향",
+  "en": "Car accidents: penalties and stay",
+  "zh": "交通事故的处罚与居留影响",
+  "ja": "交通事故の処罰と在留への影響",
+  "vi": "Tai nạn giao thông và lưu trú"
+ }
+}
