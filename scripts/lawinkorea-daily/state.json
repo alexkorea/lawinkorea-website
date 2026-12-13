@@ -740,6 +740,19 @@
       ],
       "at": "2026-12-12T10:09:34.111Z",
       "batch": "BANK2-1208 (맥4, 맥7 지시 BLOG-BANK2-1208)"
+    },
+    {
+      "slug": "alien-registration-fact-certificate",
+      "date": "2026-12-13",
+      "locales": [
+        "ko",
+        "en",
+        "zh",
+        "ja",
+        "vi"
+      ],
+      "at": "2026-12-13T10:07:38.009Z",
+      "batch": "BANK2-1208 (맥4, 맥7 지시 BLOG-BANK2-1208)"
     }
   ],
   "rejected": []
