@@ -753,6 +753,19 @@
       ],
       "at": "2026-12-13T10:07:38.009Z",
       "batch": "BANK2-1208 (맥4, 맥7 지시 BLOG-BANK2-1208)"
+    },
+    {
+      "slug": "international-driving-permit-expired-unlicensed-driving",
+      "date": "2026-12-14",
+      "locales": [
+        "ko",
+        "en",
+        "zh",
+        "ja",
+        "vi"
+      ],
+      "at": "2026-12-14T10:09:49.023Z",
+      "batch": "BANK6-1210 (맥4, 맥7 지시 BLOG-BANK6-1210)"
     }
   ],
   "rejected": []
