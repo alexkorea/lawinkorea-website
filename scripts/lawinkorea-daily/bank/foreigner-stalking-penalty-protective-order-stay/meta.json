@@ -1,0 +1,27 @@
+{
+ "order": 66,
+ "batch": "BANK-1215 (맥4, 맥7 지시 BLOG-BANK-1215)",
+ "pexels_id": 5609766,
+ "pexels_author": "Maksim Goncharenok",
+ "cover_alt": {
+  "ko": "밤에 스마트폰 화면을 보고 있는 사람",
+  "en": "A person looking at a smartphone screen at night",
+  "zh": "夜里看着手机屏幕的人",
+  "ja": "夜にスマートフォンの画面を見ている人",
+  "vi": "Một người nhìn màn hình điện thoại vào ban đêm"
+ },
+ "og_category": {
+  "ko": "형사사건",
+  "en": "Criminal",
+  "zh": "刑事案件",
+  "ja": "刑事事件",
+  "vi": "Án hình sự"
+ },
+ "imageTitle": {
+  "ko": "스토킹 처벌과 체류",
+  "en": "Stalking penalties and your stay",
+  "zh": "跟踪骚扰的处罚与居留",
+  "ja": "ストーカー処罰と在留",
+  "vi": "Tội đeo bám và lưu trú"
+ }
+}
