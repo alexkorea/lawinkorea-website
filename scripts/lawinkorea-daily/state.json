@@ -792,6 +792,19 @@
       ],
       "at": "2026-12-16T10:12:19.644Z",
       "batch": "BANK6-1210 (맥4, 맥7 지시 BLOG-BANK6-1210)"
+    },
+    {
+      "slug": "foreigner-sham-marriage-penalty-stay-cancellation",
+      "date": "2026-12-17",
+      "locales": [
+        "ko",
+        "en",
+        "zh",
+        "ja",
+        "vi"
+      ],
+      "at": "2026-12-17T10:11:59.405Z",
+      "batch": "BANK7-1212 (맥4, 맥7 지시 BLOG-BANK7-1212)"
     }
   ],
   "rejected": []
