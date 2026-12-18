@@ -155,5 +155,7 @@
   "foreigner-prostitution-penalty-victim-special-rule": { "pexels_id": 26732101, "author": "Elina Volkova",
     "alt": { "ko": "네온 간판이 켜진 인적 없는 밤 골목", "en": "A dimly lit, empty city alley at night with neon signs", "zh": "亮着霓虹招牌、空无一人的夜间小巷", "ja": "ネオン看板がともる人けのない夜の路地", "vi": "Con hẻm vắng người về đêm với những biển hiệu đèn neon" } },
   "foreigner-sham-marriage-penalty-stay-cancellation": { "pexels_id": 33309077, "author": "Denilson hora  Rocha",
-    "alt": { "ko": "혼인증명서 위에 결혼반지를 낀 두 사람의 손", "en": "Two hands wearing wedding rings resting on a marriage certificate", "zh": "戴着结婚戒指的两只手放在结婚证书上", "ja": "結婚証明書の上に置かれた結婚指輪をはめた二人の手", "vi": "Hai bàn tay đeo nhẫn cưới đặt trên giấy chứng nhận kết hôn" } }
+    "alt": { "ko": "혼인증명서 위에 결혼반지를 낀 두 사람의 손", "en": "Two hands wearing wedding rings resting on a marriage certificate", "zh": "戴着结婚戒指的两只手放在结婚证书上", "ja": "結婚証明書の上に置かれた結婚指輪をはめた二人の手", "vi": "Hai bàn tay đeo nhẫn cưới đặt trên giấy chứng nhận kết hôn" } },
+  "foreigner-obstruction-of-official-duty-penalty-stay": { "pexels_id": 7785097, "author": "Kindel Media",
+    "alt": { "ko": "금속 울타리 앞에서 남성에게 수갑을 채우는 경찰관", "en": "A police officer handcuffing a man against a metal fence", "zh": "警察在金属围栏前给一名男子戴上手铐", "ja": "金属のフェンスの前で男性に手錠をかける警察官", "vi": "Cảnh sát còng tay một người đàn ông trước hàng rào kim loại" } }
 }

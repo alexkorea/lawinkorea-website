@@ -805,6 +805,19 @@
       ],
       "at": "2026-12-17T10:11:59.405Z",
       "batch": "BANK7-1212 (맥4, 맥7 지시 BLOG-BANK7-1212)"
+    },
+    {
+      "slug": "foreigner-obstruction-of-official-duty-penalty-stay",
+      "date": "2026-12-18",
+      "locales": [
+        "ko",
+        "en",
+        "zh",
+        "ja",
+        "vi"
+      ],
+      "at": "2026-12-18T10:09:39.033Z",
+      "batch": "BANK7-1212 (맥4, 맥7 지시 BLOG-BANK7-1212)"
     }
   ],
   "rejected": []
