@@ -818,6 +818,19 @@
       ],
       "at": "2026-12-18T10:09:39.033Z",
       "batch": "BANK7-1212 (맥4, 맥7 지시 BLOG-BANK7-1212)"
+    },
+    {
+      "slug": "foreigner-unpaid-fine-workhouse-community-service",
+      "date": "2026-12-19",
+      "locales": [
+        "ko",
+        "en",
+        "zh",
+        "ja",
+        "vi"
+      ],
+      "at": "2026-12-19T10:07:34.497Z",
+      "batch": "BANK7-1212 (맥4, 맥7 지시 BLOG-BANK7-1212)"
     }
   ],
   "rejected": []
