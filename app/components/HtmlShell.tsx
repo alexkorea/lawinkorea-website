@@ -1,4 +1,5 @@
 import { SITE } from "../lib/constants";
+import { INQUIRY_TRACK_JS } from "../lib/inquiry-track";
 import Webfonts from "@/components/Webfonts";
 import { RSS_TITLE, rssLocale, rssPath } from "../lib/rss-meta";
 
@@ -21,6 +22,8 @@ export default function HtmlShell({
           <>
             <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}`} />
             <script dangerouslySetInnerHTML={{ __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${SITE.gaId}');` }} />
+            {/* GA4-INQ2-1219: 문의 클릭 inquiry_click(method·page) — 문서 전체 위임. */}
+            <script dangerouslySetInnerHTML={{ __html: INQUIRY_TRACK_JS }} />
           </>
         )}
         <Webfonts />

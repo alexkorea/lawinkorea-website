@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ACCENT, COMPANY } from "../lib/constants";
+import { trackFormSuccess } from "../lib/inquiry-track";
 
 // /api/contact 는 계속 살아 있었는데 이것을 부르는 UI 가 사이트 어디에도 없었다
 // (2026-09-22 실측: 저장소·라이브 모두 <form> 0개). 상담 페이지는 "아래 양식으로"
@@ -201,6 +202,7 @@ export default function ContactForm({ locale }: { locale: string }) {
         setState("fail");
         return;
       }
+      trackFormSuccess(); // GA4-INQ2-1219: 접수 성공(res.ok)일 때만
       setState("ok");
     } catch {
       setError(c.fail);
