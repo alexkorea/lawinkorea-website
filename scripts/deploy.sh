@@ -43,6 +43,9 @@ node scripts/nocite-gate.mjs .open-next/assets .next/server/app
 echo "[3.96/4] 行政士 표기 게이트 — 업로드 폴더·프리렌더에 '行政書士' 0건 (LAW-JA-NAME 10-28, 예외 '日本の行政書士' 비교 설명)"
 node scripts/gyoseishi-gate.mjs .open-next/assets .next/server/app
 
+echo "[3.965/4] 자리표시 게이트 — 업로드 폴더·프리렌더에 'Content coming soon' 0건 (LAW-SOON-1220)"
+node scripts/no-coming-soon-gate.mjs .open-next/assets .next/server/app
+
 echo "[3.97/4] 번들 크기 게이트 — handler.mjs·업로드 파일 24 MiB FAIL·22 MiB WARN, 앱의 blog-posts-data import 금지 (DEPLOY-FAIL-ALERT 12-06: 12-03~05 25 MiB 초과로 3일 배포 실패)"
 node scripts/bundle-size-gate.mjs .open-next/assets
 

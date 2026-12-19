@@ -7,6 +7,7 @@ import { faqSchema } from "../../lib/schema";
 import CardPhotoImg from "../../components/CardPhotoImg";
 import { OFFENSES_CARD_PHOTOS } from "../../lib/card-photos";
 import { codeWrapPage } from "../../lib/visa-code"; // CODEWRAP-1124
+import { OFFENSES_HUB, OFFENSES_CARD_ALT, type HubLocale } from "../../lib/hub-i18n-1220"; // LAW-SOON-1220
 
 const VALID_LOCALES = ["ko", "en", "ja", "zh", "vi"] as const;
 type L = (typeof VALID_LOCALES)[number];
@@ -52,6 +53,89 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
+// LAW-SOON-1220 — 외국어 허브 본문(ko 원문 번역, 원고 app/lib/hub-i18n-1220.ts). 자리표시 문구 금지(scripts/no-coming-soon-gate.mjs).
+function OffensesHubI18n({ l }: { l: HubLocale }) {
+  const t = OFFENSES_HUB[l];
+  const h2 = { fontSize: 22, fontWeight: 700, color: "#0a1628", marginBottom: 16 } as const;
+  const body = { lineHeight: 1.9, color: "#374151", margin: 0 } as const;
+  const cards = (items: typeof t.criminal) => (
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 16 }}>
+      {items.map((item) => {
+        const koKey = item.slug === "fines" ? "/ko/fines" : `/ko/offenses/${item.slug}`;
+        const href = item.slug === "fines" ? `/${l}/fines` : `/${l}/offenses/${item.slug}`;
+        return (
+          <a key={item.slug} href={href} style={{ display: "flex", flexDirection: "column", height: "100%", background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, overflow: "hidden", textDecoration: "none" }}>
+            <CardPhotoImg photo={{ ...OFFENSES_CARD_PHOTOS[koKey], alt: OFFENSES_CARD_ALT[l][item.slug] }} />
+            <div style={{ display: "flex", flexDirection: "column", flex: 1, padding: "18px 20px 20px" }}>
+              <p style={{ fontWeight: 600, color: "#0a1628", margin: "0 0 8px" }}>{item.t}</p>
+              <p style={{ fontSize: 13, color: "#64748b", margin: "0 0 12px", lineHeight: 1.6 }}>{item.d}</p>
+              <span style={{ fontSize: 13, color: "#2563eb", marginTop: "auto" }}>{t.more}</span>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  );
+  return (
+    <>
+      <p style={{ color: "#475569", fontSize: 17, lineHeight: 1.8, marginTop: 16, marginBottom: 8 }}>{t.lead}</p>
+      <p style={{ color: "#64748b", fontSize: 15, lineHeight: 1.8, margin: 0 }}>{t.lead2}</p>
+      <section style={{ marginTop: 40, marginBottom: 40 }}>
+        <h2 style={h2}>{t.whyH2}</h2>
+        <p style={body}>{t.whyBody}</p>
+      </section>
+      <section style={{ marginBottom: 40, background: "#f8fafc", borderRadius: 8, padding: "28px 24px" }}>
+        <h2 style={{ ...h2, marginBottom: 20 }}>{t.splitH2}</h2>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 20 }}>
+          <div style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: 20 }}>
+            <p style={{ fontWeight: 700, color: "#dc2626", marginBottom: 8 }}>{t.criminalLabel}</p>
+            <p style={{ fontSize: 14, color: "#374151", lineHeight: 1.7, margin: 0 }}>{t.criminalBody}</p>
+          </div>
+          <div style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: 20 }}>
+            <p style={{ fontWeight: 700, color: "#1e40af", marginBottom: 8 }}>{t.immLabel}</p>
+            <p style={{ fontSize: 14, color: "#374151", lineHeight: 1.7, margin: 0 }}>{t.immBody}</p>
+          </div>
+        </div>
+        <p style={{ fontSize: 14, color: "#64748b", marginTop: 16, marginBottom: 0 }}>{t.splitNote}</p>
+      </section>
+      <section style={{ marginBottom: 40 }}>
+        <h2 style={{ ...h2, marginBottom: 24 }}>{t.criminalH2}</h2>
+        {cards(t.criminal)}
+      </section>
+      <section style={{ marginBottom: 40 }}>
+        <h2 style={{ ...h2, marginBottom: 24 }}>{t.immH2}</h2>
+        {cards(t.imm)}
+      </section>
+      <section style={{ marginBottom: 40, background: "#fef3c7", borderRadius: 8, padding: "28px 24px" }}>
+        <h2 style={{ fontSize: 20, fontWeight: 700, color: "#92400e", marginBottom: 12 }}>{t.multiH2}</h2>
+        <p style={body}>{t.multiBody}</p>
+      </section>
+      <section style={{ marginBottom: 40 }}>
+        <h2 style={h2}>{t.unknownH2}</h2>
+        <p style={body}>{t.unknownBody}</p>
+      </section>
+      <div style={{ background: "#eff6ff", borderRadius: 8, padding: "32px 24px", textAlign: "center", marginBottom: 40 }}>
+        <p style={{ fontSize: 16, color: "#1e40af", fontWeight: 600, margin: "0 0 8px" }}>{t.ctaTitle}</p>
+        <p style={{ fontSize: 14, color: "#64748b", margin: "0 0 20px" }}>{t.ctaBody}</p>
+        <a href={`/${l}/contact`} style={{ display: "inline-block", background: "#1e40af", color: "#fff", padding: "12px 24px", borderRadius: 6, fontWeight: 600, textDecoration: "none" }}>{t.ctaBtn}</a>
+      </div>
+      <section style={{ marginBottom: 40 }}>
+        <h2 style={{ ...h2, marginBottom: 24 }}>{t.faqH2}</h2>
+        {t.faq.map((item, i) => (
+          <div key={i} style={{ borderBottom: "1px solid #e2e8f0", paddingBottom: 20, marginBottom: 20 }}>
+            <p style={{ fontWeight: 600, color: "#0a1628", marginBottom: 8 }}>Q. {item.q}</p>
+            <p style={{ color: "#374151", lineHeight: 1.8, margin: 0 }}>{item.a}</p>
+          </div>
+        ))}
+      </section>
+      <div style={{ background: "#0a1628", color: "#fff", borderRadius: 8, padding: "32px 24px", textAlign: "center" }}>
+        <p style={{ fontSize: 17, fontWeight: 600, margin: "0 0 16px" }}>{t.urgentTitle}</p>
+        <a href={`/${l}/urgent-consultation`} style={{ display: "inline-block", background: "#dc2626", color: "#fff", padding: "14px 32px", borderRadius: 6, fontSize: 15, fontWeight: 600, textDecoration: "none" }}>{t.urgentBtn}</a>
+      </div>
+    </>
+  );
+}
+
 async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!VALID_LOCALES.includes(locale as L)) notFound();
@@ -62,7 +146,7 @@ async function Page({ params }: { params: Promise<{ locale: string }> }) {
       <main style={{ maxWidth: 800, margin: "0 auto", padding: "64px 24px" }}>
         <PageHero page="offenses" locale={l} />
         <h1 style={{ fontSize: 36, fontWeight: 700, color: "#0a1628" }}>{metaData[l].title}</h1>
-        <p style={{ color: "#64748b", marginTop: 16 }}>Content coming soon.</p>
+        <OffensesHubI18n l={l as HubLocale} />
       </main>
     );
   }

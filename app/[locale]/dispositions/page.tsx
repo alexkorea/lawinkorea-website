@@ -20,7 +20,7 @@ const metaData: Record<L, { title: string; description: string }> = {
   vi: { title: "Các loại xử lý xuất nhập cảnh · Law in Korea", description: "Tìm hiểu về các loại xử lý xuất nhập cảnh và cách ứng phó." },
 };
 
-// 비-ko 허브 본문(R2 2026-10-03). 근거: 출입국관리법 제68조①1호·③·④, 제46조①, 제11조①6호(lawfetch 대조). 없는 로캘은 기존 자리표시 유지.
+// 비-ko 허브 본문(R2 2026-10-03). 근거: 출입국관리법 제68조①1호·③·④, 제46조①, 제11조①6호(lawfetch 대조). vi 는 LAW-SOON-1220 에 en 원문 그대로 번역.
 const HUB_INTRO: Partial<Record<Exclude<L, "ko">, { lead: string; h2: string; body: string }>> = {
   en: {
     lead: "Immigration dispositions in Korea differ in their legal nature and consequences. This page explains the difference between a departure order (exit order) and deportation, and links to the guides on voluntary departure, entry bans and status cancellation.",
@@ -36,6 +36,11 @@ const HUB_INTRO: Partial<Record<Exclude<L, "ko">, { lead: string; h2: string; bo
     lead: "出入国上の処分は、法的性質や結果がそれぞれ異なります。このページでは出国命令と強制退去（強制送還）の違いを説明し、自主出国・入国禁止・在留資格取消に関するガイドへご案内します。",
     h2: "韓国の出国命令と強制退去の違い",
     body: "出国命令は出入国管理法に基づき、強制退去事由に該当すると認められるものの、自己負担で自主的に出国しようとする人などに対して出され、出国期限が定められます。期限までに出国しない場合は、強制退去命令書が発付されることがあります。強制退去は、強制退去事由に該当する外国人を出入国・外国人官署の長が韓国国外へ強制的に退去させる処分です。強制退去命令を受けて出国した後5年が経過していない人は入国禁止の対象となることがあります。具体的な再入国の制限は、処分書の内容と在留資格によって確認が必要です。",
+  },
+  vi: {
+    lead: "Các biện pháp xử lý xuất nhập cảnh tại Hàn Quốc khác nhau về tính chất pháp lý và hậu quả. Trang này giải thích sự khác nhau giữa lệnh xuất cảnh và trục xuất, đồng thời dẫn đến các hướng dẫn về xuất cảnh tự nguyện, cấm nhập cảnh và hủy tư cách lưu trú.",
+    h2: "Lệnh xuất cảnh và trục xuất tại Hàn Quốc khác nhau như thế nào?",
+    body: "Lệnh xuất cảnh được ban hành theo Luật Quản lý Xuất nhập cảnh đối với người nước ngoài được xem là thuộc lý do trục xuất nhưng có ý định tự nguyện xuất cảnh bằng chi phí của mình, cùng một số trường hợp khác. Lệnh này ấn định thời hạn xuất cảnh, và nếu người đó không xuất cảnh trước thời hạn thì lệnh trục xuất sẽ được ban hành. Trục xuất là biện pháp mà người đứng đầu cơ quan xuất nhập cảnh cưỡng chế đưa người nước ngoài thuộc lý do trục xuất ra khỏi Hàn Quốc. Bộ trưởng Bộ Tư pháp có thể cấm nhập cảnh đối với người đã xuất cảnh sau khi nhận lệnh trục xuất mà chưa qua 5 năm. Việc hạn chế tái nhập cảnh trên thực tế phụ thuộc vào nội dung quyết định và loại visa, vì vậy hãy kiểm tra giấy tờ bạn đã nhận trước khi ứng phó.",
   },
 };
 
@@ -87,9 +92,7 @@ async function Page({ params }: { params: Promise<{ locale: string }> }) {
               <p style={{ lineHeight: 1.9, color: "#374151", margin: 0 }}>{HUB_INTRO[l]!.body}</p>
             </section>
           </>
-        ) : (
-          <p style={{ color: "#64748b", marginTop: 16 }}>Content coming soon.</p>
-        )}
+        ) : null /* LAW-SOON-1220: 번역 없으면 아무 문구도 내지 않는다 */}
         <HubBlogLinks hub="dispositions" locale={l} />
       </main>
     );
