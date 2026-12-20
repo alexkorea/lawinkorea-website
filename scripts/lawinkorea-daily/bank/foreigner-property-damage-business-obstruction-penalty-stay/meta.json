@@ -1,0 +1,27 @@
+{
+ "order": 73,
+ "batch": "BANK-1220 (맥4, 맥7 지시 BLOG-BANK-1220)",
+ "pexels_id": 33530415,
+ "pexels_author": "Haberdoedas Photography",
+ "cover_alt": {
+  "ko": "금이 간 버스 정류장 유리벽",
+  "en": "Cracked glass panels at a bus stop",
+  "zh": "公交车站出现裂纹的玻璃墙",
+  "ja": "ひびの入ったバス停のガラス壁",
+  "vi": "Vách kính bị nứt vỡ ở trạm xe buýt"
+ },
+ "og_category": {
+  "ko": "형사사건",
+  "en": "Criminal",
+  "zh": "刑事案件",
+  "ja": "刑事事件",
+  "vi": "Án hình sự"
+ },
+ "imageTitle": {
+  "ko": "재물손괴·업무방해와 체류",
+  "en": "Property damage and your stay",
+  "zh": "毁坏财物、妨碍业务与居留",
+  "ja": "器物損壊・業務妨害と在留",
+  "vi": "Hủy hoại tài sản và lưu trú"
+ }
+}
