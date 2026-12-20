@@ -1,0 +1,27 @@
+{
+ "order": 75,
+ "batch": "BANK-1220 (맥4, 맥7 지시 BLOG-BANK-1220)",
+ "pexels_id": 30966649,
+ "pexels_author": "Coman Yu",
+ "cover_alt": {
+  "ko": "높은 곳에서 내려다본 제주 해안 마을과 항구",
+  "en": "An aerial view of a coastal town and harbour on Jeju Island",
+  "zh": "从高处俯瞰济州岛的海边小镇和港口",
+  "ja": "高い所から見下ろした済州島の海辺の町と港",
+  "vi": "Toàn cảnh thị trấn ven biển và bến cảng trên đảo Jeju nhìn từ trên cao"
+ },
+ "og_category": {
+  "ko": "벌칙·벌금",
+  "en": "Penalties",
+  "zh": "处罚·罚款",
+  "ja": "罰則・罰金",
+  "vi": "Hình phạt"
+ },
+ "imageTitle": {
+  "ko": "제주 무사증 이탈과 처벌",
+  "en": "Leaving Jeju without permission",
+  "zh": "济州免签擅自离岛的处罚",
+  "ja": "済州ノービザ離脱と処罰",
+  "vi": "Rời Jeju khi chưa được phép"
+ }
+}
