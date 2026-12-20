@@ -1,0 +1,27 @@
+{
+ "order": 70,
+ "batch": "BANK-1220 (맥4, 맥7 지시 BLOG-BANK-1220)",
+ "pexels_id": 33797081,
+ "pexels_author": "Andrey Matveev",
+ "cover_alt": {
+  "ko": "카메라 아이콘이 뜬 스마트폰을 손에 든 모습",
+  "en": "A hand holding a smartphone showing a camera icon",
+  "zh": "手里拿着屏幕显示相机图标的智能手机",
+  "ja": "カメラのアイコンが表示されたスマートフォンを持つ手",
+  "vi": "Bàn tay cầm điện thoại thông minh hiện biểu tượng máy ảnh"
+ },
+ "og_category": {
+  "ko": "형사사건",
+  "en": "Criminal",
+  "zh": "刑事案件",
+  "ja": "刑事事件",
+  "vi": "Án hình sự"
+ },
+ "imageTitle": {
+  "ko": "불법촬영 처벌과 체류",
+  "en": "Hidden-camera crimes and your stay",
+  "zh": "非法拍摄的处罚与居留",
+  "ja": "盗撮の処罰と在留",
+  "vi": "Tội quay lén và lưu trú"
+ }
+}
