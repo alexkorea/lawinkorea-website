@@ -1,0 +1,27 @@
+{
+ "order": 71,
+ "batch": "BANK-1220 (맥4, 맥7 지시 BLOG-BANK-1220)",
+ "pexels_id": 5750230,
+ "pexels_author": "Lima Santos",
+ "cover_alt": {
+  "ko": "모니터 앞에서 보라색 은행 카드를 손에 든 모습",
+  "en": "A hand holding a purple bank card in front of a monitor",
+  "zh": "在显示器前手里拿着紫色银行卡",
+  "ja": "モニターの前で紫色の銀行カードを持つ手",
+  "vi": "Bàn tay cầm thẻ ngân hàng màu tím trước màn hình máy tính"
+ },
+ "og_category": {
+  "ko": "형사사건",
+  "en": "Criminal",
+  "zh": "刑事案件",
+  "ja": "刑事事件",
+  "vi": "Án hình sự"
+ },
+ "imageTitle": {
+  "ko": "통장·휴대폰 넘기면 처벌",
+  "en": "Handing over accounts and phones",
+  "zh": "出借账户与手机的处罚",
+  "ja": "口座・携帯の譲渡と処罰",
+  "vi": "Giao tài khoản, điện thoại bị phạt"
+ }
+}
