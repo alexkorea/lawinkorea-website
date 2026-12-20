@@ -1,0 +1,27 @@
+{
+ "order": 74,
+ "batch": "BANK-1220 (맥4, 맥7 지시 BLOG-BANK-1220)",
+ "pexels_id": 9185851,
+ "pexels_author": "Timur Weber",
+ "cover_alt": {
+  "ko": "침대 위 여행 가방 옆에 카메라와 전자기기 파우치를 정리하는 모습",
+  "en": "Packing a camera and an electronics pouch next to a suitcase on a bed",
+  "zh": "在床上的行李箱旁整理相机和电子产品收纳包",
+  "ja": "ベッドの上のスーツケースの横でカメラと電子機器ポーチを整理する様子",
+  "vi": "Sắp xếp máy ảnh và túi đựng đồ điện tử cạnh vali trên giường"
+ },
+ "og_category": {
+  "ko": "형사사건",
+  "en": "Criminal",
+  "zh": "刑事案件",
+  "ja": "刑事事件",
+  "vi": "Án hình sự"
+ },
+ "imageTitle": {
+  "ko": "세관 미신고·밀수와 체류",
+  "en": "Undeclared goods and your stay",
+  "zh": "海关未申报、走私与居留",
+  "ja": "税関未申告・密輸と在留",
+  "vi": "Không khai báo hải quan và lưu trú"
+ }
+}
