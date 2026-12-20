@@ -831,6 +831,19 @@
       ],
       "at": "2026-12-19T10:07:34.497Z",
       "batch": "BANK7-1212 (맥4, 맥7 지시 BLOG-BANK7-1212)"
+    },
+    {
+      "slug": "foreigner-traffic-accident-injury-criminal-stay",
+      "date": "2026-12-20",
+      "locales": [
+        "ko",
+        "en",
+        "zh",
+        "ja",
+        "vi"
+      ],
+      "at": "2026-12-20T10:03:56.161Z",
+      "batch": "BANK7-1212 (맥4, 맥7 지시 BLOG-BANK7-1212)"
     }
   ],
   "rejected": []
