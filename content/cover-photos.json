@@ -161,5 +161,7 @@
   "foreigner-unpaid-fine-workhouse-community-service": { "pexels_id": 5900178, "author": "kaboompics",
     "alt": { "ko": "계산기와 지폐로 생활비를 계산하는 사람의 손", "en": "A person working out a budget with a calculator and cash", "zh": "用计算器和现金计算生活开支的人", "ja": "電卓と現金で家計を計算する人の手", "vi": "Một người tính toán chi tiêu bằng máy tính và tiền mặt" } },
   "foreigner-traffic-accident-injury-criminal-stay": { "pexels_id": 2265634, "author": "Artyom Kulakov",
-    "alt": { "ko": "사고로 금이 가고 깨진 자동차 앞유리", "en": "A car windshield cracked and shattered after an accident", "zh": "事故后碎裂的汽车挡风玻璃", "ja": "事故でひびが入り割れた車のフロントガラス", "vi": "Kính chắn gió ô tô bị nứt vỡ sau tai nạn" } }
+    "alt": { "ko": "사고로 금이 가고 깨진 자동차 앞유리", "en": "A car windshield cracked and shattered after an accident", "zh": "事故后碎裂的汽车挡风玻璃", "ja": "事故でひびが入り割れた車のフロントガラス", "vi": "Kính chắn gió ô tô bị nứt vỡ sau tai nạn" } },
+  "foreigner-unregistered-money-transfer-hwanchigi-penalty": { "pexels_id": 35251427, "author": "Valentin Ivantsov",
+    "alt": { "ko": "여러 나라의 지폐가 펼쳐져 있는 모습", "en": "An assortment of banknotes from many countries spread out", "zh": "摊开的多国纸币", "ja": "さまざまな国の紙幣が広げられた様子", "vi": "Tiền giấy của nhiều quốc gia được bày ra" } }
 }
