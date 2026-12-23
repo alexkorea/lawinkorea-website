@@ -153,7 +153,7 @@ async function Page({ params }: { params: Promise<{ locale: string }> }) {
               ].map(([k, v]) => (
                 <div key={k} style={{ display: "flex", flexWrap: "wrap", gap: 4, columnGap: 12 }}>
                   <div style={{ flexShrink: 0, minWidth: 36, fontWeight: 700, fontSize: 13, color: "#1e4a8a" }}>{k}</div>
-                  <p style={{ flex: 1, minWidth: 200, color: "#475569", fontSize: 15, lineHeight: 1.7, margin: 0 }}>{v}</p>
+                  <p style={{ flex: 1, minWidth: 200, color: "#475569", fontSize: 15, lineHeight: 1.7, margin: 0, wordBreak: l === "ja" || l === "zh" ? "normal" : undefined }}>{v}</p>
                 </div>
               ))}
             </div>
