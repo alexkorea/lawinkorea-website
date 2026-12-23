@@ -106,7 +106,7 @@ const KoHomePage = () => (
         <p style={{ fontSize: 18, lineHeight: 1.8, color: "#94a3b8", margin: "0 0 16px" }}>
           형사사건이 마무리되어도, 외국인의 체류 문제는 출입국에서 별도로 검토될 수 있습니다.
         </p>
-        <p style={{ fontSize: 16, lineHeight: 1.8, color: "#64748b", margin: "0 0 40px" }}>
+        <p style={{ fontSize: 16, lineHeight: 1.8, color: "#94a3b8", margin: "0 0 40px" }}>
           벌금으로 끝나도 비자 심사는 따로 받을 수 있어요. 지금 상황부터 확인하세요.
         </p>
         <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
@@ -117,7 +117,7 @@ const KoHomePage = () => (
             내 사건 유형부터 확인하기
           </a>
         </div>
-        <p style={{ fontSize: 13, color: "#475569", marginTop: 24 }}>한국어·English·日本語·中文·Tiếng Việt 상담 지원</p>
+        <p style={{ fontSize: 13, color: "#94a3b8", marginTop: 24 }}>한국어·English·日本語·中文·Tiếng Việt 상담 지원</p>
         {/* 첫 화면 운영시간 안내(LAW-V1b 6) */}
         <div style={{ maxWidth: 560, margin: "20px auto 0" }}>
           <HoursNotice locale="ko" tone="dark" />
@@ -742,12 +742,12 @@ const GenericHomePage = ({ l }: { l: Exclude<L, "ko"> }) => {
         <div style={{ maxWidth: 800, margin: "0 auto" }}>
           <h1 style={{ fontSize: "clamp(24px, 3.5vw, 42px)", fontWeight: 700, lineHeight: 1.3, margin: 0, marginBottom: 20 }}>{c.hero.h1}</h1>
           <p style={{ fontSize: 18, lineHeight: 1.8, color: "#94a3b8", margin: "0 0 14px" }}>{c.hero.sub1}</p>
-          <p style={{ fontSize: 15, lineHeight: 1.8, color: "#64748b", margin: "0 0 36px" }}>{c.hero.sub2}</p>
+          <p style={{ fontSize: 15, lineHeight: 1.8, color: "#94a3b8", margin: "0 0 36px" }}>{c.hero.sub2}</p>
           <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
             <a href={`/${l}/urgent-consultation`} style={{ display: "inline-block", background: "#dc2626", color: "#fff", padding: "14px 28px", borderRadius: 6, fontSize: 15, fontWeight: 600, textDecoration: "none" }}>{c.hero.cta1}</a>
             <a href={`/${l}/offenses`} style={{ display: "inline-block", background: "#1e40af", color: "#fff", padding: "14px 28px", borderRadius: 6, fontSize: 15, fontWeight: 600, textDecoration: "none" }}>{c.hero.cta2}</a>
           </div>
-          <p style={{ fontSize: 13, color: "#475569", marginTop: 20 }}>{c.hero.langs}</p>
+          <p style={{ fontSize: 13, color: "#94a3b8", marginTop: 20 }}>{c.hero.langs}</p>
           {/* 첫 화면 운영시간 안내(LAW-V1b 6) */}
           <div style={{ maxWidth: 560, margin: "20px auto 0" }}>
             <HoursNotice locale={l} tone="dark" />

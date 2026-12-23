@@ -121,7 +121,7 @@ async function PageBody({ params }: { params: Promise<{ locale: string }> }) {
           <p style={{ fontSize: 17, lineHeight: 1.8, color: "#94a3b8", margin: 0, marginBottom: 16 }}>
             사범심사는 형사처분과 별개로, 체류에 관한 사정을 확인하는 절차일 수 있습니다.
           </p>
-          <p style={{ fontSize: 15, lineHeight: 1.8, color: "#64748b", margin: 0 }}>
+          <p style={{ fontSize: 15, lineHeight: 1.8, color: "#94a3b8", margin: 0 }}>
             사범심사가 무엇인지, 어떤 경우에 이루어지는지, 출입국에서 무엇을 확인하는지, 출석 전에 무엇을 준비해야 하는지를 정리했습니다. 구체적 기준과 수치는 개별 사건과 관할 심사에 따라 달라질 수 있습니다.
           </p>
         </div>
