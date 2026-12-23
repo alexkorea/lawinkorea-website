@@ -92,34 +92,38 @@ Bảng trên là mức xử phạt hình sự và bằng lái theo luật. Mức
 - Trả lời ngắn gọn, rõ ràng, không biện hộ vòng vo
 - Thể hiện rõ sự hối lỗi và quyết tâm không tái phạm
 
-## 4. Ví dụ về vai trò của tài liệu giảm nhẹ
+## 4. Tự kiểm tra trường hợp của mình trước buổi xem xét
 
-Dưới đây là hai vụ việc thực tế do Vision xử lý.
+### Những nội dung được xem khi xét
 
-### Trường hợp A: Hồ sơ sơ sài → Trục xuất
-- Nam, ngoài 30 tuổi, thường trú F-5-1
-- BAC 0,12%, không tai nạn
-- Phạt tiền hình sự 5 triệu won
-- Gần như không nộp tài liệu giảm nhẹ khi đến buổi xem xét
-- **Kết quả: Trục xuất + cấm nhập cảnh 5 năm**
+| Mục | Nội dung cần kiểm tra |
+|---|---|
+| Nội dung vi phạm | Nồng độ cồn trong máu, có từ chối đo hay không, có tai nạn hoặc thiệt hại hay không |
+| Xử phạt hình sự | Loại hình phạt, số tiền hoặc thời hạn ghi trong lệnh rút gọn hoặc bản án |
+| Tiền sử vi phạm | Các lần lái xe khi say hoặc vi phạm pháp luật trước đây |
+| Tình trạng cư trú | Tư cách lưu trú hiện tại, ngày hết hạn, có tư cách thường trú hay không |
 
-### Trường hợp B: Hồ sơ đầy đủ → Giữ được tư cách
-- Nam, ngoài 30 tuổi, thường trú F-5-1
-- BAC 0,13%, không tai nạn
-- Phạt tiền hình sự 7 triệu won (cao hơn trường hợp A)
-- Khi đến buổi xem xét đã nộp:
-  - Cư trú tại Hàn Quốc 12 năm, vợ là người Hàn, hai con
-  - Giữ chức vụ quản lý tại công ty Hàn Quốc, thu nhập 80 triệu won/năm
-  - Hồ sơ hoạt động tình nguyện 5 năm
-  - Tham gia chương trình điều trị rượu
-  - Đơn xin khoan hồng của đại diện công ty + của người vợ Hàn Quốc
-- **Kết quả: Giữ thường trú + lệnh xuất cảnh → giảm xuống thành xử lý quản chế**
+### Tiêu chuẩn kiểm tra được trong luật
 
-Kết quả của mỗi vụ việc phụ thuộc vào nhiều yếu tố; chất lượng hồ sơ đã chuẩn bị là một trong các yếu tố có thể được xem xét.
+- Người được trả tự do sau khi bị tuyên phạt tù giam không lao động (금고) trở lên thuộc căn cứ trục xuất (Luật Quản lý Xuất nhập cảnh, Điều 46 khoản 1).
+- Người được xác định thuộc diện trục xuất nhưng muốn tự xuất cảnh bằng chi phí của mình có thể được ra lệnh xuất cảnh (Điều 68).
+- Người có tư cách thường trú không bị trục xuất, trừ tội nội loạn hoặc ngoại hoạn, người được trả tự do sau khi bị tuyên phạt tù từ 5 năm trở lên thuộc diện do Bộ Tư pháp quy định, hoặc các hành vi như cung cấp tàu thuyền, giấy tờ cho việc xuất nhập cảnh trái phép (vi phạm, xúi giục hoặc giúp sức vi phạm khoản 1, khoản 2 Điều 12-3) (Điều 46 khoản 2).
+- Tư cách thường trú chỉ có thể bị hủy khi thuộc các căn cứ luật định (Điều 89-2).
+
+### Hồ sơ cần chuẩn bị
+
+Dựa trên danh sách ở mục 3, trước hết kiểm tra nội dung lệnh rút gọn hoặc bản án và việc đã nộp tiền phạt hay chưa. Nếu có tai nạn, chuẩn bị giấy thỏa thuận; nếu đã tư vấn hoặc điều trị, chuẩn bị giấy xác nhận.
+
+### Khi nào cần được tư vấn
+
+- Khi nhận yêu cầu trình diện hoặc thông báo xem xét vi phạm
+- Khi thời hạn lưu trú sắp hết
+- Khi có từ chối đo nồng độ cồn, tai nạn, tái phạm, hoặc bị tuyên phạt tù
+- Khi nhận lệnh xuất cảnh hoặc lệnh trục xuất (khiếu nại lệnh trục xuất trong 7 ngày kể từ ngày nhận)
 
 ## 5. Có hành chính sĩ đi cùng thì khác gì
 
-Những điểm khác biệt khi [Văn phòng Hành chính sĩ Vision](/vi) thực sự đồng hành tại buổi xem xét:
+Những điểm khác biệt khi [Văn phòng Hành chính sĩ Vision](/vi) đồng hành tại buổi xem xét:
 
 ### (1) Diễn tập trước
 Chuẩn bị các câu hỏi mà cán bộ xuất nhập cảnh thường hỏi và tinh chỉnh câu trả lời của thân chủ. Với câu "Tại sao anh lái xe khi đã uống rượu?", trả lời "Tôi chỉ uống một ly" lại càng nguy hiểm.

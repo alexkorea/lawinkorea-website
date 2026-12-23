@@ -134,25 +134,35 @@ Nhập cảnh bằng visa du lịch rồi làm ở nhà hàng, nhà máy, giúp 
 
 → Trong những trường hợp này, có thể cân nhắc nhờ hành chính sĩ hỗ trợ khi tự khai báo.
 
-## 6. Ví dụ thực tế
+## 6. Tự kiểm tra trường hợp của mình
 
-### Trường hợp A: Du học sinh D-2 làm 50 giờ/tuần → Trục xuất
-- Nữ quốc tịch Việt Nam, 22 tuổi, visa D-2
-- Làm hai nơi (nhà hàng + cửa hàng tiện lợi), tổng 50 giờ/tuần
-- Bị phát hiện do tố giác
-- Hình sự: phạt 2 triệu won
-- Hồ sơ tại buổi xem xét sơ sài, lời khai thiếu nhất quán
-- **Kết quả: Trục xuất + cấm nhập cảnh 3 năm**
+### Những nội dung được xem khi xét
 
-### Trường hợp B: Du học sinh D-2 làm 35 giờ/tuần → Giữ tư cách
-- Cùng quốc tịch, cùng loại visa, vi phạm gần như tương tự
-- Hồ sơ tại buổi xem xét:
-  - Tự khai báo
-  - Chứng minh gánh vác gia đình (cha mẹ ở quê không có thu nhập, tự lo học phí và gửi tiền về)
-  - GPA 3,8/4,5
-  - TOPIK cấp 5
-  - Ý định làm việc theo diện E-7 sau tốt nghiệp + giấy báo trúng tuyển phỏng vấn
-- **Kết quả: Cảnh cáo + giữ tư cách** (kèm điều kiện xem xét lại khi đổi tư cách)
+- Nơi làm việc, thời gian và số giờ làm
+- Phạm vi giấy phép đã được cấp
+- Bị phát hiện thế nào và có tự khai báo hay không
+- Tư cách lưu trú hiện tại và ngày hết hạn
+
+### Tiêu chuẩn kiểm tra được trong luật
+
+- Hoạt động mà không được cấp phép hoạt động ngoài tư cách lưu trú (Luật Quản lý Xuất nhập cảnh, Điều 20) có thể thuộc căn cứ trục xuất (Điều 46 khoản 1).
+- Người được trả tự do sau khi bị tuyên phạt tù giam không lao động (금고) trở lên thuộc căn cứ trục xuất (Luật Quản lý Xuất nhập cảnh, Điều 46 khoản 1).
+- Người được xác định thuộc diện trục xuất nhưng muốn tự xuất cảnh bằng chi phí của mình có thể được ra lệnh xuất cảnh (Điều 68).
+- Khiếu nại lệnh trục xuất phải được nộp trong 7 ngày kể từ ngày nhận lệnh (Điều 60).
+
+### Hồ sơ cần chuẩn bị
+
+- Hợp đồng lao động, sao kê lương
+- Giấy tờ về giấy phép đã được cấp
+- Lệnh rút gọn hoặc quyết định thông báo nộp phạt (nếu có)
+- Thẻ đăng ký người nước ngoài, hộ chiếu, giấy xác nhận đang học hoặc đang làm
+
+### Khi nào cần được tư vấn
+
+- Khi nhận yêu cầu trình diện hoặc thông báo xem xét vi phạm
+- Khi thời hạn lưu trú sắp hết
+- Khi bị tuyên phạt tù
+- Khi nhận lệnh xuất cảnh hoặc lệnh trục xuất
 
 ## 7. Chủ sử dụng cũng bị ảnh hưởng
 

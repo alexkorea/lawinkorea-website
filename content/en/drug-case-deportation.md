@@ -92,29 +92,35 @@ Run criminal track and review preparation in parallel.
 - Other criminal record accumulation
 - Drug-driven crime (theft, fraud combined)
 
-## 5. Real Cases
+## 5. Checking Your Own Case
 
-### Case A: Single marijuana use → Deportation
-- 30s American male, E-7 visa
-- Marijuana at friend's party; positive on random testing
-- Criminal: 5M KRW fine
-- Review: minimal documents
-- Tone: "It's legal in the US, didn't think much"
-- **Result: Deportation + 5-year entry ban**
+### What the review can see
 
-### Case B: Same offense → Status maintained
-- 30s Canadian male, F-2-7 visa
-- Same conduct, same criminal outcome
-- Review documents:
-  - 6-month voluntary treatment completion
-  - 7 years in Korea, Korean spouse, child
-  - Korean company executive, ₩90M income
-  - Genuine remorse over reliance on home-country legality
-  - Coworker + spouse statements
-- Tone: full responsibility + prevention + contribution
-- **Result: Status maintained + 1-year probation**
+- Type of substance and the conduct (use, possession, sale, import)
+- Test results and the criminal disposition
+- Whether you take part in treatment or rehabilitation
+- Current status of stay and expiry date
 
-The difference is **not amount used** — it's **post-incident response quality**.
+### Standards found in the law
+
+- A person released after being sentenced to imprisonment without labor or a heavier punishment falls within the grounds for deportation (Immigration Act, Article 46(1)).
+- A departure order may be issued to a person who is found to fall within the grounds for deportation but intends to leave voluntarily at their own expense (Article 68).
+- A person addicted to narcotics may be banned from entry (Article 11(1)).
+- An objection to a deportation order must be filed within 7 days of receiving the order (Article 60).
+
+### Documents to prepare
+
+- Summary order, judgment or non-prosecution documents
+- Certificate of treatment or counseling, if received
+- Residence card and passport
+- Employment and family documents
+
+### When to get advice
+
+- When you receive an attendance request or an offense review notice
+- When your period of stay is about to expire
+- When an imprisonment sentence was imposed
+- When you receive a departure order or a deportation order
 
 ## 6. Caution for Medical Cannabis Users
 

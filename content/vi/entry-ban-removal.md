@@ -132,37 +132,31 @@ Các điểm thường được xem xét:
 
 Kết quả của mỗi trường hợp phụ thuộc vào từng vụ việc.
 
-## 5. Ví dụ thực tế
+## 5. Tự kiểm tra trường hợp của mình
 
-### Trường hợp A: Cấm 5 năm → dỡ bỏ sau 2 năm
-- Nam quốc tịch Việt Nam, ngoài 30 tuổi, bị trục xuất vì lao động trái phép
-- Về nước làm việc tại công ty Hàn Quốc ở Việt Nam (3 năm liên tục)
-- Có hôn thê là người Hàn Quốc (lý do xin visa kết hôn F-6)
-- Hồ sơ nộp:
-  - Chứng minh quan hệ với hôn thê (ảnh, KakaoTalk, lịch sử gọi video)
-  - Đơn xin khoan hồng của hôn thê + của cha mẹ cô ấy
-  - Xác nhận công tác + lý lịch tư pháp tại Việt Nam
-  - Kế hoạch định cư tại Hàn Quốc sau khi kết hôn
-- **Kết quả: Dỡ bỏ sau 2 năm (rút ngắn 3 năm)**
+### Những nội dung được xem khi xét
 
-### Trường hợp B: Cấm 10 năm → dỡ bỏ một phần sau 4 năm
-- Nam quốc tịch Trung Quốc, ngoài 30 tuổi, án tù vì lừa đảo + trục xuất
-- Sống bình thường tại nước nhà 4 năm
-- Cha mẹ đang cư trú tại Hàn Quốc (thường trú) gặp tình huống khẩn cấp
-- Hồ sơ nộp:
-  - Chứng minh thường trú của cha mẹ + giấy chẩn đoán y tế (ung thư giai đoạn cuối)
-  - Lý lịch tư pháp trong sạch + 4 năm sinh hoạt bình thường
-  - Chứng minh khả năng chi trả viện phí tại Hàn Quốc
-  - Người bảo lãnh nhân thân có uy tín tại Hàn Quốc
-- **Kết quả: Dỡ bỏ một phần — cho phép thăm ngắn hạn (C-3) 1 lần (lưu trú dài hạn nộp lại sau 7 năm)**
+- Quyết định xử lý dẫn đến việc cấm nhập cảnh và ngày xuất cảnh
+- Nội dung xử lý hình sự
+- Cuộc sống sau khi bị xử lý và có vi phạm thêm hay không
+- Lý do muốn nhập cảnh lại
 
-### Trường hợp C: Trục xuất vì ma túy → nộp sau 12 năm, bị từ chối
-- Nam quốc tịch Mỹ, ngoài 40 tuổi, bị trục xuất vì án cần sa (cấm 10 năm)
-- Nộp đơn sau 12 năm
-- Hồ sơ nộp: lý lịch tư pháp trong sạch, hỗ trợ bạn bè Hàn Quốc mở rộng kinh doanh
-- **Kết quả: Bị từ chối (lý do: thiếu lý do nhập cảnh chính đáng)**
+### Tiêu chuẩn kiểm tra được trong luật
 
-→ Tính chính đáng của lý do nhập cảnh là một trong các yếu tố được xem xét.
+- Người xuất cảnh theo lệnh trục xuất mà chưa đủ 5 năm có thể bị cấm nhập cảnh (Luật Quản lý Xuất nhập cảnh, Điều 11 khoản 1).
+
+### Hồ sơ cần chuẩn bị
+
+- Giấy tờ về quyết định xử lý (lệnh, bản án, v.v.)
+- Lý lịch tư pháp của nước bạn
+- Giấy tờ chứng minh lý do nhập cảnh (quan hệ gia đình, giấy chẩn đoán, v.v.)
+- Giấy tờ của người mời hoặc người bảo lãnh (nếu có)
+
+### Khi nào cần được tư vấn
+
+- Khi không rõ mình bị xử lý theo hình thức nào hoặc bị cấm nhập cảnh bao lâu
+- Trước khi xin lại visa
+- Khi có lý do nhập cảnh khẩn cấp như người thân cần điều trị
 
 ## 6. Một số lý do có thể dẫn tới bị từ chối
 

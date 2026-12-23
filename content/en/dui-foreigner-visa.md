@@ -93,28 +93,34 @@ The immigration outcome is not set by BAC alone. Mitigation evidence (family, em
 - Concise, clear answers — no excuses
 - Express remorse and concrete prevention plans
 
-## 4. Two Real Cases — Same BAC, Different Outcomes
+## 4. Checking Your Own Case Before the Review
 
-### Case A: Insufficient documentation → Deportation
-- 30s male, F-5-1 permanent residency
-- BAC 0.12%, no accident
-- Criminal fine: 5M KRW
-- Review documents: minimal
-- **Result: Deportation + 5-year entry ban**
+### What the review can see
 
-### Case B: Strong documentation → Status maintained
-- 30s male, F-5-1 permanent residency
-- BAC 0.13%, no accident
-- Criminal fine: 7M KRW (worse than Case A)
-- Review documents:
-  - 12 years in Korea, Korean spouse, two children
-  - Korean company executive, ₩80M annual income
-  - 5-year volunteer record
-  - Alcohol counseling completion certificate
-  - Statements from employer and Korean spouse
-- **Result: Permanent residency maintained + probation order**
+| Item | What to check |
+|---|---|
+| The violation | BAC level, whether a test was refused, whether there was an accident or injury |
+| Criminal disposition | Type of penalty and amount or term stated in the summary order or judgment |
+| Violation history | Earlier DUI or other violations of law |
+| Stay status | Current status of stay, expiry date, whether you hold permanent residency |
 
-The difference is **not BAC**. It's **document depth and preparation**.
+### Standards found in the law
+
+- A person released after being sentenced to imprisonment without labor or a heavier punishment falls within the grounds for deportation (Immigration Act, Article 46(1)).
+- A departure order may be issued to a person who is found to fall within the grounds for deportation but intends to leave voluntarily at their own expense (Article 68).
+- A permanent resident is not deported unless the case involves insurrection or foreign aggression, release after a sentence of 5 years or more of imprisonment for persons specified by Ministry of Justice ordinance, or offenses such as providing vessels or documents for illegal entry or departure (violating, instigating or aiding a violation of Article 12-3(1) or (2)) (Article 46(2)).
+- Permanent residency can be cancelled only on the grounds set out in the law (Article 89-2).
+
+### Documents to prepare
+
+Start from the checklist in section 3, and first confirm the contents of the summary order or judgment and whether the fine has been paid. If there was an accident, add the settlement letter; if you received counseling or treatment, add the certificate.
+
+### When to get advice
+
+- When you receive an attendance request or an offense review notice
+- When your period of stay is about to expire
+- When there was test refusal, an accident or a repeat violation, or an imprisonment sentence was imposed
+- When you receive a departure order or a deportation order (an objection to a deportation order must be filed within 7 days of receiving it)
 
 ## 5. What an Administrative Agent Adds
 

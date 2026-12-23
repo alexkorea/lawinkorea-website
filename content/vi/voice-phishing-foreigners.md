@@ -110,28 +110,34 @@ Kết quả hình sự có thể ảnh hưởng đến buổi xem xét.
 - Che giấu thông tin đồng phạm
 - Khai gian (khẳng định "tôi cũng là nạn nhân" trong khi khách quan là sai sự thật)
 
-## 6. Ví dụ thực tế
+## 6. Tự kiểm tra trường hợp của mình
 
-### Trường hợp A: Rút tiền 1 lần → Trục xuất + cấm nhập cảnh 5 năm
-- Nam quốc tịch Việt Nam, 25 tuổi, visa du học D-2
-- Ứng tuyển tin "việc nhẹ, ngày công 500.000 won"
-- Rút 5 triệu won tại ATM rồi chuyển đi
-- Sau khi bị phát hiện, hình sự: án treo 1 năm
-- Hồ sơ tại buổi xem xét thiếu, lời khai không nhất quán
-- **Kết quả: Trục xuất + cấm nhập cảnh 5 năm**
+### Những nội dung được xem khi xét
 
-### Trường hợp B: Cùng hành vi, kết quả khác → Giữ tư cách
-- Cùng quốc tịch, cùng visa, cùng hình thức tham gia
-- Hồ sơ tại buổi xem xét:
-  - Tự thú (trong vòng 24 giờ)
-  - Cung cấp thông tin đồng phạm → góp phần triệt phá tổ chức
-  - Ảnh chụp tin tuyển dụng (kèm bản dịch tiếng Hàn)
-  - Lịch sử tin nhắn (cho thấy nhận thức là việc vặt bình thường)
-  - GPA 3,5
-  - TOPIK cấp 4
-  - Nghĩa vụ nuôi dưỡng gia đình ở quê (cha mẹ không có thu nhập)
-  - Hoàn trả toàn bộ 500.000 won thù lao + tự nguyện nộp 1 triệu won tiền thăm hỏi
-- **Kết quả: Thay đổi tư cách (D-2 → lệnh xuất cảnh 90 ngày) + rút ngắn cấm nhập cảnh còn 1 năm**
+- Vai trò đảm nhận và số lần thực hiện
+- Tình tiết cho thấy có biết đó là tội phạm hay không
+- Tiền công đã nhận và việc khắc phục thiệt hại
+- Tư cách lưu trú hiện tại và ngày hết hạn
+
+### Tiêu chuẩn kiểm tra được trong luật
+
+- Người được trả tự do sau khi bị tuyên phạt tù giam không lao động (금고) trở lên thuộc căn cứ trục xuất (Luật Quản lý Xuất nhập cảnh, Điều 46 khoản 1).
+- Người được xác định thuộc diện trục xuất nhưng muốn tự xuất cảnh bằng chi phí của mình có thể được ra lệnh xuất cảnh (Điều 68).
+- Khiếu nại lệnh trục xuất phải được nộp trong 7 ngày kể từ ngày nhận lệnh (Điều 60).
+
+### Hồ sơ cần chuẩn bị
+
+- Ảnh chụp tin tuyển dụng và lịch sử tin nhắn
+- Giấy tờ tố tụng hình sự như bản án
+- Giấy thỏa thuận, chứng từ hoàn trả (nếu có)
+- Thẻ đăng ký người nước ngoài, hộ chiếu, giấy xác nhận đang học hoặc đang làm
+
+### Khi nào cần được tư vấn
+
+- Khi nhận yêu cầu trình diện hoặc thông báo xem xét vi phạm
+- Khi thời hạn lưu trú sắp hết
+- Khi bị tuyên phạt tù
+- Khi nhận lệnh xuất cảnh hoặc lệnh trục xuất
 
 ## 7. Cách nhận diện tin tuyển việc đáng ngờ
 

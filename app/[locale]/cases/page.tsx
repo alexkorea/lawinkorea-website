@@ -11,15 +11,15 @@ export async function generateStaticParams() {
   return VALID_LOCALES.map((locale) => ({ locale }));
 }
 
-const FIELD_LABELS: Record<L, { situation: string; issue: string; handling: string; result: string }> = {
-  ko: { situation: "상황", issue: "쟁점", handling: "처리", result: "결과" },
-  en: { situation: "Situation", issue: "Issue", handling: "Handling", result: "Result" },
-  zh: { situation: "情况", issue: "争议点", handling: "处理", result: "结果" },
-  ja: { situation: "状況", issue: "争点", handling: "対応", result: "結果" },
-  vi: { situation: "Tình huống", issue: "Vấn đề", handling: "Xử lý", result: "Kết quả" },
+const FIELD_LABELS: Record<L, { situation: string; issue: string; prepare: string; check: string }> = {
+  ko: { situation: "상황", issue: "확인 항목", prepare: "준비 자료", check: "알아둘 점" },
+  en: { situation: "Situation", issue: "Points to check", prepare: "Documents", check: "Good to know" },
+  zh: { situation: "情形", issue: "确认事项", prepare: "准备材料", check: "须知" },
+  ja: { situation: "状況", issue: "確認項目", prepare: "準備資料", check: "知っておく点" },
+  vi: { situation: "Tình huống", issue: "Cần kiểm tra", prepare: "Hồ sơ", check: "Lưu ý" },
 };
 
-// QA-1206-FIX 1(맥7 2026-12-06, 맥6 실측 7회 연속 FAIL): 사례마다 주제 사진 1장 + 결과 유형(익명, 보장 표현 없음).
+// QA-1206-FIX 1(맥7 2026-12-06, 맥6 실측 7회 연속 FAIL): 유형마다 주제 사진 1장. CASE-CLAIM-SWEEP-1223: 근거 기록이 없는 결과·처리 서술은 삭제(점검 항목).
 // Pexels 원본에서 16:9 가운데 자르기·축소만(640/1280/1720w webp). ID grep(used-pexels·~/sites) 0, 전 사이트 dHash 최소 12~18.
 // 순서 = CONTENT.cases 순서(5언어 같음). 사진은 같은 쪽의 다른 언어판에서만 같이 쓴다.
 const CASE_PHOTOS: { file: string; alt: Record<L, string> }[] = [
@@ -29,228 +29,66 @@ const CASE_PHOTOS: { file: string; alt: Record<L, string> }[] = [
   { file: "/cards/cases/case-overstay-3943882", alt: { ko: "공항 출국장에서 여행 가방에 앉아 기다리는 사람", en: "A traveler waiting on a suitcase in an airport departure hall", zh: "在机场出境大厅坐在行李箱上等待的旅客", ja: "空港の出発ロビーでスーツケースに座って待つ人", vi: "Hành khách ngồi chờ trên vali tại sảnh khởi hành sân bay" } },
 ];
 
-const RESULT_TYPE_LABEL: Record<L, string> = { ko: "결과 유형", en: "Outcome type", zh: "结果类型", ja: "結果の類型", vi: "Loại kết quả" };
-
 const CONTENT: Record<L, {
   title: string;
   sub: string;
-  cases: { label: string; year: string; situation: string; issue: string; handling: string; resultType: string; result: string }[];
+  cases: { label: string; situation: string; issue: string; prepare: string; check: string }[];
   note: string;
 }> = {
   ko: {
     title: "주요 대응 사례",
-    sub: "비전행정사사무소가 지원한 사범심사 대응 사례를 유형별로 재구성해 소개합니다. 모든 사례는 개인정보 보호를 위해 익명·재구성되었으며, 결과는 사안별로 달라질 수 있습니다.",
+    sub: "사범심사에서 자주 문의되는 상황을 유형별로 나누어, 준비할 자료와 확인할 점을 정리했습니다.",
     cases: [
-      {
-        label: "음주운전(DUI) 관련 사범심사",
-        year: "2025년",
-        situation: "외국인등록을 마친 A씨는 혈중알코올농도 기준을 초과한 상태로 운전하다 적발되어 형사 입건됨과 동시에 출입국사범심사 대상 통보를 받았습니다.",
-        issue: "초범 여부와 측정 수치, 이후 반성 태도가 처분 수위 판단에 영향을 미치는 상황이었고, 기한 내 소명자료 제출이 관건이었습니다.",
-        handling: "재직증명서·반성문 등 정상 참작 자료를 정리해 소명서를 작성하고, 기한 내 출입국·외국인청에 제출을 지원했습니다.",
-        resultType: "범칙금 통고처분 후 체류 유지",
-        result: "출입국·외국인청이 소명자료를 검토한 뒤 범칙금 통고처분을 내렸고, A씨는 범칙금을 낸 뒤 기존 체류자격으로 계속 체류하고 있습니다. 처분 수위는 개인 이력·사안에 따라 달라집니다.",
-      },
-      {
-        label: "형사사건 입건에 따른 체류자격 영향 검토",
-        year: "2025년",
-        situation: "B씨는 폭행 관련 형사사건으로 입건되어 체류자격 유지 여부에 대한 불안을 느끼고 상담을 요청했습니다.",
-        issue: "기소유예·약식기소 등 형사 처분 결과가 확정되기 전이라, 출입국사범심사 진행 시점과 대응 전략을 정하는 것이 쟁점이었습니다.",
-        handling: "체류 이력과 사건 경위를 정리하고, 형사 절차 진행 상황에 맞춰 필요한 소명자료를 사전에 준비했습니다.",
-        resultType: "기소유예 후 체류기간 연장 허가",
-        result: "형사사건은 기소유예로 끝났고, B씨는 이후 체류기간 연장 신청 때 미리 준비한 경위서와 자료를 함께 내 연장 허가를 받았습니다.",
-      },
-      {
-        label: "허가 외 취업활동에 따른 출국명령 검토",
-        year: "2024년",
-        situation: "C씨는 체류자격에서 허용하지 않는 범위의 취업활동을 하다 적발되어 출국명령 가능성을 통보받았습니다.",
-        issue: "취업활동 경위와 기간, 위반 인지 여부 등 사실관계 확인이 우선 과제였습니다.",
-        handling: "취업활동 경위를 사실대로 정리하고, 사안에 맞는 소명자료를 준비해 제출을 지원했습니다.",
-        resultType: "범칙금 통고처분·해당 업무 중단 후 체류 유지",
-        result: "취업 경위와 즉시 그만둔 사실을 소명한 끝에 출국명령이 아닌 범칙금 통고처분을 받았고, C씨는 허가 범위 밖 일을 그만두고 체류를 이어 갔습니다. 취업활동 위반은 사안별 차이가 큽니다.",
-      },
-      {
-        label: "체류기간 초과(오버스테이) 자진출국 검토",
-        year: "2024년",
-        situation: "D씨는 비자 만료 이후 일정 기간 체류를 지속한 상태로, 자진출국과 재입국 제한 가능성에 대해 상담을 요청했습니다.",
-        issue: "초과 체류 기간에 따른 재입국 제한 기준과 자진출국 신고 요건 충족 여부가 쟁점이었습니다.",
-        handling: "체류 경위와 초과 기간을 확인하고, 자진출국 절차 및 필요 서류에 대한 안내를 지원했습니다.",
-        resultType: "자진출국 신고 후 기한 내 출국",
-        result: "D씨는 자진출국 신고를 마치고 정해진 기한 안에 출국했습니다. 재입국 제한 여부는 출입국 당국이 사안별로 판단합니다.",
-      },
+      { label: "음주운전(DUI) 관련 사범심사", situation: "혈중알코올농도 기준을 넘긴 상태로 운전하다 적발돼 형사 절차와 사범심사를 앞둔 경우", issue: "측정 수치, 측정 거부·사고 여부, 이전 위반 이력, 소명자료 제출 기한", prepare: "약식명령서·판결문, 벌금 납부 확인, 재직·가족관계 서류, 경위서", check: "금고 이상의 형을 선고받고 석방된 사람은 강제퇴거 대상 사유에 해당합니다(출입국관리법 제46조)." },
+      { label: "형사사건 입건에 따른 체류자격 영향 검토", situation: "폭행 등 형사사건으로 입건돼 체류자격 유지가 걱정되는 경우", issue: "형사 처분 결과가 정해졌는지, 피해자 유무, 체류 만료일", prepare: "사건 관련 통지서·처분서, 합의서(있는 경우), 체류 이력 자료", check: "형사 절차와 사범심사는 별개이므로, 처분 결과와 체류 만료일을 함께 확인합니다." },
+      { label: "허가 외 취업활동에 따른 출국명령 검토", situation: "체류자격에서 허용하지 않는 범위의 취업활동이 적발된 경우", issue: "취업 경위와 기간, 받은 허가의 범위, 위반을 알았는지 여부", prepare: "근로계약서, 급여 입금 내역, 허가 관련 서류, 경위서", check: "체류자격 외 활동은 강제퇴거 대상 사유에 해당할 수 있고, 자기 비용으로 자진 출국하려는 사람에게는 출국명령을 할 수 있습니다(같은 법 제46조·제68조)." },
+      { label: "체류기간 초과(오버스테이) 자진출국 검토", situation: "체류기간이 지난 뒤에도 머물러 자진출국을 고민하는 경우", issue: "초과 기간, 자진출국 신고 요건, 재입국 제한 가능성", prepare: "여권, 외국인등록증, 항공권 일정, 초과 경위를 보여 주는 자료", check: "재입국 제한 여부와 기간은 출입국 당국이 사안별로 판단합니다." },
     ],
-    note: "위 사례는 실제 상담 사례를 개인정보 보호를 위해 재구성·각색한 것으로, 특정 개인을 특정할 수 없도록 처리되었습니다. 사례별 처분 결과를 보장하지 않으며, 모든 사안은 개별적으로 검토되어야 합니다. 본인 상황에 맞는 정확한 안내는 상담을 통해 확인하시기 바랍니다.",
+    note: "위 내용은 상황 유형별 점검 안내이며 특정 사건의 기록이나 처분 결과가 아닙니다. 처분은 사안마다 개별적으로 결정됩니다.",
   },
   en: {
     title: "Case Highlights",
-    sub: "A selection of immigration offense review cases we have supported, reorganized by type. All cases have been anonymized and recomposed to protect privacy; outcomes vary by case.",
+    sub: "Common situations in immigration offense reviews, grouped by type, with the documents to prepare and the points to check.",
     cases: [
-      {
-        label: "DUI-Related Offense Review",
-        year: "2025",
-        situation: "Client A, a registered foreign resident, was stopped for driving over the legal blood alcohol limit and was both criminally charged and notified of an immigration offense review.",
-        issue: "Whether this was a first offense, the measured BAC level, and subsequent remorse would shape the disposition, with timely submission of supporting materials being critical.",
-        handling: "We compiled mitigating documents (proof of employment, letter of apology) into a written explanation and supported submission to the Immigration Office within the deadline.",
-        resultType: "Fine notice, stay maintained",
-        result: "After reviewing the submitted materials, the Immigration Office issued a fine notice; Client A paid it and continues to stay under the same visa status. The level of disposition depends on each person's history and circumstances.",
-      },
-      {
-        label: "Criminal Charge — Visa Status Impact Review",
-        year: "2025",
-        situation: "Client B was criminally charged in an assault-related case and sought consultation out of concern for their visa status.",
-        issue: "Since the criminal outcome (suspended prosecution, summary indictment, etc.) had not yet been finalized, timing the immigration review response was the key question.",
-        handling: "We organized the stay history and case background, preparing the necessary materials in step with the criminal proceedings.",
-        resultType: "Suspended prosecution, then stay extension approved",
-        result: "The criminal case ended in a suspended prosecution, and Client B later filed for a stay extension with the statement and materials prepared in advance; the extension was approved.",
-      },
-      {
-        label: "Unauthorized Employment — Departure Order Review",
-        year: "2024",
-        situation: "Client C was found working outside the scope permitted by their visa status and was notified of a possible departure order.",
-        issue: "The primary task was establishing the facts — the nature and duration of the work, and whether the violation was knowing.",
-        handling: "We documented the employment circumstances accurately and prepared case-appropriate supporting materials for submission.",
-        resultType: "Fine notice, work stopped, stay maintained",
-        result: "After explaining how the work started and showing it had stopped right away, Client C received a fine notice instead of a departure order and continued to stay after quitting the unauthorized work. Employment cases vary widely.",
-      },
-      {
-        label: "Overstay — Voluntary Departure Review",
-        year: "2024",
-        situation: "Client D had remained in Korea past their visa expiry and sought consultation on voluntary departure and re-entry restrictions.",
-        issue: "The key issues were the re-entry restriction period based on overstay duration and whether the voluntary departure reporting requirements were met.",
-        handling: "We reviewed the stay history and overstay period, and guided the client through the voluntary departure procedure and required documents.",
-        resultType: "Voluntary departure reported, left within the deadline",
-        result: "Client D completed the voluntary departure report and left Korea within the set deadline. Any re-entry restriction is decided by the immigration authorities case by case.",
-      },
+      { label: "DUI-Related Offense Review", situation: "You were caught driving over the legal blood alcohol limit and face criminal proceedings and an offense review", issue: "BAC level, test refusal or accident, earlier violations, deadline for submitting explanations", prepare: "Summary order or judgment, proof of fine payment, employment and family documents, written account", check: "A person released after being sentenced to imprisonment without labor or heavier falls within the grounds for deportation (Immigration Act, Article 46)." },
+      { label: "Criminal Case and Status of Stay", situation: "You were booked in a criminal case such as assault and are worried about keeping your status of stay", issue: "Whether the criminal disposition is decided, whether there is a victim, expiry date of stay", prepare: "Notices and disposition documents, settlement letter if any, records of your stay", check: "The criminal case and the offense review are separate, so check the disposition together with your expiry date." },
+      { label: "Unauthorized Work and Departure Orders", situation: "Work outside the scope allowed by your status of stay was discovered", issue: "How and how long you worked, the scope of any permission, whether you knew it was a violation", prepare: "Employment contract, salary deposit records, permission documents, written account", check: "Activity outside your status of stay can be a ground for deportation, and a departure order may be issued to a person who intends to leave voluntarily at their own expense (Articles 46 and 68)." },
+      { label: "Overstay and Voluntary Departure", situation: "You stayed after your period of stay expired and are considering leaving voluntarily", issue: "Length of overstay, requirements for voluntary departure reporting, possible re-entry restriction", prepare: "Passport, residence card, flight schedule, materials showing why you overstayed", check: "Whether re-entry is restricted, and for how long, is decided by the immigration authorities case by case." },
     ],
-    note: "The cases above are recomposed from actual consultations, anonymized so no individual can be identified. No specific outcome is guaranteed for any case, and every matter must be reviewed individually. Please consult us for guidance specific to your situation.",
+    note: "This is a checklist by type of situation. It is not a record of particular cases or outcomes. Each disposition is decided individually.",
   },
   zh: {
     title: "主要应对案例",
-    sub: "以下为飞展行政士事务所支援过的事犯审查应对案例，按类型重新整理介绍。所有案例均为保护个人信息而匿名、重新编排，结果因案而异。",
+    sub: "按类型整理事犯审查中常见的情形，并列出需准备的材料与需确认的事项。",
     cases: [
-      {
-        label: "酒驾（DUI）相关事犯审查",
-        year: "2025年",
-        situation: "已完成外国人登记的A先生/女士因血液酒精浓度超标驾车被查获，被刑事立案的同时收到出入境事犯审查通知。",
-        issue: "是否初犯、测定数值及事后反省态度会影响处分程度，能否在期限内提交说明材料是关键。",
-        handling: "整理在职证明书、悔过书等酌情材料撰写说明书，并协助在期限内提交至出入境·外国人厅。",
-        resultType: "罚款通告处分后继续居留",
-        result: "出入境·外国人厅审查说明材料后作出罚款通告处分，A先生/女士缴纳罚款后以原居留资格继续居留。处分程度因个人履历及案情而异。",
-      },
-      {
-        label: "刑事立案对居留资格影响审查",
-        year: "2025年",
-        situation: "B先生/女士因暴力相关刑事案件被立案，担心居留资格受影响而前来咨询。",
-        issue: "由于起诉犹豫、简易起诉等刑事处分结果尚未确定，如何安排事犯审查应对时机是关键问题。",
-        handling: "整理居留履历及案件经过，配合刑事程序进展提前准备所需说明材料。",
-        resultType: "缓起诉后获准延长居留期限",
-        result: "刑事案件以缓起诉（起诉犹豫）结案，B先生/女士之后申请延长居留期限时一并提交事先准备的经过说明及材料，获得延长许可。",
-      },
-      {
-        label: "许可范围外就业与出境命令审查",
-        year: "2024年",
-        situation: "C先生/女士从事超出居留资格许可范围的就业活动被查获，收到可能下达出境命令的通知。",
-        issue: "首要课题是核实就业活动的经过、期间及是否明知违规。",
-        handling: "如实整理就业活动经过，准备符合案情的说明材料并协助提交。",
-        resultType: "罚款通告处分·停止相关工作后继续居留",
-        result: "说明就业经过及已立即停止的事实后，C先生/女士收到的是罚款通告处分而非出境命令，停止许可范围外的工作后继续居留。就业违规案件差异较大。",
-      },
-      {
-        label: "超期逗留与自愿出境审查",
-        year: "2024年",
-        situation: "D先生/女士签证到期后继续在韩居留一段时间，就自愿出境及再入境限制可能性前来咨询。",
-        issue: "关键在于根据超期居留时长确定再入境限制标准，以及是否满足自愿出境申报要求。",
-        handling: "核实居留经过及超期时长，就自愿出境程序及所需文件提供指导。",
-        resultType: "办理自愿出境申报后按期出境",
-        result: "D先生/女士完成自愿出境申报，并在规定期限内出境。是否限制再入境由出入境机关根据个案判断。",
-      },
+      { label: "酒后驾车（DUI）相关事犯审查", situation: "因超过血液酒精浓度标准驾车被查处，面临刑事程序与事犯审查", issue: "检测数值、是否拒测或发生事故、以往违法记录、提交说明材料的期限", prepare: "简易命令书或判决书、罚金缴纳证明、在职与家属关系材料、经过说明", check: "被判处禁锢以上刑罚后获释的人，属于强制驱逐事由（《出入境管理法》第46条）。" },
+      { label: "刑事立案对滞留资格的影响", situation: "因斗殴等刑事案件被立案，担心能否维持滞留资格", issue: "刑事处分结果是否确定、有无被害人、滞留期限届满日", prepare: "案件通知书与处分书、和解书（如有）、滞留记录材料", check: "刑事程序与事犯审查相互独立，应同时确认处分结果与滞留期限。" },
+      { label: "超出许可范围就业与出境命令", situation: "超出滞留资格许可范围的就业活动被查处", issue: "就业经过与期间、已取得许可的范围、是否知道属于违法", prepare: "劳动合同、工资入账记录、许可相关文件、经过说明", check: "滞留资格外活动可能属于强制驱逐事由；对愿意自费自行出境的人，可下达出境命令（同法第46条、第68条）。" },
+      { label: "超期滞留（Overstay）与自愿出境", situation: "滞留期限届满后仍停留，正在考虑自愿出境", issue: "超期时长、自愿出境申报条件、再入境限制的可能性", prepare: "护照、外国人登录证、机票行程、说明超期经过的材料", check: "是否限制再入境及期限，由出入境机关按个案判断。" },
     ],
-    note: "以上案例为保护个人信息，基于实际咨询案例重新编排、匿名处理，无法特定个人身份。不保证任何案例的特定处分结果，所有案件均需个别审查。请通过咨询获取适合您情况的准确指导。",
+    note: "以上为按情形分类的检查指南，并非特定案件的记录或处分结果。处分按个案分别决定。",
   },
   ja: {
     title: "主な対応事例",
-    sub: "ビジョン行政士事務所が支援した事犯審査対応事例を類型別に再構成してご紹介します。すべての事例は個人情報保護のため匿名化・再構成されており、結果は事案により異なります。",
+    sub: "事犯審査でよくある状況を類型ごとに分け、準備する資料と確認する点を整理しました。",
     cases: [
-      {
-        label: "飲酒運転（DUI）関連事犯審査",
-        year: "2025年",
-        situation: "外国人登録済みのAさんは、血中アルコール濃度基準を超えた状態で運転し摘発され、刑事立件と同時に出入国事犯審査対象の通知を受けました。",
-        issue: "初犯か否か、測定数値、その後の反省態度が処分の程度判断に影響する状況で、期限内の疎明資料提出が重要でした。",
-        handling: "在職証明書・反省文等の情状酌量資料を整理して疎明書を作成し、期限内に出入国・外国人庁への提出を支援しました。",
-        resultType: "通告処分（罰金）後、在留継続",
-        result: "出入国・外国人庁が疎明資料を検討したうえで通告処分（罰金）を行い、Aさんは罰金納付後、従来の在留資格で在留を続けています。処分の程度は個人の履歴・事案により異なります。",
-      },
-      {
-        label: "刑事立件による在留資格影響の検討",
-        year: "2025年",
-        situation: "Bさんは暴行関連の刑事事件で立件され、在留資格維持への不安から相談を依頼しました。",
-        issue: "起訴猶予・略式起訴等の刑事処分結果が確定する前で、事犯審査対応の時期と戦略を定めることが課題でした。",
-        handling: "在留履歴と事件経緯を整理し、刑事手続きの進行状況に合わせて必要な疎明資料を事前に準備しました。",
-        resultType: "起訴猶予後、在留期間延長許可",
-        result: "刑事事件は起訴猶予で終わり、Bさんはその後の在留期間延長申請で事前に準備した経緯書と資料を併せて提出し、延長許可を受けました。",
-      },
-      {
-        label: "許可外就労活動による出国命令の検討",
-        year: "2024年",
-        situation: "Cさんは在留資格で許可されない範囲の就労活動を行い摘発され、出国命令の可能性を通知されました。",
-        issue: "就労活動の経緯・期間、違反の認識有無等の事実確認が最優先の課題でした。",
-        handling: "就労活動の経緯を事実どおりに整理し、事案に応じた疎明資料を準備して提出を支援しました。",
-        resultType: "通告処分（罰金）・当該業務中止後、在留継続",
-        result: "就労の経緯と直ちにやめた事実を疎明した結果、出国命令ではなく通告処分（罰金）となり、Cさんは許可範囲外の仕事をやめて在留を続けました。就労違反は事案ごとの差が大きいです。",
-      },
-      {
-        label: "在留期間超過（オーバーステイ）自主出国の検討",
-        year: "2024年",
-        situation: "Dさんはビザ失効後も一定期間在留を続けた状態で、自主出国と再入国制限の可能性について相談を依頼しました。",
-        issue: "超過在留期間に応じた再入国制限基準と、自主出国申告要件の充足有無が争点でした。",
-        handling: "在留経緯と超過期間を確認し、自主出国手続きおよび必要書類についてご案内しました。",
-        resultType: "自主出国申告後、期限内に出国",
-        result: "Dさんは自主出国の申告を済ませ、定められた期限内に出国しました。再入国制限の有無は出入国当局が事案ごとに判断します。",
-      },
+      { label: "飲酒運転（DUI）関連の事犯審査", situation: "基準を超える血中アルコール濃度で運転して摘発され、刑事手続きと事犯審査を控えている場合", issue: "測定数値、測定拒否・事故の有無、過去の違反歴、疎明資料の提出期限", prepare: "略式命令書・判決文、罰金の納付確認、在職・家族関係の書類、経緯書", check: "禁錮以上の刑の宣告を受けて釈放された人は、強制退去の事由に当たります（出入国管理法第46条）。" },
+      { label: "刑事立件による在留資格への影響", situation: "暴行などの刑事事件で立件され、在留資格を維持できるか不安な場合", issue: "刑事処分の結果が確定したか、被害者の有無、在留期限", prepare: "事件の通知書・処分書、示談書（ある場合）、在留履歴の資料", check: "刑事手続きと事犯審査は別なので、処分結果と在留期限を併せて確認します。" },
+      { label: "許可外就労と出国命令", situation: "在留資格で許可されない範囲の就労が摘発された場合", issue: "就労の経緯と期間、受けていた許可の範囲、違反の認識の有無", prepare: "労働契約書、給与の入金記録、許可に関する書類、経緯書", check: "在留資格外の活動は強制退去の事由に当たることがあり、自己の費用で自ら出国しようとする人には出国命令を出すことができます（同法第46条・第68条）。" },
+      { label: "在留期間超過（オーバーステイ）と自主出国", situation: "在留期間が過ぎた後も滞在し、自主出国を検討している場合", issue: "超過期間、自主出国申告の要件、再入国制限の可能性", prepare: "旅券、外国人登録証、航空券の日程、超過の経緯を示す資料", check: "再入国が制限されるかどうかと期間は、出入国当局が事案ごとに判断します。" },
     ],
-    note: "上記事例は実際の相談事例を個人情報保護のため再構成・脚色したもので、特定個人を識別できないよう処理されています。事例ごとの処分結果を保証するものではなく、すべての案件は個別に検討される必要があります。ご自身の状況に応じた正確なご案内はご相談を通じてご確認ください。",
+    note: "上記は状況の類型別の点検案内であり、特定の事件の記録や処分結果ではありません。処分は事案ごとに個別に決定されます。",
   },
   vi: {
     title: "Các trường hợp tiêu biểu",
-    sub: "Giới thiệu các trường hợp xem xét vi phạm xuất nhập cảnh mà Văn phòng Hành chính sĩ Vision đã hỗ trợ, được sắp xếp lại theo loại hình. Tất cả trường hợp đã được ẩn danh và tái cấu trúc để bảo vệ thông tin cá nhân; kết quả khác nhau tùy từng trường hợp.",
+    sub: "Các tình huống thường gặp khi xem xét vi phạm xuất nhập cảnh, chia theo loại, kèm hồ sơ cần chuẩn bị và điểm cần kiểm tra.",
     cases: [
-      {
-        label: "Xem xét vi phạm liên quan đến lái xe say rượu (DUI)",
-        year: "Năm 2025",
-        situation: "Anh/chị A, người nước ngoài đã đăng ký cư trú, bị phát hiện lái xe vượt ngưỡng nồng độ cồn cho phép, vừa bị khởi tố hình sự vừa nhận thông báo xem xét vi phạm xuất nhập cảnh.",
-        issue: "Việc có phải lần đầu vi phạm hay không, chỉ số đo được, và thái độ hối lỗi sau đó ảnh hưởng đến mức độ xử lý; việc nộp tài liệu giải trình đúng hạn là yếu tố then chốt.",
-        handling: "Chúng tôi tổng hợp các tài liệu giảm nhẹ (giấy xác nhận việc làm, thư xin lỗi) thành văn bản giải trình và hỗ trợ nộp lên Cục Xuất nhập cảnh đúng thời hạn.",
-        resultType: "Quyết định nộp phạt, tiếp tục lưu trú",
-        result: "Sau khi xem xét tài liệu giải trình, Cục Xuất nhập cảnh ra quyết định thông báo nộp phạt; anh/chị A đã nộp phạt và tiếp tục lưu trú với tư cách lưu trú hiện tại. Mức xử lý khác nhau tùy lý lịch và hoàn cảnh.",
-      },
-      {
-        label: "Xem xét ảnh hưởng đến tư cách lưu trú do bị khởi tố hình sự",
-        year: "Năm 2025",
-        situation: "Anh/chị B bị khởi tố hình sự trong một vụ liên quan đến hành hung và tìm đến tư vấn vì lo ngại về tư cách lưu trú.",
-        issue: "Do kết quả xử lý hình sự (tạm hoãn khởi tố, khởi tố rút gọn, v.v.) chưa được xác định, việc xác định thời điểm ứng phó với xem xét xuất nhập cảnh là vấn đề then chốt.",
-        handling: "Chúng tôi tổng hợp lịch sử lưu trú và bối cảnh vụ việc, chuẩn bị tài liệu cần thiết theo tiến độ của thủ tục hình sự.",
-        resultType: "Tạm hoãn khởi tố, sau đó được gia hạn lưu trú",
-        result: "Vụ án hình sự kết thúc bằng quyết định tạm hoãn khởi tố; khi xin gia hạn thời gian lưu trú sau đó, anh/chị B nộp kèm bản tường trình và tài liệu đã chuẩn bị trước và được chấp thuận gia hạn.",
-      },
-      {
-        label: "Xem xét lệnh xuất cảnh do làm việc trái phạm vi cho phép",
-        year: "Năm 2024",
-        situation: "Anh/chị C bị phát hiện làm việc ngoài phạm vi tư cách lưu trú cho phép và nhận thông báo có thể bị ra lệnh xuất cảnh.",
-        issue: "Nhiệm vụ ưu tiên hàng đầu là xác minh sự thật — tính chất, thời gian làm việc và việc có nhận thức về vi phạm hay không.",
-        handling: "Chúng tôi ghi nhận chính xác hoàn cảnh làm việc và chuẩn bị tài liệu giải trình phù hợp với từng trường hợp để nộp.",
-        resultType: "Nộp phạt, ngừng công việc, tiếp tục lưu trú",
-        result: "Sau khi giải trình hoàn cảnh làm việc và việc đã ngừng ngay, anh/chị C nhận quyết định nộp phạt thay vì lệnh xuất cảnh và tiếp tục lưu trú sau khi bỏ công việc ngoài phạm vi cho phép. Vi phạm về việc làm khác nhau nhiều tùy trường hợp.",
-      },
-      {
-        label: "Xem xét xuất cảnh tự nguyện do ở quá hạn visa",
-        year: "Năm 2024",
-        situation: "Anh/chị D đã ở lại Hàn Quốc một thời gian sau khi visa hết hạn và tìm đến tư vấn về xuất cảnh tự nguyện cũng như khả năng bị hạn chế nhập cảnh lại.",
-        issue: "Vấn đề then chốt là tiêu chuẩn hạn chế nhập cảnh lại theo thời gian ở quá hạn và việc có đáp ứng yêu cầu khai báo xuất cảnh tự nguyện hay không.",
-        handling: "Chúng tôi xác minh lịch sử lưu trú và thời gian quá hạn, hướng dẫn về thủ tục xuất cảnh tự nguyện và các giấy tờ cần thiết.",
-        resultType: "Khai báo xuất cảnh tự nguyện, rời đi đúng hạn",
-        result: "Anh/chị D đã hoàn tất khai báo xuất cảnh tự nguyện và rời Hàn Quốc trong thời hạn quy định. Việc có hạn chế nhập cảnh lại hay không do cơ quan xuất nhập cảnh quyết định theo từng trường hợp.",
-      },
+      { label: "Xem xét vi phạm liên quan đến lái xe say rượu (DUI)", situation: "Bị phát hiện lái xe vượt ngưỡng nồng độ cồn, sắp qua thủ tục hình sự và xem xét vi phạm", issue: "Chỉ số đo, có từ chối đo hoặc tai nạn hay không, tiền sử vi phạm, hạn nộp tài liệu giải trình", prepare: "Lệnh rút gọn hoặc bản án, xác nhận nộp phạt, giấy tờ việc làm và gia đình, bản tường trình", check: "Người được trả tự do sau khi bị tuyên phạt tù giam không lao động (금고) trở lên thuộc căn cứ trục xuất (Luật Quản lý Xuất nhập cảnh, Điều 46)." },
+      { label: "Ảnh hưởng của việc bị khởi tố đến tư cách lưu trú", situation: "Bị lập hồ sơ trong vụ hình sự như hành hung và lo về tư cách lưu trú", issue: "Kết quả xử lý hình sự đã có chưa, có người bị hại không, ngày hết hạn lưu trú", prepare: "Thông báo và quyết định liên quan, giấy thỏa thuận (nếu có), tài liệu về quá trình lưu trú", check: "Thủ tục hình sự và việc xem xét xuất nhập cảnh là riêng biệt, nên kiểm tra cả kết quả xử lý lẫn ngày hết hạn." },
+      { label: "Làm việc ngoài phạm vi cho phép và lệnh xuất cảnh", situation: "Bị phát hiện làm việc ngoài phạm vi tư cách lưu trú cho phép", issue: "Hoàn cảnh và thời gian làm việc, phạm vi giấy phép, có biết là vi phạm hay không", prepare: "Hợp đồng lao động, sao kê lương, giấy phép liên quan, bản tường trình", check: "Hoạt động ngoài tư cách lưu trú có thể thuộc căn cứ trục xuất; người muốn tự xuất cảnh bằng chi phí của mình có thể được ra lệnh xuất cảnh (Điều 46 và 68)." },
+      { label: "Ở quá hạn và xuất cảnh tự nguyện", situation: "Vẫn ở lại sau khi hết hạn lưu trú và đang cân nhắc tự xuất cảnh", issue: "Thời gian quá hạn, điều kiện khai báo xuất cảnh tự nguyện, khả năng bị hạn chế nhập cảnh lại", prepare: "Hộ chiếu, thẻ đăng ký người nước ngoài, lịch bay, tài liệu cho thấy lý do quá hạn", check: "Việc có hạn chế nhập cảnh lại hay không và trong bao lâu do cơ quan xuất nhập cảnh quyết định theo từng trường hợp." },
     ],
-    note: "Các trường hợp trên được tái cấu trúc từ các buổi tư vấn thực tế, ẩn danh để không thể xác định danh tính cá nhân. Không có kết quả cụ thể nào được đảm bảo cho bất kỳ trường hợp nào, và mọi vụ việc đều cần được xem xét riêng. Vui lòng tư vấn với chúng tôi để được hướng dẫn phù hợp với tình huống của bạn.",
+    note: "Đây là hướng dẫn kiểm tra theo loại tình huống, không phải hồ sơ hay kết quả xử lý của vụ việc cụ thể nào. Mỗi trường hợp được quyết định riêng.",
   },
 };
 
@@ -305,26 +143,19 @@ async function Page({ params }: { params: Promise<{ locale: string }> }) {
             )}
             <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginBottom: 14 }}>
               <div style={{ fontWeight: 700, fontSize: 17, color: "#0a1628" }}>{item.label}</div>
-              <div style={{ fontSize: 13, color: "#94a3b8" }}>{item.year}</div>
             </div>
             <div style={{ display: "grid", gap: 10 }}>
               {[
                 [fl.situation, item.situation],
                 [fl.issue, item.issue],
-                [fl.handling, item.handling],
+                [fl.prepare, item.prepare],
+                [fl.check, item.check],
               ].map(([k, v]) => (
                 <div key={k} style={{ display: "flex", flexWrap: "wrap", gap: 4, columnGap: 12 }}>
                   <div style={{ flexShrink: 0, minWidth: 36, fontWeight: 700, fontSize: 13, color: "#1e4a8a" }}>{k}</div>
                   <p style={{ flex: 1, minWidth: 200, color: "#475569", fontSize: 15, lineHeight: 1.7, margin: 0 }}>{v}</p>
                 </div>
               ))}
-              <div data-case-result style={{ marginTop: 4, background: "#f8fafc", border: "1px solid #e2e8f0", borderLeft: "4px solid #1e4a8a", borderRadius: 8, padding: "12px 14px" }}>
-                <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, marginBottom: 6 }}>
-                  <span style={{ fontWeight: 700, fontSize: 13, color: "#1e4a8a" }}>{fl.result}</span>
-                  <span data-result-type title={RESULT_TYPE_LABEL[l]} style={{ display: "inline-block", fontWeight: 700, fontSize: 14, color: "#0a1628", background: "#e6effa", borderRadius: 999, padding: "2px 10px", lineHeight: 1.5 }}>{item.resultType}</span>
-                </div>
-                <p style={{ color: "#334155", fontSize: 15, lineHeight: 1.7, margin: 0 }}>{item.result}</p>
-              </div>
             </div>
           </div>
         ))}

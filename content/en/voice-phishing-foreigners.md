@@ -107,28 +107,34 @@ Voice-phishing cases require strong criminal defense.
 - Hiding accomplices
 - Provably false "victim" claim
 
-## 6. Real Cases
+## 6. Checking Your Own Case
 
-### Case A: Single withdrawal → Deportation + 5-year ban
-- Vietnamese 25M, D-2
-- "Easy job, 500,000 KRW/day" ad
-- Withdrew 5M KRW, transferred
-- Suspended 1 year
-- Sparse review documents, inconsistent answers
-- **Result: Deportation + 5-year entry ban**
+### What the review can see
 
-### Case B: Same conduct → Status maintained
-- Same nationality, same visa, same involvement
-- Review documents:
-  - Self-surrender (24 hours after detection)
-  - Co-defendant info → contributed to org arrest
-  - Job ad screenshots (Korean translation)
-  - Messenger logs (perceived as ordinary errand)
-  - GPA 3.5
-  - TOPIK level 4
-  - Family-support obligation (parents have no income)
-  - Returned 500,000 KRW + voluntary 1M KRW comfort payment
-- **Result: Status change (D-2 → 90-day departure order) + 1-year entry ban shortening**
+- Your role and how many times you acted
+- Circumstances showing whether you knew it was a crime
+- What you were paid and whether the harm was repaired
+- Current status of stay and expiry date
+
+### Standards found in the law
+
+- A person released after being sentenced to imprisonment without labor or a heavier punishment falls within the grounds for deportation (Immigration Act, Article 46(1)).
+- A departure order may be issued to a person who is found to fall within the grounds for deportation but intends to leave voluntarily at their own expense (Article 68).
+- An objection to a deportation order must be filed within 7 days of receiving the order (Article 60).
+
+### Documents to prepare
+
+- Screenshots of the job ad and messenger records
+- Criminal procedure documents such as the judgment
+- Settlement letter and repayment records, if any
+- Residence card, passport, and proof of enrollment or employment
+
+### When to get advice
+
+- When you receive an attendance request or an offense review notice
+- When your period of stay is about to expire
+- When an imprisonment sentence was imposed
+- When you receive a departure order or a deportation order
 
 ## 7. Identifying Suspicious Ads
 

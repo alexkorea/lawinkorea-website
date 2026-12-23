@@ -129,37 +129,31 @@ By law, a foreigner who left Korea under a deportation order less than 5 years a
 - Alcohol-treatment completion
 - Korean family or business
 
-## 5. Real Cases
+## 5. Checking Your Own Case
 
-### Case A: 5-year ban → removed at 2 years
-- Vietnamese 30s male, illegal employment deportation
-- 3 years at Korean-owned company in Vietnam
-- Korean fiancée (F-6 application reason)
-- Documents:
-  - Relationship proof (photos, KakaoTalk, video calls)
-  - Fiancée + parents statements
-  - Home-country employment + no-criminal-record
-  - Post-marriage settlement plan
-- **Result: Removed at 2 years (3 years shortened)**
+### What the review can see
 
-### Case B: 10-year ban → partially shortened at 4 years
-- Chinese 30s male, fraud + imprisonment + deportation
-- 4 years stable home-country life
-- Korean parents (permanent residents) emergency
-- Documents:
-  - Parents' permanent residency + medical diagnosis (terminal cancer)
-  - Home-country no-criminal-record + 4 years stable life
-  - Korean medical-cost capability
-  - Strong Korean sponsor
-- **Result: Partial removal — single short-visit (C-3) allowed; long-term re-apply at 7 years**
+- The disposition that led to the entry ban and the departure date
+- The criminal disposition
+- Life since the disposition and any further violations
+- The reason for entering again
 
-### Case C: Drug deportation → 12 years later, denied
-- American 40s male, marijuana case (10-year ban)
-- Applied 12 years later
-- Documents: home-country no-criminal-record, Korean friend's business
-- **Result: Denied — insufficient justification**
+### Standards found in the law
 
-→ Drug cases require Korean family, medical, or other strong reason.
+- A person for whom 5 years have not passed since leaving under a deportation order may be banned from entry (Immigration Act, Article 11(1)).
+
+### Documents to prepare
+
+- Documents on the disposition (order, judgment, etc.)
+- Criminal record certificate from your home country
+- Documents showing the reason for entry (family relation, medical certificate, etc.)
+- Documents from the inviter or guarantor, where applicable
+
+### When to get advice
+
+- When you do not know which disposition you received or how long the entry ban lasts
+- Before applying for a visa again
+- When there is an urgent reason to enter, such as a family member's medical treatment
 
 ## 6. Common Denial Reasons
 

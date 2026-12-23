@@ -126,30 +126,34 @@ Nếu kết quả bất lợi:
 - **Xem xét xuất cảnh tự nguyện** — ảnh hưởng đến thời hạn cấm nhập cảnh phụ thuộc vào từng trường hợp
 - **Xin thay đổi tư cách lưu trú** — visa hiện tại bị từ chối vẫn có thể nộp theo tư cách khác
 
-## 4. Ví dụ thực tế: hồ sơ khác nhau, kết quả khác nhau
+## 4. Tự kiểm tra trường hợp của mình
 
-### Trường hợp A: Hành hung, phạt 2 triệu won → Trục xuất
-- Nam ngoài 30 tuổi, visa E-7
-- Mâu thuẫn với đồng nghiệp, gây thương tích
-- Hình sự: phạt 2 triệu won
-- Hồ sơ nộp: chỉ có bản án hình sự và thẻ cư trú
-- Trả lời tại buổi xem xét: "Đồng nghiệp gây sự trước"
-- **Kết quả: Trục xuất + cấm nhập cảnh 3 năm**
+### Những nội dung được xem khi xét
 
-### Trường hợp B: Hành hung, phạt 3 triệu won → Giữ tư cách
-- Nam ngoài 30 tuổi, visa cư trú F-2-7
-- Ẩu đả ngoài đường, gây thương tích (hình phạt nặng hơn trường hợp A)
-- Hình sự: phạt 3 triệu won
-- Hồ sơ nộp:
-  - Biên bản hòa giải + đơn không yêu cầu xử phạt của nạn nhân
-  - Cư trú 8 năm, vợ là người Hàn, có con
-  - Đơn xin khoan hồng của lãnh đạo công ty (nhân sự cốt lõi)
-  - Chứng nhận tham gia chương trình kiểm soát cơn giận
-  - Hồ sơ hoạt động tình nguyện 3 năm
-- Trả lời tại buổi xem xét: nhận trách nhiệm + cam kết không tái phạm + ý chí đóng góp
-- **Kết quả: Giữ tư cách + xử lý quản chế**
+- Loại vụ việc và có gây thiệt hại hay không
+- Loại hình phạt, số tiền hoặc thời hạn ghi trong lệnh rút gọn hoặc bản án
+- Các lần vi phạm pháp luật trước đây
+- Tư cách lưu trú hiện tại và ngày hết hạn
 
-Kết quả của mỗi vụ việc phụ thuộc vào nhiều yếu tố; hồ sơ được chuẩn bị theo góc độ xuất nhập cảnh là một trong các yếu tố có thể được xem xét.
+### Tiêu chuẩn kiểm tra được trong luật
+
+- Người được trả tự do sau khi bị tuyên phạt tù giam không lao động (금고) trở lên thuộc căn cứ trục xuất (Luật Quản lý Xuất nhập cảnh, Điều 46 khoản 1).
+- Người được xác định thuộc diện trục xuất nhưng muốn tự xuất cảnh bằng chi phí của mình có thể được ra lệnh xuất cảnh (Điều 68).
+- Khiếu nại lệnh trục xuất phải được nộp trong 7 ngày kể từ ngày nhận lệnh (Điều 60).
+
+### Hồ sơ cần chuẩn bị
+
+- Lệnh rút gọn, bản án hoặc giấy tờ về quyết định không khởi tố
+- Xác nhận đã nộp tiền phạt
+- Giấy thỏa thuận và đơn không yêu cầu xử phạt (nếu có người bị hại)
+- Thẻ đăng ký người nước ngoài, hộ chiếu, giấy tờ việc làm, thu nhập, quan hệ gia đình
+
+### Khi nào cần được tư vấn
+
+- Khi nhận yêu cầu trình diện hoặc thông báo xem xét vi phạm
+- Khi thời hạn lưu trú sắp hết
+- Khi bị tuyên phạt tù
+- Khi nhận lệnh xuất cảnh hoặc lệnh trục xuất
 
 ## 5. Năm sai lầm phổ biến nhất
 

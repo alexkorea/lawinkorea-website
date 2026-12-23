@@ -118,25 +118,35 @@ Difficult cases:
 
 → Use an administrative agent-accompanied self-reporting.
 
-## 6. Real Cases
+## 6. Checking Your Own Case
 
-### Case A: D-2, 50 hours/week → Deportation
-- Vietnamese 22F, D-2
-- Two part-time jobs, 50 hours/week
-- Detected by report
-- Criminal: 2M KRW fine
-- Review: weak documents, inconsistent answers
-- **Result: Deportation + 3-year entry ban**
+### What the review can see
 
-### Case B: D-2, 35 hours → Status maintained
-- Same nationality, similar visa, similar violation
-- Review documents:
-  - Self-report
-  - Family obligation (parents have no income)
-  - GPA 3.8/4.5
-  - TOPIK level 5
-  - Post-graduation E-7 employment intent + offer
-- **Result: Warning + status maintained** (re-evaluation at status change)
+- Where, how long and how many hours you worked
+- The scope of any permission you had
+- How it was discovered and whether you reported it yourself
+- Current status of stay and expiry date
+
+### Standards found in the law
+
+- Engaging in an activity without the permission for activities outside your status of stay (Immigration Act, Article 20) can fall within the grounds for deportation (Article 46(1)).
+- A person released after being sentenced to imprisonment without labor or a heavier punishment falls within the grounds for deportation (Immigration Act, Article 46(1)).
+- A departure order may be issued to a person who is found to fall within the grounds for deportation but intends to leave voluntarily at their own expense (Article 68).
+- An objection to a deportation order must be filed within 7 days of receiving the order (Article 60).
+
+### Documents to prepare
+
+- Employment contract and salary deposit records
+- Documents on any permission you received
+- Summary order or notice disposition, if received
+- Residence card, passport, and proof of enrollment or employment
+
+### When to get advice
+
+- When you receive an attendance request or an offense review notice
+- When your period of stay is about to expire
+- When an imprisonment sentence was imposed
+- When you receive a departure order or a deportation order
 
 ## 7. Employer Impact
 

@@ -106,27 +106,34 @@ If the result is unfavorable:
 - **Convert to voluntary departure** — can be considered when the entry-ban period is set
 - **Status change** — apply for a different visa
 
-## 4. Real Cases — Documents Decide Outcomes
+## 4. Checking Your Own Case
 
-### Case A: Assault fine 2M KRW → Deportation
-- 30s male, E-7 visa, dispute with coworker
-- Criminal: 2M KRW fine
-- Review: only judgment + ARC
-- Answer: "He started it"
-- **Result: Deportation + 3-year entry ban**
+### What the review can see
 
-### Case B: Assault fine 3M KRW → Status maintained
-- Same offense type, worse sentence
-- Review documents:
-  - Settlement letter + no-prosecution wish
-  - 8 years in Korea, Korean spouse, children
-  - Statement from corporate executive (key personnel)
-  - Anger-management therapy completion
-  - 3-year volunteer record
-- Tone: full responsibility + prevention plan + Korea contribution
-- **Result: Status maintained + probation**
+- Type of case and whether anyone was harmed
+- Type of penalty and amount or term stated in the summary order or judgment
+- Earlier violations of law
+- Current status of stay and expiry date
 
-The difference is **not the offense or fine**. It's **document depth from the immigration perspective**.
+### Standards found in the law
+
+- A person released after being sentenced to imprisonment without labor or a heavier punishment falls within the grounds for deportation (Immigration Act, Article 46(1)).
+- A departure order may be issued to a person who is found to fall within the grounds for deportation but intends to leave voluntarily at their own expense (Article 68).
+- An objection to a deportation order must be filed within 7 days of receiving the order (Article 60).
+
+### Documents to prepare
+
+- Summary order, judgment or non-prosecution documents
+- Proof that the fine was paid
+- Settlement letter and victim's no-prosecution wish (if there is a victim)
+- Residence card, passport, and employment, income and family documents
+
+### When to get advice
+
+- When you receive an attendance request or an offense review notice
+- When your period of stay is about to expire
+- When an imprisonment sentence was imposed
+- When you receive a departure order or a deportation order
 
 ## 5. Five Common Mistakes
 

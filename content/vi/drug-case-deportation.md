@@ -96,29 +96,35 @@ Phải tiến hành song song với thủ tục hình sự.
 - Tiền án khác tích lũy
 - Tội phạm kèm theo do ma túy (trộm cắp, lừa đảo)
 
-## 5. So sánh hai vụ việc thực tế
+## 5. Tự kiểm tra trường hợp của mình
 
-### Trường hợp A: Hút cần sa 1 lần → Trục xuất
-- Nam quốc tịch Mỹ, ngoài 30 tuổi, visa E-7
-- Hút cần sa tại tiệc bạn bè, sau đó dương tính trong đợt kiểm tra ngẫu nhiên
-- Hình sự: phạt 5 triệu won
-- Hồ sơ nộp: bản án hình sự, thẻ cư trú
-- Trả lời tại buổi xem xét: "Ở Mỹ hợp pháp nên tôi không nghĩ ngợi gì"
-- **Kết quả: Trục xuất + cấm nhập cảnh 5 năm**
+### Những nội dung được xem khi xét
 
-### Trường hợp B: Hút cần sa 1 lần → Giữ tư cách
-- Nam quốc tịch Canada, ngoài 30 tuổi, visa F-2-7
-- Hành vi và kết quả hình sự giống hệt
-- Hồ sơ nộp:
-  - Tự nguyện hoàn thành chương trình điều trị 6 tháng
-  - Cư trú 7 năm, vợ là người Hàn, một con
-  - Giữ chức quản lý tại công ty Hàn Quốc, thu nhập 90 triệu won/năm
-  - Bản kiểm điểm chân thành về việc đã ỷ vào tính hợp pháp ở nước nhà
-  - Đơn xin khoan hồng của đồng nghiệp và của người vợ Hàn Quốc
-- Trả lời tại buổi xem xét: nhận trách nhiệm + cam kết không tái phạm + ý chí đóng góp
-- **Kết quả: Giữ tư cách + quản chế 1 năm**
+- Loại chất ma túy và hành vi (sử dụng, tàng trữ, mua bán, mang vào)
+- Kết quả xét nghiệm và nội dung xử lý hình sự
+- Có tham gia điều trị, phục hồi hay không
+- Tư cách lưu trú hiện tại và ngày hết hạn
 
-Kết quả của mỗi vụ việc phụ thuộc vào nhiều yếu tố; cách ứng phó sau vụ việc là một trong các yếu tố có thể được xem xét.
+### Tiêu chuẩn kiểm tra được trong luật
+
+- Người được trả tự do sau khi bị tuyên phạt tù giam không lao động (금고) trở lên thuộc căn cứ trục xuất (Luật Quản lý Xuất nhập cảnh, Điều 46 khoản 1).
+- Người được xác định thuộc diện trục xuất nhưng muốn tự xuất cảnh bằng chi phí của mình có thể được ra lệnh xuất cảnh (Điều 68).
+- Người nghiện ma túy có thể bị cấm nhập cảnh (Điều 11 khoản 1).
+- Khiếu nại lệnh trục xuất phải được nộp trong 7 ngày kể từ ngày nhận lệnh (Điều 60).
+
+### Hồ sơ cần chuẩn bị
+
+- Lệnh rút gọn, bản án hoặc giấy tờ về quyết định không khởi tố
+- Giấy xác nhận điều trị hoặc tư vấn (nếu có)
+- Thẻ đăng ký người nước ngoài, hộ chiếu
+- Giấy tờ việc làm, quan hệ gia đình
+
+### Khi nào cần được tư vấn
+
+- Khi nhận yêu cầu trình diện hoặc thông báo xem xét vi phạm
+- Khi thời hạn lưu trú sắp hết
+- Khi bị tuyên phạt tù
+- Khi nhận lệnh xuất cảnh hoặc lệnh trục xuất
 
 ## 6. Lưu ý cho người dùng cần sa y tế ở nước ngoài
 
