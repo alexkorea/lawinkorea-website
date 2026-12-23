@@ -165,5 +165,7 @@
   "foreigner-unregistered-money-transfer-hwanchigi-penalty": { "pexels_id": 35251427, "author": "Valentin Ivantsov",
     "alt": { "ko": "여러 나라의 지폐가 펼쳐져 있는 모습", "en": "An assortment of banknotes from many countries spread out", "zh": "摊开的多国纸币", "ja": "さまざまな国の紙幣が広げられた様子", "vi": "Tiền giấy của nhiều quốc gia được bày ra" } },
   "foreigner-stalking-penalty-protective-order-stay": { "pexels_id": 5609766, "author": "Maksim Goncharenok",
-    "alt": { "ko": "밤에 스마트폰 화면을 보고 있는 사람", "en": "A person looking at a smartphone screen at night", "zh": "夜里看着手机屏幕的人", "ja": "夜にスマートフォンの画面を見ている人", "vi": "Một người nhìn màn hình điện thoại vào ban đêm" } }
+    "alt": { "ko": "밤에 스마트폰 화면을 보고 있는 사람", "en": "A person looking at a smartphone screen at night", "zh": "夜里看着手机屏幕的人", "ja": "夜にスマートフォンの画面を見ている人", "vi": "Một người nhìn màn hình điện thoại vào ban đêm" } },
+  "foreigner-assault-injury-penalty-settlement-stay": { "pexels_id": 36425208, "author": "wal_ 172619",
+    "alt": { "ko": "길바닥에 깨져 흩어진 초록색 유리병", "en": "A shattered green glass bottle on the pavement", "zh": "人行道上摔碎的绿色玻璃瓶", "ja": "路上で割れて散らばった緑色のガラス瓶", "vi": "Một chai thủy tinh màu xanh bị vỡ trên vỉa hè" } }
 }
