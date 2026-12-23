@@ -141,12 +141,12 @@ function SiteFooter__Raw() {
         {/* LAW-L10N-1207 — 외국어 쪽 한국어 공식명은 이 보조 한 줄(작은 글씨)에만 */}
         {officeKoLine(locale) && <div lang="ko" data-ko-official="" style={{ fontSize: 11, color: "#7c8aa0" }}>{officeKoLine(locale)}</div>}
       </div>
-      <div style={{ padding: "8px 24px 16px", textAlign: "center" as const, fontSize: 12, color: "#475569" }}>
+      <div style={{ padding: "8px 24px 16px", textAlign: "center" as const, fontSize: 12, color: "#94a3b8" }}>
         © {officeName(locale)} · {t.copy}
         <span style={{ margin: "0 8px" }}>·</span>
-        <Link href={`${base}/privacy`} style={{ color: "#475569", textDecoration: "none", display: "inline-block", padding: "6px 4px", margin: "-6px -4px" }}>{t.privacy ?? "Privacy"}</Link>
+        <Link href={`${base}/privacy`} style={{ color: "#94a3b8", textDecoration: "none", display: "inline-block", padding: "6px 4px", margin: "-6px -4px" }}>{t.privacy ?? "Privacy"}</Link>
         <span style={{ margin: "0 8px" }}>·</span>
-        <Link href={`${base}/terms`} style={{ color: "#475569", textDecoration: "none", display: "inline-block", padding: "6px 4px", margin: "-6px -4px" }}>{t.terms ?? "Terms"}</Link>
+        <Link href={`${base}/terms`} style={{ color: "#94a3b8", textDecoration: "none", display: "inline-block", padding: "6px 4px", margin: "-6px -4px" }}>{t.terms ?? "Terms"}</Link>
       </div>
     </footer>
   );
