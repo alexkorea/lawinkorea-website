@@ -21,7 +21,7 @@ faq:
   - q: "Tôi gây tai nạn khi say rượu nhưng đã hòa giải với nạn nhân. Vẫn phải qua xem xét vi phạm sao?"
     a: "Có hòa giải hay không thì vẫn thuộc diện xem xét. Tuy nhiên biên bản hòa giải và đơn xin khoan hồng của nạn nhân là tài liệu giảm nhẹ có thể được xem xét. Khi hòa giải, hãy giữ biên lai bồi thường và đơn không yêu cầu xử phạt của nạn nhân."
   - q: "Bị thu hồi bằng lái vì say rượu thì visa có bị hủy theo không?"
-    a: "Thu hồi bằng lái và visa là hai việc khác nhau. Nhưng nếu lái xe là nội dung công việc (ví dụ D-7 phụ trách kinh doanh, E-7 nhóm nghề lái xe) thì có thể bị xử lý thêm vì hoạt động ngoài tư cách."
+    a: "Thu hồi bằng lái và hủy visa là hai việc riêng, và chỉ việc bị thu hồi bằng lái không bị coi là hoạt động ngoài tư cách lưu trú. Tuy nhiên, nếu công việc cần lái xe thì việc làm và lưu trú có thể bị ảnh hưởng, còn lái xe không có bằng sẽ bị xử phạt. Nếu đổi công việc, hãy kiểm tra trước công việc mới có được tư cách lưu trú cho phép hay không."
   - q: "Tôi nhận thông báo xem xét đúng lúc gia hạn thẻ cư trú. Tôi có được tiếp tục làm việc không?"
     a: "Trước khi có thông báo kết quả, visa hiện tại vẫn còn hiệu lực. Nhưng nếu nhận lệnh bổ sung hồ sơ thì phải phản hồi trong thời hạn ghi trên thông báo, và nếu bị từ chối thì phải chuẩn bị xuất cảnh."
   - q: "Tiền án lái xe say rượu có ảnh hưởng đến việc xin thường trú (F-5) không?"

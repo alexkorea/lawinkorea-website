@@ -117,29 +117,29 @@ export const PAGE_SEO: Record<string, Record<Locale, Seo>> = {
   },
   cases: {
     ko: {
-      title: "주요 대응 사례 — 사범심사·출국명령 처리 사례 모음",
+      title: "상황별 확인 항목 — 사범심사·출국명령 전 점검",
       description:
-        "비전행정사사무소가 지원한 출입국사범심사 대응 사례를 유형별로 정리했습니다. 음주운전, 형사사건 입건, 허가 외 취업, 체류기간 초과 자진출국 등 실제 처리 흐름과 쟁점을 익명·재구성해 소개합니다.",
+        "출입국사범심사에서 자주 문의되는 상황을 유형별로 나누어 확인 항목과 준비 자료를 정리했습니다. 음주운전, 형사사건 입건, 허가 외 취업, 체류기간 초과 자진출국을 다루며, 특정 사건의 기록이나 처분 결과는 아닙니다.",
     },
     en: {
-      title: "Case Highlights — Immigration Offense Review Outcomes",
+      title: "Offense Review Checkpoints by Situation — Departure Orders",
       description:
-        "Anonymised, reconstructed case summaries from Vision Administrative Office's immigration offense review practice in Korea: DUI, criminal charges, unauthorized employment, and overstay voluntary departure — the issues raised and how each submission was prepared.",
+        "What to check and which documents to prepare for a Korean immigration offense review: DUI, criminal charges, unauthorized work and overstay voluntary departure. A checklist by situation, not a record of particular cases or outcomes.",
     },
     zh: {
-      title: "主要应对案例 — 事犯审查·出境命令处理实例",
+      title: "按情形分类的确认事项 — 事犯审查·出境命令",
       description:
-        "整理飞展行政士事务所支援的出入境事犯审查应对案例。涵盖酒驾、刑事案件立案、许可外就业、超期滞留自愿出境等实际处理流程与争议点，均已匿名化重构。",
+        "按类型整理出入境事犯审查中常见情形的确认事项与准备材料，涵盖酒驾、刑事案件立案、许可外就业、超期滞留自愿出境。并非特定案件的记录或处分结果。",
     },
     ja: {
-      title: "主な対応事例 — 事犯審査・出国命令の処理実例",
+      title: "状況別の確認項目 — 事犯審査・出国命令",
       description:
-        "ビジョン行政士事務所が支援した出入国事犯審査対応の事例を類型別に整理しました。飲酒運転、刑事事件立件、許可外就労、在留期間超過の自主出国など、実際の流れと争点を匿名・再構成してご紹介します。",
+        "出入国事犯審査でよくある状況を類型ごとに分け、確認項目と準備資料を整理しました。飲酒運転、刑事事件の立件、許可外就労、在留期間超過の自主出国を扱います。特定の事件の記録や処分結果ではありません。",
     },
     vi: {
-      title: "Các trường hợp tiêu biểu — Kết quả xem xét vi phạm XNC",
+      title: "Điểm cần kiểm tra theo tình huống — Xem xét vi phạm XNC",
       description:
-        "Tóm tắt các vụ việc đã ẩn danh và tái dựng từ thực tiễn xem xét vi phạm xuất nhập cảnh của Vision: DUI, án hình sự, xuất cảnh tự nguyện do quá hạn.",
+        "Những điểm cần kiểm tra và hồ sơ cần chuẩn bị theo từng tình huống: DUI, án hình sự, làm việc ngoài phạm vi, xuất cảnh tự nguyện do quá hạn. Không phải hồ sơ vụ việc cụ thể.",
     },
   },
   contact: {

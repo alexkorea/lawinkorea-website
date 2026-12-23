@@ -36,7 +36,7 @@ const CONTENT: Record<L, {
   note: string;
 }> = {
   ko: {
-    title: "주요 대응 사례",
+    title: "상황별 확인 항목",
     sub: "사범심사에서 자주 문의되는 상황을 유형별로 나누어, 준비할 자료와 확인할 점을 정리했습니다.",
     cases: [
       { label: "음주운전(DUI) 관련 사범심사", situation: "혈중알코올농도 기준을 넘긴 상태로 운전하다 적발돼 형사 절차와 사범심사를 앞둔 경우", issue: "측정 수치, 측정 거부·사고 여부, 이전 위반 이력, 소명자료 제출 기한", prepare: "약식명령서·판결문, 벌금 납부 확인, 재직·가족관계 서류, 경위서", check: "금고 이상의 형을 선고받고 석방된 사람은 강제퇴거 대상 사유에 해당합니다(출입국관리법 제46조)." },
@@ -47,7 +47,7 @@ const CONTENT: Record<L, {
     note: "위 내용은 상황 유형별 점검 안내이며 특정 사건의 기록이나 처분 결과가 아닙니다. 처분은 사안마다 개별적으로 결정됩니다.",
   },
   en: {
-    title: "Case Highlights",
+    title: "Checkpoints by Situation",
     sub: "Common situations in immigration offense reviews, grouped by type, with the documents to prepare and the points to check.",
     cases: [
       { label: "DUI-Related Offense Review", situation: "You were caught driving over the legal blood alcohol limit and face criminal proceedings and an offense review", issue: "BAC level, test refusal or accident, earlier violations, deadline for submitting explanations", prepare: "Summary order or judgment, proof of fine payment, employment and family documents, written account", check: "A person released after being sentenced to imprisonment without labor or heavier falls within the grounds for deportation (Immigration Act, Article 46)." },
@@ -58,7 +58,7 @@ const CONTENT: Record<L, {
     note: "This is a checklist by type of situation. It is not a record of particular cases or outcomes. Each disposition is decided individually.",
   },
   zh: {
-    title: "主要应对案例",
+    title: "按情形分类的确认事项",
     sub: "按类型整理事犯审查中常见的情形，并列出需准备的材料与需确认的事项。",
     cases: [
       { label: "酒后驾车（DUI）相关事犯审查", situation: "因超过血液酒精浓度标准驾车被查处，面临刑事程序与事犯审查", issue: "检测数值、是否拒测或发生事故、以往违法记录、提交说明材料的期限", prepare: "简易命令书或判决书、罚金缴纳证明、在职与家属关系材料、经过说明", check: "被判处禁锢以上刑罚后获释的人，属于强制驱逐事由（《出入境管理法》第46条）。" },
@@ -69,7 +69,7 @@ const CONTENT: Record<L, {
     note: "以上为按情形分类的检查指南，并非特定案件的记录或处分结果。处分按个案分别决定。",
   },
   ja: {
-    title: "主な対応事例",
+    title: "状況別の確認項目",
     sub: "事犯審査でよくある状況を類型ごとに分け、準備する資料と確認する点を整理しました。",
     cases: [
       { label: "飲酒運転（DUI）関連の事犯審査", situation: "基準を超える血中アルコール濃度で運転して摘発され、刑事手続きと事犯審査を控えている場合", issue: "測定数値、測定拒否・事故の有無、過去の違反歴、疎明資料の提出期限", prepare: "略式命令書・判決文、罰金の納付確認、在職・家族関係の書類、経緯書", check: "禁錮以上の刑の宣告を受けて釈放された人は、強制退去の事由に当たります（出入国管理法第46条）。" },
@@ -80,7 +80,7 @@ const CONTENT: Record<L, {
     note: "上記は状況の類型別の点検案内であり、特定の事件の記録や処分結果ではありません。処分は事案ごとに個別に決定されます。",
   },
   vi: {
-    title: "Các trường hợp tiêu biểu",
+    title: "Điểm cần kiểm tra theo tình huống",
     sub: "Các tình huống thường gặp khi xem xét vi phạm xuất nhập cảnh, chia theo loại, kèm hồ sơ cần chuẩn bị và điểm cần kiểm tra.",
     cases: [
       { label: "Xem xét vi phạm liên quan đến lái xe say rượu (DUI)", situation: "Bị phát hiện lái xe vượt ngưỡng nồng độ cồn, sắp qua thủ tục hình sự và xem xét vi phạm", issue: "Chỉ số đo, có từ chối đo hoặc tai nạn hay không, tiền sử vi phạm, hạn nộp tài liệu giải trình", prepare: "Lệnh rút gọn hoặc bản án, xác nhận nộp phạt, giấy tờ việc làm và gia đình, bản tường trình", check: "Người được trả tự do sau khi bị tuyên phạt tù giam không lao động (금고) trở lên thuộc căn cứ trục xuất (Luật Quản lý Xuất nhập cảnh, Điều 46)." },

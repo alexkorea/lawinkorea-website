@@ -20,7 +20,7 @@ faq:
   - q: "I had a DUI accident but settled with the victim. Will I still face the review?"
     a: "Settlement does not end the review, but the settlement letter and victim's no-prosecution wish are very strong mitigation evidence. Always obtain them in writing, with payment receipts."
   - q: "If my driver's license is revoked, will my visa also be revoked?"
-    a: "License and visa are separate. However, if driving is part of your job duty (D-7 sales, E-7 driving roles), out-of-status activity penalties may add."
+    a: "License revocation and visa cancellation are separate matters, and losing your license does not by itself count as activity outside your status of stay. If your job requires driving, however, it may affect your employment and your stay, and driving without a license is punishable as unlicensed driving. If your duties change, first check that the new work is allowed under your status of stay."
   - q: "I had a DUI before my F-2-7 renewal. Can I keep working?"
     a: "Until the review decision arrives, your existing visa stays valid. If a supplementary order arrives, you must respond by the deadline stated in the order; if denied, prepare for departure."
   - q: "Will a DUI affect my F-5 permanent residency application?"
