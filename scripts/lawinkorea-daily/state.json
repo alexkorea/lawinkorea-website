@@ -883,6 +883,19 @@
       ],
       "at": "2026-12-23T10:03:37.051Z",
       "batch": "BANK-1215 (맥4, 맥7 지시 BLOG-BANK-1215)"
+    },
+    {
+      "slug": "foreigner-theft-shoplifting-lost-property-penalty-stay",
+      "date": "2026-12-24",
+      "locales": [
+        "ko",
+        "en",
+        "zh",
+        "ja",
+        "vi"
+      ],
+      "at": "2026-12-24T10:03:41.113Z",
+      "batch": "BANK-1215 (맥4, 맥7 지시 BLOG-BANK-1215)"
     }
   ],
   "rejected": []
