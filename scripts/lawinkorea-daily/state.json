@@ -896,6 +896,19 @@
       ],
       "at": "2026-12-24T10:03:41.113Z",
       "batch": "BANK-1215 (맥4, 맥7 지시 BLOG-BANK-1215)"
+    },
+    {
+      "slug": "foreigner-fraud-online-secondhand-sale-penalty-stay",
+      "date": "2026-12-25",
+      "locales": [
+        "ko",
+        "en",
+        "zh",
+        "ja",
+        "vi"
+      ],
+      "at": "2026-12-25T10:05:15.514Z",
+      "batch": "BANK-1215 (맥4, 맥7 지시 BLOG-BANK-1215)"
     }
   ],
   "rejected": []
