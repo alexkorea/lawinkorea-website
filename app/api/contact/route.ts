@@ -8,6 +8,7 @@ import {
 } from "@/app/lib/intake-mail";
 import { COMPANY } from "@/app/lib/constants";
 import { customerReplyTo, NO_EMAIL_LINE } from "@/app/lib/reply-to";
+import { allowVisitor, customerMailKey, mailLine, mailText } from "@/app/lib/mail-guard";
 
 export const runtime = "nodejs";
 
@@ -31,6 +32,7 @@ async function sendMail(opts: {
   html: string;
   replyTo?: string;
   from?: string;
+  idemKey?: string;
 }): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
   if (!key) {
@@ -40,7 +42,7 @@ async function sendMail(opts: {
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", ...(opts.idemKey ? { "Idempotency-Key": opts.idemKey } : {}) },
       body: JSON.stringify({
         from: opts.from ?? MAIL_FROM,
         to: [opts.to],
@@ -91,9 +93,15 @@ async function sendCustomerEmail(
   receivedAt: string,
 ): Promise<boolean> {
   if (!customerEmail) return false;
-  const { subject, html } = customerConfirmMail(data, locale, receivedAt);
+  // FORM-MAILSEC-1225: 같은 받은편지함 반복 발송 제한 + 실리는 글자를 무해하게(자동 링크 막기)
+  const idemKey = await customerMailKey("lawinkorea.com", customerEmail);
+  if (!idemKey) return false;
+  const safe: Record<string, unknown> = { email: customerEmail };
+  for (const k of ["name", "contact", "phone", "caseType", "nationality", "visa", "title", "locale"]) safe[k] = mailLine(data[k], k === "title" ? 120 : 60);
+  safe.message = mailText(data.message, 2000);
+  const { subject, html } = customerConfirmMail(safe, locale, receivedAt);
   // 고객에게 보이는 회신 주소는 대외 표기 이메일(help@lawinkorea.com)로 — 개인 Gmail 주소 노출 금지(LAW-V1b 7).
-  return sendMail({ to: customerEmail, subject, html, replyTo: COMPANY.email, from: locale === "ko" ? MAIL_FROM : MAIL_FROM_INTL });
+  return sendMail({ to: customerEmail, subject, html, replyTo: COMPANY.email, idemKey, from: locale === "ko" ? MAIL_FROM : MAIL_FROM_INTL });
 }
 
 function rt(text: unknown) {
@@ -195,6 +203,14 @@ export async function POST(req: Request) {
       return NextResponse.json(
         { ok: false, error: "문의내용을 10자 이상 입력해 주세요." },
         { status: 400 },
+      );
+    }
+
+    // FORM-MAILSEC-1225: 같은 접속자가 짧은 시간에 되풀이하면 아무것도 보내지 않는다.
+    if (!(await allowVisitor("lawinkorea.com", req.headers.get("cf-connecting-ip")))) {
+      return NextResponse.json(
+        { ok: false, error: "짧은 시간에 여러 번 접수하셨습니다. 10분 뒤 다시 시도하시거나 02-309-3107 로 연락해 주세요." },
+        { status: 429 },
       );
     }
 
