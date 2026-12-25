@@ -6,7 +6,7 @@
 const MIN = 60 * 1000
 const DAY = 24 * 60 * MIN
 type Limit = { ms: number; max: number }
-const IP_LIMITS: Limit[] = [{ ms: 10 * MIN, max: 5 }, { ms: DAY, max: 30 }]
+const IP_LIMITS: Limit[] = [{ ms: 10 * MIN, max: 15 }, { ms: DAY, max: 60 }] // 학원·회사처럼 한 회선을 같이 쓰는 손님들이 막히지 않는 값
 const MAIL_WINDOW = 4 * 60 * MIN
 const MAIL_LIMITS: Limit[] = [{ ms: MAIL_WINDOW, max: 1 }, { ms: DAY, max: 3 }]
 
@@ -50,10 +50,13 @@ export function mailbox(email: string): string {
   return `${user}@${host}`
 }
 
-/** IPv6 는 한 사람이 끝자리를 마음대로 바꿀 수 있어 앞 4묶음(/64)만 본다. */
+/**
+ * IPv6 는 한 사람이 끝자리를 마음대로 바꿀 수 있어 앞 4묶음(/64)만 본다.
+ * 2a06:98c0:3600:: 는 사이트 앞의 다른 Cloudflare Worker 가 부른 것이다 — 모든 손님이 이 주소 하나로 보이므로 «모름»으로 친다.
+ */
 export function visitorKey(ip: string | null | undefined): string {
   const s = (ip || "").trim().toLowerCase()
-  if (!s) return "unknown"
+  if (!s || s.startsWith("2a06:98c0:3600:")) return "unknown"
   if (!s.includes(":") || s.includes(".")) return s
   const [a, b] = s.split("::")
   const head = a ? a.split(":") : []
@@ -63,13 +66,15 @@ export function visitorKey(ip: string | null | undefined): string {
 }
 
 const memory = new Map<string, number[]>()
+/** 기록 장치가 답을 안 주면 1초만 기다린다 — 접수가 함께 멈추지 않게. */
+const soon = <T,>(p: Promise<T>): Promise<T | undefined> => Promise.race([p, new Promise<undefined>((r) => setTimeout(() => r(undefined), 1000))])
 
 async function hash(text: string): Promise<string> {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text))
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 40)
 }
 async function store(): Promise<Cache | null> {
-  try { return typeof caches === "undefined" ? null : await caches.open("form-mail-limit") } catch { return null }
+  try { return typeof caches === "undefined" ? null : (await soon(caches.open("form-mail-limit"))) ?? null } catch { return null }
 }
 
 /** host = 그 사이트의 실제 도메인(Cache API 는 자기 도메인 주소여야 안전하다). 한도 안이면 한 번 쓴 것으로 적고 true. 기록 장치가 고장 나도 문의 접수를 막지 않는다(메모리만 본다). */
@@ -80,8 +85,8 @@ async function claim(kind: string, host: string, id: string, limits: Limit[]): P
   const cache = await store()
   let shared: number[] = []
   try {
-    const hit = cache && (await cache.match(url))
-    if (hit) shared = ((await hit.json()) as unknown[]).filter((t): t is number => typeof t === "number")
+    const hit = cache && (await soon(cache.match(url)))
+    if (hit) shared = ((await soon(hit.json())) as unknown[]).filter((t): t is number => typeof t === "number")
   } catch { /* 못 읽으면 메모리만 */ }
   // 여기부터 memory.set 까지 await 가 없어야 동시에 들어온 요청이 함께 통과하지 못한다
   const now = Date.now()
@@ -93,12 +98,12 @@ async function claim(kind: string, host: string, id: string, limits: Limit[]): P
   list.push(mine)
   memory.set(key, list)
   try {
-    if (cache) await cache.put(url, new Response(JSON.stringify(list), { headers: { "content-type": "application/json", "cache-control": `max-age=${keep / 1000}` } }))
+    if (cache) await soon(cache.put(url, new Response(JSON.stringify(list), { headers: { "content-type": "application/json", "cache-control": `max-age=${keep / 1000}` } })))
   } catch (e) { console.error("[mail-guard] 기록 실패", String(e)) }
   return true
 }
 
-/** 같은 접속자: 10분 5건·하루 30건. 넘으면 false — 호출부가 429 로 답하고 아무것도 보내지 않는다. */
+/** 같은 접속자: 10분 15건·하루 60건. 넘으면 false — 호출부가 429 로 답하고 아무것도 보내지 않는다. */
 export async function allowVisitor(host: string, ip: string | null | undefined): Promise<boolean> {
   const who = visitorKey(ip)
   if (who === "unknown") return true // 접속자를 모르면(로컬 등) 여기서는 막지 않는다. 받은편지함 제한은 그대로 걸린다

@@ -209,7 +209,7 @@ export async function POST(req: Request) {
     // FORM-MAILSEC-1225: 같은 접속자가 짧은 시간에 되풀이하면 아무것도 보내지 않는다.
     if (!(await allowVisitor("lawinkorea.com", req.headers.get("cf-connecting-ip")))) {
       return NextResponse.json(
-        { ok: false, error: "짧은 시간에 여러 번 접수하셨습니다. 10분 뒤 다시 시도하시거나 02-309-3107 로 연락해 주세요." },
+        { ok: false, code: "too_many_requests" }, // error 문구를 비우면 화면이 방문자 언어의 전화 안내를 띄운다
         { status: 429 },
       );
     }
