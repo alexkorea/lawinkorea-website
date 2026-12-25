@@ -7,6 +7,7 @@ const MIN = 60 * 1000
 const DAY = 24 * 60 * MIN
 type Limit = { ms: number; max: number }
 const IP_LIMITS: Limit[] = [{ ms: 10 * MIN, max: 15 }, { ms: DAY, max: 60 }] // 학원·회사처럼 한 회선을 같이 쓰는 손님들이 막히지 않는 값
+const WORKER_LIMITS: Limit[] = [{ ms: 10 * MIN, max: 60 }, { ms: DAY, max: 300 }] // 앞단 Worker 주소 하나에 여러 손님이 섞여 있어 넉넉하게
 const MAIL_WINDOW = 4 * 60 * MIN
 const MAIL_LIMITS: Limit[] = [{ ms: MAIL_WINDOW, max: 1 }, { ms: DAY, max: 3 }]
 
@@ -52,11 +53,12 @@ export function mailbox(email: string): string {
 
 /**
  * IPv6 는 한 사람이 끝자리를 마음대로 바꿀 수 있어 앞 4묶음(/64)만 본다.
- * 2a06:98c0:3600:: 는 사이트 앞의 다른 Cloudflare Worker 가 부른 것이다 — 모든 손님이 이 주소 하나로 보이므로 «모름»으로 친다.
+ * 2a06:98c0:3600:: 는 사이트 앞의 다른 Cloudflare Worker 가 부른 것이다 — 모든 손님이 이 주소 하나로 보이므로 «worker» 하나로 묶어 따로 센다.
  */
 export function visitorKey(ip: string | null | undefined): string {
   const s = (ip || "").trim().toLowerCase()
-  if (!s || s.startsWith("2a06:98c0:3600:")) return "unknown"
+  if (!s) return "unknown"
+  if (s.startsWith("2a06:98c0:3600:")) return "worker"
   if (!s.includes(":") || s.includes(".")) return s
   const [a, b] = s.split("::")
   const head = a ? a.split(":") : []
@@ -103,11 +105,11 @@ async function claim(kind: string, host: string, id: string, limits: Limit[]): P
   return true
 }
 
-/** 같은 접속자: 10분 15건·하루 60건. 넘으면 false — 호출부가 429 로 답하고 아무것도 보내지 않는다. */
+/** 같은 접속자: 10분 15건·하루 60건(앞단 Worker 묶음은 10분 60건·하루 300건). 넘으면 false — 호출부가 429 로 답하고 아무것도 보내지 않는다. */
 export async function allowVisitor(host: string, ip: string | null | undefined): Promise<boolean> {
   const who = visitorKey(ip)
   if (who === "unknown") return true // 접속자를 모르면(로컬 등) 여기서는 막지 않는다. 받은편지함 제한은 그대로 걸린다
-  return claim("ip", host, who, IP_LIMITS)
+  return claim("ip", host, who, who === "worker" ? WORKER_LIMITS : IP_LIMITS)
 }
 
 /**

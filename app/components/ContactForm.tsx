@@ -26,6 +26,7 @@ type Copy = {
   sending: string;
   ok: string;
   fail: string;
+  badEmail: string;
   required: string;
   oneOf: string;
   requiredMessage: string;
@@ -48,6 +49,7 @@ const COPY: Record<L, Copy> = {
     sending: "접수 중…",
     ok: "접수되었습니다. 영업일 기준 1일 이내에 회신드립니다.",
     fail: `접수에 실패했습니다. ${COMPANY.phone} 로 연락해 주세요.`,
+    badEmail: "이메일을 확인해 주세요.",
     required: "성함과 연락처(이메일 또는 전화번호)를 입력해 주세요.",
     oneOf: "* 표시는 필수입니다. 이메일과 연락처는 둘 중 하나만 적어도 됩니다(1개 필수).",
     requiredMessage: "문의내용을 10자 이상 입력해 주세요.",
@@ -68,6 +70,7 @@ const COPY: Record<L, Copy> = {
     sending: "Sending…",
     ok: "Received. We will reply within one business day.",
     fail: `Submission failed. Please call ${COMPANY.phoneIntl}.`,
+    badEmail: "Please check your email address.",
     required: "Please enter your name and either an email or a phone number.",
     oneOf: "* Required. For email and phone, filling in just one of the two is enough (one is required).",
     requiredMessage: "Please describe your situation in at least 10 characters.",
@@ -88,6 +91,7 @@ const COPY: Record<L, Copy> = {
     sending: "送信中…",
     ok: "受け付けました。1営業日以内にご返信いたします。",
     fail: `送信に失敗しました。${COMPANY.phoneIntl} までご連絡ください。`,
+    badEmail: "メールアドレスをご確認ください。",
     required: "お名前と連絡先（メールまたは電話番号）をご入力ください。",
     oneOf: "* は必須です。メールと連絡先はどちらか一方だけで構いません（1つは必須）。",
     requiredMessage: "お問い合わせ内容を10文字以上ご入力ください。",
@@ -108,6 +112,7 @@ const COPY: Record<L, Copy> = {
     sending: "提交中…",
     ok: "已收到。我们将在一个工作日内回复。",
     fail: `提交失败，请拨打 ${COMPANY.phoneIntl}。`,
+    badEmail: "请检查您的邮箱地址。",
     required: "请填写姓名和联系方式（邮箱或电话）。",
     oneOf: "* 为必填项。邮箱和联系方式填写其中一项即可（至少一项必填）。",
     requiredMessage: "请填写至少 10 个字的咨询内容。",
@@ -128,6 +133,7 @@ const COPY: Record<L, Copy> = {
     sending: "Đang gửi…",
     ok: "Đã tiếp nhận. Chúng tôi sẽ phản hồi trong vòng 1 ngày làm việc.",
     fail: `Gửi không thành công. Vui lòng gọi ${COMPANY.phoneIntl}.`,
+    badEmail: "Vui lòng kiểm tra lại địa chỉ email.",
     required: "Vui lòng nhập họ tên và email hoặc số điện thoại.",
     oneOf: "* là bắt buộc. Email và số điện thoại chỉ cần điền một trong hai (bắt buộc ít nhất một).",
     requiredMessage: "Vui lòng mô tả tình huống với ít nhất 10 ký tự.",
@@ -199,8 +205,8 @@ export default function ContactForm({ locale }: { locale: string }) {
       // 서버는 '한 경로라도 성공' 이면 200 을 준다. 응답을 반드시 확인한다.
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
-        // 서버 문구는 한국어뿐이다 — 다른 언어 화면에서는 그 언어의 전화 안내를 띄운다
-        setError((l === "ko" && body?.error) || c.fail);
+        // 서버 문구는 한국어뿐이다 — 다른 언어 화면에서는 그 언어로, 이메일 형식 문제면 이메일을, 그 밖에는 전화 안내를 띄운다
+        setError((l === "ko" && body?.error) || (body?.code === "invalid_email" ? c.badEmail : c.fail));
         setState("fail");
         return;
       }

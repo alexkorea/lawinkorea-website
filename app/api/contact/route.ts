@@ -186,7 +186,7 @@ export async function POST(req: Request) {
     }
     if (emailV && !/^[^\s@]+@[^\s@.]+\.[^\s@]{2,}$/.test(emailV)) {
       return NextResponse.json(
-        { ok: false, error: "이메일 형식이 올바르지 않습니다." },
+        { ok: false, code: "invalid_email", error: "이메일 형식이 올바르지 않습니다." },
         { status: 400 },
       );
     }
@@ -194,7 +194,7 @@ export async function POST(req: Request) {
     const replyTo = customerReplyTo(nameV, emailV);
     if (!replyTo.ok) {
       return NextResponse.json(
-        { ok: false, error: "이메일 형식이 올바르지 않습니다." },
+        { ok: false, code: "invalid_email", error: "이메일 형식이 올바르지 않습니다." },
         { status: 400 },
       );
     }
