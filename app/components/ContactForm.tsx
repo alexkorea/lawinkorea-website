@@ -199,7 +199,8 @@ export default function ContactForm({ locale }: { locale: string }) {
       // 서버는 '한 경로라도 성공' 이면 200 을 준다. 응답을 반드시 확인한다.
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
-        setError(body?.error || c.fail);
+        // 서버 문구는 한국어뿐이다 — 다른 언어 화면에서는 그 언어의 전화 안내를 띄운다
+        setError((l === "ko" && body?.error) || c.fail);
         setState("fail");
         return;
       }
