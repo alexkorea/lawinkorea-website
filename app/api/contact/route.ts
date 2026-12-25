@@ -50,6 +50,7 @@ async function sendMail(opts: {
         html: opts.html,
         ...(opts.replyTo ? { reply_to: opts.replyTo } : {}),
       }),
+      signal: AbortSignal.timeout(4000), // 메일 회사가 답이 없어도 접수 답이 멈추지 않게
     });
     if (!res.ok) {
       console.error("[contact API] Resend", res.status, await res.text());
