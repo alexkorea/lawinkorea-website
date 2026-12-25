@@ -37,7 +37,8 @@ function ConfidentialityNote__Raw({ locale }: { locale: string }) {
       style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 10, padding: "20px 24px", margin: "0 0 32px" }}
     >
       <h2 id="confidentiality-note" style={{ fontSize: 17, fontWeight: 700, color: "#0a1628", margin: "0 0 10px" }}>{t.title}</h2>
-      <p style={{ color: "#374151", fontSize: 15, lineHeight: 1.8, margin: 0 }}>{t.body}</p>
+      {/* 전역 word-break:keep-all 은 공백 없는 중·일 문장을 한 단어로 만들어 상자 밖으로 내보낸다 */}
+      <p style={{ color: "#374151", fontSize: 15, lineHeight: 1.8, margin: 0, ...(locale === "ja" || locale === "zh" ? { wordBreak: "normal" } : {}) }}>{t.body}</p>
     </section>
   );
 }
