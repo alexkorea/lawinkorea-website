@@ -1,0 +1,27 @@
+{
+ "order": 80,
+ "batch": "BANK-1226 (맥4, 맥7 지시 BLOG-BANK-1226)",
+ "pexels_id": 12727665,
+ "pexels_author": "Erik Mclean",
+ "cover_alt": {
+  "ko": "밤거리에 세워진 경찰차",
+  "en": "A police car on a street at night",
+  "zh": "夜间街道上的警车",
+  "ja": "夜の通りにある警察車両",
+  "vi": "Xe cảnh sát trên phố ban đêm"
+ },
+ "og_category": {
+  "ko": "형사사건",
+  "en": "Criminal",
+  "zh": "刑事案件",
+  "ja": "刑事事件",
+  "vi": "Án hình sự"
+ },
+ "imageTitle": {
+  "ko": "가정폭력 신고 뒤 조치와 체류",
+  "en": "Domestic violence cases and stay",
+  "zh": "家庭暴力报警后的措施与居留",
+  "ja": "家庭内暴力の通報後の措置と在留",
+  "vi": "Bạo lực gia đình và lưu trú"
+ }
+}
