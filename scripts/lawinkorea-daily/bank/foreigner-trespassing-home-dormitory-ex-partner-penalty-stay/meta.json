@@ -1,0 +1,27 @@
+{
+ "order": 79,
+ "batch": "BANK-1226 (맥4, 맥7 지시 BLOG-BANK-1226)",
+ "pexels_id": 9593267,
+ "pexels_author": "Andrei Kotovikov",
+ "cover_alt": {
+  "ko": "나무문에 달린 번호키를 누르는 손",
+  "en": "A hand pressing a keypad lock on a wooden door",
+  "zh": "按木门密码锁按键的手",
+  "ja": "木製ドアの暗証番号式の鍵を押す手",
+  "vi": "Bàn tay bấm khóa số trên cửa gỗ"
+ },
+ "og_category": {
+  "ko": "형사사건",
+  "en": "Criminal",
+  "zh": "刑事案件",
+  "ja": "刑事事件",
+  "vi": "Án hình sự"
+ },
+ "imageTitle": {
+  "ko": "주거침입·퇴거불응과 체류",
+  "en": "Trespassing and your stay",
+  "zh": "侵入住宅、拒不退出与居留",
+  "ja": "住居侵入・不退去と在留",
+  "vi": "Xâm nhập chỗ ở và lưu trú"
+ }
+}
