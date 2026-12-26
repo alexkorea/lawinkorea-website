@@ -1,0 +1,27 @@
+{
+ "order": 82,
+ "batch": "BANK-1226 (맥4, 맥7 지시 BLOG-BANK-1226)",
+ "pexels_id": 10137950,
+ "pexels_author": "Ahmad Taufik",
+ "cover_alt": {
+  "ko": "건물 옆을 날고 있는 드론",
+  "en": "A drone flying next to a building",
+  "zh": "在建筑物旁飞行的无人机",
+  "ja": "建物のそばを飛ぶドローン",
+  "vi": "Máy bay không người lái bay cạnh tòa nhà"
+ },
+ "og_category": {
+  "ko": "형사사건",
+  "en": "Criminal",
+  "zh": "刑事案件",
+  "ja": "刑事事件",
+  "vi": "Án hình sự"
+ },
+ "imageTitle": {
+  "ko": "드론 비행 금지와 처벌",
+  "en": "Flying a drone in Korea",
+  "zh": "无人机禁飞与处罚",
+  "ja": "ドローンの飛行禁止と処罰",
+  "vi": "Bay drone và xử phạt ở Hàn Quốc"
+ }
+}
