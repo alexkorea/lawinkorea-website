@@ -1,0 +1,27 @@
+{
+ "order": 83,
+ "batch": "BANK-1226 (맥4, 맥7 지시 BLOG-BANK-1226)",
+ "pexels_id": 26708106,
+ "pexels_author": "Petrovskii Anton",
+ "cover_alt": {
+  "ko": "거리에서 각자 전동킥보드를 타는 두 사람",
+  "en": "Two people each riding an electric scooter on a street",
+  "zh": "街上各自骑着电动滑板车的两个人",
+  "ja": "通りでそれぞれ電動キックボードに乗る二人",
+  "vi": "Hai người, mỗi người đi một xe scooter điện trên phố"
+ },
+ "og_category": {
+  "ko": "형사사건",
+  "en": "Criminal",
+  "zh": "刑事案件",
+  "ja": "刑事事件",
+  "vi": "Án hình sự"
+ },
+ "imageTitle": {
+  "ko": "전동킥보드 무면허·음주 처벌",
+  "en": "Riding e-scooters in Korea",
+  "zh": "电动滑板车无证、酒后骑行处罚",
+  "ja": "電動キックボードの無免許・飲酒",
+  "vi": "Scooter điện: không bằng, rượu bia"
+ }
+}
