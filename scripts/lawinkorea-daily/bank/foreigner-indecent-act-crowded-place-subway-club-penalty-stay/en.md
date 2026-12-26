@@ -49,7 +49,7 @@ Someone on a packed subway says you touched them, or a dance in a club ends with
 | Indecent act against a person under 13 | Indecent act against a minor | Same as or heavier than by compulsion, even without violence or threats |
 | Person aged 19 or over against a person aged 13 to 15 | Indecent act against a minor | Same as by compulsion, even without violence or threats |
 
-Which crime applies depends on the place, the act and the relationship between the two people. Even in a place full of people such as a club, the case can be treated as an indecent act by compulsion if there was violence or a threat. Even without hitting, suddenly grabbing or hugging someone against their will can itself be found to be violence. If the other person is under 16, saying that they agreed does not remove your responsibility.
+Which crime applies depends on the place, the act and the relationship between the two people. Even in a place full of people such as a club, the case can be treated as an indecent act by compulsion if there was violence or a threat. Even without hitting, suddenly grabbing or hugging someone against their will can itself be found to be violence. If the other person is under 13, or you are 19 or over and they are under 16, saying that they agreed does not remove your responsibility.
 
 Secretly filming someone with a phone, rather than touching them, is a different crime: illegal filming.
 

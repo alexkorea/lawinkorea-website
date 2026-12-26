@@ -49,7 +49,7 @@ Có người bị tố cáo vì va chạm cơ thể trên tàu điện ngầm đ
 | Hành vi khiếm nhã với người dưới 13 tuổi | Hành vi khiếm nhã với người chưa thành niên | Như tội cưỡng chế hoặc nặng hơn, dù không có bạo lực, đe dọa |
 | Người từ 19 tuổi trở lên với người từ 13 đến dưới 16 tuổi | Hành vi khiếm nhã với người chưa thành niên | Như tội cưỡng chế, dù không có bạo lực, đe dọa |
 
-Tội nào được áp dụng tùy vào địa điểm, hành vi và quan hệ giữa hai người. Dù xảy ra ở nơi đông người như câu lạc bộ, nếu có bạo lực hoặc đe dọa thì vẫn có thể bị xử về tội cưỡng chế. Dù không đánh, việc bất ngờ sờ nắn hoặc ôm người khác trái ý muốn của họ tự nó cũng có thể bị coi là bạo lực. Nếu người kia dưới 16 tuổi, nói rằng họ đã đồng ý cũng không giúp bạn tránh trách nhiệm.
+Tội nào được áp dụng tùy vào địa điểm, hành vi và quan hệ giữa hai người. Dù xảy ra ở nơi đông người như câu lạc bộ, nếu có bạo lực hoặc đe dọa thì vẫn có thể bị xử về tội cưỡng chế. Dù không đánh, việc bất ngờ sờ nắn hoặc ôm người khác trái ý muốn của họ tự nó cũng có thể bị coi là bạo lực. Nếu người kia dưới 13 tuổi, hoặc bạn từ 19 tuổi trở lên và người kia dưới 16 tuổi, thì nói rằng họ đã đồng ý cũng không giúp bạn tránh trách nhiệm.
 
 Nếu không chạm vào người mà lén quay chụp bằng điện thoại thì đó là một tội khác: quay chụp trái phép.
 
