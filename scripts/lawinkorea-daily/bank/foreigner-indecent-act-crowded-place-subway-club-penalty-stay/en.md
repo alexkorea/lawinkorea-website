@@ -11,7 +11,7 @@ keywords:
   - "sex offence job ban teacher Korea"
 faq:
   - q: "Can I be punished even though I did not hit or threaten anyone?"
-    a: "Yes. An indecent act in a crowded place such as a subway or concert venue is punishable even without violence or threats. If there was violence or a threat, the heavier crime of indecent act by compulsion comes into question."
+    a: "Yes. An indecent act in a crowded place such as a subway or concert venue is punishable even without violence or threats. If there was violence or a threat, the heavier crime of indecent act by compulsion comes into question. Suddenly grabbing or hugging someone against their will can be treated as that crime even if you did not hit them."
   - q: "Does the case end if I settle with the victim?"
     a: "No. These are not crimes that can no longer be prosecuted because the victim does not want punishment. A settlement can be taken into account in sentencing, but the case does not end automatically."
   - q: "Do I have to register my personal information even if I only get a fine?"
@@ -49,7 +49,7 @@ Someone on a packed subway says you touched them, or a dance in a club ends with
 | Indecent act against a person under 13 | Indecent act against a minor | Same as or heavier than by compulsion, even without violence or threats |
 | Person aged 19 or over against a person aged 13 to 15 | Indecent act against a minor | Same as by compulsion, even without violence or threats |
 
-Which crime applies depends on the place, the act and the relationship between the two people. Even in a place full of people such as a club, the case can be treated as an indecent act by compulsion if there was violence or a threat. If the other person is under 16, saying that they agreed does not remove your responsibility.
+Which crime applies depends on the place, the act and the relationship between the two people. Even in a place full of people such as a club, the case can be treated as an indecent act by compulsion if there was violence or a threat. Even without hitting, suddenly grabbing or hugging someone against their will can itself be found to be violence. If the other person is under 16, saying that they agreed does not remove your responsibility.
 
 Secretly filming someone with a phone, rather than touching them, is a different crime: illegal filming.
 

@@ -46,7 +46,7 @@ You can unlock an e-scooter on the street with an app, so even students and trav
 | E-scooter whose motor stops above 25 km/h, weighing under 30 kg, with a completed safety confirmation report | Personal mobility device rules |
 | Device with the speed limit removed, or heavier and faster | Rules like those for motorcycles can apply |
 
-If yours falls into the second row, the penalty is much heavier. Riding it without a licence or after drinking can fall under **rules that provide for imprisonment**. Check the specifications before riding a device brought from abroad, bought second-hand or advertised as having its speed limit removed.
+If yours falls into the second row, the penalty is much heavier. Riding it after drinking can fall under **rules that provide for imprisonment**, as with drunk driving in a car. The criminal fine for riding without a licence is also heavier, and for high-powered devices unlicensed riding can lead to imprisonment too. Check the specifications before riding a device brought from abroad, bought second-hand or advertised as having its speed limit removed.
 
 ## 2. Which licence lets you ride
 

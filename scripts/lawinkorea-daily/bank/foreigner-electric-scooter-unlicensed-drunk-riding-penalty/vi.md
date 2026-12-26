@@ -46,7 +46,7 @@ Scooter điện để bên đường chỉ cần mở ứng dụng là đi đư�
 | Scooter điện có động cơ ngừng khi vượt 25 km/h, nặng dưới 30 kg, đã khai báo xác nhận an toàn | Quy định về phương tiện di chuyển cá nhân |
 | Xe đã bỏ giới hạn tốc độ, hoặc nặng hơn, nhanh hơn | Có thể áp dụng quy định như xe máy |
 
-Nếu thuộc loại thứ hai, hình phạt nặng hơn nhiều. Khi bị bắt vì không có bằng hoặc đã uống rượu, bạn có thể bị áp dụng **quy định có cả phạt tù**. Với xe mang từ nước ngoài, mua cũ hoặc quảng cáo là bỏ được giới hạn tốc độ, hãy kiểm tra thông số trước khi đi.
+Nếu thuộc loại thứ hai, hình phạt nặng hơn nhiều. Nếu đã uống rượu rồi đi, bạn có thể bị áp dụng **quy định có cả phạt tù** như khi say rượu lái ô tô. Mức phạt tiền khi đi không có bằng cũng nặng hơn, và với xe công suất lớn thì đi không có bằng cũng có thể bị phạt tù. Với xe mang từ nước ngoài, mua cũ hoặc quảng cáo là bỏ được giới hạn tốc độ, hãy kiểm tra thông số trước khi đi.
 
 ## 2. Có bằng nào thì được đi
 
@@ -77,7 +77,7 @@ Hình phạt nhẹ hơn say rượu lái ô tô, nhưng **kết quả mất bằ
 
 ## 4. Những vi phạm hay gặp và cách xử lý
 
-- **Hai người đi một xe**: scooter điện chỉ được chở một người.
+- **Hai người đi một xe**: scooter điện chỉ dành cho một người đi, không được chở thêm ai.
 - **Không đội mũ bảo hiểm**: quãng đường ngắn cũng phải đội.
 - **Đi trên vỉa hè**: hãy đi đường xe đạp, nếu không có thì đi sát mép phải lòng đường. Qua vạch sang đường phải xuống dắt xe.
 - **Để trẻ dưới 13 tuổi điều khiển**: người giám hộ có thể bị phạt hành chính.

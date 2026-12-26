@@ -1,5 +1,5 @@
 ---
-title: "Sued Over an Online Post or Review in Korea? Defamation, Insult and Stay"
+title: "Criminal Complaint Over an Online Post in Korea? Defamation, Insult and Stay"
 description: "In Korea even a true post can be defamation. How posts, reviews and group chats are punished, when a complaint can be withdrawn, and your stay."
 category: "Criminal"
 cluster: "cluster"

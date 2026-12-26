@@ -62,7 +62,7 @@ The day of receipt is not counted; you start **from the next day**. If the last 
 | Thursday | Thursday of the following week |
 | Saturday | The Monday after the following Saturday, because Saturday is not counted |
 
-If that Monday is a public holiday, it moves on by another day. What counts is **the day you actually received it**, not the date on the envelope, so write that date on the envelope and take a photo. The request is filed in writing with the court that issued the order. If you post it, send it early enough to reach the court within the deadline.
+If that Monday is a public holiday, it moves on by another day. What counts is **the day the document was delivered**, not the date on the envelope. If someone you live with or a co-worker accepted it for you, the days are in principle counted from the day that person received it, even if you saw it later. Write the delivery date on the envelope and take a photo. The request is filed in writing with the court that issued the order. If you post it, send it early enough to reach the court within the deadline.
 
 ## 3. Accept it or contest it
 

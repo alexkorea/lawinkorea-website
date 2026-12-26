@@ -19,7 +19,7 @@ faq:
   - q: "Tôi có thể dùng drone quay người hoặc nhà không?"
     a: "Không được xâm phạm thông tin cá nhân và đời tư của người khác. Đặc biệt, quay vào bên trong cửa sổ hoặc nơi cơ thể bị hở như bể bơi có thể dẫn đến tội khác như quay chụp trái phép."
   - q: "Du học sinh có được nhận tiền để quay bằng drone không?"
-    a: "Trước hết phải kiểm tra tư cách lưu trú có cho phép không. Làm việc có trả tiền khi chưa được phép sẽ gây ra vấn đề xuất nhập cảnh, ngoài quy định về drone. Drone dùng cho kinh doanh có thể phải đăng ký dù nhẹ."
+    a: "Trước hết phải kiểm tra tư cách lưu trú có cho phép không. Làm việc có trả tiền khi chưa được phép sẽ gây ra vấn đề xuất nhập cảnh, ngoài quy định về drone. Nếu làm kinh doanh, drone nhẹ cũng phải đăng ký và còn phải đăng ký kinh doanh bằng drone, nhưng người không có quốc tịch Hàn Quốc không thể đứng tên đăng ký kinh doanh này."
 related:
   - "unauthorized-activity-disposition-2026"
   - "foreigner-departure-suspension-guide"
@@ -53,7 +53,7 @@ Tiêu chuẩn không chỉ là thân máy mà là **trọng lượng cất cánh
 - Chứng nhận người điều khiển chia thành bốn loại theo trọng lượng. Đừng nghĩ chứng chỉ của nước mình là đủ, hãy hỏi trước **Cơ quan An toàn Giao thông Hàn Quốc**.
 - Nếu thuộc diện đăng ký, phải đăng ký với cơ quan này **trong 30 ngày** kể từ ngày có drone. Nếu cần chứng nhận an toàn thì đăng ký trước khi nhận chứng nhận.
 - Ghi số đăng ký lên thiết bị và mang theo giấy chứng nhận đăng ký khi bay.
-- Nếu dùng cho kinh doanh bằng drone như dịch vụ quay phim, dù từ 2 kg trở xuống vẫn phải đăng ký.
+- Nếu dùng cho kinh doanh bằng drone như dịch vụ quay phim, dù từ 2 kg trở xuống vẫn phải đăng ký thiết bị. Ngoài ra còn phải đăng ký kinh doanh bằng drone, và **người không có quốc tịch Hàn Quốc không thể đứng tên đăng ký này**. Kinh doanh quay phim bằng drone mà không đăng ký có thể bị phạt tù hoặc phạt tiền hình sự.
 
 ## 2. Nơi và độ cao không được bay
 

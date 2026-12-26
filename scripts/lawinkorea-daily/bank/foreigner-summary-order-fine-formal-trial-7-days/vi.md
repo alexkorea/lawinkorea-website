@@ -62,7 +62,7 @@ Không tính ngày nhận mà tính **từ ngày hôm sau**. Nếu ngày cuối 
 | Thứ Năm | Thứ Năm tuần sau |
 | Thứ Bảy | Thứ Bảy tuần sau không được tính, nên là thứ Hai kế tiếp |
 
-Nếu thứ Hai đó là ngày nghỉ lễ thì lùi thêm một ngày. Mốc tính là **ngày bạn thực sự nhận**, không phải ngày in trên phong bì, nên hãy ghi ngày nhận lên phong bì và chụp ảnh. Đơn được nộp bằng văn bản tới tòa án đã ra lệnh. Nếu gửi bưu điện, hãy gửi sớm để đơn đến tòa trong thời hạn.
+Nếu thứ Hai đó là ngày nghỉ lễ thì lùi thêm một ngày. Mốc tính là **ngày giấy tờ được giao**, không phải ngày in trên phong bì. Nếu người sống cùng hoặc đồng nghiệp nhận thay, về nguyên tắc vẫn tính từ ngày người đó nhận, dù bạn xem muộn hơn. Hãy ghi ngày nhận lên phong bì và chụp ảnh. Đơn được nộp bằng văn bản tới tòa án đã ra lệnh. Nếu gửi bưu điện, hãy gửi sớm để đơn đến tòa trong thời hạn.
 
 ## 3. Chấp nhận hay phản đối
 

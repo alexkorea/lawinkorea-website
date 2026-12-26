@@ -19,7 +19,7 @@ faq:
   - q: "Is a protective disposition a criminal conviction?"
     a: "A protective disposition is not a criminal sentence such as imprisonment or a fine. That does not erase the fact that there was a case, and if you do not comply, the disposition can be cancelled and the case sent back to the prosecutor."
   - q: "I live here on a marriage visa. What happens if we divorce?"
-    a: "To keep marriage migrant status after the marriage breaks down, it is important to show that it could not continue for reasons you were not responsible for. That becomes hard to explain if you are found to have committed the violence."
+    a: "To keep marriage migrant status after the marriage breaks down, it is important to show that it could not continue for reasons you were not responsible for. That becomes hard to explain if you are found to have committed the violence. If you are raising a minor child born to the marriage with your Korean spouse in Korea, different criteria apply."
 related:
   - "crime-victim-stay-extension-special-rule"
   - "f6-marriage-breakdown-stay-no-fault"
@@ -77,12 +77,12 @@ Going to see your children or sending a message to apologise can also be a breac
 ## 4. Where it connects to your stay
 
 - **Address**: If you have left home and moved to a new place to live, you must report the change of residence within 15 days. See [how to report a change of residence](/en/blog/residence-change-report-fine).
-- **Marriage migrant status**: To continue your stay after the marriage breaks down, you have to explain that the reasons were not your responsibility. See [marriage breakdown and the marriage visa](/en/blog/f6-marriage-breakdown-stay-no-fault).
+- **Marriage migrant status**: To continue your stay after the marriage breaks down, you usually have to explain that the reasons were not your responsibility. Different criteria apply to a parent who is raising a minor child born to the marriage with a Korean spouse in Korea, or who has visitation rights and keeps seeing the child regularly. If visitation rights are restricted, however, a stay based on visitation is not permitted. See [marriage breakdown and the marriage visa](/en/blog/f6-marriage-breakdown-stay-no-fault).
 - **Criminal sentence**: A person released after a sentence of imprisonment without labour or heavier is subject to deportation, and a suspended sentence can also be considered in the offence review. A protective disposition is not a criminal sentence, so it does not fall under this directly.
 - **Permanent residence**: The good conduct requirement is met only after 3 years have passed since you paid a fine.
 - **Inviting a spouse**: A history of domestic violence can be examined when you later invite a spouse.
 
-If you are the one who suffered violence, there is [a special rule on extending a victim's stay](/en/blog/crime-victim-stay-extension-special-rule) until the investigation or trial ends. When both sides are reported for hitting each other, each can be a victim and a suspect at the same time.
+If you are the one who suffered violence and your spouse is a Korean national, there is [a special rule on extending a victim's stay](/en/blog/crime-victim-stay-extension-special-rule) under which you can apply for extensions until the investigation or trial ends. If your spouse is also a foreign national, different rules apply and you need to check them separately. When both sides are reported for hitting each other, each can be a victim and a suspect at the same time.
 
 ## 5. What to do right after the report
 

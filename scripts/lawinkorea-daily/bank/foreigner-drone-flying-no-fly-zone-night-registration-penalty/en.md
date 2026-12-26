@@ -19,7 +19,7 @@ faq:
   - q: "May I film people or homes with a drone?"
     a: "You must not infringe other people's personal information or privacy. Filming through windows or in places where bodies are exposed, such as pools, can raise other crimes such as illegal filming."
   - q: "Can a student do paid drone filming?"
-    a: "First check whether your status of stay allows it. Working for pay without permission creates an immigration problem apart from the drone rules. A drone used for business may also have to be registered even if it is light."
+    a: "First check whether your status of stay allows it. Working for pay without permission creates an immigration problem apart from the drone rules. To do it as a business, even a light drone must be registered and so must the business, and a person without Korean nationality cannot register that business in their own name."
 related:
   - "unauthorized-activity-disposition-2026"
   - "foreigner-departure-suspension-guide"
@@ -53,7 +53,7 @@ The standard is not the body alone but the **maximum take-off weight**, includin
 - Pilot certificates come in four classes by weight. Do not assume a licence from home is enough; check with the **Korea Transportation Safety Authority** first.
 - If registration is required, register with the same authority **within 30 days** of obtaining the drone. If safety certification is required, register before obtaining it.
 - Mark the registration number on the drone and carry the certificate of registration when you fly.
-- If you use the drone for a drone business such as filming, it must be registered even at 2 kg or less.
+- If you use the drone for a drone business such as filming, it must be registered even at 2 kg or less. The business itself must also be registered, and **a person without Korean nationality cannot register it in their own name**. Running a drone filming business without that registration is subject to imprisonment or a criminal fine.
 
 ## 2. Where and how high you may not fly
 

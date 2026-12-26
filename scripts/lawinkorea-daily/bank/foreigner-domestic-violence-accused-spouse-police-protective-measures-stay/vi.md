@@ -19,7 +19,7 @@ faq:
   - q: "Biện pháp bảo vệ có phải là tiền án không?"
     a: "Biện pháp bảo vệ không phải hình phạt như phạt tù hay phạt tiền. Nhưng việc từng có vụ việc không biến mất, và nếu không tuân thủ, biện pháp có thể bị hủy và vụ việc được chuyển lại cho công tố viên."
   - q: "Tôi đang ở bằng visa kết hôn, ly hôn thì sao?"
-    a: "Để giữ tư cách di trú kết hôn sau khi hôn nhân tan vỡ, điều quan trọng là cho thấy hôn nhân không thể duy trì vì lý do không thuộc trách nhiệm của bạn. Nếu bị xác định là bên gây bạo lực, điều này rất khó giải thích."
+    a: "Để giữ tư cách di trú kết hôn sau khi hôn nhân tan vỡ, điều quan trọng là cho thấy hôn nhân không thể duy trì vì lý do không thuộc trách nhiệm của bạn. Nếu bị xác định là bên gây bạo lực, điều này rất khó giải thích. Nếu bạn đang nuôi con chưa thành niên sinh ra với vợ/chồng người Hàn Quốc tại Hàn Quốc thì được xét theo tiêu chuẩn khác."
 related:
   - "crime-victim-stay-extension-special-rule"
   - "f6-marriage-breakdown-stay-no-fault"
@@ -77,12 +77,12 @@ Công tố viên hoặc tòa án quyết định đi theo hướng nào dựa tr
 ## 4. Những điểm liên quan đến lưu trú
 
 - **Địa chỉ**: Nếu rời nhà và chuyển đến chỗ ở mới, phải khai báo thay đổi nơi cư trú trong 15 ngày kể từ ngày chuyển. Cách làm có trong [bài về khai báo thay đổi nơi cư trú](/vi/blog/residence-change-report-fine).
-- **Tư cách di trú kết hôn**: Để tiếp tục lưu trú sau khi hôn nhân tan vỡ, bạn phải giải thích lý do không thuộc trách nhiệm của mình. Tiêu chuẩn cụ thể có trong [bài về hôn nhân tan vỡ và visa kết hôn](/vi/blog/f6-marriage-breakdown-stay-no-fault).
+- **Tư cách di trú kết hôn**: Để tiếp tục lưu trú sau khi hôn nhân tan vỡ, thông thường bạn phải giải thích lý do không thuộc trách nhiệm của mình. Cha hoặc mẹ đang nuôi con chưa thành niên sinh ra với vợ/chồng người Hàn Quốc tại Hàn Quốc, hoặc có quyền thăm con và gặp con đều đặn, được xét theo tiêu chuẩn khác. Tuy nhiên, nếu quyền thăm con bị hạn chế thì không được phép lưu trú với lý do thăm con. Tiêu chuẩn cụ thể có trong [bài về hôn nhân tan vỡ và visa kết hôn](/vi/blog/f6-marriage-breakdown-stay-no-fault).
 - **Hình phạt**: Người được thả sau khi bị tuyên án từ cấm cố trở lên thuộc diện trục xuất, án treo cũng có thể bị xem xét. Biện pháp bảo vệ không phải hình phạt nên không trực tiếp thuộc trường hợp này.
 - **Thường trú**: Phải qua 3 năm kể từ ngày nộp tiền phạt mới được coi là đạt điều kiện về hạnh kiểm.
 - **Mời vợ/chồng**: Sau này khi mời vợ/chồng sang, tiền sử bạo lực gia đình có thể bị xem xét.
 
-Ngược lại, nếu bạn là người bị bạo lực, có [quy định đặc biệt về gia hạn lưu trú cho nạn nhân](/vi/blog/crime-victim-stay-extension-special-rule) để ở lại đến khi điều tra hoặc xét xử kết thúc. Nếu cả hai bị báo là đánh nhau, mỗi người có thể vừa là nạn nhân vừa là người bị điều tra.
+Ngược lại, nếu bạn là vợ/chồng của công dân Hàn Quốc và là người bị bạo lực, có [quy định đặc biệt về gia hạn lưu trú cho nạn nhân](/vi/blog/crime-victim-stay-extension-special-rule) cho phép xin gia hạn đến khi điều tra hoặc xét xử kết thúc. Nếu vợ/chồng bạn cũng là người nước ngoài thì chế độ áp dụng khác, cần kiểm tra riêng. Nếu cả hai bị báo là đánh nhau, mỗi người có thể vừa là nạn nhân vừa là người bị điều tra.
 
 ## 5. Việc cần làm ngay sau khi bị báo
 
