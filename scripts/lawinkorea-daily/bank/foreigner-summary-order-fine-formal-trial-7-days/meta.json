@@ -1,0 +1,27 @@
+{
+ "order": 81,
+ "batch": "BANK-1226 (맥4, 맥7 지시 BLOG-BANK-1226)",
+ "pexels_id": 7318945,
+ "pexels_author": "Angela Roma",
+ "cover_alt": {
+  "ko": "봉투와 흰 종이를 들고 있는 손",
+  "en": "Hands holding an envelope and a sheet of white paper",
+  "zh": "拿着信封和白纸的手",
+  "ja": "封筒と白い紙を持つ手",
+  "vi": "Bàn tay cầm phong bì và tờ giấy trắng"
+ },
+ "og_category": {
+  "ko": "형사사건",
+  "en": "Criminal",
+  "zh": "刑事案件",
+  "ja": "刑事事件",
+  "vi": "Án hình sự"
+ },
+ "imageTitle": {
+  "ko": "약식명령과 정식재판 7일",
+  "en": "Summary orders: the 7-day limit",
+  "zh": "简易命令与7天内申请正式审判",
+  "ja": "略式命令と正式裁判の7日",
+  "vi": "Lệnh rút gọn và thời hạn 7 ngày"
+ }
+}
