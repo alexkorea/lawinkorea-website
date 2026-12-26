@@ -171,5 +171,7 @@
   "foreigner-theft-shoplifting-lost-property-penalty-stay": { "pexels_id": 4124939, "author": "Christian Naccarato",
     "alt": { "ko": "슈퍼마켓 진열대 통로에 놓인 쇼핑 카트", "en": "A shopping cart in a supermarket aisle", "zh": "超市货架通道里的购物车", "ja": "スーパーの通路に置かれたショッピングカート", "vi": "Một chiếc xe đẩy mua sắm trong lối đi siêu thị" } },
   "foreigner-fraud-online-secondhand-sale-penalty-stay": { "pexels_id": 5025657, "author": "Artem Podrez",
-    "alt": { "ko": "집 앞 바닥에 놓인 택배 상자", "en": "A cardboard parcel left on a driveway", "zh": "放在门前地上的快递纸箱", "ja": "家の前に置かれた宅配の段ボール箱", "vi": "Một thùng bưu kiện bằng bìa các-tông đặt trước nhà" } }
+    "alt": { "ko": "집 앞 바닥에 놓인 택배 상자", "en": "A cardboard parcel left on a driveway", "zh": "放在门前地上的快递纸箱", "ja": "家の前に置かれた宅配の段ボール箱", "vi": "Một thùng bưu kiện bằng bìa các-tông đặt trước nhà" } },
+  "foreigner-hidden-camera-filming-penalty-stay": { "pexels_id": 33797081, "author": "Andrey Matveev",
+    "alt": { "ko": "카메라 아이콘이 뜬 스마트폰을 손에 든 모습", "en": "A hand holding a smartphone showing a camera icon", "zh": "手里拿着屏幕显示相机图标的智能手机", "ja": "カメラのアイコンが表示されたスマートフォンを持つ手", "vi": "Bàn tay cầm điện thoại thông minh hiện biểu tượng máy ảnh" } }
 }

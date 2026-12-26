@@ -909,6 +909,19 @@
       ],
       "at": "2026-12-25T10:05:15.514Z",
       "batch": "BANK-1215 (맥4, 맥7 지시 BLOG-BANK-1215)"
+    },
+    {
+      "slug": "foreigner-hidden-camera-filming-penalty-stay",
+      "date": "2026-12-26",
+      "locales": [
+        "ko",
+        "en",
+        "zh",
+        "ja",
+        "vi"
+      ],
+      "at": "2026-12-26T10:03:22.450Z",
+      "batch": "BANK-1220 (맥4, 맥7 지시 BLOG-BANK-1220)"
     }
   ],
   "rejected": []
