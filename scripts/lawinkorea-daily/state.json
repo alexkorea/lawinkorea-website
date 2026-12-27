@@ -922,6 +922,19 @@
       ],
       "at": "2026-12-26T10:03:22.450Z",
       "batch": "BANK-1220 (맥4, 맥7 지시 BLOG-BANK-1220)"
+    },
+    {
+      "slug": "foreigner-bank-account-phone-handover-before-departure-penalty",
+      "date": "2026-12-27",
+      "locales": [
+        "ko",
+        "en",
+        "zh",
+        "ja",
+        "vi"
+      ],
+      "at": "2026-12-27T10:00:57.128Z",
+      "batch": "BANK-1220 (맥4, 맥7 지시 BLOG-BANK-1220)"
     }
   ],
   "rejected": []
