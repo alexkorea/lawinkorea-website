@@ -935,6 +935,19 @@
       ],
       "at": "2026-12-27T10:00:57.128Z",
       "batch": "BANK-1220 (맥4, 맥7 지시 BLOG-BANK-1220)"
+    },
+    {
+      "slug": "foreigner-counterfeit-goods-sale-trademark-penalty-stay",
+      "date": "2026-12-28",
+      "locales": [
+        "ko",
+        "en",
+        "zh",
+        "ja",
+        "vi"
+      ],
+      "at": "2026-12-28T10:01:39.987Z",
+      "batch": "BANK-1220 (맥4, 맥7 지시 BLOG-BANK-1220)"
     }
   ],
   "rejected": []

@@ -175,5 +175,7 @@
   "foreigner-hidden-camera-filming-penalty-stay": { "pexels_id": 33797081, "author": "Andrey Matveev",
     "alt": { "ko": "카메라 아이콘이 뜬 스마트폰을 손에 든 모습", "en": "A hand holding a smartphone showing a camera icon", "zh": "手里拿着屏幕显示相机图标的智能手机", "ja": "カメラのアイコンが表示されたスマートフォンを持つ手", "vi": "Bàn tay cầm điện thoại thông minh hiện biểu tượng máy ảnh" } },
   "foreigner-bank-account-phone-handover-before-departure-penalty": { "pexels_id": 5750230, "author": "Lima Santos",
-    "alt": { "ko": "모니터 앞에서 보라색 은행 카드를 손에 든 모습", "en": "A hand holding a purple bank card in front of a monitor", "zh": "在显示器前手里拿着紫色银行卡", "ja": "モニターの前で紫色の銀行カードを持つ手", "vi": "Bàn tay cầm thẻ ngân hàng màu tím trước màn hình máy tính" } }
+    "alt": { "ko": "모니터 앞에서 보라색 은행 카드를 손에 든 모습", "en": "A hand holding a purple bank card in front of a monitor", "zh": "在显示器前手里拿着紫色银行卡", "ja": "モニターの前で紫色の銀行カードを持つ手", "vi": "Bàn tay cầm thẻ ngân hàng màu tím trước màn hình máy tính" } },
+  "foreigner-counterfeit-goods-sale-trademark-penalty-stay": { "pexels_id": 7309949, "author": "RDNE Stock project",
+    "alt": { "ko": "택배 상자를 테이프로 봉하는 손", "en": "Hands sealing a cardboard box with packing tape", "zh": "用胶带封快递纸箱的双手", "ja": "段ボール箱をテープで封をする手", "vi": "Đôi tay dán băng keo niêm phong thùng các-tông" } }
 }
