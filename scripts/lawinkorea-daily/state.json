@@ -948,6 +948,19 @@
       ],
       "at": "2026-12-28T10:01:39.987Z",
       "batch": "BANK-1220 (맥4, 맥7 지시 BLOG-BANK-1220)"
+    },
+    {
+      "slug": "foreigner-property-damage-business-obstruction-penalty-stay",
+      "date": "2026-12-29",
+      "locales": [
+        "ko",
+        "en",
+        "zh",
+        "ja",
+        "vi"
+      ],
+      "at": "2026-12-29T10:03:22.740Z",
+      "batch": "BANK-1220 (맥4, 맥7 지시 BLOG-BANK-1220)"
     }
   ],
   "rejected": []

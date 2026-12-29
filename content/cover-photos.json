@@ -177,5 +177,7 @@
   "foreigner-bank-account-phone-handover-before-departure-penalty": { "pexels_id": 5750230, "author": "Lima Santos",
     "alt": { "ko": "모니터 앞에서 보라색 은행 카드를 손에 든 모습", "en": "A hand holding a purple bank card in front of a monitor", "zh": "在显示器前手里拿着紫色银行卡", "ja": "モニターの前で紫色の銀行カードを持つ手", "vi": "Bàn tay cầm thẻ ngân hàng màu tím trước màn hình máy tính" } },
   "foreigner-counterfeit-goods-sale-trademark-penalty-stay": { "pexels_id": 7309949, "author": "RDNE Stock project",
-    "alt": { "ko": "택배 상자를 테이프로 봉하는 손", "en": "Hands sealing a cardboard box with packing tape", "zh": "用胶带封快递纸箱的双手", "ja": "段ボール箱をテープで封をする手", "vi": "Đôi tay dán băng keo niêm phong thùng các-tông" } }
+    "alt": { "ko": "택배 상자를 테이프로 봉하는 손", "en": "Hands sealing a cardboard box with packing tape", "zh": "用胶带封快递纸箱的双手", "ja": "段ボール箱をテープで封をする手", "vi": "Đôi tay dán băng keo niêm phong thùng các-tông" } },
+  "foreigner-property-damage-business-obstruction-penalty-stay": { "pexels_id": 33530415, "author": "Haberdoedas Photography",
+    "alt": { "ko": "금이 간 버스 정류장 유리벽", "en": "Cracked glass panels at a bus stop", "zh": "公交车站出现裂纹的玻璃墙", "ja": "ひびの入ったバス停のガラス壁", "vi": "Vách kính bị nứt vỡ ở trạm xe buýt" } }
 }
