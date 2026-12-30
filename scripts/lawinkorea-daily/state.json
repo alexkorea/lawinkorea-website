@@ -961,6 +961,19 @@
       ],
       "at": "2026-12-29T10:03:22.740Z",
       "batch": "BANK-1220 (맥4, 맥7 지시 BLOG-BANK-1220)"
+    },
+    {
+      "slug": "foreigner-customs-undeclared-goods-smuggling-penalty-stay",
+      "date": "2026-12-30",
+      "locales": [
+        "ko",
+        "en",
+        "zh",
+        "ja",
+        "vi"
+      ],
+      "at": "2026-12-30T10:00:14.092Z",
+      "batch": "BANK-1220 (맥4, 맥7 지시 BLOG-BANK-1220)"
     }
   ],
   "rejected": []
