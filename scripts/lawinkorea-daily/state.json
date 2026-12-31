@@ -974,6 +974,19 @@
       ],
       "at": "2026-12-30T10:00:14.092Z",
       "batch": "BANK-1220 (맥4, 맥7 지시 BLOG-BANK-1220)"
+    },
+    {
+      "slug": "jeju-visa-free-entry-leaving-island-without-permit-penalty",
+      "date": "2026-12-31",
+      "locales": [
+        "ko",
+        "en",
+        "zh",
+        "ja",
+        "vi"
+      ],
+      "at": "2026-12-31T10:00:53.771Z",
+      "batch": "BANK-1220 (맥4, 맥7 지시 BLOG-BANK-1220)"
     }
   ],
   "rejected": []
