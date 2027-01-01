@@ -987,6 +987,19 @@
       ],
       "at": "2026-12-31T10:00:53.771Z",
       "batch": "BANK-1220 (맥4, 맥7 지시 BLOG-BANK-1220)"
+    },
+    {
+      "slug": "foreigner-child-abuse-parent-teacher-penalty-stay",
+      "date": "2027-01-01",
+      "locales": [
+        "ko",
+        "en",
+        "zh",
+        "ja",
+        "vi"
+      ],
+      "at": "2027-01-01T10:00:22.770Z",
+      "batch": "BANK-1220 (맥4, 맥7 지시 BLOG-BANK-1220)"
     }
   ],
   "rejected": []
