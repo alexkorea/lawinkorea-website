@@ -193,7 +193,7 @@ async function Page({ params }: { params: Promise<{ locale: string }> }) {
 
       {/* 상담 단추 — situations/[slug] 와 같은 모양·문구 */}
       <div style={{ marginTop: 28, background: "#0056b3", color: "#fff", borderRadius: 10, padding: "24px 28px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 16 }}>
-        <div style={{ fontSize: 15, lineHeight: 1.6, opacity: 0.95, flex: "1 1 280px" }}>{cta.ctaLead}</div>
+        <div style={{ fontSize: 15, lineHeight: 1.6, opacity: 0.95, flex: "1 1 280px", minWidth: 0, wordBreak: l === "ja" || l === "zh" ? "normal" : undefined }}>{cta.ctaLead}</div>
         <a href={`/${l}/contact`} data-case-cta style={{ background: "#fff", color: "#0056b3", padding: "11px 24px", borderRadius: 6, fontWeight: 700, fontSize: 14, textDecoration: "none", whiteSpace: "nowrap" }}>{cta.cta}</a>
       </div>
     </main>
