@@ -53,6 +53,25 @@ body {
   word-break: keep-all;
 }
 
+/* LAW-CJKWRAP-0103: keep-all 은 공백 없는 일·중 문장을 한 단어로 묶어 휴대폰에서 문장 끝이 화면 밖으로 나간다.
+   ja·zh 쪽은 모든 요소에서 normal(클래스로 keep-all 을 다시 건 review-prep 포함), 그 안의 lang="ko" 문장만 keep-all. ko·en·vi 불변. */
+html:lang(ja),
+html:lang(zh) {
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+html:lang(ja) :not(:lang(ko)),
+html:lang(zh) :not(:lang(ko)) {
+  word-break: normal;
+}
+html:lang(ja) :lang(ko),
+html:lang(zh) :lang(ko) {
+  word-break: keep-all;
+}
+/* ja 360px: 사범심사 도구 가격 줄이 nowrap 이라 끝 2자가 남색 상자 밖(흰 글자·흰 바탕)으로 나갔다 */
+html:lang(ja) .rp-intro-price .amt { white-space: normal; }
+html:lang(ja) .rp-intro-price .amt span { display: inline-block; }
+
 * {
   box-sizing: border-box;
 }
