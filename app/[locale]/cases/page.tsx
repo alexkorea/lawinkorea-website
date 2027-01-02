@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "../../lib/seo";
 import { breadcrumbSchema } from "../../lib/schema";
 import { codeWrapPage } from "../../lib/visa-code"; // CODEWRAP-1124
+import { UI as SITUATION_UI } from "../../lib/situations";
 
 const VALID_LOCALES = ["ko", "en", "ja", "zh", "vi"] as const;
 type L = (typeof VALID_LOCALES)[number];
@@ -27,6 +28,14 @@ const CASE_PHOTOS: { file: string; alt: Record<L, string> }[] = [
   { file: "/cards/cases/case-criminal-7715268", alt: { ko: "순찰차 안에서 보고서를 작성하는 경찰관의 손", en: "A police officer writing a report in a patrol car", zh: "在警车里填写报告的警察", ja: "パトカーの中で報告書を書く警察官の手", vi: "Cảnh sát viết biên bản trong xe tuần tra" } },
   { file: "/cards/cases/case-employment-15426303", alt: { ko: "식당 주방에서 고기를 손질하는 작업자", en: "A worker preparing meat in a restaurant kitchen", zh: "在餐厅厨房处理肉类的工作人员", ja: "飲食店の厨房で肉をさばく作業者", vi: "Người lao động sơ chế thịt trong bếp nhà hàng" } },
   { file: "/cards/cases/case-overstay-3943882", alt: { ko: "공항 출국장에서 여행 가방에 앉아 기다리는 사람", en: "A traveler waiting on a suitcase in an airport departure hall", zh: "在机场出境大厅坐在行李箱上等待的旅客", ja: "空港の出発ロビーでスーツケースに座って待つ人", vi: "Hành khách ngồi chờ trên vali tại sảnh khởi hành sân bay" } },
+];
+
+// LAWCASES-LINK-0102: 카드마다 자세한 쪽 1개(같은 언어). 순서 = CONTENT.cases 순서.
+const CASE_LINKS: { path: string; label: Record<L, string> }[] = [
+  { path: "/offenses/dui", label: { ko: "음주운전 자세히 보기", en: "More on DUI", zh: "查看酒驾详情", ja: "飲酒運転を詳しく見る", vi: "Xem chi tiết về lái xe say rượu" } },
+  { path: "/offenses", label: { ko: "사건 유형별로 보기", en: "See offense types", zh: "按违规类型查看", ja: "違反の種類別に見る", vi: "Xem theo loại vi phạm" } },
+  { path: "/offenses/unauthorized-employment", label: { ko: "허가 외 취업 자세히 보기", en: "More on unauthorized work", zh: "查看超出许可范围就业详情", ja: "許可外就労を詳しく見る", vi: "Xem chi tiết về làm việc ngoài phạm vi cho phép" } },
+  { path: "/offenses/overstay", label: { ko: "체류기간 초과 자세히 보기", en: "More on overstay", zh: "查看超期滞留详情", ja: "在留期間超過を詳しく見る", vi: "Xem chi tiết về ở quá hạn" } },
 ];
 
 const CONTENT: Record<L, {
@@ -103,6 +112,7 @@ async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const l = locale as L;
   const c = CONTENT[l];
   const fl = FIELD_LABELS[l];
+  const cta = SITUATION_UI[l];
 
   return (
     <main style={{ maxWidth: 860, margin: "0 auto", padding: "64px 24px" }}>
@@ -157,6 +167,13 @@ async function Page({ params }: { params: Promise<{ locale: string }> }) {
                 </div>
               ))}
             </div>
+            <a
+              href={`/${l}${CASE_LINKS[i].path}`}
+              data-case-link
+              style={{ display: "inline-flex", alignItems: "center", minHeight: 44, marginTop: 10, color: "#0056b3", fontSize: 15, fontWeight: 600, textDecoration: "none" }}
+            >
+              {CASE_LINKS[i].label[l]} →
+            </a>
           </div>
         ))}
       </div>
@@ -172,6 +189,12 @@ async function Page({ params }: { params: Promise<{ locale: string }> }) {
         lineHeight: 1.7,
       }}>
         {c.note}
+      </div>
+
+      {/* 상담 단추 — situations/[slug] 와 같은 모양·문구 */}
+      <div style={{ marginTop: 28, background: "#0056b3", color: "#fff", borderRadius: 10, padding: "24px 28px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 16 }}>
+        <div style={{ fontSize: 15, lineHeight: 1.6, opacity: 0.95, flex: "1 1 280px" }}>{cta.ctaLead}</div>
+        <a href={`/${l}/contact`} data-case-cta style={{ background: "#fff", color: "#0056b3", padding: "11px 24px", borderRadius: 6, fontWeight: 700, fontSize: 14, textDecoration: "none", whiteSpace: "nowrap" }}>{cta.cta}</a>
       </div>
     </main>
   );
